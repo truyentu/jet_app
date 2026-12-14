@@ -1,0 +1,65 @@
+{
+  "metadata": {
+    "engine_code": "JE-180",
+    "step": "Phase 2 - Step 2.4 (Preliminary 1D FEM Beam Rotordynamics & Dry Mass Budget)",
+    "verification_level": "0D/1D / GIẢI TÍCH (full Timoshenko + unbalance response on ROSS in Step 4.5)",
+    "evidence_refs": [
+      "#022 p.13 (Si3N4 hybrid ceramic bearings)",
+      "#024 p.11 (fuel-oil total-loss lubrication saves 30-40% mass)",
+      "#039 p.21 (soft Viton O-ring / metal spring collar mounts, rear bearing 461 K)"
+    ]
+  },
+  "axial_stations_mm": {
+    "pmg_start": 0.0,
+    "pmg_end": 34.0,
+    "brg_front": 42.0,
+    "imp_start": 54.0,
+    "imp_end": 111.0,
+    "diff_end": 152.0,
+    "comb_start": 144.0,
+    "comb_end": 264.0,
+    "brg_rear": 264.0,
+    "ngv_start": 262.0,
+    "ngv_end": 280.0,
+    "turb_start": 284.0,
+    "turb_end": 302.0,
+    "nozzle_end": 388.0
+  },
+  "bearing_span_mm": 222.0,
+  "total_engine_length_mm": 388.0,
+  "outer_diameter_mm": 220.0,
+  "rotordynamics_1d_fem": {
+    "operating_band_70_to_107pct_rpm": [
+      44992.1,
+      68773.6
+    ],
+    "modes_conservative_non_gyro_rpm": [
+      17070.6,
+      20022.9,
+      88675.1,
+      170088.3
+    ],
+    "modes_forward_whirl_rpm": [
+      17240.5,
+      20365.5,
+      112018.0,
+      279576.0
+    ],
+    "mode1_rigid_bounce_rpm": 17240.5,
+    "mode2_rigid_conical_rpm": 20365.5,
+    "mode3_first_bending_conservative_rpm": 88675.1,
+    "mode3_first_bending_forward_whirl_rpm": 112018.0,
+    "margin_rigid_below_70pct_N_pct": 54.74,
+    "margin_bending_above_107pct_N_pct": 28.94,
+    "margin_bending_above_100pct_N_pct": 37.96
+  },
+  "dry_mass_budget_kg": {
+    "rotating_group_PMG_impeller_shaft_turbine": 3.67,
+    "static_LPBF_IN718_casing_diffuser_combustor_NGV": 5.6,
+    "fixed_nozzle_and_tailcone": 1.15,
+    "bearings_mounts_seals_fasteners": 0.65,
+    "PMG_stator_ignition_fuel_rail_sensors": 1.1,
+    "total_estimated_dry_mass_kg": 12.17,
+    "thrust_to_weight_SLS": 6.7
+  }
+}

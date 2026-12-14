@@ -1,0 +1,169 @@
+{
+  "metadata": {
+    "engine_code": "JE-180",
+    "step": "Phase 2 - Step 2.2 (1D Annular One-Sided-Air-Entry Combustor & Fuel Injection Sizing)",
+    "verification_level": "0D/1D / GIẢI TÍCH (requires OpenFOAM reactingFoam/sprayFoam verification in Step 4.2)",
+    "evidence_refs": [
+      "#013 p.6-7 Fig.2 (one-sided-air-entry annular combustor & air split)",
+      "#013 p.18 (idle blowout warning below FAR = 0.014)",
+      "#016 p.2, 7 (LPBF axial swirlers, 26/plate 20x cost drop)",
+      "#086 p.7, 14 (straight vaporizers >500 h zero coking at PR 2.66 / TIT 950 K)",
+      "#095 p.9 & #097 p.11-12 (AM curved backside fins; swirler lattice degrades NOx/THC/dP on G20 methane)",
+      "#098 p.5 (biomimetic honeycomb plates choke tube airflow by -32.0%)",
+      "#108 p.12 (open-atmosphere combustor rig resolves light-off rapidly before full-engine hot-fire)",
+      "Explicitly avoids #015 p.3-4 arithmetic errors and #099 p.7, 12-13 internal contradictions"
+    ]
+  },
+  "geometry": {
+    "architecture": "Annular one-sided-air-entry (no inner housing wall; LPBF IN718 monolith)",
+    "D_case_od_mm": 220.0,
+    "D_case_in_mm": 212.0,
+    "D_shaft_tunnel_mm": 66.0,
+    "D_liner_in_mm": 78.0,
+    "D_liner_out_mm": 174.0,
+    "D_liner_mean_mm": 126.0,
+    "liner_height_HL_mm": 48.0,
+    "hydraulic_diameter_mm": 96.0,
+    "A_ref_cm2": 318.78,
+    "A_liner_cm2": 190.0,
+    "A_liner_over_A_ref": 0.596,
+    "A_annulus_outer_cm2": 115.2,
+    "A_annulus_inner_cm2": 13.57,
+    "L_pz_mm": 36.0,
+    "L_sz_mm": 24.0,
+    "L_dz_mm": 60.0,
+    "L_total_mm": 120.0,
+    "V_liner_liters": 2.28
+  },
+  "aerothermodynamics_sls": {
+    "mdot_comb_air_kg_s": 1.31511,
+    "mdot_fuel_kg_s": 0.02755,
+    "far_combustor": 0.02094,
+    "U_ref_m_s": 12.713,
+    "M_ref": 0.02893,
+    "q_ref_Pa": 262.2,
+    "dP_liner_Pa": 18958.9,
+    "dP_total_over_Pt3": 0.05,
+    "v_jet_m_s": 108.09,
+    "tau_res_hot_ms": 3.092,
+    "tau_res_cold_ms": 5.626,
+    "phi_primary_zone": 0.9912,
+    "phi_secondary_zone": 0.7146,
+    "Y_max_primary_over_HL": 0.343,
+    "Y_max_dilution_one_sided_over_HL": 0.787
+  },
+  "air_split_100pct": {
+    "snout_swirler_pct": 10.0,
+    "snout_dome_cooling_pct": 4.0,
+    "primary_jets_pct": 17.0,
+    "secondary_jets_pct": 12.0,
+    "dilution_jets_pct": 32.0,
+    "outer_liner_film_cooling_pct": 15.0,
+    "inner_liner_cooling_pct": 10.0,
+    "sum_pct": 100.0
+  },
+  "liner_holes": {
+    "primary_outer_row": {
+      "air_pct": 17.0,
+      "mdot_kg_s": 0.22357,
+      "n_holes": 24,
+      "hole_diameter_mm": 7.51,
+      "total_geom_area_cm2": 10.622
+    },
+    "secondary_outer_row": {
+      "air_pct": 12.0,
+      "mdot_kg_s": 0.15781,
+      "n_holes": 24,
+      "hole_diameter_mm": 6.31,
+      "total_geom_area_cm2": 7.498
+    },
+    "dilution_outer_row": {
+      "air_pct": 32.0,
+      "mdot_kg_s": 0.42083,
+      "n_holes": 12,
+      "hole_diameter_mm": 14.57,
+      "total_geom_area_cm2": 19.995
+    }
+  },
+  "corner_point_checks": {
+    "CP1_SLS_Design_100pct": {
+      "U_ref_m_s": 12.71,
+      "M_ref": 0.0289,
+      "far_combustor": 0.02095,
+      "phi_pz": 0.991,
+      "lbo_warning_far_lt_0014": false,
+      "theta_loading_SI": 98282002.0
+    },
+    "CP4_SL_M08_Hot_Dash_100pct": {
+      "U_ref_m_s": 13.62,
+      "M_ref": 0.0298,
+      "far_combustor": 0.02073,
+      "phi_pz": 0.981,
+      "lbo_warning_far_lt_0014": false,
+      "theta_loading_SI": 141440191.7
+    },
+    "CP6_HighAlt_9144m_M08_LowRNI": {
+      "U_ref_m_s": 11.92,
+      "M_ref": 0.0281,
+      "far_combustor": 0.02131,
+      "phi_pz": 1.009,
+      "lbo_warning_far_lt_0014": false,
+      "theta_loading_SI": 52126699.5
+    },
+    "CP7_SLS_Idle_50pct_Unchoked": {
+      "U_ref_m_s": 10.13,
+      "M_ref": 0.0268,
+      "far_combustor": 0.01559,
+      "phi_pz": 0.738,
+      "lbo_warning_far_lt_0014": false,
+      "theta_loading_SI": 28715779.6
+    }
+  },
+  "fuel_injection_trade_D2": {
+    "Option_A_Vaporizer_Sticks": {
+      "count": 12,
+      "tube_id_mm": 7.0,
+      "tube_wall_mm": 1.0,
+      "fuel_per_stick_SLS_g_s": 2.295,
+      "fuel_pump_pressure_bar": "2 - 6 bar (low-pressure BLDC gear pump)",
+      "pros": [
+        "Pre-vaporized fuel eliminates high-pressure simplex atomization drop at idle (#013 p.18 LBO mitigation)",
+        "Directly printable as integral LPBF IN718 monolith with liner dome (zero brazing/fittings; plain smooth bore proven >500 h zero coking at PR 2.66 / TIT 950 K in #086 p.7, 14)",
+        "Excellent multi-fuel tolerance (Jet-A, Jet-A1, JP-8, JP-10, #017 p.2)"
+      ],
+      "cons": [
+        "Requires torch/glow-plug + starter fuel rail for cold ignition; must pass open-atmosphere Jet-A combustor ignition rig test prior to full-engine hot-fire (#108 p.12)",
+        "Must keep smooth bore without internal lattice/honeycomb inserts (#097 p.11-12 lattice worsens NOx/THC/dP; #098 p.5 honeycomb cuts air flow -32.0%)"
+      ],
+      "design_constraints_from_118_pdf_audit": {
+        "plain_smooth_bore_locked": true,
+        "forbid_internal_lattice_or_honeycomb_inserts": true,
+        "paper_099_excluded_from_sizing": true,
+        "paper_099_exclusion_reason": "Internal contradictions verified on PDF/PNG (#099 p.7, 12-13, 30: D=2.6 mm vs 8-12 mm bound, hole area ratio 0.11 vs 0.757, Fig.8 19.20/18.70 vs 192/187 kPa).",
+        "liner_backside_curved_fins_trade_step4_2": "Optional LPBF liner cooling enhancement (#095 p.9, #097 p.11-12; boundary: tested on G20 methane, verify via Step 4.2/4.3 CHT on Jet-A).",
+        "mandatory_open_atmosphere_rig_lightoff_check": "Required before full-engine hot-fire per GEMJET lesson (#108 p.12)."
+      }
+    },
+    "Option_B_Simplex_Plus_LPBF_Swirler": {
+      "count": 12,
+      "swirler_vanes": 10,
+      "swirler_angle_deg": 55.0,
+      "swirler_hub_outer_mm": [
+        10.0,
+        24.0
+      ],
+      "swirl_number_SN": 1.069,
+      "fuel_pump_pressure_bar": "12 - 25 bar at max load (drops to <2 bar at idle!)",
+      "pros": [
+        "Fully backed by existing local rig evidence (#013 NASA TM-X-2857 & #016 LPBF swirler 20x batch cost drop)",
+        "Strong Swirl Number SN = 1.09 > 0.6 creates robust central recirculation zone (CRZ)",
+        "Straightforward sprayFoam modeling in OpenFOAM (Step 4.2)"
+      ],
+      "cons": [
+        "Simplex nozzle atomization degrades at low idle fuel pressure -> #013 p.18 blowout below FAR=0.014 (CP7 idle FAR is ~0.0142, right on the margin!)",
+        "Adds 12 precision machined nozzle tips + manifold fittings (+part count)"
+      ]
+    },
+    "recommendation_step_2_2": "Lock Option A (12 Plain Smooth-Bore LPBF Integral Vaporizer Sticks, ID 7.0 mm / wall 1.0 mm, NO internal lattice/honeycomb per #097/#098, #099 excluded) as primary for JE-180 part-count reduction and idle LBO margin (backed by #086 >500 h & #089 12-vaporizer JetCat P300-RX; verify cold light-off on an open-atmosphere Jet-A rig per #108 p.12), while maintaining Option B (12 LPBF Swirlers SN=1.07 + Dual-Orifice/Simplex) as backup."
+  }
+}

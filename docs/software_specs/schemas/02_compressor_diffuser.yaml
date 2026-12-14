@@ -1,0 +1,2520 @@
+schema_version: "1.0"
+pass_id: "02"
+subsystem_id: "02_compressor_diffuser"
+title: "Single-Stage Centrifugal & Mixed-Flow Compressor, Diffuser (Vaneless / Airfoil / Pipe / Crossover), Tip Clearance, Roughness & Off-Design Map Synthesis (20-2000 N)"
+updated_date: "2026-12-09"
+status: "VERIFIED_LOCAL_PDF"
+primary_categories: ["02"]
+secondary_categories: ["01", "08", "09", "10"]
+
+sources_reviewed:
+  - id: "005"
+    pages_checked: [1, 5, 6, 7, 13, 21, 22]
+    png_rendered_pages: [13, 21]
+    verification_level: "0D/1D / GIẢI TÍCH"
+    role: "Primary"
+    notes: "Galvas (1972) NASA TN D-6729: Balje peak specific speed band 0.705 <= Ns <= 1.018 (p.6); Fig.3 p.13 PNG shows max total efficiency 0.86-0.87 at low u1T/Vcr (0.346-0.693) dropping sharply to ~0.73-0.82 at transonic u1T/Vcr=1.212; Fig.13 p.21 PNG head coefficient vs Ns; 1D analytical without shock or micro tip-clearance losses."
+  - id: "006"
+    pages_checked: [1, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 21, 33, 34, 44, 48, 50, 51, 52, 53, 54, 55, 56, 57, 58]
+    png_rendered_pages: [7, 12, 13, 14, 48, 50, 51, 52, 53, 54, 55, 56, 57, 58]
+    verification_level: "0D/1D / GIẢI TÍCH"
+    role: "Primary"
+    notes: "Galvas (1973) NASA TN D-7487: Full 1D off-design meanline loss equations & FORTRAN source audited via 14 PNGs + p.33-34 code — inducer incidence loss Eqs.B40-B45 (p.50-51 PNG caught Eq.B44 print typo W_L^2/(2*Cp) [K] vs FORTRAN p.33 DHINC=WL**2/2 [J/kg]), Wiesner slip Eq.B51 + radius-ratio EPSLIM limit (p.33, 52), Coppage Df & blade loading with explicit splitter factor K_BL=0.60 vs 0.75 Eqs.B58-B59 (p.52-53), disk friction Re_2^-0.2 Eqs.B62-B63 (p.53), skin friction Eqs.B64-B67 (p.54 PNG caught print/code typo 0.3048 instead of D3 in Eq.B65; FORTRAN p.34 confirms no separate dh_CL so lumped K_SF=5.6/7.0 must not be double-counted with explicit van Eck dh_CL), recirculation Eq.B73 (p.55), Stanitz vaneless ODEs + BL growth + Pt/h loss Eqs.B74-B86 (p.56-58 PNG & FORTRAN p.34 caught +(1/B)dB/dR sign inversion caused by DELTAB=B_i-B_{i+1}=-dB_true), Fig.2 flow range vs diffuser LE Mach M4 (p.12), p.13 PNG caught '25 percent' vs Fig.3 ~2.5% choke typo; p.14 explicitly warns 1D ignores inducer shock losses and vertical impeller choke."
+  - id: "007"
+    pages_checked: [7, 8, 9, 20, 21, 22, 59, 60, 63, 79, 102, 103, 104, 105, 106, 107, 114, 140, 144, 147, 159, 162, 164, 175, 176, 179, 180]
+    png_rendered_pages: [21, 59, 104, 106, 176]
+    verification_level: "CFD/FEA + RIG TEST"
+    role: "Primary"
+    notes: "NASA/UTRC HECC CR-2014-218114 REV1 (2017): Table 1 p.21 PNG design targets (PR 4-5, Dmax/D2<=1.45, SM=13%, M_exit=0.15, alpha_exit=15 deg, Ra=0.06 mil rig / 0.03 mil engine); Table 2 p.59 PNG geometry (15/15 blades, D2=16.998 in, VGR=1.072, 20/20 diffuser, 60 EGV); Sec.5.9 p.79 Campbell 30EO margins & p.159 Tyler-Sofrin spatial Fourier showing 6% vaneless pressure variation at m=20 (vane count) and m=-5 counter-rotating mode; Table 5 p.104 PNG & Table 6 p.114 measured cold rig (PR_TT=4.68, eta_poly=85.5% vs 87.9% pre-test CFD, SM=7.5% vs 12% steady CFD -> -4.5 pt bias, alpha_exit=34.3 deg); Fig.107 p.106 PNG compressor map; Table 9 p.164 turbulence model spread >2.3 pts; Sec.9.5 p.140 URANS requires >=6-8 revolutions (1.2-2.0 pt delta vs steady); Table 10 p.176 PNG tip clearance 12->15->18 mil increases SM 7.5->7.8->7.9% (root-sensitive impeller); 5 mil shroud step costs 1 pt efficiency (p.162)."
+  - id: "008"
+    pages_checked: [1, 2, 3, 4, 5, 6, 7, 11, 12, 13]
+    png_rendered_pages: []
+    verification_level: "CFD/FEA"
+    role: "Primary"
+    notes: "Barsi et al. (2019) OJFD: Dufour similarity scaling (100->250 kWe, 0.74->1.85 kg/s, D_s/D_b=1.58, PR=4.6, 10+10 blades, 19 diffuser vanes, Table 1 p.4); fixed manufacturing gap yields +1.4% efficiency gain while relative gap keeps PR nearly unchanged (p.1, 6); tip gap sweep 0->1.0 mm causes ~10 pt efficiency drop (86.5%->~76.5%) and blocks design flow above 0.6 mm (p.7); Eqs.4-7 p.12 separate viscous entropy vs inviscid work tip-clearance drops (steady RANS SST y+~1, no rig test)."
+  - id: "009"
+    pages_checked: [1, 10, 11, 16, 19, 25, 26, 27, 37, 40, 41, 42]
+    png_rendered_pages: [1, 10, 11, 16, 19, 27, 37, 41, 42]
+    verification_level: "RIG TEST"
+    role: "Primary"
+    notes: "Harrison et al. (2023) NASA GT2023-103128 slide deck (low_text_flag=1, 105.3 chars/p — verified via 9 PNG renders): HECC with vaneless diffuser achieves stage PR=4.55, impeller PR=5.1, stage eta_is=0.84 (BLM metal inlet) vs ~0.827 (BLP plastic inlet due to TTR heat-retention effect, p.11, 19 PNG); wide stable range ~9.0-12.5 lbm/s at 100% Nc vs vaned 10.3-11.5 lbm/s (p.16, 27 PNG); impeller-alone efficiency ~0.895 at 100% Nc (~6.8 pt vaneless+bend loss, p.27 PNG); p.41 PNG warns tip-clearance penalty slope is machine-specific."
+  - id: "010"
+    pages_checked: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+    png_rendered_pages: [5, 9]
+    verification_level: "CFD/FEA + RIG TEST"
+    role: "Primary"
+    notes: "van Eck et al. (2023) Aerotecnica: 3 mixed-flow + crossover diffuser MGT stages (Comp1 90 deg 0.8 kg/s, Comp2 75 deg 0.48 kg/s, Comp3 65 deg 0.19 kg/s, M2<=0.92 p.3) across 0.1/0.3/0.6 mm tip clearance (Table 4 p.5 PNG, PR=2.53-3.48, eta=0.722-0.839); defines flow-only CM & SM Eqs.1-2 (p.2, distinct from NASA SM); proposes TCR-scaled Aungier leakage loss Eq.6 omega_CL=50*(m_CL*dp_CL)/(m*rho1*W1^2)*(s_CL/b2) (p.6-7) and TCR>9% choke contraction ratio K_TCR Eq.8 & Fig.13 p.9 PNG (cuts choke error 6.8->0.41% & 11.2->0.15%); applies Japikse-Baines dPR/dm=0 stall criterion Eq.9 (p.9); smaller tip gap improves PR, eta, CM and net range, though reduces SM (p.12)."
+  - id: "011"
+    pages_checked: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+    png_rendered_pages: [3, 10]
+    verification_level: "CFD/FEA"
+    role: "Primary"
+    notes: "Bhavsar & De (2019/arXiv 2024): Pipe diffuser vs optimized airfoil diffuser on 100 kW MGT (0.806 kg/s, 70k rpm, D2=145 mm, b2=7.25 mm, PR~4.36-4.42, SST y+~1 steady RANS CFX); best pipe diffuser P2 (N=22, AR=4, 2theta=6 deg, D_tan=D2=145 mm, D_th=8 mm, alpha_radial=61.7 deg) achieves eta=82.22% vs airfoil 84.05-84.4% (-1.8 to -2.2 pts) with much lower throat blockage B_th=0.02-0.06 vs 0.16 (p.5, 9), but LE counter-rotating vortices drive PS separation near hub and tight topology N=f(alpha,D_th,D_tan) limits flexibility (p.3, 9-10; PNGs p.3 & p.10 caught Table 1 '4.45 kg/s / 4 bar' typo, Fig.3 vs Fig.21 radial vs tangential alpha=90-61.7=28.3 deg convention, App.A inverted floor beta/(2*pi), and App.B missing sqrt on R/gamma)."
+  - id: "012"
+    pages_checked: [1, 2, 4, 5, 6, 8, 9, 10, 11, 12]
+    png_rendered_pages: [6, 10, 11]
+    verification_level: "CFD/FEA"
+    role: "Primary"
+    notes: "van Eck (2025/2026) Aerotecnica: Vaneless gap ratio sweep VGR=1.03-1.12 on Comp1-3 mixed-flow + crossover diffuser (FINE/Turbo SA, y+<10); defines mixed-flow meridional VGR=1+(m3-m2)/r2 Eq.1 (p.6 PNG caught prose typo cos(alpha_C2) instead of sin(alpha_C2)); optimal VGR formula Eq.6 & Table 3 (p.10 PNG: 1.042/1.071/1.085); recommends VGR=1.04-1.12 (sharp PR/eta drop <1.04, DP variation <1.5% eta & ~3% PR within band, p.10, 12); proves exact Aungier vane loading L=Delta_C/(C3-C4) Eqs.7-8 & Table 4 (p.11 PNG) exceeds 0.333 once VGR>=1.06 unless vane count/length is re-balanced."
+  - id: "091"
+    pages_checked: [1, 2, 3, 4, 5, 6, 7]
+    png_rendered_pages: [5]
+    verification_level: "CFD/FEA + AI / SURROGATE BENCHMARK"
+    role: "Primary"
+    notes: "Verstraete et al. (2010) ASME J. Turbomach.: Concurrent aero-mechanical MDO (23 vars, 8 dedicated ANNs + GA + TRAF3D non-adiabatic RANS + SAMCEF FEA) on 20 mm Ti-6Al-4V radial impeller (500k rpm, U2=523.6 m/s, 7+7 blades, TCR=10%, Tw=400 K); Table 2 p.5 PNG cuts max von Mises stress 749->367 MPa (<400 MPa) at only 2.3 pt t-s efficiency cost (62.34->60.06%); PNG recovered dropped minus signs on negative LE lean (-7.3 to -15.0 deg); thicker hub root reduces stress with negligible aero loss (p.5-7)."
+  - id: "092"
+    pages_checked: [1, 2, 3, 4, 5, 6, 12, 13]
+    png_rendered_pages: [5]
+    verification_level: "CFD/FEA"
+    role: "Primary"
+    notes: "Xiang et al. (2016) Proc. IMechE Part G: Steady (1.3M mixing plane SA) and URANS (2.54M sliding mesh) on KJ-66 micro-turbojet compressor (75 N, D2=66 mm, 10 rotor / 15 stator, 80k-117k rpm); peak PR rises 1.54->1.96 while eta_ad drops 0.73->0.55 (p.1, 4-5 PNG); explicitly admits omitting tip clearance, wall roughness, and combustor heat transfer (p.3, 5), causing severe underestimation vs Murray experimental map at high RPM."
+  - id: "038"
+    pages_checked: [1, 5, 6, 7, 10, 15, 22]
+    png_rendered_pages: [6, 7, 10, 22]
+    verification_level: "RIG TEST + ENGINE HOT-FIRE"
+    role: "Secondary"
+    notes: "Dengler (1975) NASA TM-X-71782 (1975 scan verified via 4 PNG renders): Integrally investment-cast 17-4PH compressor rotors (4-stage axial, 20 cm tip dia, 157 h hot-fire / 4 engines, up to 38k rpm); cast airfoils systematically skewed thick near upper tolerance (p.10 PNG) and required manual re-cambering to fix aero matching (p.15); confirms as-cast tolerance/roughness risk motivating CNC 5-axis forged Ti-6Al-4V for high-PR impellers."
+  - id: "046"
+    pages_checked: [1, 3, 4, 5, 16, 19, 20]
+    png_rendered_pages: []
+    verification_level: "AI / SURROGATE BENCHMARK + CFD/FEA"
+    role: "Secondary"
+    notes: "Geng et al. (2026) Imperial College: Generative Denoising Diffusion Model directly encoding 3D blade coordinates (3x16x512 polar normalized) for centrifugal impeller inverse design (0.07-0.12 kg/s, 70k-90k rpm, D2=50-98 mm, Z=7-8); 3D model achieves PR RMSE 0.53%, eta RMSE 0.42%, failure rate 0.55% (Table 4 p.16) and 2% PR / 0.2% eta vs 4M-cell SST CFD (p.19-20); proof-of-concept trained on 1D meanline without splitters or diffusers (p.20)."
+  - id: "047"
+    pages_checked: [1, 2, 3, 4, 5, 6, 9, 10]
+    png_rendered_pages: []
+    verification_level: "AI / SURROGATE BENCHMARK + CFD/FEA"
+    role: "Secondary"
+    notes: "Zhang et al. (2022) JGPPS: 1D two-zone optimization -> LHS -> 4th/5th-order Bezier 3D parameterization -> 463 CFD samples (SA, 550k cells) -> 4-layer ANN (R=0.95 > 0.90 gate, <1 s inference) + NSGA-II MOGA; enforces exit lean < +/-20 deg (p.4); boundary: large closed industrial impellers (D2=0.45 m, 13.1k rpm, PR=1.85), no tip-clearance leakage."
+  - id: "048"
+    pages_checked: [1, 2, 3, 4]
+    png_rendered_pages: []
+    verification_level: "AI / SURROGATE BENCHMARK"
+    role: "Secondary"
+    notes: "Ghiasi et al. (2023) Baker Hughes: ActiveCompDesign online Gaussian Process (Matern nu=0.5) active learning with uncertainty-threshold oracle fallback (Algorithm 1 p.3); achieves full-dataset accuracy with ~30% labeled samples (p.4) and reduces optimization wall time (Table 1 p.3: 160 vs 4000 runs; note discrepancy between Table 1 5040/109080 s and prose '46% faster'); industrial boil-off gas stages without micro low-Re effects."
+  - id: "050"
+    pages_checked: [1, 3, 4, 5, 7, 8]
+    png_rendered_pages: []
+    verification_level: "AI / SURROGATE BENCHMARK + CFD/FEA"
+    role: "Secondary"
+    notes: "Wang et al. (2023/arXiv 2026): Ensemble Multi-Fidelity Surrogate (EMFS / MSFO) combining global Co-Kriging (LF+HF) with DBSCAN-detected local high-density Kriging (HF-only) to prevent late-stage LF interference when sequential EGO sampling clusters around optimum (p.3-5, 8); applicable to coupling 1D meanline/coarse-mesh LF with fine SU2 3D CFD HF (note Eq.9 p.4 prints R_GG twice in denominator)."
+  - id: "045"
+    pages_checked: [3]
+    png_rendered_pages: []
+    verification_level: "TỔNG QUAN"
+    role: "Secondary (Cross-ref)"
+    notes: "Boretti (2026) p.3: Synthesizes micro-scale aerodynamic penalties — surface roughness cuts efficiency 3-5% and tip clearance accounts for up to 20% of total micro-compressor losses."
+  - id: "087"
+    pages_checked: [4, 6]
+    png_rendered_pages: []
+    verification_level: "CFD/FEA"
+    role: "Secondary (Cross-ref)"
+    notes: "Verstraete et al. (2007) p.4, 6: 2 mm stator thermal break gap cuts diffuser heat inflow by 60% (140->56 W), protecting compressor apparent efficiency from hot-end conduction."
+  - id: "112"
+    pages_checked: [2, 6]
+    png_rendered_pages: []
+    verification_level: "TỔNG QUAN"
+    role: "Secondary (Cross-ref)"
+    notes: "Samad & Kim (2009) p.2, 6: Warns against surrogate optima located in unsampled design regions; recommends multi-surrogate PBA and Pareto MOO for compressor blades."
+  - id: "113"
+    pages_checked: [14, 18]
+    png_rendered_pages: []
+    verification_level: "TỔNG QUAN"
+    role: "Secondary (Cross-ref)"
+    notes: "Hammond et al. (2022) p.14, 18: Mandates epistemic uncertainty quantification (BNN/p-box/GP variance) for ML in turbomachinery CFD and confirms PINN does not replace CFD solvers."
+  - id: "040"
+    pages_checked: [11, 16, 17, 20]
+    png_rendered_pages: []
+    verification_level: "ENGINE HOT-FIRE"
+    role: "Secondary (Cross-ref)"
+    notes: "NASA TM-X-3463 (1976): Real-world cast-blade compressor eta shortfall (0.83->0.738) and altitude generalization breakdown below RNI=0.50."
+  - id: "060"
+    pages_checked: [3]
+    png_rendered_pages: []
+    verification_level: "AI / SURROGATE BENCHMARK + CFD/FEA"
+    role: "Secondary (Cross-ref)"
+    notes: "CFD Forge (2026) p.3: Unassisted LLM wrongly approved 12/13 planted CFD faults; locks deterministic ownership of all compressor/CFD gates."
+  - id: "062"
+    pages_checked: [5, 6]
+    png_rendered_pages: []
+    verification_level: "AI / SURROGATE BENCHMARK"
+    role: "Secondary (Cross-ref)"
+    notes: "Song et al. (2024) p.5-6: Pure text LLM fails thermodynamic/aerodynamic arithmetic; forbids LLM velocity-triangle or loss arithmetic."
+
+parameters:
+  # =========================================================================
+  # GROUP A: CANONICAL BUS VARIABLES OWNED BY 02_compressor_diffuser (3)
+  # =========================================================================
+  - name: "eta_c_is"
+    symbol: "eta_c,is"
+    description: "Adiabatic (aerodynamic) compressor stage total-to-total isentropic efficiency returned to 0D cycle via Loop L1 (Canonical Bus)"
+    kind: "output"
+    unit: "dimensionless"
+    valid_range: [0.55, 0.86]
+    je180_golden_value: 0.78
+    owner_subsystem: "02_compressor_diffuser"
+    upstream_from: ["01_cycle_thermo_cht", "05_fea_rotordynamics", "07_dfam_mfg_qa"]
+    downstream_to: ["01_cycle_thermo_cht", "06_inlet_nozzle_control", "08_software_arch_llm_mdo"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "005"
+        pages: [5, 13]
+        level: "0D/1D / GIẢI TÍCH"
+        note: "Galvas Fig.3 p.13 PNG: 1D maximum total efficiency 0.497-0.868 across Ns=0.257-1.346"
+      - id: "007"
+        pages: [104, 114]
+        level: "CFD/FEA + RIG TEST"
+        note: "HECC cold rig measured eta_poly,TT=0.855 (vs 0.879 pre-test CFD, -2.4 pts)"
+      - id: "010"
+        pages: [5]
+        level: "CFD/FEA"
+        note: "Table 4 p.5 PNG: mixed-flow + crossover diffuser eta_TT = 0.722-0.839 across 0.1-0.6 mm tip gaps"
+
+  - name: "D2_imp_m"
+    symbol: "D_2"
+    description: "Compressor impeller exit outer diameter (Canonical Bus; primary continuous sizing variable in Loop L1 and L2_SPEED)"
+    kind: "design_var"
+    unit: "m"
+    valid_range: [0.030, 0.280]
+    je180_golden_value: 0.158
+    owner_subsystem: "02_compressor_diffuser"
+    upstream_from: ["01_cycle_thermo_cht"]
+    downstream_to: ["01_cycle_thermo_cht", "05_fea_rotordynamics", "07_dfam_mfg_qa", "08_software_arch_llm_mdo"]
+    optimization_role: "numerical_optimizer"
+    evidence:
+      - id: "092"
+        pages: [3]
+        level: "CFD/FEA"
+        note: "KJ-66 75 N impeller D2 = 0.066 m (Rtip=33 mm)"
+      - id: "011"
+        pages: [3]
+        level: "CFD/FEA"
+        note: "100 kW MGT centrifugal impeller D2 = 0.145 m (70k rpm)"
+      - id: "008"
+        pages: [4]
+        level: "CFD/FEA"
+        note: "Table 1 p.4: 100 kWe D2=0.128 m (R=64 mm) scaled to 250 kWe D2=0.202 m (R=101 mm)"
+      - id: "007"
+        pages: [59, 63]
+        level: "CFD/FEA + RIG TEST"
+        note: "HECC 2x rig D2=0.4317 m (16.998 in) -> engine scale ~0.223 m (0.516 scale factor)"
+
+  - name: "N_des_rpm"
+    symbol: "N_des"
+    description: "Nominal single-shaft design rotational speed governed jointly by compressor tip speed U2/D2, turbine AnN2, and bearing dmN (Canonical Bus)"
+    kind: "output"
+    unit: "rpm"
+    valid_range: [18000.0, 350000.0]
+    je180_golden_value: 64274.4
+    owner_subsystem: "02_compressor_diffuser"
+    upstream_from: ["04_turbine_hot_section", "05_fea_rotordynamics"]
+    downstream_to: ["04_turbine_hot_section", "05_fea_rotordynamics", "06_inlet_nozzle_control", "08_software_arch_llm_mdo"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "010"
+        pages: [3]
+        level: "CFD/FEA"
+        note: "Table 1 p.3: Stellenbosch MGT mixed-flow speeds 45,000 / 75,000 / 105,000 rpm across 0.8-0.2 kg/s"
+      - id: "092"
+        pages: [2]
+        level: "CFD/FEA"
+        note: "KJ-66 75 N rated speed 117,000 rpm"
+      - id: "008"
+        pages: [4]
+        level: "CFD/FEA"
+        note: "Table 1 p.4: 75,000 rpm (0.74 kg/s) scaled to 47,450 rpm (1.85 kg/s)"
+
+  # =========================================================================
+  # GROUP B: INHERITED INPUTS FROM 01_cycle_thermo_cht & OTHER OWNERS (21)
+  # Exact name, unit, owner_subsystem, valid_range & JE-180 Golden match!
+  # =========================================================================
+  - name: "F_sls_target_N"
+    symbol: "F_SLS,target"
+    description: "Required sea-level static nominal net thrust driving platform class and scaling envelope (inherited from Pass 01)"
+    kind: "input"
+    unit: "N"
+    valid_range: [20.0, 2000.0]
+    je180_golden_value: 800.0
+    owner_subsystem: "01_cycle_thermo_cht"
+    upstream_from: ["01_cycle_thermo_cht"]
+    downstream_to: ["02_compressor_diffuser"]
+    optimization_role: "fixed_requirement"
+    evidence:
+      - id: "010"
+        pages: [1]
+        level: "CFD/FEA"
+        note: "MGT mixed-flow target thrust envelope 50-800 N (extended to 20-2000 N in platform contract)"
+      - id: "045"
+        pages: [3]
+        level: "TỔNG QUAN"
+        note: "Micro turbojet class <1000 N transitioning into small turbojet 1000-2000 N"
+
+  - name: "OD_max_m"
+    symbol: "OD_max"
+    description: "Maximum allowable outer casing diameter constraining diffuser outer diameter D4_diff_max_m (inherited from Pass 01)"
+    kind: "input"
+    unit: "m"
+    valid_range: [0.055, 0.350]
+    je180_golden_value: 0.220
+    owner_subsystem: "01_cycle_thermo_cht"
+    upstream_from: ["01_cycle_thermo_cht"]
+    downstream_to: ["02_compressor_diffuser"]
+    optimization_role: "fixed_requirement"
+    evidence:
+      - id: "092"
+        pages: [2, 3]
+        level: "CFD/FEA"
+        note: "KJ-66 OD = 110 mm, shroud ID = 107.4 mm"
+      - id: "010"
+        pages: [1, 2]
+        level: "CFD/FEA"
+        note: "Strict frontal-area OD constraint motivates mixed-flow + crossover diffuser"
+
+  - name: "alt_m"
+    symbol: "h"
+    description: "Operating geometric/geopotential flight altitude governing inlet density and low-Re regime (inherited from Pass 01)"
+    kind: "input"
+    unit: "m"
+    valid_range: [-500.0, 15000.0]
+    je180_golden_value: 0.0
+    owner_subsystem: "01_cycle_thermo_cht"
+    upstream_from: ["01_cycle_thermo_cht"]
+    downstream_to: ["02_compressor_diffuser"]
+    optimization_role: "fixed_requirement"
+    evidence:
+      - id: "040"
+        pages: [16, 17, 20]
+        level: "ENGINE HOT-FIRE"
+        note: "Altitude simulation 0-9144 m driving inlet Reynolds index drop below RNI=0.50"
+
+  - name: "M0"
+    symbol: "M_0"
+    description: "Free-stream flight Mach number governing ram compression and compressor inlet state (inherited from Pass 01)"
+    kind: "input"
+    unit: "dimensionless"
+    valid_range: [0.0, 1.2]
+    je180_golden_value: 0.0
+    owner_subsystem: "01_cycle_thermo_cht"
+    upstream_from: ["01_cycle_thermo_cht"]
+    downstream_to: ["02_compressor_diffuser"]
+    optimization_role: "fixed_requirement"
+    evidence:
+      - id: "040"
+        pages: [20]
+        level: "ENGINE HOT-FIRE"
+        note: "Flight Mach 0.0-1.24 shifts compressor corrected speed Nc and exit temperature Tt3"
+
+  - name: "delta_T_isa_K"
+    symbol: "Delta_T_ISA"
+    description: "Ambient static temperature deviation from ISA standard day shifting corrected speed Nc and Tt3 (inherited from Pass 01)"
+    kind: "input"
+    unit: "K"
+    valid_range: [-40.0, 35.0]
+    je180_golden_value: 0.0
+    owner_subsystem: "01_cycle_thermo_cht"
+    upstream_from: ["01_cycle_thermo_cht"]
+    downstream_to: ["02_compressor_diffuser"]
+    optimization_role: "fixed_requirement"
+    evidence:
+      - id: "040"
+        pages: [20]
+        level: "ENGINE HOT-FIRE"
+        note: "Cold-day negative delta_T_isa raises Nc = N/sqrt(theta_2) and M1_rel_tip; hot-day raises Tt3"
+
+  - name: "pi_inlet"
+    symbol: "pi_d"
+    description: "Inlet total pressure recovery factor Pt2 / Pt2_ideal (inherited from Pass 06)"
+    kind: "input"
+    unit: "dimensionless"
+    valid_range: [0.88, 1.00]
+    je180_golden_value: 0.990
+    owner_subsystem: "06_inlet_nozzle_control"
+    upstream_from: ["06_inlet_nozzle_control"]
+    downstream_to: ["02_compressor_diffuser"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "007"
+        pages: [105, 162]
+        level: "CFD/FEA + RIG TEST"
+        note: "Suppressed inlet total pressure lowers Re and costs ~0.6 pt peak efficiency & 1% choke flow"
+
+  - name: "Tt2_K"
+    symbol: "T_t2"
+    description: "Compressor inlet total temperature at Station 2 (inherited from Pass 01)"
+    kind: "input"
+    unit: "K"
+    valid_range: [190.0, 430.0]
+    je180_golden_value: 288.15
+    owner_subsystem: "01_cycle_thermo_cht"
+    upstream_from: ["01_cycle_thermo_cht"]
+    downstream_to: ["02_compressor_diffuser"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "010"
+        pages: [4]
+        level: "CFD/FEA"
+        note: "ISA compressor inlet reference Tt2 = 288 K"
+
+  - name: "Pt2_Pa"
+    symbol: "P_t2"
+    description: "Compressor inlet total pressure at Station 2 (inherited from Pass 01)"
+    kind: "input"
+    unit: "Pa"
+    valid_range: [10000.0, 270000.0]
+    je180_golden_value: 100311.75
+    owner_subsystem: "01_cycle_thermo_cht"
+    upstream_from: ["01_cycle_thermo_cht"]
+    downstream_to: ["02_compressor_diffuser"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "010"
+        pages: [4]
+        level: "CFD/FEA"
+        note: "ISA compressor inlet reference Pt2 = 101,325 Pa (suppressed at altitude/inlet loss)"
+
+  - name: "rni_inlet"
+    symbol: "RNI"
+    description: "Inlet Reynolds Number Index triggering low-Re altitude correction and CFD calibration (inherited from Pass 01)"
+    kind: "input"
+    unit: "dimensionless"
+    valid_range: [0.10, 2.50]
+    je180_golden_value: 0.990
+    owner_subsystem: "01_cycle_thermo_cht"
+    upstream_from: ["01_cycle_thermo_cht"]
+    downstream_to: ["02_compressor_diffuser"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "040"
+        pages: [16, 17, 20]
+        level: "ENGINE HOT-FIRE"
+        note: "NASA altitude RNI = 0.35-1.17; generalization fails below 0.50"
+
+  - name: "rni_threshold"
+    symbol: "RNI_crit"
+    description: "Threshold inlet RNI below which altitude low-Re map penalties activate (inherited from Pass 01)"
+    kind: "constant"
+    unit: "dimensionless"
+    valid_range: [0.35, 0.75]
+    je180_golden_value: 0.50
+    owner_subsystem: "01_cycle_thermo_cht"
+    upstream_from: ["01_cycle_thermo_cht"]
+    downstream_to: ["02_compressor_diffuser"]
+    optimization_role: "fixed_requirement"
+    evidence:
+      - id: "040"
+        pages: [16, 17]
+        level: "ENGINE HOT-FIRE"
+        note: "NASA TM-X-3463 threshold RNI = 0.50; requires 3D CFD calibration for small centrifugal D2 < 0.10 m"
+
+  - name: "mdot_air_kg_s"
+    symbol: "mdot_a"
+    description: "Compressor inlet air mass flow rate at Station 2 (inherited from Pass 01; coupled in Loop L1)"
+    kind: "input"
+    unit: "kg/s"
+    valid_range: [0.008, 6.50]
+    je180_golden_value: 1.348827
+    owner_subsystem: "01_cycle_thermo_cht"
+    upstream_from: ["01_cycle_thermo_cht"]
+    downstream_to: ["02_compressor_diffuser"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "010"
+        pages: [3, 5]
+        level: "CFD/FEA"
+        note: "Stellenbosch mixed-flow range 0.19-0.80 kg/s"
+      - id: "008"
+        pages: [4]
+        level: "CFD/FEA"
+        note: "Scaled MGT centrifugal range 0.74-1.85 kg/s"
+      - id: "007"
+        pages: [104, 114]
+        level: "CFD/FEA + RIG TEST"
+        note: "HECC rig inlet corrected flow 10.85 lbm/s (4.92 kg/s)"
+
+  - name: "PR_c"
+    symbol: "PR_c"
+    description: "Target single-stage total-to-total pressure ratio Pt3 / Pt2 (inherited from Pass 01; coupled in Loop L1)"
+    kind: "input"
+    unit: "dimensionless"
+    valid_range: [1.5, 6.0]
+    je180_golden_value: 4.50
+    owner_subsystem: "01_cycle_thermo_cht"
+    upstream_from: ["01_cycle_thermo_cht"]
+    downstream_to: ["02_compressor_diffuser"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "007"
+        pages: [21, 104]
+        level: "CFD/FEA + RIG TEST"
+        note: "HECC single-stage cold rig achieved PR_TT = 4.68 (target 4.0-5.0)"
+      - id: "009"
+        pages: [11, 16]
+        level: "RIG TEST"
+        note: "HECC vaneless stage PR = 4.55 (impeller PR = 5.1)"
+      - id: "092"
+        pages: [1, 4]
+        level: "CFD/FEA"
+        note: "KJ-66 micro radial PR = 1.54-2.20"
+
+  - name: "Tt3_K"
+    symbol: "T_t3"
+    description: "Compressor/diffuser exit total temperature at Station 3 governing impeller alloy lock (inherited from Pass 01)"
+    kind: "input"
+    unit: "K"
+    valid_range: [250.0, 750.0]
+    je180_golden_value: 484.593
+    owner_subsystem: "01_cycle_thermo_cht"
+    upstream_from: ["01_cycle_thermo_cht"]
+    downstream_to: ["02_compressor_diffuser"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "007"
+        pages: [21]
+        level: "CFD/FEA + RIG TEST"
+        note: "Table 1 p.21 PNG: rig exit 350-410 F (450-483 K), engine scale 950-1000 F (783-811 K, requires Ni alloy)"
+
+  - name: "Pt3_Pa"
+    symbol: "P_t3"
+    description: "Compressor/diffuser exit total pressure at Station 3 (inherited from Pass 01)"
+    kind: "input"
+    unit: "Pa"
+    valid_range: [20000.0, 1500000.0]
+    je180_golden_value: 451402.88
+    owner_subsystem: "01_cycle_thermo_cht"
+    upstream_from: ["01_cycle_thermo_cht"]
+    downstream_to: ["02_compressor_diffuser"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "011"
+        pages: [9]
+        level: "CFD/FEA"
+        note: "Table 3 p.9: pipe diffuser Pt4 = 4.29-4.36 bar"
+
+  - name: "eta_c_diabatic_app"
+    symbol: "eta_c,app"
+    description: "Apparent diabatic compressor efficiency including CHT heat inflow from turbine/combustor (inherited from Pass 01)"
+    kind: "input"
+    unit: "dimensionless"
+    valid_range: [0.45, 0.86]
+    je180_golden_value: 0.78
+    owner_subsystem: "01_cycle_thermo_cht"
+    upstream_from: ["01_cycle_thermo_cht"]
+    downstream_to: ["02_compressor_diffuser"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "087"
+        pages: [6]
+        level: "CFD/FEA"
+        note: "Internal heat transfer reduces apparent polytropic efficiency 0.7-3.9 pts depending on shroud boundary"
+      - id: "009"
+        pages: [19]
+        level: "RIG TEST"
+        note: "p.19 PNG: plastic vs metal inlet heat retention shifts apparent stage efficiency by ~1.2 pts"
+
+  - name: "Q_ht_comp_W"
+    symbol: "Q_ht,c"
+    description: "Net internal CHT heat inflow into compressor/diffuser gas path (inherited from Pass 01)"
+    kind: "input"
+    unit: "W"
+    valid_range: [0.0, 20000.0]
+    je180_golden_value: 0.0
+    owner_subsystem: "01_cycle_thermo_cht"
+    upstream_from: ["01_cycle_thermo_cht"]
+    downstream_to: ["02_compressor_diffuser"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "087"
+        pages: [4, 6]
+        level: "CFD/FEA"
+        note: "Diffuser receives dominant stator heat inflow (140 W -> 56 W with 2 mm thermal break)"
+
+  - name: "SM_0D_pct"
+    symbol: "SM_0D"
+    description: "0D off-design operating-line surge margin evaluated on synthesized compressor map via NASA formula (inherited from Pass 01; coupled in Loop L1)"
+    kind: "input"
+    unit: "pct"
+    valid_range: [5.0, 50.0]
+    je180_golden_value: 21.34
+    owner_subsystem: "01_cycle_thermo_cht"
+    upstream_from: ["01_cycle_thermo_cht", "02_compressor_diffuser"]
+    downstream_to: ["01_cycle_thermo_cht"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "007"
+        pages: [21, 104, 114]
+        level: "CFD/FEA + RIG TEST"
+        note: "HECC 0D/CFD target SM=13%, steady CFD=12%, measured rig=7.5% -> 0D floor >= 15.0%"
+
+  - name: "cht_coupling_enabled"
+    symbol: "flag_CHT"
+    description: "Flag enabling non-adiabatic wall/CHT coupling in 1D/3D compressor evaluations (inherited from Pass 01)"
+    kind: "input"
+    unit: "bool"
+    valid_range: null
+    je180_golden_value: false
+    owner_subsystem: "01_cycle_thermo_cht"
+    upstream_from: ["01_cycle_thermo_cht"]
+    downstream_to: ["02_compressor_diffuser"]
+    optimization_role: "llm_discrete"
+    evidence:
+      - id: "091"
+        pages: [2, 3]
+        level: "CFD/FEA"
+        note: "20 mm micro-compressor RANS enforces non-adiabatic wall Tw = 400 K"
+      - id: "092"
+        pages: [5]
+        level: "CFD/FEA"
+        note: "Omitting combustor heat transfer biases KJ-66 micro-compressor map"
+
+  - name: "stator_thermal_break_m"
+    symbol: "t_gap,stat"
+    description: "Insulating thermal-break gap width between compressor diffuser backplate and hot stator/NGV (inherited from Pass 05)"
+    kind: "input"
+    unit: "m"
+    valid_range: [0.0, 0.010]
+    je180_golden_value: 0.0025
+    owner_subsystem: "05_fea_rotordynamics"
+    upstream_from: ["05_fea_rotordynamics"]
+    downstream_to: ["02_compressor_diffuser"]
+    optimization_role: "llm_discrete"
+    evidence:
+      - id: "087"
+        pages: [4, 6]
+        level: "CFD/FEA"
+        note: "2 mm gap cuts heat flow into diffuser by 60% (140 -> 56 W)"
+
+  - name: "turbine_AnN2_in2_rpm2"
+    symbol: "An*N^2"
+    description: "Turbine rotor centrifugal stress index constraining maximum compressor rotational speed N_des_rpm (Canonical Bus; owner Pass 04)"
+    kind: "input"
+    unit: "in2*rpm2"
+    valid_range: [1.0e+9, 6.0e+10]
+    je180_golden_value: 4.2785e+10
+    owner_subsystem: "04_turbine_hot_section"
+    upstream_from: ["04_turbine_hot_section"]
+    downstream_to: ["02_compressor_diffuser"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "JE180_INTERNAL"
+        pages: []
+        level: "0D/1D"
+        note: "Increasing D2 from 140 mm to 158 mm via mixed-flow drops N 76k->64.3k rpm and cuts turbine AnN2 by ~30-36% to 4.2785e10 <= 4.5e10"
+
+  - name: "bearing_dmN_mm_rpm"
+    symbol: "dm*N"
+    description: "Bearing pitch-diameter speed factor constraining N_des_rpm and minimum impeller bore/hub D1h_imp_m (Canonical Bus; owner Pass 05)"
+    kind: "input"
+    unit: "mm*rpm"
+    valid_range: [5.0e+5, 3.0e+6]
+    je180_golden_value: 1.9925e+06
+    owner_subsystem: "05_fea_rotordynamics"
+    upstream_from: ["05_fea_rotordynamics"]
+    downstream_to: ["02_compressor_diffuser"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "JE180_INTERNAL"
+        pages: []
+        level: "0D/1D"
+        note: "JE-180 7004 hybrid bearing (dm=31 mm) at 64,274.4 rpm gives dmN=1.9925e6 (107% overspeed 2.132e6 <= 2.2e6)"
+
+  # =========================================================================
+  # GROUP C: DISCRETE ARCHITECTURE & MANUFACTURING SWITCHES (4)
+  # =========================================================================
+  - name: "comp_impeller_type"
+    symbol: "Type_imp"
+    description: "Discrete impeller aerodynamic topology (radial [cone=90 deg] vs mixed_flow [cone=60-80 deg])"
+    kind: "design_var"
+    unit: "enum"
+    valid_range: null
+    je180_golden_value: "mixed_flow"
+    owner_subsystem: "02_compressor_diffuser"
+    upstream_from: ["01_cycle_thermo_cht"]
+    downstream_to: ["05_fea_rotordynamics", "07_dfam_mfg_qa", "08_software_arch_llm_mdo"]
+    optimization_role: "llm_discrete"
+    evidence:
+      - id: "010"
+        pages: [1, 3]
+        level: "CFD/FEA"
+        note: "Mixed-flow (65-75 deg) passes higher mass flow per frontal area with lower slip than pure radial (90 deg)"
+      - id: "012"
+        pages: [1, 2]
+        level: "CFD/FEA"
+        note: "Defined by meridional exit angle 0 <= alpha_C2 <= 90 deg"
+
+  - name: "comp_diffuser_type"
+    symbol: "Type_diff"
+    description: "Discrete diffuser topology (vaneless | vaned_airfoil | pipe | crossover_vaned)"
+    kind: "design_var"
+    unit: "enum"
+    valid_range: null
+    je180_golden_value: "crossover_vaned"
+    owner_subsystem: "02_compressor_diffuser"
+    upstream_from: ["01_cycle_thermo_cht"]
+    downstream_to: ["03_combustor_injection", "07_dfam_mfg_qa", "08_software_arch_llm_mdo"]
+    optimization_role: "llm_discrete"
+    evidence:
+      - id: "009"
+        pages: [10, 16, 19, 27]
+        level: "RIG TEST"
+        note: "Vaneless diffuser widens stable range (~9-12.5 lbm/s) at ~2-4 pt efficiency and larger OD penalty"
+      - id: "011"
+        pages: [1, 3, 5, 9]
+        level: "CFD/FEA"
+        note: "Pipe diffuser lowers throat blockage (0.02 vs 0.16) but loses 1.8-2.2 pts vs airfoil due to PS vortex separation"
+      - id: "010"
+        pages: [2]
+        level: "CFD/FEA"
+        note: "Crossover vaned diffuser combines diffusion and axial deswirl inside tight OD without separate EGV"
+
+  - name: "comp_impeller_material"
+    symbol: "Mat_imp"
+    description: "Impeller alloy & fabrication route (Al-2618-T61_CNC | Al-7075-T6_CNC | Ti-6Al-4V_forged_CNC | 17-4PH_cast | IN718_LPBF_CNC)"
+    kind: "design_var"
+    unit: "enum"
+    valid_range: null
+    je180_golden_value: "Ti-6Al-4V_forged_CNC"
+    owner_subsystem: "02_compressor_diffuser"
+    upstream_from: ["01_cycle_thermo_cht", "05_fea_rotordynamics"]
+    downstream_to: ["05_fea_rotordynamics", "07_dfam_mfg_qa", "08_software_arch_llm_mdo"]
+    optimization_role: "llm_discrete"
+    evidence:
+      - id: "007"
+        pages: [21, 59]
+        level: "CFD/FEA + RIG TEST"
+        note: "HECC cold rig uses forged CNC Ti-6Al-4V; high-Tt3 engine scale transitions to Ni superalloy"
+      - id: "091"
+        pages: [3]
+        level: "CFD/FEA"
+        note: "Ti-6Al-4V selected for high yield/density ratio at U2=523.6 m/s"
+      - id: "038"
+        pages: [6, 7, 10, 22]
+        level: "RIG TEST + ENGINE HOT-FIRE"
+        note: "Investment-cast 17-4PH survived 157 h but suffered thick airfoil skew and lower efficiency (#040)"
+
+  - name: "comp_diffuser_mfg_route"
+    symbol: "Mfg_diff"
+    description: "Diffuser & shroud manufacturing route (CNC_Al_or_Ti | LPBF_IN718_monolith_CNC_finish | investment_cast_17-4PH)"
+    kind: "design_var"
+    unit: "enum"
+    valid_range: null
+    je180_golden_value: "LPBF_IN718_monolith_CNC_finish"
+    owner_subsystem: "02_compressor_diffuser"
+    upstream_from: ["07_dfam_mfg_qa"]
+    downstream_to: ["07_dfam_mfg_qa", "08_software_arch_llm_mdo"]
+    optimization_role: "llm_discrete"
+    evidence:
+      - id: "045"
+        pages: [3]
+        level: "TỔNG QUAN"
+        note: "LPBF consolidates complex curved diffuser/casing passages but as-built roughness costs 3-5% efficiency unless finished"
+      - id: "038"
+        pages: [6, 7]
+        level: "RIG TEST + ENGINE HOT-FIRE"
+        note: "Integrally cast stator/diffuser assemblies reduce part count at tolerance penalty"
+
+  # =========================================================================
+  # GROUP D: IMPELLER GEOMETRY & MECHANICAL INTERFACE PARAMETERS (18)
+  # =========================================================================
+  - name: "D1h_imp_m"
+    symbol: "D_1h"
+    description: "Inducer inlet hub diameter constrained by shaft/nut bore and hub blockage"
+    kind: "design_var"
+    unit: "m"
+    valid_range: [0.008, 0.090]
+    je180_golden_value: 0.040
+    owner_subsystem: "02_compressor_diffuser"
+    upstream_from: ["05_fea_rotordynamics"]
+    downstream_to: ["05_fea_rotordynamics", "07_dfam_mfg_qa"]
+    optimization_role: "numerical_optimizer"
+    evidence:
+      - id: "092"
+        pages: [3]
+        level: "CFD/FEA"
+        note: "KJ-66 Rih = 6.25 mm (D1h = 0.0125 m)"
+      - id: "007"
+        pages: [59]
+        level: "CFD/FEA + RIG TEST"
+        note: "HECC Table 2 p.59 PNG: hub inlet 3.190 in (0.081 m at 2x rig -> ~0.042 m engine scale)"
+      - id: "005"
+        pages: [22]
+        level: "0D/1D / GIẢI TÍCH"
+        note: "Warns severe inlet blockage if hub-tip ratio is too low at high Ns"
+
+  - name: "D1t_imp_m"
+    symbol: "D_1t"
+    description: "Inducer inlet shroud (tip) diameter sized from continuity at M1_axial and inlet blockage"
+    kind: "derived"
+    unit: "m"
+    valid_range: [0.018, 0.220]
+    je180_golden_value: 0.10389
+    owner_subsystem: "02_compressor_diffuser"
+    upstream_from: ["01_cycle_thermo_cht"]
+    downstream_to: ["06_inlet_nozzle_control", "07_dfam_mfg_qa"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "006"
+        pages: [8]
+        level: "0D/1D / GIẢI TÍCH"
+        note: "Solar example compressor D1T = 0.0813 m"
+      - id: "092"
+        pages: [3]
+        level: "CFD/FEA"
+        note: "KJ-66 Ris = 22.5 mm (D1t = 0.045 m)"
+
+  - name: "D1m_imp_m"
+    symbol: "D_1m"
+    description: "Inducer inlet root-mean-square (RMS) diameter sqrt(0.5*(D1h^2 + D1t^2))"
+    kind: "derived"
+    unit: "m"
+    valid_range: [0.014, 0.175]
+    je180_golden_value: 0.07872
+    owner_subsystem: "02_compressor_diffuser"
+    upstream_from: []
+    downstream_to: []
+    optimization_role: "computed_state"
+    evidence:
+      - id: "006"
+        pages: [7, 52]
+        level: "0D/1D / GIẢI TÍCH"
+        note: "Galvas meanline uses RMS diameter D1MF for inlet incidence, choke, and hydraulic length"
+
+  - name: "b2_imp_m"
+    symbol: "b_2"
+    description: "Impeller trailing-edge meridional blade height perpendicular to cone exit flow"
+    kind: "derived"
+    unit: "m"
+    valid_range: [0.0012, 0.040]
+    je180_golden_value: 0.011031
+    owner_subsystem: "02_compressor_diffuser"
+    upstream_from: []
+    downstream_to: ["05_fea_rotordynamics", "07_dfam_mfg_qa"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "005"
+        pages: [22]
+        level: "0D/1D / GIẢI TÍCH"
+        note: "True exit blade height computed from exit static density and continuity"
+      - id: "011"
+        pages: [3]
+        level: "CFD/FEA"
+        note: "Table 1 p.3: 100 kW MGT b2 = 7.25 mm at D2 = 145 mm"
+      - id: "007"
+        pages: [59]
+        level: "CFD/FEA + RIG TEST"
+        note: "HECC Table 2 p.59 PNG: b2 = 0.609 in (15.47 mm at 2x rig -> ~8.0 mm engine scale)"
+
+  - name: "hub_tip_ratio_inlet"
+    symbol: "k_1"
+    description: "Inducer inlet hub-to-tip diameter ratio D1h_imp_m / D1t_imp_m"
+    kind: "derived"
+    unit: "dimensionless"
+    valid_range: [0.25, 0.65]
+    je180_golden_value: 0.385
+    owner_subsystem: "02_compressor_diffuser"
+    upstream_from: []
+    downstream_to: ["05_fea_rotordynamics"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "007"
+        pages: [21, 63]
+        level: "CFD/FEA + RIG TEST"
+        note: "Table 1 p.21 PNG: rig R1H/R1S=0.38 vs engine 0.60; raising 0.37->0.60 costs 0.85-1.0 pt efficiency (p.63)"
+      - id: "006"
+        pages: [8]
+        level: "0D/1D / GIẢI TÍCH"
+        note: "Solar benchmark k = 0.5313"
+
+  - name: "impeller_trim_ratio"
+    symbol: "Trim"
+    description: "Inducer tip-to-exit squared diameter ratio (D1t_imp_m / D2_imp_m)^2"
+    kind: "derived"
+    unit: "dimensionless"
+    valid_range: [0.18, 0.65]
+    je180_golden_value: 0.4323
+    owner_subsystem: "02_compressor_diffuser"
+    upstream_from: []
+    downstream_to: []
+    optimization_role: "computed_state"
+    evidence:
+      - id: "006"
+        pages: [8]
+        level: "0D/1D / GIẢI TÍCH"
+        note: "Solar benchmark D1T/D3 = 0.5614 (trim = 0.315)"
+      - id: "007"
+        pages: [21]
+        level: "CFD/FEA + RIG TEST"
+        note: "HECC R1S/R2 = 0.50 rig (trim 0.25) to 0.60 engine (trim 0.36)"
+
+  - name: "cone_angle_deg"
+    symbol: "lambda_2"
+    description: "Impeller meridional discharge cone angle relative to rotation axis (90 deg = pure radial; 60-80 deg = mixed-flow; alpha_C2 in #010/#012)"
+    kind: "design_var"
+    unit: "deg"
+    valid_range: [55.0, 90.0]
+    je180_golden_value: 70.0
+    owner_subsystem: "02_compressor_diffuser"
+    upstream_from: []
+    downstream_to: ["05_fea_rotordynamics", "07_dfam_mfg_qa"]
+    optimization_role: "numerical_optimizer"
+    evidence:
+      - id: "010"
+        pages: [1, 3]
+        level: "CFD/FEA"
+        note: "Table 1 p.3: tested alpha_C2 = 90 deg (Comp1), 75 deg (Comp2), 65 deg (Comp3)"
+      - id: "012"
+        pages: [1, 10]
+        level: "CFD/FEA"
+        note: "Directly enters mixed-flow VGR Eq.6 p.10 PNG via +cos(alpha_C2)/10"
+
+  - name: "backsweep_deg"
+    symbol: "beta_2b"
+    description: "Impeller blade exit backsweep angle measured from meridional (negative = backward-curved opposite rotation)"
+    kind: "design_var"
+    unit: "deg"
+    valid_range: [-60.0, 0.0]
+    je180_golden_value: -48.0
+    owner_subsystem: "02_compressor_diffuser"
+    upstream_from: []
+    downstream_to: ["05_fea_rotordynamics", "07_dfam_mfg_qa"]
+    optimization_role: "numerical_optimizer"
+    evidence:
+      - id: "005"
+        pages: [6, 21]
+        level: "0D/1D / GIẢI TÍCH"
+        note: "Backswept blades required for peak efficiency in Ns=0.705-1.018 and wide stable operating slope"
+      - id: "007"
+        pages: [22]
+        level: "CFD/FEA + RIG TEST"
+        note: "HECC reduced backsweep to 30 deg (-30 deg) to raise work factor psi=0.79-0.81 at cost of tighter range"
+      - id: "009"
+        pages: [11]
+        level: "RIG TEST"
+        note: "Slide 11 PNG confirms HECC backsweep angle = 30 deg magnitude"
+
+  - name: "Z_imp_main"
+    symbol: "Z_main"
+    description: "Number of full-length main impeller blades"
+    kind: "design_var"
+    unit: "dimensionless"
+    valid_range: [5, 18]
+    je180_golden_value: 10
+    owner_subsystem: "02_compressor_diffuser"
+    upstream_from: []
+    downstream_to: ["05_fea_rotordynamics", "07_dfam_mfg_qa"]
+    optimization_role: "llm_discrete"
+    evidence:
+      - id: "091"
+        pages: [2]
+        level: "CFD/FEA"
+        note: "20 mm micro-impeller uses 7 main + 7 splitter blades"
+      - id: "008"
+        pages: [4]
+        level: "CFD/FEA"
+        note: "100-250 kWe centrifugal impeller uses 10 main + 10 splitter blades"
+      - id: "012"
+        pages: [4]
+        level: "CFD/FEA"
+        note: "Table 1 p.4: Stellenbosch Comp1-3 use 12, 10, 9 main blades (with splitters)"
+      - id: "007"
+        pages: [59]
+        level: "CFD/FEA + RIG TEST"
+        note: "HECC uses 15 main + 15 splitter blades"
+
+  - name: "Z_imp_splitter"
+    symbol: "Z_split"
+    description: "Number of impeller splitter blades (0 for unsplit small radial; equal to Z_imp_main for splitter impellers)"
+    kind: "design_var"
+    unit: "dimensionless"
+    valid_range: [0, 18]
+    je180_golden_value: 10
+    owner_subsystem: "02_compressor_diffuser"
+    upstream_from: []
+    downstream_to: ["05_fea_rotordynamics", "07_dfam_mfg_qa"]
+    optimization_role: "llm_discrete"
+    evidence:
+      - id: "006"
+        pages: [53, 54]
+        level: "0D/1D / GIẢI TÍCH"
+        note: "App.B p.53-54 PNG: splitter blades change K_BL (0.75->0.60) and K_SF (5.6->7.0)"
+      - id: "007"
+        pages: [59]
+        level: "CFD/FEA + RIG TEST"
+        note: "HECC 15/15 blade/splitter pairs"
+
+  - name: "splitter_le_meridional_frac"
+    symbol: "s_split,LE"
+    description: "Streamwise meridional fraction where splitter blade leading edge starts (0 if Z_imp_splitter == 0; JE-180 ParaBlade cfg locked at 0.35)"
+    kind: "design_var"
+    unit: "dimensionless"
+    valid_range: [0.0, 0.45]
+    je180_golden_value: 0.35
+    owner_subsystem: "02_compressor_diffuser"
+    upstream_from: []
+    downstream_to: ["07_dfam_mfg_qa"]
+    optimization_role: "numerical_optimizer"
+    evidence:
+      - id: "091"
+        pages: [2]
+        level: "CFD/FEA"
+        note: "Splitter LE streamwise position optimized in 20%-35% of main blade camber length"
+      - id: "007"
+        pages: [59]
+        level: "CFD/FEA + RIG TEST"
+        note: "Table 2 p.59 PNG: HECC splitter starts at hub 5.315 in / shroud 9.474 in"
+      - id: "JE180_INTERNAL"
+        pages: []
+        level: "0D/1D"
+        note: "cad/parablade/impeller_mixed_flow.cfg line 6 locks SPLITTER_MERIDIONAL_START = 0.35"
+
+  - name: "impeller_le_lean_deg"
+    symbol: "theta_lean,LE"
+    description: "Impeller leading-edge lean angle relative to meridional plane (negative opposes rotation, controlling root bending stress; JE-180 nurbs_blades.py uses radial LE = 0.0 deg)"
+    kind: "design_var"
+    unit: "deg"
+    valid_range: [-40.0, 20.0]
+    je180_golden_value: 0.0
+    owner_subsystem: "02_compressor_diffuser"
+    upstream_from: ["05_fea_rotordynamics"]
+    downstream_to: ["05_fea_rotordynamics", "07_dfam_mfg_qa"]
+    optimization_role: "numerical_optimizer"
+    evidence:
+      - id: "091"
+        pages: [5]
+        level: "CFD/FEA"
+        note: "Table 2 & Fig.13 p.5 PNG: negative LE lean (-7.3 to -15.0 deg) cuts centrifugal stress 749->367 MPa; best aero in [-40, -5] deg"
+      - id: "007"
+        pages: [59]
+        level: "CFD/FEA + RIG TEST"
+        note: "HECC Table 2 p.59 PNG: LE lean = -2 deg"
+      - id: "JE180_INTERNAL"
+        pages: []
+        level: "0D/1D"
+        note: "cad/nurbs_blades.py line 328 sets uniform LE theta_offset across span (0.0 deg lean)"
+
+  - name: "impeller_te_rake_deg"
+    symbol: "theta_rake,TE"
+    description: "Prescribed impeller trailing-edge lean/rake angle (integrated backward TE->LE in 3D MDO to prevent unconstrained lean; null for JE-180 legacy forward-integrated STL)"
+    kind: "design_var"
+    unit: "deg"
+    valid_range: [-45.0, 20.0]
+    je180_golden_value: null
+    owner_subsystem: "02_compressor_diffuser"
+    upstream_from: ["05_fea_rotordynamics"]
+    downstream_to: ["05_fea_rotordynamics", "07_dfam_mfg_qa"]
+    optimization_role: "numerical_optimizer"
+    evidence:
+      - id: "007"
+        pages: [59]
+        level: "CFD/FEA + RIG TEST"
+        note: "HECC Table 2 p.59 PNG: controlled TE lean = -29 deg"
+      - id: "091"
+        pages: [5]
+        level: "CFD/FEA"
+        note: "TE rake constrained to |rake| <= 45 deg and integrated backward to yield LE lean"
+      - id: "047"
+        pages: [4]
+        level: "AI / SURROGATE BENCHMARK + CFD/FEA"
+        note: "Closed industrial impeller criterion limits exit lean to < +/-20 deg"
+
+  - name: "tip_clearance_hot_m"
+    symbol: "s_CL"
+    description: "Running hot impeller-shroud blade tip clearance gap (coupled with Pass 05 cold-to-hot thermal/centrifugal stack-up)"
+    kind: "design_var"
+    unit: "m"
+    valid_range: [0.00008, 0.0010]
+    je180_golden_value: 0.00028
+    owner_subsystem: "02_compressor_diffuser"
+    upstream_from: ["05_fea_rotordynamics", "07_dfam_mfg_qa"]
+    downstream_to: ["05_fea_rotordynamics", "07_dfam_mfg_qa"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "007"
+        pages: [21, 104, 176]
+        level: "CFD/FEA + RIG TEST"
+        note: "HECC Table 1/5/10 PNG: 6.6 mil (0.168 mm) engine / 12-18 mil (0.305-0.457 mm) 2x rig"
+      - id: "010"
+        pages: [5, 12]
+        level: "CFD/FEA"
+        note: "Table 4 p.5 PNG: 0.1 / 0.3 / 0.6 mm tip gap sweep across MGT mixed-flow stages"
+      - id: "008"
+        pages: [1, 7]
+        level: "CFD/FEA"
+        note: "0.2 mm CNC manufacturing floor; 0->1.0 mm gap sweep causes 10 pt efficiency drop"
+
+  - name: "tip_clearance_ratio_pct"
+    symbol: "TCR"
+    description: "Relative impeller exit tip clearance ratio 100 * tip_clearance_hot_m / b2_imp_m"
+    kind: "derived"
+    unit: "pct"
+    valid_range: [1.0, 12.0]
+    je180_golden_value: 2.54
+    owner_subsystem: "02_compressor_diffuser"
+    upstream_from: ["05_fea_rotordynamics"]
+    downstream_to: ["05_fea_rotordynamics", "08_software_arch_llm_mdo"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "010"
+        pages: [6, 7, 8, 9]
+        level: "CFD/FEA"
+        note: "Eqs.3, 6, 8 & Table 5: TCR ~4% baseline Aungier; TCR > 9% triggers severe diffuser choke blockage correction K_TCR"
+      - id: "091"
+        pages: [3]
+        level: "CFD/FEA"
+        note: "20 mm micro-impeller operates at TCR = 10% (0.1 mm / 1.0 mm)"
+
+  - name: "surface_roughness_imp_Ra_um"
+    symbol: "Ra_imp"
+    description: "Impeller wetted-surface arithmetic average roughness Ra (CNC forged Ti/Al vs as-cast/LPBF)"
+    kind: "input"
+    unit: "um"
+    valid_range: [0.4, 25.0]
+    je180_golden_value: 1.6
+    owner_subsystem: "02_compressor_diffuser"
+    upstream_from: ["07_dfam_mfg_qa"]
+    downstream_to: ["07_dfam_mfg_qa"]
+    optimization_role: "fixed_requirement"
+    evidence:
+      - id: "007"
+        pages: [21]
+        level: "CFD/FEA + RIG TEST"
+        note: "Table 1 p.21 PNG: HECC surface finish 0.06 mil (1.52 um) rig / 0.03 mil (0.76 um) engine"
+      - id: "045"
+        pages: [3]
+        level: "TỔNG QUAN"
+        note: "Micro-scale surface roughness degrades compressor efficiency by 3-5%"
+
+  - name: "surface_roughness_diff_Ra_um"
+    symbol: "Ra_diff"
+    description: "Diffuser wetted-surface roughness Ra (LPBF IN718 as-built / AFM-finished vs CNC)"
+    kind: "input"
+    unit: "um"
+    valid_range: [0.4, 30.0]
+    je180_golden_value: 12.0
+    owner_subsystem: "02_compressor_diffuser"
+    upstream_from: ["07_dfam_mfg_qa"]
+    downstream_to: ["07_dfam_mfg_qa"]
+    optimization_role: "fixed_requirement"
+    evidence:
+      - id: "045"
+        pages: [3]
+        level: "TỔNG QUAN"
+        note: "LPBF internal passage roughness drives 3-5% efficiency penalty if unpolished"
+      - id: "DATA_GAP_P0"
+        pages: []
+        level: "DATA_GAP_P0"
+        note: "GAP-P0-LPBF-DIFFUSER-ROUGHNESS-MAP: no local rig dataset mapping LPBF IN718 Ra->Cp inside curved crossover passages"
+
+  - name: "axial_length_imp_m"
+    symbol: "Lz_imp"
+    description: "Impeller meridional axial length from inducer LE to trailing-edge mean point"
+    kind: "derived"
+    unit: "m"
+    valid_range: [0.010, 0.120]
+    je180_golden_value: 0.05688
+    owner_subsystem: "02_compressor_diffuser"
+    upstream_from: []
+    downstream_to: ["05_fea_rotordynamics", "07_dfam_mfg_qa"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "046"
+        pages: [4]
+        level: "AI / SURROGATE BENCHMARK"
+        note: "Table 1 p.4: micro-impeller Lz = 15-36 mm for D2 = 50-98 mm (~0.30-0.37*D2)"
+      - id: "JE180_INTERNAL"
+        pages: []
+        level: "0D/1D"
+        note: "JE-180 Lz_imp = 0.36 * D2 = 56.88 mm"
+
+  # =========================================================================
+  # GROUP E: IMPELLER AERODYNAMIC STATE PARAMETERS (12)
+  # =========================================================================
+  - name: "omega_des_rad_s"
+    symbol: "omega"
+    description: "Angular velocity of impeller shaft 2*pi*N_des_rpm / 60"
+    kind: "derived"
+    unit: "rad/s"
+    valid_range: [1880.0, 36700.0]
+    je180_golden_value: 6730.8
+    owner_subsystem: "02_compressor_diffuser"
+    upstream_from: []
+    downstream_to: ["05_fea_rotordynamics"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "005"
+        pages: [7]
+        level: "0D/1D / GIẢI TÍCH"
+        note: "Enters dimensionless specific speed Eq.(1) Ns = omega * sqrt(Q1) / dh_s^0.75"
+
+  - name: "U2_tip_m_s"
+    symbol: "U_2"
+    description: "Impeller trailing-edge tip speed omega * D2_imp_m / 2"
+    kind: "derived"
+    unit: "m/s"
+    valid_range: [200.0, 680.0]
+    je180_golden_value: 531.73
+    owner_subsystem: "02_compressor_diffuser"
+    upstream_from: []
+    downstream_to: ["05_fea_rotordynamics"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "091"
+        pages: [3]
+        level: "CFD/FEA"
+        note: "Tip speeds >500 m/s (523.6 m/s in Ti-6Al-4V) drive high centrifugal blade/disk stress"
+      - id: "009"
+        pages: [11]
+        level: "RIG TEST"
+        note: "HECC machine Mach number 1.45 (~493 m/s at 288 K; 21,789 rpm at D2=0.4317 m)"
+
+  - name: "Ns_galvas"
+    symbol: "N_s"
+    description: "Galvas/Balje dimensionless specific speed omega * sqrt(Q1) / dh_s^0.75"
+    kind: "derived"
+    unit: "dimensionless"
+    valid_range: [0.45, 1.35]
+    je180_golden_value: 0.9073
+    owner_subsystem: "02_compressor_diffuser"
+    upstream_from: []
+    downstream_to: ["08_software_arch_llm_mdo"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "005"
+        pages: [5, 6, 7, 13]
+        level: "0D/1D / GIẢI TÍCH"
+        note: "Balje peak efficiency band 0.705-1.018 (p.6); Galvas investigated 0.257-1.346 (Fig.3 p.13 PNG)"
+      - id: "007"
+        pages: [63]
+        level: "CFD/FEA + RIG TEST"
+        note: "HECC high-PR final stage operates at Ns = 0.60"
+
+  - name: "psi_work_factor"
+    symbol: "psi"
+    description: "Stage actual work coefficient dh_actual / U2_tip_m_s^2"
+    kind: "derived"
+    unit: "dimensionless"
+    valid_range: [0.50, 0.90]
+    je180_golden_value: 0.7042
+    owner_subsystem: "02_compressor_diffuser"
+    upstream_from: []
+    downstream_to: []
+    optimization_role: "computed_state"
+    evidence:
+      - id: "007"
+        pages: [21, 104]
+        level: "CFD/FEA + RIG TEST"
+        note: "Table 1/5 PNG: HECC target 0.58-0.75, measured 0.81 at 30 deg backsweep"
+      - id: "009"
+        pages: [11]
+        level: "RIG TEST"
+        note: "Slide 11 PNG: HECC loading coefficient psi = 0.78"
+
+  - name: "slip_factor_wiesner"
+    symbol: "sigma_slip"
+    description: "Wiesner mixed-flow slip factor 1 - sqrt(cos(beta2b))*sin(cone_angle)/Z_total^0.7"
+    kind: "derived"
+    unit: "dimensionless"
+    valid_range: [0.75, 0.96]
+    je180_golden_value: 0.9056
+    owner_subsystem: "02_compressor_diffuser"
+    upstream_from: []
+    downstream_to: []
+    optimization_role: "computed_state"
+    evidence:
+      - id: "006"
+        pages: [52]
+        level: "0D/1D / GIẢI TÍCH"
+        note: "Eq.(B51) p.52 PNG: radial Wiesner slip velocity V_SL = u3*sqrt(cos(beta3b))/Z3^0.7"
+      - id: "010"
+        pages: [1]
+        level: "CFD/FEA"
+        note: "Mixed-flow cone angle <90 deg reduces Coriolis force and slip factor decrement"
+
+  - name: "M1_axial"
+    symbol: "M_1,ax"
+    description: "Inducer inlet axial Mach number (zero prewhirl baseline)"
+    kind: "design_var"
+    unit: "dimensionless"
+    valid_range: [0.30, 0.70]
+    je180_golden_value: 0.56
+    owner_subsystem: "02_compressor_diffuser"
+    upstream_from: ["06_inlet_nozzle_control"]
+    downstream_to: ["06_inlet_nozzle_control"]
+    optimization_role: "numerical_optimizer"
+    evidence:
+      - id: "007"
+        pages: [102, 103]
+        level: "CFD/FEA + RIG TEST"
+        note: "Eqs.5-8 p.102-103 define uniform axial Mach number at impeller leading edge"
+      - id: "005"
+        pages: [6, 7]
+        level: "0D/1D / GIẢI TÍCH"
+        note: "Inlet absolute critical velocity ratio trades D1t area against M1_rel_tip"
+
+  - name: "M1_rel_tip"
+    symbol: "M_1,rel,tip"
+    description: "Inducer shroud tip relative Mach number W1t / a1 governing transonic shock loss and choke"
+    kind: "derived"
+    unit: "dimensionless"
+    valid_range: [0.50, 1.35]
+    je180_golden_value: 1.1979
+    owner_subsystem: "02_compressor_diffuser"
+    upstream_from: []
+    downstream_to: ["08_software_arch_llm_mdo"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "006"
+        pages: [14]
+        level: "0D/1D / GIẢI TÍCH"
+        note: "p.14 PNG explicitly warns 1D overpredicts PR and eta when M1_rel appreciably exceeds 1.0 due to omitted shock loss"
+      - id: "005"
+        pages: [13]
+        level: "0D/1D / GIẢI TÍCH"
+        note: "Fig.3 p.13 PNG shows steep efficiency drop at high u1T/Vcr = 1.212"
+
+  - name: "u1T_over_Vcr"
+    symbol: "u_1T/V_cr"
+    description: "Galvas inducer-tip critical velocity ratio U1t / sqrt(2*gamma/(gamma+1)*R*Tt2)"
+    kind: "derived"
+    unit: "dimensionless"
+    valid_range: [0.30, 1.30]
+    je180_golden_value: 1.1255
+    owner_subsystem: "02_compressor_diffuser"
+    upstream_from: []
+    downstream_to: []
+    optimization_role: "computed_state"
+    evidence:
+      - id: "005"
+        pages: [13, 21]
+        level: "0D/1D / GIẢI TÍCH"
+        note: "Figs.3 & 13 p.13, 21 PNG parameterize peak efficiency and head coefficient directly by u1T/Vcr (0.346-1.212)"
+
+  - name: "M2_abs"
+    symbol: "M_2"
+    description: "Impeller trailing-edge absolute Mach number entering vaneless space"
+    kind: "derived"
+    unit: "dimensionless"
+    valid_range: [0.40, 1.15]
+    je180_golden_value: 0.9198
+    owner_subsystem: "02_compressor_diffuser"
+    upstream_from: []
+    downstream_to: ["08_software_arch_llm_mdo"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "010"
+        pages: [3]
+        level: "CFD/FEA"
+        note: "Design rule enforces M2 <= 0.92 across all 3 MGT mixed-flow stages"
+      - id: "012"
+        pages: [10]
+        level: "CFD/FEA"
+        note: "Table 3 p.10 PNG: M2 = 0.841 / 0.921 / 0.879 enters optimal VGR Eq.(6)"
+      - id: "011"
+        pages: [2]
+        level: "CFD/FEA"
+        note: "100 kW MGT centrifugal exit approaches M2 ~ 1.0 (385 m/s), motivating pipe diffuser evaluation"
+
+  - name: "alpha2_abs_deg"
+    symbol: "alpha_2"
+    description: "Impeller exit absolute flow angle measured from meridional plane"
+    kind: "derived"
+    unit: "deg"
+    valid_range: [55.0, 80.0]
+    je180_golden_value: 72.8
+    owner_subsystem: "02_compressor_diffuser"
+    upstream_from: []
+    downstream_to: []
+    optimization_role: "computed_state"
+    evidence:
+      - id: "005"
+        pages: [13]
+        level: "0D/1D / GIẢI TÍCH"
+        note: "Fig.4 p.13 PNG optimal exit absolute flow angle 58-82 deg vs Ns"
+      - id: "012"
+        pages: [10]
+        level: "CFD/FEA"
+        note: "Table 3 p.10 PNG: alpha2 = 59.2-66.0 deg enters optimal VGR Eq.(6)"
+
+  - name: "de_haller_W2_W1t"
+    symbol: "W_2/W_1t"
+    description: "Impeller relative velocity diffusion ratio W2 / W1t (indicator of internal suction-surface separation)"
+    kind: "derived"
+    unit: "dimensionless"
+    valid_range: [0.38, 0.90]
+    je180_golden_value: 0.5205
+    owner_subsystem: "02_compressor_diffuser"
+    upstream_from: []
+    downstream_to: []
+    optimization_role: "computed_state"
+    evidence:
+      - id: "006"
+        pages: [53]
+        level: "0D/1D / GIẢI TÍCH"
+        note: "Eq.(B59) p.53 PNG: directly drives diffusion factor Df = 1 - W2/W1t + loading term"
+
+  - name: "diffusion_factor_Df"
+    symbol: "D_f"
+    description: "Coppage/Galvas impeller aerodynamic diffusion factor driving blade-loading and recirculation losses"
+    kind: "derived"
+    unit: "dimensionless"
+    valid_range: [0.25, 0.85]
+    je180_golden_value: 0.6350
+    owner_subsystem: "02_compressor_diffuser"
+    upstream_from: []
+    downstream_to: []
+    optimization_role: "computed_state"
+    evidence:
+      - id: "006"
+        pages: [52, 53, 55]
+        level: "0D/1D / GIẢI TÍCH"
+        note: "Eqs.(B58)-(B59), (B73) p.52-55 PNG: exact Galvas formula with K_BL=0.60 (splitter) gives Df=0.6350 on JE-180 (vs 0.5582 in JE-180 simplified W1t/W2 code)"
+
+  # =========================================================================
+  # GROUP F: VANELESS SPACE & DIFFUSER GEOMETRY / AERODYNAMICS (13)
+  # =========================================================================
+  - name: "VGR_meridional"
+    symbol: "VGR"
+    description: "Mixed-flow meridional vaneless gap ratio 1 + (m3 - m2)/r2 = 1 + (r3 - r2)/(r2*sin(cone_angle_deg)) (spans pipe 1.00-1.05, vaned/crossover 1.04-1.12, and vaneless up to 1.75)"
+    kind: "design_var"
+    unit: "dimensionless"
+    valid_range: [1.00, 1.75]
+    je180_golden_value: 1.0639
+    owner_subsystem: "02_compressor_diffuser"
+    upstream_from: []
+    downstream_to: ["07_dfam_mfg_qa", "08_software_arch_llm_mdo"]
+    optimization_role: "numerical_optimizer"
+    evidence:
+      - id: "012"
+        pages: [6, 10, 11, 12]
+        level: "CFD/FEA"
+        note: "Eq.1 p.6 PNG (sin-corrected), Eq.6 p.10 PNG, recommended 1.04-1.12 for crossover vaned diffusers (JE-180 r3/r2=1.06 at 70 deg equals VGR_meridional=1.0639)"
+      - id: "007"
+        pages: [59]
+        level: "CFD/FEA + RIG TEST"
+        note: "HECC Table 2 p.59 PNG: radial vaneless gap ratio 18.215/16.998 = 1.0716"
+
+  - name: "D3_diff_le_m"
+    symbol: "D_3"
+    description: "Vaned/pipe/crossover diffuser leading-edge diameter"
+    kind: "derived"
+    unit: "m"
+    valid_range: [0.032, 0.315]
+    je180_golden_value: 0.16748
+    owner_subsystem: "02_compressor_diffuser"
+    upstream_from: []
+    downstream_to: ["07_dfam_mfg_qa"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "012"
+        pages: [6, 11]
+        level: "CFD/FEA"
+        note: "Controls diffuser throat area, choke margin, and Aungier loading radius r3"
+      - id: "011"
+        pages: [3]
+        level: "CFD/FEA"
+        note: "Pipe diffuser R3a/R3 = 1.01-1.03"
+
+  - name: "D4_diff_max_m"
+    symbol: "D_4,max"
+    description: "Maximum outer gas-path diameter of diffuser/crossover bend (must fit inside OD_max_m - 2*wall)"
+    kind: "derived"
+    unit: "m"
+    valid_range: [0.045, 0.340]
+    je180_golden_value: 0.2020
+    owner_subsystem: "02_compressor_diffuser"
+    upstream_from: ["01_cycle_thermo_cht"]
+    downstream_to: ["03_combustor_injection", "05_fea_rotordynamics", "07_dfam_mfg_qa"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "011"
+        pages: [3]
+        level: "CFD/FEA"
+        note: "Table 1-2 p.3: D4 = 255 mm (airfoil) vs 232-255 mm (pipe) at D2 = 145 mm"
+      - id: "007"
+        pages: [59]
+        level: "CFD/FEA + RIG TEST"
+        note: "HECC Table 2 p.59 PNG: EGV outer shroud 24.610 in (Dmax/D2 = 1.448)"
+
+  - name: "Dmax_over_D2"
+    symbol: "D_max/D_2"
+    description: "Compressor stage maximum gas-path diameter to impeller exit diameter ratio"
+    kind: "derived"
+    unit: "dimensionless"
+    valid_range: [1.15, 1.75]
+    je180_golden_value: 1.2785
+    owner_subsystem: "02_compressor_diffuser"
+    upstream_from: []
+    downstream_to: ["08_software_arch_llm_mdo"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "007"
+        pages: [21, 59]
+        level: "CFD/FEA + RIG TEST"
+        note: "Table 1 p.21 PNG: compact HECC requirement Dmax/D2 <= 1.45 (vs legacy CC3 1.87)"
+      - id: "010"
+        pages: [1, 2]
+        level: "CFD/FEA"
+        note: "Mixed-flow + crossover diffuser achieves tighter Dmax/D2 <= 1.38-1.40"
+
+  - name: "Z_diff_vanes"
+    symbol: "Z_diff"
+    description: "Number of diffuser vanes or conical pipes (0 for pure vaneless diffuser)"
+    kind: "design_var"
+    unit: "dimensionless"
+    valid_range: [0, 40]
+    je180_golden_value: 25
+    owner_subsystem: "02_compressor_diffuser"
+    upstream_from: []
+    downstream_to: ["05_fea_rotordynamics", "07_dfam_mfg_qa"]
+    optimization_role: "llm_discrete"
+    evidence:
+      - id: "012"
+        pages: [4, 11]
+        level: "CFD/FEA"
+        note: "Table 1 p.4: Stellenbosch crossover diffusers use 25-27 vanes; Z enters Aungier L Eq.(8)"
+      - id: "011"
+        pages: [3, 10]
+        level: "CFD/FEA"
+        note: "Pipe diffuser N = 22-23 constrained strictly by N_max = floor(2*pi/beta)"
+      - id: "007"
+        pages: [59]
+        level: "CFD/FEA + RIG TEST"
+        note: "HECC uses 20 vane/splitter pairs + 60 deswirl EGVs"
+
+  - name: "diffuser_vane_length_LB_m"
+    symbol: "L_B"
+    description: "Diffuser 3D wrapped vane length from LE to TE (radial + crossover bend + axial deswirl)"
+    kind: "design_var"
+    unit: "m"
+    valid_range: [0.012, 0.140]
+    je180_golden_value: 0.07426
+    owner_subsystem: "02_compressor_diffuser"
+    upstream_from: []
+    downstream_to: ["07_dfam_mfg_qa"]
+    optimization_role: "numerical_optimizer"
+    evidence:
+      - id: "012"
+        pages: [11]
+        level: "CFD/FEA"
+        note: "Eq.(8) p.11 PNG: Delta_C = 2*pi*(r3*Cu3 - r4*Cu4)/(Z*L_B) directly governs Aungier loading L"
+      - id: "011"
+        pages: [3]
+        level: "CFD/FEA"
+        note: "Table 1-2 p.3: airfoil/pipe channel length L = 45-57 mm at D2 = 145 mm"
+
+  - name: "M3_diff_inlet"
+    symbol: "M_3"
+    description: "Absolute Mach number at vaned/pipe/crossover diffuser leading edge (Station 3)"
+    kind: "derived"
+    unit: "dimensionless"
+    valid_range: [0.35, 1.05]
+    je180_golden_value: 0.858
+    owner_subsystem: "02_compressor_diffuser"
+    upstream_from: []
+    downstream_to: []
+    optimization_role: "computed_state"
+    evidence:
+      - id: "006"
+        pages: [12, 14]
+        level: "0D/1D / GIẢI TÍCH"
+        note: "Fig.2 p.12 PNG: operating flow range collapses rapidly as diffuser LE Mach approaches 0.9-1.0; p.14 warns throat M>1 invalidates subsonic Cp data"
+
+  - name: "M4_diff_exit"
+    symbol: "M_4"
+    description: "Diffuser exit absolute Mach number entering combustor diffuser/dump plenum (handoff to Pass 03)"
+    kind: "output"
+    unit: "dimensionless"
+    valid_range: [0.08, 0.25]
+    je180_golden_value: 0.165
+    owner_subsystem: "02_compressor_diffuser"
+    upstream_from: []
+    downstream_to: ["03_combustor_injection", "08_software_arch_llm_mdo"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "007"
+        pages: [21, 104]
+        level: "CFD/FEA + RIG TEST"
+        note: "Table 1/5 PNG: target Mexit=0.15, measured 0.18 on HECC rig"
+
+  - name: "alpha4_diff_exit_deg"
+    symbol: "alpha_4"
+    description: "Residual absolute swirl angle at diffuser exit entering combustor (signed: positive co-swirl, negative over-turned counter-swirl; handoff to Pass 03)"
+    kind: "output"
+    unit: "deg"
+    valid_range: [-35.0, 35.0]
+    je180_golden_value: 12.0
+    owner_subsystem: "02_compressor_diffuser"
+    upstream_from: []
+    downstream_to: ["03_combustor_injection", "08_software_arch_llm_mdo"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "007"
+        pages: [21, 104, 175]
+        level: "CFD/FEA + RIG TEST"
+        note: "Table 1/5 PNG: target <= 15 deg, but HECC bend/EGV separation caused 34.3 deg residual swirl in rig test"
+
+  - name: "aungier_loading_L"
+    symbol: "L_Aungier"
+    description: "Aungier diffuser vane aerodynamic loading parameter Delta_C / (C3 - C4) (hard limit <= 0.333)"
+    kind: "derived"
+    unit: "dimensionless"
+    valid_range: [0.15, 0.45]
+    je180_golden_value: 0.3221
+    owner_subsystem: "02_compressor_diffuser"
+    upstream_from: []
+    downstream_to: ["08_software_arch_llm_mdo"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "012"
+        pages: [11]
+        level: "CFD/FEA"
+        note: "Eqs.(7)-(8) & Table 4 p.11 PNG: recommended 0.30 <= L <= 0.333; VGR >= 1.06 pushed Comp1-3 to 0.338-0.422 without re-balancing"
+
+  - name: "diffuser_Cp_actual"
+    symbol: "C_p,diff"
+    description: "Actual static pressure recovery coefficient (Ps4 - Ps3)/(Pt3 - Ps3) across diffuser/crossover"
+    kind: "derived"
+    unit: "dimensionless"
+    valid_range: [0.35, 0.78]
+    je180_golden_value: 0.6323
+    owner_subsystem: "02_compressor_diffuser"
+    upstream_from: []
+    downstream_to: []
+    optimization_role: "computed_state"
+    evidence:
+      - id: "007"
+        pages: [162]
+        level: "CFD/FEA + RIG TEST"
+        note: "HECC measured peak diffuser Cp = 0.67 (vs 0.66 CFD)"
+      - id: "011"
+        pages: [8, 9]
+        level: "CFD/FEA"
+        note: "Pipe diffuser P2 achieves Cp = 0.607 at design point, dropping to 0.42-0.47 near surge"
+
+  - name: "pipe_diffuser_div_angle_2theta_deg"
+    symbol: "2*theta_pipe"
+    description: "Conical passage total divergence angle for pipe diffuser option (default 6.0 deg optimal at high inlet Mach; null for JE-180 crossover_vaned)"
+    kind: "design_var"
+    unit: "deg"
+    valid_range: [4.0, 12.0]
+    je180_golden_value: null
+    owner_subsystem: "02_compressor_diffuser"
+    upstream_from: []
+    downstream_to: ["07_dfam_mfg_qa"]
+    optimization_role: "numerical_optimizer"
+    evidence:
+      - id: "011"
+        pages: [3, 9]
+        level: "CFD/FEA"
+        note: "Table 2-3 p.3, 9: 2theta=6 deg (P2, 82.22%) outperforms 10 deg (P3, 80.99%)"
+
+  - name: "beta_pipe_rad"
+    symbol: "beta_pipe"
+    description: "Minimum pipe diffuser circumferential pitch angle in radians governing N_pipe_max = floor(2*pi/beta_pipe) (EQ-02-13; null when comp_diffuser_type != 'pipe')"
+    kind: "derived"
+    unit: "dimensionless"
+    valid_range: [0.05, 1.57]
+    je180_golden_value: null
+    owner_subsystem: "02_compressor_diffuser"
+    upstream_from: []
+    downstream_to: ["08_software_arch_llm_mdo"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "011"
+        pages: [3, 10]
+        level: "CFD/FEA"
+        note: "App.A Fig.21 p.10 PNG: reproduces P1 N_max=24, P2 N_max=22, and flags imaginary geometry at alpha_radial=66 deg"
+
+  # =========================================================================
+  # GROUP G: PERFORMANCE, DUAL SURGE MARGINS & CFD VERIFICATION (17)
+  # =========================================================================
+  - name: "eta_imp_is"
+    symbol: "eta_imp,is"
+    description: "Rotor-only impeller total-to-total isentropic efficiency (excluding diffuser loss)"
+    kind: "derived"
+    unit: "dimensionless"
+    valid_range: [0.65, 0.92]
+    je180_golden_value: 0.835
+    owner_subsystem: "02_compressor_diffuser"
+    upstream_from: []
+    downstream_to: []
+    optimization_role: "computed_state"
+    evidence:
+      - id: "007"
+        pages: [105, 162]
+        level: "CFD/FEA + RIG TEST"
+        note: "HECC measured impeller adiabatic efficiency = 87.5% at 100% Nc (vs 91% pre-test CFD)"
+      - id: "009"
+        pages: [27]
+        level: "RIG TEST"
+        note: "Slide 27 PNG: HECC impeller-only efficiency ~89.5% at 100% Nc and ~92% at 75% Nc"
+
+  - name: "eta_c_is_1d_pred"
+    symbol: "eta_c,1D"
+    description: "1D meanline loss-sum predicted adiabatic stage efficiency (Galvas + shock + TCR clearance + roughness + diffuser)"
+    kind: "derived"
+    unit: "dimensionless"
+    valid_range: [0.55, 0.88]
+    je180_golden_value: 0.8028
+    owner_subsystem: "02_compressor_diffuser"
+    upstream_from: []
+    downstream_to: ["01_cycle_thermo_cht", "08_software_arch_llm_mdo"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "006"
+        pages: [13, 14, 55]
+        level: "0D/1D / GIẢI TÍCH"
+        note: "Peak 1D meanline efficiency matches Solar rig within 1.2 pts (p.14 PNG) when subsonic"
+      - id: "JE180_INTERNAL"
+        pages: []
+        level: "0D/1D"
+        note: "JE-180 1D meanline predicts 0.8028 (or ~0.796 with exact Galvas Eq.B59 Df) vs 0.78 cycle target"
+
+  - name: "SM_nasa_pct"
+    symbol: "SM_NASA"
+    description: "NASA constant-corrected-speed surge margin ((PR_s/mdot_s)/(PR/mdot) - 1)*100% (canonical matching metric for Pass 01/06)"
+    kind: "output"
+    unit: "pct"
+    valid_range: [5.0, 50.0]
+    je180_golden_value: 21.34
+    owner_subsystem: "02_compressor_diffuser"
+    upstream_from: []
+    downstream_to: ["01_cycle_thermo_cht", "06_inlet_nozzle_control", "08_software_arch_llm_mdo"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "007"
+        pages: [21, 104, 114, 176]
+        level: "CFD/FEA + RIG TEST"
+        note: "HECC Table 5-6 & 10 PNG: target 13%, pre-test steady CFD 12%, rig measured 7.5-7.9%"
+
+  - name: "SM_flow_stellenbosch_pct"
+    symbol: "SM_flow"
+    description: "Stellenbosch constant-speed flow-only stall margin ((mdot_o - mdot_s)/mdot_o)*100% (strictly distinct from SM_nasa_pct)"
+    kind: "output"
+    unit: "pct"
+    valid_range: [3.0, 35.0]
+    je180_golden_value: 11.50
+    owner_subsystem: "02_compressor_diffuser"
+    upstream_from: []
+    downstream_to: ["08_software_arch_llm_mdo"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "010"
+        pages: [2, 9, 10]
+        level: "CFD/FEA"
+        note: "Eq.(2) p.2 defines SM=(mo-ms)/mo with Japikse-Baines dPR/dm=0 stall criterion Eq.(9) p.9"
+      - id: "012"
+        pages: [8]
+        level: "CFD/FEA"
+        note: "Eq.(3) p.8 defines flow-only SM separately from CM and ORM=SM+CM"
+
+  - name: "CM_flow_pct"
+    symbol: "CM_flow"
+    description: "Stellenbosch constant-speed choke margin ((mdot_c - mdot_o)/mdot_o)*100%"
+    kind: "output"
+    unit: "pct"
+    valid_range: [1.0, 30.0]
+    je180_golden_value: 6.50
+    owner_subsystem: "02_compressor_diffuser"
+    upstream_from: []
+    downstream_to: ["08_software_arch_llm_mdo"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "010"
+        pages: [2, 8]
+        level: "CFD/FEA"
+        note: "Eq.(1) p.2 & Table 5 p.8: CM drops sharply from 10.7-19.1% (0.1 mm gap) to 1.4-4.1% (0.6 mm gap)"
+
+  - name: "SM_cfd_steady_min_pct"
+    symbol: "SM_CFD,min"
+    description: "Required steady-RANS CFD NASA surge margin floor compensating for CFD-to-rig overprediction bias"
+    kind: "constant"
+    unit: "pct"
+    valid_range: [12.0, 25.0]
+    je180_golden_value: 16.0
+    owner_subsystem: "02_compressor_diffuser"
+    upstream_from: []
+    downstream_to: ["08_software_arch_llm_mdo"]
+    optimization_role: "fixed_requirement"
+    evidence:
+      - id: "007"
+        pages: [63, 104, 114, 162]
+        level: "CFD/FEA + RIG TEST"
+        note: "Steady CFD predicted 12% SM while rig achieved only 7.5% (-4.5 pts); requires >=16-18% steady CFD buffer"
+
+  - name: "reynolds_imp_exit"
+    symbol: "Re_2"
+    description: "Impeller exit Reynolds number U2 * D2 * rho_t2 / mu_t2 driving disk friction and low-Re uncertainty"
+    kind: "derived"
+    unit: "dimensionless"
+    valid_range: [5.0e+4, 3.0e+7]
+    je180_golden_value: 5.694e+06
+    owner_subsystem: "02_compressor_diffuser"
+    upstream_from: ["01_cycle_thermo_cht"]
+    downstream_to: ["08_software_arch_llm_mdo"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "006"
+        pages: [53]
+        level: "0D/1D / GIẢI TÍCH"
+        note: "Eq.(B63) p.53 PNG defines Re = u3*D3*rho'_1MF / mu'_0 for disk friction Eq.(B62)"
+      - id: "008"
+        pages: [6]
+        level: "CFD/FEA"
+        note: "Higher Re in scaled-up machines raises efficiency up to 1.4% while PR sensitivity is minor"
+
+  - name: "cfd_y_plus_max"
+    symbol: "y+_max"
+    description: "Maximum near-wall y+ resolution required for Remote 3D SU2/CFX compressor meshes"
+    kind: "constant"
+    unit: "dimensionless"
+    valid_range: [0.1, 10.0]
+    je180_golden_value: 1.0
+    owner_subsystem: "02_compressor_diffuser"
+    upstream_from: []
+    downstream_to: ["08_software_arch_llm_mdo"]
+    optimization_role: "fixed_requirement"
+    evidence:
+      - id: "008"
+        pages: [4]
+        level: "CFD/FEA"
+        note: "SST turbulence model mesh targets y+ ~ 1"
+      - id: "046"
+        pages: [19]
+        level: "CFD/FEA"
+        note: "4M-cell SST mesh maintains y+ < 2 on all blade surfaces"
+      - id: "010"
+        pages: [4]
+        level: "CFD/FEA"
+        note: "Spalart-Allmaras mesh enforces y+ < 10"
+
+  - name: "urans_min_revolutions"
+    symbol: "N_rev,URANS,min"
+    description: "Minimum full impeller revolutions required for time-accurate URANS convergence on high-PR vaned/crossover stages"
+    kind: "constant"
+    unit: "dimensionless"
+    valid_range: [6, 20]
+    je180_golden_value: 8
+    owner_subsystem: "02_compressor_diffuser"
+    upstream_from: []
+    downstream_to: ["08_software_arch_llm_mdo"]
+    optimization_role: "fixed_requirement"
+    evidence:
+      - id: "007"
+        pages: [140, 180]
+        level: "CFD/FEA + RIG TEST"
+        note: "Sec.9.5 p.140 proved 2-4 revolutions is under-converged; >= 6-8 full revolutions required for exit Tt convergence (1.2-2.0 pt steady-vs-URANS delta)"
+
+  - name: "cfd_run_completed"
+    symbol: "flag_CFD"
+    description: "Boolean flag indicating Remote SU2 3D CFD verification metrics are populated for deterministic Gate evaluation"
+    kind: "input"
+    unit: "bool"
+    valid_range: null
+    je180_golden_value: false
+    owner_subsystem: "02_compressor_diffuser"
+    upstream_from: ["08_software_arch_llm_mdo"]
+    downstream_to: ["08_software_arch_llm_mdo"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "060"
+        pages: [3]
+        level: "AI / SURROGATE BENCHMARK + CFD/FEA"
+        note: "Separates local 1D phase from Remote 3D CFD acceptance gate without unverified bypass"
+
+  - name: "SM_cfd_steady_pct"
+    symbol: "SM_CFD"
+    description: "Actual steady-RANS NASA surge margin returned by Remote SU2 3D CFD (must satisfy >= SM_cfd_steady_min_pct when cfd_run_completed == true)"
+    kind: "output"
+    unit: "pct"
+    valid_range: [0.0, 50.0]
+    je180_golden_value: null
+    owner_subsystem: "02_compressor_diffuser"
+    upstream_from: ["08_software_arch_llm_mdo"]
+    downstream_to: ["08_software_arch_llm_mdo"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "007"
+        pages: [104, 114]
+        level: "CFD/FEA + RIG TEST"
+        note: "Table 6 p.114: steady CFD 12% vs rig 7.5% (-4.5 pt bias) requires actual SM_cfd_steady_pct >= 16.0%"
+
+  - name: "cfd_mass_balance_err_pct"
+    symbol: "err_m,CFD"
+    description: "Inlet-to-outlet mass flow conservation residual from Remote SU2 3D CFD solution"
+    kind: "output"
+    unit: "pct"
+    valid_range: [0.0, 5.0]
+    je180_golden_value: null
+    owner_subsystem: "02_compressor_diffuser"
+    upstream_from: ["08_software_arch_llm_mdo"]
+    downstream_to: ["08_software_arch_llm_mdo"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "060"
+        pages: [3]
+        level: "AI / SURROGATE BENCHMARK + CFD/FEA"
+        note: "Deterministic physics conservation check; JE-180 Gate G4.1 locks <= 0.3%"
+      - id: "JE180_INTERNAL"
+        pages: []
+        level: "0D/1D"
+        note: "configs/solver_contracts.yaml G4_1_compressor_cfd mass_balance_err_max_pct = 0.3"
+
+  - name: "grid_independence_delta_eta_pts"
+    symbol: "Delta_eta_grid"
+    description: "Stage efficiency change in percentage points between medium and fine 3D CFD meshes"
+    kind: "output"
+    unit: "pct"
+    valid_range: [0.0, 5.0]
+    je180_golden_value: null
+    owner_subsystem: "02_compressor_diffuser"
+    upstream_from: ["08_software_arch_llm_mdo"]
+    downstream_to: ["08_software_arch_llm_mdo"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "007"
+        pages: [164]
+        level: "CFD/FEA + RIG TEST"
+        note: "Grid and turbulence sensitivity verification; JE-180 Gate G4.1 locks <= 0.5 pt"
+      - id: "JE180_INTERNAL"
+        pages: []
+        level: "0D/1D"
+        note: "configs/solver_contracts.yaml G4_1_compressor_cfd grid_independence_d_eta_max_pct = 0.5"
+
+  - name: "cfd_y_plus_actual"
+    symbol: "y+_actual"
+    description: "Actual maximum near-wall y+ achieved on blade/shroud surfaces in Remote SU2 3D CFD mesh"
+    kind: "output"
+    unit: "dimensionless"
+    valid_range: [0.05, 50.0]
+    je180_golden_value: null
+    owner_subsystem: "02_compressor_diffuser"
+    upstream_from: ["08_software_arch_llm_mdo"]
+    downstream_to: ["08_software_arch_llm_mdo"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "008"
+        pages: [4]
+        level: "CFD/FEA"
+        note: "SST wall-resolved mesh y+ ~ 1"
+      - id: "046"
+        pages: [19]
+        level: "CFD/FEA"
+        note: "4M-cell SST mesh achieves y+ < 2"
+
+  - name: "tip_clearance_modeled"
+    symbol: "flag_CL_CFD"
+    description: "Boolean verifying physical impeller tip-clearance gap is geometrically meshed in Remote 3D CFD (blocks #092 zero-clearance acceptance)"
+    kind: "output"
+    unit: "bool"
+    valid_range: null
+    je180_golden_value: null
+    owner_subsystem: "02_compressor_diffuser"
+    upstream_from: ["08_software_arch_llm_mdo"]
+    downstream_to: ["08_software_arch_llm_mdo"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "092"
+        pages: [3, 5]
+        level: "CFD/FEA"
+        note: "Omitting tip clearance caused severe map bias on KJ-66 micro-compressor"
+      - id: "008"
+        pages: [7]
+        level: "CFD/FEA"
+        note: "Tip clearance dominates up to 10 pt efficiency drop"
+
+  - name: "cfd_urans_revolutions"
+    symbol: "N_rev,URANS"
+    description: "Actual full impeller revolutions completed in time-accurate Remote SU2 URANS run"
+    kind: "output"
+    unit: "dimensionless"
+    valid_range: [0, 30]
+    je180_golden_value: null
+    owner_subsystem: "02_compressor_diffuser"
+    upstream_from: ["08_software_arch_llm_mdo"]
+    downstream_to: ["08_software_arch_llm_mdo"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "007"
+        pages: [140, 180]
+        level: "CFD/FEA + RIG TEST"
+        note: "Must reach >= 6-8 full revolutions for exit total temperature convergence"
+
+  - name: "suppressed_inlet_cfd_calibrated"
+    symbol: "flag_RNI_CFD"
+    description: "Boolean indicating CP-6 suppressed-inlet low-Re 3D CFD calibration has been executed for D2_imp_m < 0.10 m"
+    kind: "input"
+    unit: "bool"
+    valid_range: null
+    je180_golden_value: false
+    owner_subsystem: "02_compressor_diffuser"
+    upstream_from: ["08_software_arch_llm_mdo"]
+    downstream_to: ["08_software_arch_llm_mdo"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "007"
+        pages: [105, 147]
+        level: "CFD/FEA + RIG TEST"
+        note: "Suppressed-inlet CFD methodology reproduces low-Re peak efficiency and choke shift"
+      - id: "DATA_GAP_P0"
+        pages: []
+        level: "DATA_GAP_P0"
+        note: "GAP-P0-RNI-MICRO-ALT mitigation gate flag for D2_imp_m < 0.10 m"
+
+equations:
+  - id: "EQ-02-01"
+    name: "Galvas/Balje Dimensionless Specific Speed"
+    formula: "Ns_galvas = omega_des_rad_s * sqrt(mdot_air_kg_s / rho_t2) / (dh_s_J_kg ^ 0.75); optimal_band = [0.705, 1.018]"
+    variables: ["Ns_galvas", "omega_des_rad_s", "mdot_air_kg_s", "PR_c", "Tt2_K", "Pt2_Pa"]
+    validity_bounds: "Real-gas isentropic enthalpy rise dh_s = h(Tt3s) - h(Tt2); zero prewhirl baseline; 0.257 <= Ns <= 1.346 investigated in #005"
+    evidence:
+      - id: "005"
+        pages: [5, 6, 7, 13]
+        level: "0D/1D / GIẢI TÍCH"
+
+  - id: "EQ-02-02"
+    name: "Inducer Annulus Continuity, Critical Velocity Ratio & Relative Tip Mach"
+    formula: "A1_geom = mdot_air_kg_s / (rho1 * C1 * (1 - B1)); D1t_imp_m = sqrt(D1h_imp_m^2 + 4*A1_geom/pi); D1m_imp_m = sqrt(0.5*(D1h_imp_m^2 + D1t_imp_m^2)); U1t = 0.5*omega_des_rad_s*D1t_imp_m; M1_rel_tip = hypot(C1, U1t)/a1; V_cr1 = sqrt(2*gamma1/(gamma1+1)*R_air*Tt2_K); u1T_over_Vcr = U1t / V_cr1"
+    variables: ["mdot_air_kg_s", "M1_axial", "D1h_imp_m", "D1t_imp_m", "D1m_imp_m", "omega_des_rad_s", "M1_rel_tip", "u1T_over_Vcr", "Tt2_K"]
+    validity_bounds: "Swirl-free axial inlet (alpha1 = 0); real-gas static state (rho1, a1, C1) solved from (Tt2_K, Pt2_Pa, M1_axial); B1 = 0.03 default"
+    evidence:
+      - id: "005"
+        pages: [7, 13]
+        level: "0D/1D / GIẢI TÍCH"
+      - id: "007"
+        pages: [102, 103]
+        level: "CFD/FEA + RIG TEST"
+
+  - id: "EQ-02-03"
+    name: "Wiesner Mixed-Flow Slip Factor (with Radius-Ratio Limit) & Euler Tip-Speed Quadratic"
+    formula: "eps_lim = exp(-8.16*cos(beta2b_rad)/Z_tot); slip_base = 1.0 - sqrt(cos(beta2b_rad))*sin(cone_angle_rad)/(Z_tot^0.7); slip_factor_wiesner = slip_base if (D1m_imp_m/D2_imp_m) <= eps_lim else slip_base*(1 - ((D1m_imp_m/D2_imp_m - eps_lim)/(1 - eps_lim))^3); dh_actual = (1 + k_par) * U2 * (slip_factor_wiesner * U2 + Cm2 * tan(beta2b_rad)); N_des_rpm = 60 * U2 / (pi * D2_imp_m)"
+    variables: ["slip_factor_wiesner", "backsweep_deg", "cone_angle_deg", "Z_imp_main", "Z_imp_splitter", "D1m_imp_m", "U2_tip_m_s", "D2_imp_m", "N_des_rpm"]
+    validity_bounds: "Reduces cleanly to pure radial Wiesner Eq.(B51) at cone_angle_deg = 90 deg; includes Galvas FORTRAN p.33 Wiesner radius-ratio cubic limit for low-Z / high-Ns micro-impellers; beta2b_rad <= 0 for backsweep; k_par = (dh_DF + dh_RC)/(U2*Cu2)"
+    evidence:
+      - id: "006"
+        pages: [33, 52]
+        level: "0D/1D / GIẢI TÍCH"
+      - id: "010"
+        pages: [1]
+        level: "CFD/FEA"
+
+  - id: "EQ-02-04"
+    name: "Impeller Exit Continuity, Blade Height & Relative Diffusion Ratio"
+    formula: "b2_imp_m = mdot_air_kg_s / (pi * D2_imp_m * rho2 * Cm2 * (1 - B2)); C2 = hypot(Cm2, Cu2); W2 = hypot(Cm2, Cu2 - U2); de_haller_W2_W1t = W2 / W1t; alpha2_abs_deg = deg(atan2(Cu2, Cm2))"
+    variables: ["b2_imp_m", "mdot_air_kg_s", "D2_imp_m", "M2_abs", "de_haller_W2_W1t", "alpha2_abs_deg"]
+    validity_bounds: "Real-gas static density rho2 computed from impeller rotor total state (Tt3_K, Pt2_imp) and C2; default exit blockage B2 = 0.05-0.07"
+    evidence:
+      - id: "005"
+        pages: [22]
+        level: "0D/1D / GIẢI TÍCH"
+      - id: "007"
+        pages: [103]
+        level: "CFD/FEA + RIG TEST"
+
+  - id: "EQ-02-05"
+    name: "Exact Coppage-Galvas Diffusion Factor & Blade Loading Loss (with Splitter Factor)"
+    formula: "K_BL = 0.60 if Z_imp_splitter > 0 else 0.75; q_aero = (U2 * Cu2) / (U2^2); diffusion_factor_Df = 1 - W2/W1t + (K_BL * q_aero) / ((W1t/U2) * ((Z_tot/pi)*(1 - D1t_imp_m/D2_imp_m) + 2*(D1t_imp_m/D2_imp_m))); dh_BL = 0.05 * (diffusion_factor_Df^2) * (U2^2)"
+    variables: ["diffusion_factor_Df", "Z_imp_main", "Z_imp_splitter", "D1t_imp_m", "D2_imp_m", "U2_tip_m_s", "de_haller_W2_W1t"]
+    validity_bounds: "Direct from Galvas #006 App.B Eqs.(B58)-(B61) p.52-53 PNG; corrects JE-180 compressor_1d.py line 183 which hardcoded 0.75 and W1t/W2"
+    evidence:
+      - id: "006"
+        pages: [52, 53]
+        level: "0D/1D / GIẢI TÍCH"
+
+  - id: "EQ-02-06"
+    name: "Galvas Impeller Disk Friction Loss & Exit Reynolds Number"
+    formula: "reynolds_imp_exit = U2_tip_m_s * D2_imp_m * rho_t2 / mu_t2; dh_DF = 0.01356 * (rho2 / (mdot_air_kg_s * (reynolds_imp_exit^0.2))) * (U2_tip_m_s^3) * (D2_imp_m^2)"
+    variables: ["reynolds_imp_exit", "U2_tip_m_s", "D2_imp_m", "mdot_air_kg_s", "Tt2_K", "Pt2_Pa"]
+    validity_bounds: "SI units strictly; captures rising parasitic disk-friction penalty at low Ns, small D2, and high-altitude low Re"
+    evidence:
+      - id: "006"
+        pages: [53]
+        level: "0D/1D / GIẢI TÍCH"
+
+  - id: "EQ-02-07"
+    name: "Impeller Skin Friction Loss (Corrected L/D2, Exact Eq.B66-B67 & Non-Double-Counting K_SF)"
+    formula: "L_over_D2 = 0.5*(1 - D1m_imp_m/D2_imp_m)/cos(beta2b_rad); Dhyd_over_D2 = 1/(Z_tot/(pi*cos(beta2b_rad)) + D2_imp_m/b2_imp_m) + (D1t_imp_m/D2_imp_m)/(2/(1-k1) + (2*Z_tot/(pi*(1+k1)))*sqrt(1 + tan(beta1t)^2*(1+0.5*k1^2))); W_over_U2_sq_av = 0.5*((C1/U2)^2 + (D1m_imp_m/D2_imp_m)^2 + (W2/W1t)^2*((C1/U2)^2 + (D1t_imp_m/D2_imp_m)^2)); K_SF = (2.6 if Z_imp_splitter > 0 else 2.0) if explicit_clearance_enabled else (7.0 if Z_imp_splitter > 0 else 5.6); dh_SF = K_SF * Cf(Re_hyd, k_s/D_hyd) * (L_over_D2 / Dhyd_over_D2) * W_over_U2_sq_av * (U2_tip_m_s^2)"
+    variables: ["D1m_imp_m", "D1t_imp_m", "D2_imp_m", "b2_imp_m", "hub_tip_ratio_inlet", "backsweep_deg", "Z_imp_main", "Z_imp_splitter", "U2_tip_m_s", "surface_roughness_imp_Ra_um", "reynolds_imp_exit"]
+    validity_bounds: "Replaces #006 Eq.(B65) p.54 & FORTRAN p.34 print/code typo '0.3048' with exact D2_imp_m; resolves double-counting with EQ-02-09 (Galvas #006 FORTRAN p.34 omitted dh_CL so lumped K_SF=5.6/7.0 MUST only be used when dh_CL=0; default modular mode with explicit van Eck dh_CL uses physical K_SF=2.0 unsplit / 2.6 splitter [+14% mean vel squared, #006 p.54]); Cf via Haaland/Colebrook with k_s ~ 2.5*Ra"
+    evidence:
+      - id: "006"
+        pages: [34, 54]
+        level: "0D/1D / GIẢI TÍCH"
+      - id: "045"
+        pages: [3]
+        level: "TỔNG QUAN"
+    replaces_buggy_source: "#006 Eq.(B65) p.54 PNG & FORTRAN p.34 typo substituting 0.3048 for D3/D2"
+
+  - id: "EQ-02-08"
+    name: "Galvas Recirculation Loss & Transonic Inducer Shock Loss Augmentation"
+    formula: "dh_RC = 0.02 * sqrt(tan(alpha2_rad)) * (diffusion_factor_Df^2) * (U2_tip_m_s^2); dh_shock = 0 if M1_rel_tip <= 1.0 else -R_air * Tt2_K * ln(P_ratio_normal_shock(M_eff)), M_eff = 1.0 + 0.65*(M1_rel_tip - 1.0)"
+    variables: ["alpha2_abs_deg", "diffusion_factor_Df", "U2_tip_m_s", "M1_rel_tip", "Tt2_K"]
+    validity_bounds: "1D shock augmentation addresses #006 p.14 omission for 1.0 < M1_rel_tip <= 1.25; mandatory SU2 3D RANS verification when M1_rel_tip > 1.05"
+    evidence:
+      - id: "006"
+        pages: [14, 55]
+        level: "0D/1D / GIẢI TÍCH"
+      - id: "JE180_INTERNAL"
+        pages: []
+        level: "0D/1D"
+
+  - id: "EQ-02-09"
+    name: "Tip Clearance Ratio & Self-Contained Aungier-van Eck TCR-Scaled Leakage Loss"
+    formula: "tip_clearance_ratio_pct = 100 * tip_clearance_hot_m / b2_imp_m; dp_CL = mdot_air_kg_s * (r2*Cu2 - r1m*Cu1) / (Z_tot * r_bar * b_bar * L_m); u_CL = 0.816 * sqrt(2*dp_CL/rho_avg); mdot_CL = rho_avg * Z_tot * tip_clearance_hot_m * L_m * u_CL; omega_CL = 50 * (mdot_CL * dp_CL) / (mdot_air_kg_s * rho1 * W1m^2) * (tip_clearance_hot_m / b2_imp_m); dh_CL = omega_CL * 0.5 * W1m^2; d_eta_decomp = C_s*(ds/R) - C_tau*(d_tau/tau_star)"
+    variables: ["tip_clearance_hot_m", "b2_imp_m", "tip_clearance_ratio_pct", "mdot_air_kg_s", "D2_imp_m", "D1t_imp_m", "D1h_imp_m", "axial_length_imp_m", "Z_imp_main", "Z_imp_splitter"]
+    validity_bounds: "Self-contained Aungier clearance pressure-jump & leakage-flow closure calibrated by van Eck F_TCR=25 across TCR=1.3%-16.9% (#010 Eqs.3-6 p.6-7; reduces identically to Aungier Eq.4 at TCR=4.0%); r_bar=0.5*(r1t+r2), b_bar=0.5*(0.5*(D1t-D1h)+b2), L_m=hypot(Lz_imp, r2-r1t); #008 Eqs.4-7 p.12 confirm viscous entropy dominates over work reduction"
+    evidence:
+      - id: "010"
+        pages: [6, 7, 12]
+        level: "CFD/FEA"
+      - id: "008"
+        pages: [7, 12]
+        level: "CFD/FEA"
+
+  - id: "EQ-02-10"
+    name: "Mixed-Flow Meridional Vaneless Gap Ratio (Corrected sin) & Optimal VGR Correlation"
+    formula: "VGR_meridional = 1.0 + (m3 - m2) / r2 = 1.0 + (r3 - r2) / (r2 * sin(cone_angle_rad)); VGR_opt = 1.0 + alpha2_abs_deg/3600.0 + (M2_abs^2)/30.0 + cos(cone_angle_rad)/10.0"
+    variables: ["VGR_meridional", "D2_imp_m", "D3_diff_le_m", "cone_angle_deg", "alpha2_abs_deg", "M2_abs"]
+    validity_bounds: "Corrects #012 p.6 prose typo cos(alpha_C2) -> sin(alpha_C2) so radial (90 deg) cleanly reduces to r3/r2 without division by zero; VGR_opt valid in [1.04, 1.12] for subsonic M2 <= 0.92 mixed-flow + crossover stages"
+    evidence:
+      - id: "012"
+        pages: [6, 10, 12]
+        level: "CFD/FEA"
+    replaces_buggy_source: "#012 p.6 prose typo writing m=r/cos(alpha_C2) instead of r/sin(alpha_C2) for alpha_C2=90 deg pure radial"
+
+  - id: "EQ-02-11"
+    name: "Stanitz Compressible Adiabatic Vaneless Space ODEs (Corrected -dB/dR Sign, Mixed-Flow Cone Factor & Total Pressure/Enthalpy Loss)"
+    formula: "zeta_mf = Cf_vl*r2/(b2_imp_m*sin(cone_angle_rad)); (1/M^2)*d(M^2)/dRbar = (-2*(1+(gamma-1)/2*M^2)/(M^2 - sec(alpha)^2)) * ((gamma*M^2 - tan(alpha)^2)*zeta_mf/(B*cos(alpha)) - (1/B)*dB/dRbar - sec(alpha)^2/Rbar); (1/tan(alpha))*d(tan(alpha))/dRbar = (sec(alpha)^2/(M^2 - sec(alpha)^2)) * ((1+(gamma-1)*M^2)*zeta_mf/(B*cos(alpha)) - (1/B)*dB/dRbar - M^2/Rbar); dS = r2*dRbar/(sin(cone_angle_rad)*cos(alpha)); d_delta_star = 0.037*S^(-0.2)*(V2/nu)^(-0.2)*dS; B_{i+1} = B_i - 2*d_delta_star/b2_imp_m; 1/(Pt3/Pt2) = 1 + (gamma*Cf_vl/(cos(alpha2)*sin(cone_angle_rad)))*(r2/b2_imp_m)*integral(M^3*(a/a_t)*(rho/rho_t)*Rbar*dRbar)/(M2*(a/a_t)_2*(rho/rho_t)_2); dh_vl = Cp*Tt3_K*((Ps3/Pt3)^((gamma-1)/gamma) - (Ps3/Pt2)^((gamma-1)/gamma))"
+    variables: ["M2_abs", "M3_diff_inlet", "alpha2_abs_deg", "cone_angle_deg", "VGR_meridional", "D2_imp_m", "b2_imp_m", "Tt3_K", "surface_roughness_diff_Ra_um"]
+    validity_bounds: "Exact calculus sign -(1/B)*dB/dRbar verified to 4.44e-16 against 1D conservation (replaces #006 Eqs.B74-B75 p.56 sign ambiguity caused by FORTRAN p.34 / Eq.B83 defining DELTAB = B_i - B_{i+1} = -dB_true); includes Eqs.B79-B86 BL growth & Pt/h loss (p.57-58 PNG) and conical 1/sin(cone_angle) friction path; non-singular for M*cos(alpha) < 1 (monitor vaneless stall if alpha > 78 deg)"
+    evidence:
+      - id: "006"
+        pages: [34, 56, 57, 58]
+        level: "0D/1D / GIẢI TÍCH"
+    replaces_buggy_source: "#006 Eqs.(B74)-(B75) p.56 PNG printing +(1/B)*dB/dRbar while FORTRAN p.34 & Eq.(B83) p.57 define DELTAB = B_i - B_{i+1} = -dB_true"
+
+  - id: "EQ-02-12"
+    name: "Exact Aungier Diffuser Vane Aerodynamic Loading & Pressure Recovery"
+    formula: "Delta_C = 2 * pi * (r3 * Cu3 - r4 * Cu4) / (Z_diff_vanes * diffuser_vane_length_LB_m); aungier_loading_L = Delta_C / max(1.0, C3 - C4); Cp_ideal = 1 - (C4/C3)^2; dh_diff = (Cp_ideal - diffuser_Cp_actual) * 0.5 * C3^2"
+    variables: ["aungier_loading_L", "D3_diff_le_m", "D4_diff_max_m", "Z_diff_vanes", "diffuser_vane_length_LB_m", "diffuser_Cp_actual", "M3_diff_inlet", "M4_diff_exit", "alpha4_diff_exit_deg"]
+    validity_bounds: "Recommended 0.30 <= L <= 0.333 (#012 p.11 PNG); L > 0.333 risks vane suction-surface separation; Cp_actual calibrated by diffuser type and LPBF roughness"
+    evidence:
+      - id: "012"
+        pages: [11]
+        level: "CFD/FEA"
+      - id: "007"
+        pages: [162]
+        level: "CFD/FEA + RIG TEST"
+
+  - id: "EQ-02-13"
+    name: "Pipe Diffuser Topological Feasibility & Throat Blockage (Corrected Floor, Tangential Angle & sqrt(R/gamma))"
+    formula: "alpha_tan = pi/2 - alpha3_radial_rad; beta_pipe_rad = atan((R_tan*tan(alpha_tan))/(R_tan - 0.5*D_th)) - acos((R_tan + 0.5*D_th)/sqrt((R_tan - 0.5*D_th)^2 + (R_tan*tan(alpha_tan))^2)); N_pipe_max = floor(2*pi / beta_pipe_rad); A_eff = (mdot*sqrt(Tt)/Pt)*sqrt(R/gamma)*((1+(gamma-1)/2*M^2)^((gamma+1)/(2*(gamma-1)))/M); 1 - B_th = A_eff / A_geo"
+    variables: ["Z_diff_vanes", "beta_pipe_rad", "D2_imp_m", "D3_diff_le_m", "pipe_diffuser_div_angle_2theta_deg"]
+    validity_bounds: "Applicable when comp_diffuser_type == 'pipe'; alpha_tan is measured from tangential (90 - alpha_radial per Fig.21 p.10 PNG: reproduces P1 N_max=24, P2 N_max=22, and alpha_radial=66 deg imaginary failure!); requires R_tan >= R2, acos argument <= 1, optimal 2theta ~ 6 deg and D_tan = D2 (#011 p.3, 9-10)"
+    evidence:
+      - id: "011"
+        pages: [3, 9, 10]
+        level: "CFD/FEA"
+    replaces_buggy_source: "#011 App.A p.10 inverted floor(beta/2*pi), Fig.3 vs Fig.21 radial/tangential alpha ambiguity, and App.B missing sqrt(R/gamma)"
+
+  - id: "EQ-02-14"
+    name: "1D Map Boundary Equations: Dual Choke (Exact 1-B_th & TCR>9% Contraction Ratio) & Stall Criteria"
+    formula: "A_th_eff = A_th * (1 - B_th) * K_TCR; (mdot*sqrt(Tt3_K)/(Pt3_diff_in*A_th_eff))_max = sqrt(gamma/R*(2/(gamma+1))^((gamma+1)/(gamma-1))); C_r = K_TCR * sqrt(A3*cos(beta3)/A_th), K_TCR = 1.0 if tip_clearance_ratio_pct <= 9.0 else max(0.75, 1.0 - 0.020*(tip_clearance_ratio_pct - 9.0)); stall_onset: d(PR_c)/d(mdot_air_kg_s) >= 0 (Japikse-Baines) cross-checked with Galvas Fig.2 w_surge/w_choke(M3)"
+    variables: ["mdot_air_kg_s", "PR_c", "Tt3_K", "M3_diff_inlet", "tip_clearance_ratio_pct", "SM_flow_stellenbosch_pct", "CM_flow_pct"]
+    validity_bounds: "Strictly uses non-blocked area factor (1 - B_th) matching EQ-02-13 (B_th in [0, 1) is blockage fraction); K_TCR slope digitized from #010 Fig.13 p.9 PNG reduces high-TCR choke error from 6.8-11.2% down to <0.5%; Japikse-Baines dPR/dm=0 is conservative instability onset (#010 p.9-10)"
+    evidence:
+      - id: "006"
+        pages: [11, 12]
+        level: "0D/1D / GIẢI TÍCH"
+      - id: "010"
+        pages: [8, 9, 10]
+        level: "CFD/FEA"
+
+  - id: "EQ-02-15"
+    name: "Dual Surge Margin & Operating Range Accounting (NASA vs Stellenbosch)"
+    formula: "SM_nasa_pct = ((PR_surge / mdot_c_surge) / (PR_c / mdot_c_op) - 1.0) * 100; SM_flow_stellenbosch_pct = ((mdot_c_op - mdot_c_surge) / mdot_c_op) * 100; CM_flow_pct = ((mdot_c_choke - mdot_c_op) / mdot_c_op) * 100; ORM_pct = SM_flow_stellenbosch_pct + CM_flow_pct"
+    variables: ["SM_nasa_pct", "SM_0D_pct", "SM_flow_stellenbosch_pct", "CM_flow_pct", "PR_c", "mdot_air_kg_s"]
+    validity_bounds: "Evaluated strictly along constant corrected speed N_corr; SM_nasa_pct is canonical for Pass 01/06 and differs by ~1.8-2.0x from flow-only SM_flow_stellenbosch_pct"
+    evidence:
+      - id: "007"
+        pages: [21, 104, 114]
+        level: "CFD/FEA + RIG TEST"
+      - id: "010"
+        pages: [2]
+        level: "CFD/FEA"
+      - id: "012"
+        pages: [8]
+        level: "CFD/FEA"
+
+  - id: "EQ-02-16"
+    name: "Compressor Geometric Similarity & Low-Re Altitude Scaling"
+    formula: "D_scaled / D_base = sqrt(mdot_scaled / mdot_base) * (Pt_base / Pt_scaled)^0.5 * (Tt_scaled / Tt_base)^0.25; N_scaled / N_base = (D_base / D_scaled) * sqrt(Tt_scaled / Tt_base); altitude_low_Re: if rni_inlet < rni_threshold then apply NASA #040 / SU2-calibrated Wassell scaling (a_m, a_eta)"
+    variables: ["D2_imp_m", "N_des_rpm", "mdot_air_kg_s", "Pt2_Pa", "Tt2_K", "rni_inlet", "rni_threshold", "reynolds_imp_exit"]
+    validity_bounds: "Dufour (#008 Eqs.1-2 p.3) & NASA HECC (#007 Eq.1 p.21) exact geometric similarity; holding absolute manufacturing tip gap breaks similarity and shifts map (#008 p.6, 13)"
+    evidence:
+      - id: "007"
+        pages: [21, 63]
+        level: "CFD/FEA + RIG TEST"
+      - id: "008"
+        pages: [3, 6, 13]
+        level: "CFD/FEA"
+      - id: "040"
+        pages: [16, 17]
+        level: "ENGINE HOT-FIRE"
+
+  - id: "EQ-02-17"
+    name: "Stage 1D Adiabatic Efficiency Closure (Non-Double-Counting Loss Stack) & CHT Interface"
+    formula: "dh_loss_total = dh_INC + dh_shock + dh_BL + dh_SF + dh_CL + dh_DF + dh_RC + dh_vl + dh_diff; eta_c_is_1d_pred = 1.0 - dh_loss_total / dh_actual; eta_c_diabatic_app = eta_c_is / (1 + eta_c_is*(W_reheat_cht + Q_ht_comp_W)/(mdot_air_kg_s*dh_s))"
+    variables: ["eta_c_is_1d_pred", "eta_c_is", "eta_c_diabatic_app", "Q_ht_comp_W", "mdot_air_kg_s", "stator_thermal_break_m"]
+    validity_bounds: "Separates pure aerodynamic efficiency (eta_c_is) owned by Pass 02 from diabatic apparent efficiency (eta_c_diabatic_app) owned by Pass 01; includes off-design incidence dh_INC (EQ-02-19) and enforces K_SF=2.0/2.6 whenever dh_CL > 0 (never stack Galvas lumped K_SF=5.6/7.0 with explicit dh_CL)"
+    evidence:
+      - id: "006"
+        pages: [34, 55]
+        level: "0D/1D / GIẢI TÍCH"
+      - id: "087"
+        pages: [6]
+        level: "CFD/FEA"
+      - id: "009"
+        pages: [19]
+        level: "RIG TEST"
+
+  - id: "EQ-02-18"
+    name: "3D Blade Parameterization & Multi-Fidelity Ensemble Surrogate (EMFS / Active GP)"
+    formula: "beta(u) = sum_k B_{k,n}(u)*beta_k, R*dtheta = dm*tan(beta); y_EMFS(x) = p_G(x)*y_ck_G(x) + p_L(x)*y_krg_L(x), p_L(x) = sigmoid(v_G(x)/(v_G(x) + v_L(x))); oracle_trigger: if sigma_GP(x) >= U_b then dispatch Remote SU2 3D CFD"
+    variables: ["D2_imp_m", "cone_angle_deg", "backsweep_deg", "impeller_le_lean_deg", "impeller_te_rake_deg", "splitter_le_meridional_frac", "eta_c_is", "PR_c"]
+    validity_bounds: "Corrects #050 Eq.(9) p.4 denominator typo (v_G+v_G -> v_G+v_L); 3D Bezier/ParaBlade geometry integrates backward from prescribed TE rake (|rake|<=45 deg, #091 p.5) to prevent unconstrained TE lean; fed to Remote SU2 Worker with DBSCAN local HF Kriging + GP epistemic UQ (#091, #047, #048, #050, #113)"
+    evidence:
+      - id: "091"
+        pages: [2, 3, 5]
+        level: "CFD/FEA + AI / SURROGATE BENCHMARK"
+      - id: "048"
+        pages: [2, 3]
+        level: "AI / SURROGATE BENCHMARK"
+      - id: "050"
+        pages: [3, 4]
+        level: "AI / SURROGATE BENCHMARK + CFD/FEA"
+    replaces_buggy_source: "#050 Eq.(9) p.4 denominator print typo repeating v_hat(R_GG, r_G, x) twice instead of v_G + v_L"
+
+  - id: "EQ-02-19"
+    name: "Off-Design Inducer Incidence Loss (Corrected #006 Eq.B44 Enthalpy Units)"
+    formula: "B_blade1 = 1 - Z_imp_main*t_u/(pi*D1m_imp_m); eps_opt = atan(((1 - B_blade1)*tan(beta1m_blade))/(1 + B_blade1*tan(beta1m_blade)^2)); beta_opt = beta1m_blade - eps_opt; W_L = W1m * sin(abs(beta_opt - beta1m_flow)); dh_INC = 0.5 * (W_L^2); Pt_post_inc = Pt2_Pa * exp(-dh_INC / (T1s * R_air))"
+    variables: ["D1m_imp_m", "Z_imp_main", "M1_axial", "Pt2_Pa", "Tt2_K", "omega_des_rad_s"]
+    validity_bounds: "Essential for off-design speedline efficiency roll-off toward surge and choke (N_corr = 50-107%); verified directly against Galvas FORTRAN p.33 (DHINC = WL**2/2.), correcting Appendix B Eq.(B44) p.51 PNG print typo W_L^2/(2*Cp) [K]"
+    evidence:
+      - id: "006"
+        pages: [33, 50, 51]
+        level: "0D/1D / GIẢI TÍCH"
+    replaces_buggy_source: "#006 Eq.(B44) p.51 PNG print typo writing W_L^2/(2*Cp) [K] instead of 0.5*W_L^2 [J/kg] used in FORTRAN p.33"
+
+gates:
+  - id: "GATE-02-01"
+    name: "Outer Casing Radial Fit (Scale-Adaptive Wall Allowance) & Stage Compactness (Dmax/D2)"
+    expression: "D4_diff_max_m <= OD_max_m - max(0.0025, 0.03 * OD_max_m) and Dmax_over_D2 <= (1.40 if comp_diffuser_type == 'crossover_vaned' else (1.45 if comp_diffuser_type in ('vaned_airfoil', 'pipe') else 1.75))"
+    severity: "HARD_BLOCK"
+    evidence:
+      - id: "007"
+        pages: [21, 59]
+        level: "CFD/FEA + RIG TEST"
+      - id: "010"
+        pages: [1, 2]
+        level: "CFD/FEA"
+      - id: "092"
+        pages: [2, 3]
+        level: "CFD/FEA"
+
+  - id: "GATE-02-02"
+    name: "Galvas/Balje Specific Speed Feasibility Band"
+    expression: "0.55 <= Ns_galvas <= 1.15"
+    severity: "HARD_BLOCK"
+    evidence:
+      - id: "005"
+        pages: [5, 6, 13]
+        level: "0D/1D / GIẢI TÍCH"
+      - id: "007"
+        pages: [63]
+        level: "CFD/FEA + RIG TEST"
+
+  - id: "GATE-02-03"
+    name: "Inducer Shroud Tip Relative Mach Ceiling"
+    expression: "M1_rel_tip <= 1.25 and (M1_rel_tip <= 1.22 or comp_impeller_type == 'radial')"
+    severity: "HARD_BLOCK"
+    evidence:
+      - id: "005"
+        pages: [13]
+        level: "0D/1D / GIẢI TÍCH"
+      - id: "006"
+        pages: [14]
+        level: "0D/1D / GIẢI TÍCH"
+
+  - id: "GATE-02-04"
+    name: "Impeller Exit Absolute Mach Ceiling"
+    expression: "M2_abs <= (1.02 if comp_diffuser_type == 'pipe' else 0.92)"
+    severity: "HARD_BLOCK"
+    evidence:
+      - id: "010"
+        pages: [3]
+        level: "CFD/FEA"
+      - id: "011"
+        pages: [2]
+        level: "CFD/FEA"
+      - id: "006"
+        pages: [12, 14]
+        level: "0D/1D / GIẢI TÍCH"
+
+  - id: "GATE-02-05"
+    name: "Minimum Exit Blade Height b2 & Tip Clearance Ratio Ceiling (TCR <= 9%)"
+    expression: "b2_imp_m >= max(0.0020, 0.032 * D2_imp_m) and tip_clearance_ratio_pct <= 9.0"
+    severity: "HARD_BLOCK"
+    evidence:
+      - id: "010"
+        pages: [6, 8, 9]
+        level: "CFD/FEA"
+      - id: "008"
+        pages: [7, 13]
+        level: "CFD/FEA"
+
+  - id: "GATE-02-06"
+    name: "Topology-Aware Vaneless Gap Ratio (VGR_meridional) Window"
+    expression: "comp_diffuser_type == 'vaneless' or (1.00 <= VGR_meridional <= 1.05 if comp_diffuser_type == 'pipe' else 1.04 <= VGR_meridional <= 1.12)"
+    severity: "HARD_BLOCK"
+    evidence:
+      - id: "012"
+        pages: [10, 11, 12]
+        level: "CFD/FEA"
+      - id: "011"
+        pages: [3, 10]
+        level: "CFD/FEA"
+
+  - id: "GATE-02-07"
+    name: "Aungier Diffuser Vane Aerodynamic Loading Limit"
+    expression: "comp_diffuser_type not in ('crossover_vaned', 'vaned_airfoil') or aungier_loading_L <= 0.333"
+    severity: "HARD_BLOCK"
+    evidence:
+      - id: "012"
+        pages: [11]
+        level: "CFD/FEA"
+
+  - id: "GATE-02-08"
+    name: "Diffuser Exit Mach & Residual Swirl Entering Combustor"
+    expression: "M4_diff_exit <= 0.20 and abs(alpha4_diff_exit_deg) <= 20.0"
+    severity: "HARD_BLOCK"
+    evidence:
+      - id: "007"
+        pages: [21, 104, 175]
+        level: "CFD/FEA + RIG TEST"
+
+  - id: "GATE-02-09"
+    name: "Dual Surge Margin Floor & Steady-CFD Rig-Offset Buffer"
+    expression: "SM_nasa_pct >= 15.0 and SM_flow_stellenbosch_pct >= 8.0 and CM_flow_pct >= 4.0 and (cfd_run_completed == false or SM_cfd_steady_pct >= max(16.0, SM_cfd_steady_min_pct))"
+    severity: "HARD_BLOCK"
+    evidence:
+      - id: "007"
+        pages: [63, 104, 114, 162]
+        level: "CFD/FEA + RIG TEST"
+      - id: "010"
+        pages: [2, 8, 12]
+        level: "CFD/FEA"
+
+  - id: "GATE-02-10"
+    name: "Impeller-Diffuser Count Anti-Synchronous-Resonance & Pipe Diffuser Topology Feasibility"
+    expression: "(comp_diffuser_type == 'vaneless' or (Z_diff_vanes != Z_imp_main and Z_diff_vanes != (Z_imp_main + Z_imp_splitter) and Z_diff_vanes % Z_imp_main != 0)) and (comp_diffuser_type != 'pipe' or (beta_pipe_rad > 0 and Z_diff_vanes <= floor(2*pi / beta_pipe_rad)))"
+    severity: "HARD_BLOCK"
+    evidence:
+      - id: "007"
+        pages: [59, 79, 159]
+        level: "CFD/FEA + RIG TEST"
+      - id: "011"
+        pages: [3, 10]
+        level: "CFD/FEA"
+
+  - id: "GATE-02-11"
+    name: "Cross-Subsystem Shaft Speed & Tiered Impeller Alloy Thermal Lock"
+    expression: "turbine_AnN2_in2_rpm2 <= 4.5e10 and bearing_dmN_mm_rpm <= 2.2e6 and (comp_impeller_material != 'Al-7075-T6_CNC' or max_corner(Tt3_K) <= 423.15) and (comp_impeller_material != 'Al-2618-T61_CNC' or max_corner(Tt3_K) <= 473.15) and (comp_impeller_material != 'Ti-6Al-4V_forged_CNC' or max_corner(Tt3_K) <= 673.15)"
+    severity: "HARD_BLOCK"
+    evidence:
+      - id: "007"
+        pages: [21]
+        level: "CFD/FEA + RIG TEST"
+      - id: "091"
+        pages: [3]
+        level: "CFD/FEA"
+      - id: "JE180_INTERNAL"
+        pages: []
+        level: "0D/1D"
+
+  - id: "GATE-02-12"
+    name: "Remote 3D CFD & URANS Fidelity Protocol (Zero-Clearance, Wall y+ & Short-Run Blocker)"
+    expression: "(cfd_run_completed == false) or (cfd_mass_balance_err_pct <= 0.3 and grid_independence_delta_eta_pts <= 0.5 and cfd_y_plus_actual <= min(5.0, cfd_y_plus_max) and tip_clearance_modeled == true and (PR_c < 3.8 or comp_diffuser_type == 'vaneless' or cfd_urans_revolutions >= max(6, urans_min_revolutions)))"
+    severity: "HARD_BLOCK"
+    evidence:
+      - id: "007"
+        pages: [140, 162, 164]
+        level: "CFD/FEA + RIG TEST"
+      - id: "092"
+        pages: [3, 5]
+        level: "CFD/FEA"
+      - id: "008"
+        pages: [4]
+        level: "CFD/FEA"
+      - id: "060"
+        pages: [3]
+        level: "AI / SURROGATE BENCHMARK + CFD/FEA"
+
+  - id: "GATE-02-13"
+    name: "1D-to-Cycle Efficiency Closure & Balje Peak Advisory"
+    expression: "abs(eta_c_is_1d_pred - eta_c_is) <= 0.030 and (0.705 <= Ns_galvas <= 1.018)"
+    severity: "WARNING"
+    evidence:
+      - id: "005"
+        pages: [6, 13]
+        level: "0D/1D / GIẢI TÍCH"
+      - id: "006"
+        pages: [14]
+        level: "0D/1D / GIẢI TÍCH"
+      - id: "040"
+        pages: [11, 20]
+        level: "ENGINE HOT-FIRE"
+
+  - id: "GATE-02-14"
+    name: "Micro-Scale Low-Re Altitude Uncertainty & Suppressed-Inlet CFD Escalation"
+    expression: "(D2_imp_m >= 0.10 or (rni_inlet >= rni_threshold and reynolds_imp_exit >= 5.0e5)) or suppressed_inlet_cfd_calibrated == true"
+    severity: "WARNING"
+    evidence:
+      - id: "007"
+        pages: [105, 144, 147]
+        level: "CFD/FEA + RIG TEST"
+      - id: "040"
+        pages: [16, 17]
+        level: "ENGINE HOT-FIRE"
+      - id: "113"
+        pages: [14]
+        level: "TỔNG QUAN"
+
+coupling_loops:
+  - id: "L1"
+    from_subsystem: "02_compressor_diffuser"
+    to_subsystem: "01_cycle_thermo_cht"
+    variables: ["eta_c_is", "PR_c", "mdot_air_kg_s", "D2_imp_m", "SM_0D_pct"]
+    convergence_criterion: "abs(delta_eta_c_is) < 0.002 and abs(delta_PR_c_rel) < 0.005"
+
+  - id: "L2_SPEED"
+    from_subsystem: "02_compressor_diffuser"
+    to_subsystem: "04_turbine_hot_section"
+    variables: ["N_des_rpm", "D2_imp_m", "turbine_AnN2_in2_rpm2"]
+    convergence_criterion: "abs(N_des_rpm_comp - N_des_rpm_turb) < 0.5 and turbine_AnN2_in2_rpm2 <= 4.5e10"
+
+  - id: "L4_CLEARANCE"
+    from_subsystem: "05_fea_rotordynamics"
+    to_subsystem: "02_compressor_diffuser"
+    variables: ["tip_clearance_hot_m", "tip_clearance_ratio_pct", "bearing_dmN_mm_rpm", "D1h_imp_m", "stator_thermal_break_m", "impeller_le_lean_deg"]
+    convergence_criterion: "abs(delta_tip_clearance_hot_m) < 2.0e-5 and zero_rub_107pct == true"
+
+  - id: "L6_DIFF_COMB"
+    from_subsystem: "02_compressor_diffuser"
+    to_subsystem: "03_combustor_injection"
+    variables: ["D4_diff_max_m", "M4_diff_exit", "alpha4_diff_exit_deg", "Pt3_Pa", "Tt3_K"]
+    convergence_criterion: "M4_diff_exit <= 0.20 and abs(alpha4_diff_exit_deg) <= 20.0"
+
+  - id: "L7_DFAM_COMP"
+    from_subsystem: "07_dfam_mfg_qa"
+    to_subsystem: "02_compressor_diffuser"
+    variables: ["surface_roughness_imp_Ra_um", "surface_roughness_diff_Ra_um", "comp_diffuser_mfg_route", "tip_clearance_hot_m"]
+    convergence_criterion: "abs(delta_eta_c_is_roughness) < 0.003 and shroud_step_m <= 0.00005"
+
+pitfalls_and_exclusions:
+  - id: "006"
+    severity: "MODEL_LIMITATIONS_AND_PRINT_TYPOS"
+    detail: "Galvas (1973) verified via 14 PNGs + FORTRAN p.33-34: (1) p.14 warns 1D ignores inducer shock losses (overpredicts PR/eta when M1_rel>1.0), ignores vertical impeller choke, and subsonic channel diffuser Cp breaks at M_th>1; (2) App.B Eq.(B65) p.54 PNG & FORTRAN p.34 misprint D3 as '0.3048' in L/D3 = 0.5*(1 - D1MF/0.3048)/cos(beta3b); (3) p.13 PNG misprints 90% choke error as '25 percent' vs Fig.3 ~2.5%; (4) App.B Eq.(B44) p.51 PNG misprints dh_INC = W_L^2/(2*Cp) [K] instead of FORTRAN p.33 DHINC = WL**2/2 [J/kg]; (5) App.B Eqs.(B74)-(B75) p.56 PNG print +(1/B)*dB/dRbar because FORTRAN p.34 & Eq.(B83) p.57 define DELTAB = B_i - B_{i+1} = -dB_true (exact calculus form requires -(1/B)*dB/dRbar); (6) FORTRAN p.34 omits explicit dh_CL so lumped K_SF=5.6/7.0 MUST NOT be stacked with van Eck dh_CL (use K_SF=2.0/2.6 with explicit dh_CL)."
+  - id: "007"
+    severity: "STEADY_CFD_BIAS_AND_URANS_CONVERGENCE"
+    detail: "NASA HECC (2017) proved steady mixing-plane CFD overpredicted rig SM by +4.5 pts (12% vs 7.5%), eta_poly by +2.4 pts (87.9% vs 85.5%), and missed exit swirl by 20.3 deg (14 vs 34.3 deg, Table 6 p.114); turbulence models spread >2.3 pts (Table 9 p.164); URANS requires >=6-8 full revolutions (2-4 revs is under-converged, Sec.9.5 p.140); even a 5 mil (0.127 mm) shroud step costs 1 pt efficiency (p.162)."
+  - id: "010"
+    severity: "SURGE_MARGIN_DEFINITION_CONFLATION"
+    detail: "van Eck (2023) Eq.(2) p.2 defines flow-only SM = (mdot_o - mdot_s)/mdot_o, which yields ~11.5% on JE-180 vs 21.34% under NASA constant-speed SM = ((PR_s/m_s)/(PR/m)-1)*100% (#007). Never mix the two metrics in gates or Loop L1."
+  - id: "012"
+    severity: "PRINTED_TRIG_TYPO_AND_VANE_LOADING_TRAP"
+    detail: "van Eck (2025) p.6 PNG prose writes m2=r2/cos(alpha_C2) while defining pure radial as alpha_C2=90 deg (which would divide by zero); Fig.6(b) confirms exact geometry m = r/sin(alpha_C2). Also Table 4 p.11 PNG shows raising VGR from 1.03 to 1.06 pushes Aungier L > 0.333 unless Z_diff or L_B is increased."
+  - id: "011"
+    severity: "PRINTED_TYPOS_AND_VORTEX_SEPARATION"
+    detail: "Bhavsar & De (2019/2024) PNGs p.3 & p.10 caught 4 defects: (1) Table 1 p.3 prints 'm = 4.45 kg/s' and 'Pr = 4 bar' contradicting 0.806 kg/s used throughout text/CFD; (2) Fig.3/Table 2 p.3 defines alpha from radial (61.7 deg) while Fig.21/App.A p.10 uses the tangential complement alpha_tan = 90 - 61.7 = 28.3 deg under the same symbol alpha (misusing 61.7 deg gives 6x wrong N_max); (3) App.A p.10 prints N_max = floor(beta / 2*pi) inverted instead of floor(2*pi / beta); (4) App.B p.10 omits sqrt on (R/gamma) in A_eff. Steady RANS only; pipe diffuser LE vortices trigger PS hub separation (-1.8 to -2.2 pts vs airfoil)."
+  - id: "092"
+    severity: "OMITTED_PHYSICS_BENCHMARK_BIAS"
+    detail: "Xiang et al. (2016) KJ-66 RANS/URANS explicitly omits tip clearance, wall roughness, and combustor heat transfer (p.3, 5 PNG), underestimating experimental PR and eta_ad by up to ~20 pts at 117k rpm. Software GATE-02-12 prohibits zero-clearance 3D CFD acceptance."
+  - id: "046"
+    severity: "SURROGATE_DOMAIN_BOUNDARY"
+    detail: "Geng et al. (2026) 3D diffusion model was trained on 1D meanline outputs for small full-blade radial impellers (0.07-0.12 kg/s, Z=7-8) without splitters or diffusers (p.5, 20). Use only as warm-start geometry generator verified by deterministic 1D/3D CFD."
+  - id: "047"
+    severity: "CLOSED_IMPELLER_SCALE_BOUNDARY"
+    detail: "Zhang et al. (2022) ML pipeline targets large closed industrial impellers (D2=0.45 m, 13.1k rpm, PR=1.85, zero tip clearance; also p.6 prints train:test ratio 0.15:0.85 swapped). Do not copy bounds or exit-lean limits blindly to unshrouded high-PR micro-turbojets."
+  - id: "048"
+    severity: "INDUSTRIAL_HIGH_RE_AND_SPEEDUP_DISCREPANCY"
+    detail: "Ghiasi et al. (2023) targets industrial boil-off gas compressors without micro low-Re or tip-clearance losses; note discrepancy between Table 1 p.3 (5040 s vs 109080 s) and prose claiming '46% faster'."
+  - id: "050"
+    severity: "PRINTED_EQUATION_TYPO"
+    detail: "Wang et al. (2023/2026) Eq.(9) p.4 prints v_hat(R_GG, r_G, x) twice in denominator instead of v_G + v_L; software implements exact inverse-variance weighting v_G/(v_G + v_L)."
+  - id: "032"
+    severity: "PROHIBITED_OUT_OF_DOMAIN"
+    detail: "Mislabeled English Language Teaching thesis (METU 2009). 100% prohibited from RAG retrieval, evidence, and citations."
+  - id: "099"
+    severity: "PROHIBITED_SIZING"
+    detail: "Zhou et al. (2026) evaporator paper has severe internal numerical contradictions. 100% prohibited for any sizing or gates."
+
+data_gaps_p0:
+  - gap_id: "GAP-P0-RNI-MICRO-ALT"
+    description: "Inherited from Pass 01 and refined for Pass 02: no cold-rig or altitude-chamber dataset in the local library directly measures low-Re / RNI < 0.50 map degradation for small single-stage centrifugal or mixed-flow compressors (D2_imp_m < 0.10 m)."
+    affected_parameters: ["rni_threshold", "eta_c_is", "mdot_air_kg_s", "reynolds_imp_exit", "D2_imp_m"]
+    fallback_policy: "Combine Galvas Re_2^-0.2 disk-friction + Colebrook skin-friction scaling with NASA #040 Wassell baseline (0.08/0.16), attach +/-2.0 pt epistemic uncertainty when D2 < 0.10 m and RNI < 0.50 (GATE-02-14), and dispatch a Remote SU2 Suppressed-Inlet 3D CFD calibration run (following #007 p.105, 147) at CP-6."
+  - gap_id: "GAP-P0-CROSSOVER-RIG-PR45"
+    description: "Local library lacks physical cold-air rig test maps for a high-pressure-ratio (PR >= 4.2) mixed-flow impeller paired with a crossover vaned diffuser (#010/#012 are steady CFD at PR 2.6-3.5; #007/#009 rig tests at PR 4.55-4.68 are pure radial 2x-scale with separate bend+EGV)."
+    affected_parameters: ["PR_c", "eta_c_is", "SM_nasa_pct", "aungier_loading_L", "alpha4_diff_exit_deg"]
+    fallback_policy: "Enforce conservative steady-CFD SM floor >= 16-18% (GATE-02-09), mandatory URANS >= 6-8 revolutions (GATE-02-12) before freeze, and require cold-air rig or instrumented motoring spin-test validation prior to serial production."
+  - gap_id: "GAP-P0-LPBF-DIFFUSER-ROUGHNESS-MAP"
+    description: "No controlled experimental rig data in local library quantifying Ra -> (Cp, Delta_eta, blockage) specifically inside curved LPBF IN718 crossover diffuser passages before/after AFM polishing (#045 p.3 gives only generic 3-5% review estimate; #038 tested 4-stage axial as-cast 17-4PH)."
+    affected_parameters: ["surface_roughness_diff_Ra_um", "diffuser_Cp_actual", "eta_c_is"]
+    fallback_policy: "Apply conservative LPBF wall friction Cf_vl >= 0.0055 and Cp <= 0.66*Cp_ideal (~3% stage penalty) in 1D sizing, run wall-roughness sand-grain sensitivity ks = {0, 15, 30} um in Remote SU2 CFD, and enforce AFM coupon QA in Pass 07."
+  - gap_id: "GAP-P0-OEM12"
+    description: "Inherited Category 12 gap: official OEM datasheets for Kratos TDI-J85, P&W TJ150 (mixed-flow), and PBS TJ100 are absent from papers/12_oem_datasheets_benchmarks/."
+    affected_parameters: ["D2_imp_m", "N_des_rpm", "OD_max_m", "PR_c"]
+    fallback_policy: "Tag external OEM compressor dimensions/speeds strictly as [External OEM] / DATA_GAP_P0; never treat as verified local PDF gate evidence."
+
+ai_optimization_contract:
+  numerical_optimizer_vars:
+    - "D2_imp_m"
+    - "D1h_imp_m"
+    - "M1_axial"
+    - "cone_angle_deg"
+    - "backsweep_deg"
+    - "VGR_meridional"
+    - "diffuser_vane_length_LB_m"
+    - "impeller_le_lean_deg"
+    - "impeller_te_rake_deg"
+    - "splitter_le_meridional_frac"
+    - "pipe_diffuser_div_angle_2theta_deg"
+  llm_discrete_actions:
+    - trigger: "Dmax_over_D2 > 1.45 or M1_rel_tip > 1.22 or turbine_AnN2_in2_rpm2 > 4.5e10 or bearing_dmN_mm_rpm > 2.2e6"
+      action: "Switch comp_impeller_type from 'radial' (90 deg) to 'mixed_flow' (65-75 deg) with comp_diffuser_type='crossover_vaned' to enlarge D2 inside OD_max_m and lower N_des_rpm"
+      evidence_ids: ["005", "010", "012"]
+    - trigger: "aungier_loading_L > 0.333 and comp_diffuser_type in ('crossover_vaned', 'vaned_airfoil')"
+      action: "Increase Z_diff_vanes (keeping non-resonant coprime count vs Z_imp_main) or lengthen wrapped vane L_B, or reduce VGR_meridional toward 1.04-1.06"
+      evidence_ids: ["012"]
+    - trigger: "SM_nasa_pct < 15.0 or (cfd_run_completed == true and SM_cfd_steady_pct < SM_cfd_steady_min_pct)"
+      action: "Increase backsweep magnitude (more negative beta2b toward -45 to -50 deg), evaluate vaneless diffuser if OD permits (#009), or slightly lower PR_c via Loop L1"
+      evidence_ids: ["005", "007", "009"]
+    - trigger: "M2_abs > 0.92 and comp_impeller_type == 'radial' and Dmax_over_D2 > 1.38"
+      action: "Evaluate 'pipe' diffuser (2theta=6 deg, D_tan=D2, VGR 1.00-1.05) vs mixed-flow crossover trade; warn on -1.8 to -2.2 pt PS vortex separation penalty"
+      evidence_ids: ["011", "010"]
+    - trigger: "max_corner(Tt3_K) > 423.15 or U2_tip_m_s > 480.0"
+      action: "Enforce tiered alloy escalation (Al-7075 <=423.15 K -> Al-2618 <=473.15 K -> forged CNC Ti-6Al-4V <=673.15 K -> IN718 >673.15 K) and apply negative LE lean (-7 to -15 deg) with controlled TE rake (<=45 deg) plus thicker hub blade root to curb centrifugal stress"
+      evidence_ids: ["007", "091"]
+    - trigger: "tip_clearance_ratio_pct > 9.0"
+      action: "Reject current clearance/b2 combination; increase b2 via lower Cm2/C1 or tighten cold-to-hot thermal stack-up in Pass 05 to prevent severe diffuser choke collapse"
+      evidence_ids: ["010", "008"]
+    - trigger: "PR_c >= 3.8 and comp_diffuser_type != 'vaneless' and (cfd_run_completed == false or cfd_urans_revolutions < urans_min_revolutions)"
+      action: "Generate Remote Compute Worker SU2 3D URANS job bundle (>= 8 impeller revolutions, SST/SA turbulence sensitivity, tip clearance resolved, wall roughness ks sweep) for engineer approval"
+      evidence_ids: ["007", "048", "050"]
+  prohibited_llm_actions:
+    - "Never self-approve Pass/Fail on any deterministic gate GATE-02-01..GATE-02-14 (#060 p.3 proved unassisted LLM approved 12/13 planted faults)"
+    - "Never compute velocity triangles, Wiesner slip, Coppage Df, Stanitz vaneless ODEs, or Aungier L via LLM text arithmetic (#062 p.5-6)"
+    - "Never accept zero-clearance or adiabatic-only 3D CFD as final qualification for micro/small compressors (#092 p.3, 5; #087 p.6)"
+    - "Never equate Stellenbosch flow-only SM = (mo-ms)/mo (#010) with NASA constant-speed SM = ((PRs/ms)/(PR/m)-1)*100% (#007), and never treat steady CFD SM as rig SM without the >=4.5 pt offset buffer"
+    - "Never substitute PINN or Diffusion surrogate outputs for deterministic 3D SU2 CFD verification (#113 p.18; #046 p.20)"
+    - "Never retrieve #032, never size from #099, and never copy print typos from #006 (Eq.B44 /2Cp, Eq.B65 0.3048, Eq.B74-B75 +dB/dR sign), #012 p.6 (cos alpha_C2), #011 App.A (beta/2pi), or #050 Eq.9 (R_GG+R_GG)"

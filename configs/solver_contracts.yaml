@@ -1,0 +1,92 @@
+# Deterministic Verification Contracts (AI Governance Gatekeeper) — JE-180
+# Per #060 p.3 (LLM falsely accepted 12/13 CFD faults) & #055 p.1 (68.12% physical fidelity),
+# ALL Pass/Fail gate decisions MUST be evaluated by deterministic Python scripts reading this file.
+metadata:
+  version: "1.0-G0-frozen"
+  excluded_papers: ["032"]
+  caution_equation_papers: ["002", "015"]
+
+gates:
+  G1_1_on_design_0d:
+    shaft_work_balance_rel_err_max: 0.001        # < 0.1%
+    mass_conservation_rel_err_max: 1.0e-6
+    nasa_tm_x_3463_design_thrust_err_max_pct: 3.0
+    nasa_tm_x_3463_design_sfc_err_max_pct: 3.0
+    nasa_tm_x_3463_hotfire_thrust_err_max_pct: 3.0
+    nasa_tm_x_3463_hotfire_sfc_err_max_pct: 3.0
+    jetcat_p80_hotfire_sfc_err_max_pct: 3.0
+    je180_degraded_eta_c_074_thrust_min_N: 750.0
+    je180_sls_egt_max_C: 850.0
+    je180_sls_thrust_range_N: [670.0, 890.0]
+
+  G1_2_off_design_envelope:
+    convergence_rate_min: 1.0                    # 100% of envelope grid points
+    sl_m08_requires_ti64_Tt3_threshold_C: 200.0
+    full_power_choked_required: true
+    idle_unchoked_expected: true
+    surge_margin_0d_min_pct: 15.0
+    rni_reynolds_threshold: 0.50                 # #040 p.16-17
+
+  G2_1_compressor_1d:
+    D2_range_m: [0.148, 0.158]
+    N_range_rpm: [62000.0, 68000.0]
+    Ns_range: [0.82, 0.98]
+    M1_rel_tip_max: 1.22
+    M2_max: 0.92
+    Dmax_over_D2_max: 1.40
+    aungier_loading_L_max: 0.333                 # #012 p.11-12
+    b2_min_m: 0.0055
+
+  G2_2_combustor_1d:
+    U_ref_max_m_s: 25.0                          # Upper bound only (no artificial >= 15 m/s lower bound)
+    M_ref_max: 0.06
+    residence_time_min_ms: 2.5
+    dPb_over_Pt3_max: 0.06
+    idle_blowout_far_warning: 0.014              # #013 p.18
+
+  G2_3_turbine_1d:
+    psi_t_max: 1.60
+    R_hub_min: 0.15
+    abs_alpha5_max_deg: 20.0
+    AnN2_max_in2_rpm2: 4.5e+10
+    ngv_throat_tol_pct: 1.5
+
+  G2_4_rotor_bearings:
+    dmN_max_mm_rpm: 2.2e+6
+    bearing_l10_min_h: 25.0
+    critical_speed_margin_min_pct: 20.0
+    rear_bearing_temp_max_C: 200.0
+
+  G3_1_parametric_cad:
+    all_solids_watertight_required: true
+    ngv_throat_3d_vs_1d_err_max_pct: 0.5         # #018 p.3
+    blade_te_thickness_min_mm: 0.50              # #080 p.4
+    blade_root_fillet_min_mm: 1.00               # #007 p.79 (Kt <= 1.35)
+    parablade_cfg_count_min: 4
+
+  G3_2_part_consolidation_dfam:
+    major_part_count_max: 60
+    lpbf_monolith_count_range: [1, 3]
+    sealed_powder_cavities_max: 0
+    overhang_lt45_critical_area_max_pct: 0.5     # Pure self-supporting shells + <=1.4mm bridgeable LEs
+    min_lpbf_wall_thickness_mm: 0.8              # #080 p.4 (>= 0.5-0.8 mm)
+    cnc_allowance_range_mm: [0.5, 1.5]
+    disassembly_verified_required: true
+
+  G4_1_compressor_cfd:
+    grid_independence_d_eta_max_pct: 0.5
+    y_plus_max: 5.0
+    mass_balance_err_max_pct: 0.3
+    PR_tt_min: 4.2
+    eta_is_tt_min: 0.78
+    SM_cfd_min_pct: 16.0                         # Buffer for NASA HECC #007 Table 5 CFD-vs-Rig offset
+    M_exit_max: 0.20
+    alpha_exit_max_deg: 20.0
+
+  G4_4_structural_fea:
+    burst_speed_ratio_min: 1.20                  # #007 p.76
+    goodman_hcf_min_MPa: 68.95                   # 10 ksi, #007 p.74, 79
+    campbell_eo_margin_min_pct: 15.0
+    creep_lmp_min_h: 15.0
+    hot_tip_clearance_range_mm: [0.20, 0.35]
+    zero_rub_at_overspeed_pct: 107.0

@@ -1,0 +1,3256 @@
+schema_version: "1.0"
+pass_id: "04"
+subsystem_id: "04_turbine_hot_section"
+title: "Single-Stage Axial vs. Radial/Mixed-Flow Uncooled Turbine, Hot Section Thermal Exposure (OTDF/RTDF), AMDC-KO/Glassman Loss Stack, NGV Throat Tolerance (+/-1.5%), High-Temp Superalloys, Hard IN718 Rotor Prohibition & LMP Creep Gap (20-2000 N)"
+updated_date: "2026-12-09"
+status: "VERIFIED_LOCAL_PDF"
+primary_categories: ["04"]
+secondary_categories: ["01", "02", "03", "05", "08", "09", "10", "11"]
+
+sources_reviewed:
+  - id: "018"
+    pages_checked: [1, 3, 4, 5, 6, 10, 11, 12, 13, 14, 17]
+    png_rendered_pages: [13, 17]
+    verification_level: "RIG TEST"
+    role: "Primary"
+    notes: "Kofskey, Roelke & Haas (1974) NASA TN D-7625 (1974 scan verified via PNGs p.13, 17): 24.70 cm tip dia single-stage cast axial turbine (Table I-II p.13 PNG: engine TIT=1089 K, PR_tt=1.862, N=34,700 rpm, psi=1.153, Z_ngv=35 / Z_rot=57, eta_des=0.88); cold-air rig measured eta_tt=0.91, eta_rating=0.90 (1.0 pt exit-whirl loss), eta_ts=0.79 (12 pts exit KE, p.12); p.6 quantifies -3.5 pt cold-rig-to-hot-engine penalty (-3.0 pts from tip clearance 0.28->0.79 mm + -0.5 pts inlet T-gradient & hub labyrinth leakage) and +2.5% hot thermal area growth; p.3 & p.11 prove -9.4% undersized cast stator throat caused -9.5% mass-flow deficit (1:1 choked sensitivity -> +/-1.5% NGV tolerance)."
+  - id: "019"
+    pages_checked: [5, 6, 7, 53, 54, 55, 58, 59, 60, 62, 78, 80, 81, 82, 84, 85, 86, 95, 110, 112, 113, 117, 118, 221, 229, 230, 231, 234, 243, 246, 288, 290, 291, 292, 293]
+    png_rendered_pages: [78, 82, 84, 110, 117, 118, 229, 230, 231, 290, 292]
+    verification_level: "0D/1D / GIẢI TÍCH + TỔNG QUAN"
+    role: "Primary"
+    notes: "Glassman (1994) NASA SP-290 Vol.1-3 (392 p., targeted axial & radial audit + 11 PNGs): speed-work lambda=U^2/dh=1/psi_t & blade-jet ratio nu=U/Vj (p.53-54); Fig.3-3 p.78 PNG & Fig.3-4 p.82 PNG prove zero-exit-swirl goes negative reaction below lambda=0.5 (psi_t>2.0) and efficiency plateaus at lambda=0.6-1.0; p.95 free-vortex makes hub the aerodynamically critical low-reaction section; Eq.(4-14)/(4-17) p.110 PNG & Fig.4-5 p.117-118 PNG give exact Zweifel axial solidity sigma_x=(2/psi_z)*(cos a2/cos a1)*sin(a1-a2) (opt psi_z=0.8); p.113 blade hub-to-tip taper reduces root centrifugal stress; p.221 Fig.7-9 stator loss breakdown (50% profile friction, 25% TE, 15% endwall, 10% mixing); Fig.8-2/8-3 p.229-231 PNG prove unshrouded reaction-turbine tip-clearance slope is ~2x impulse slope (K_cl(R)=1.63+0.65*R+1.85*R^2); Ch.10 Figs.10-7..10-12 p.288-293 PNG establish radial-inflow optimal Ns=0.45-0.70, D2t/D1 capped at 0.70 above Ns=0.60, and optimal U1/Vj=0.68-0.70."
+  - id: "020"
+    pages_checked: [3, 5, 6, 7, 8, 9, 10, 11, 12, 15, 16, 17]
+    png_rendered_pages: [6, 7, 8, 9, 10, 11, 12]
+    verification_level: "0D/1D / GIẢI TÍCH"
+    role: "Primary"
+    notes: "Glassman (1995) NASA CR-195454 RTD radial-inflow conceptual design code (verified via 7 PNGs): Wiesner rotor-inlet slip Eqs.(4)-(7) p.6 PNG; exact iterative minimum rotor blade count Eq.(11) & splitter switch (n>=16) p.7 PNG; CRITICAL TRAP CAUGHT ON p.8 PNG: parabolic clearance loss Eq.(12) L_cl/dh' = -1.9522*(h_cl/h_r2) + 11.207*(h_cl/h_r2)^2 is fit ONLY up to 7% and turns over non-physically above 8.71% (must clamp <=7%); scalloped backface disk friction Eqs.(13)-(14) K_bf=(r_bf/r_1a)^4.6 p.8 PNG; duplicate Eq.(13)-(14) numbering on p.9 PNG for stator/rotor TE blockage & vaneless friction Eqs.(15)-(16); Reynolds law Loss~0.3+0.7*Re^-0.2 Eq.(17) and calibrated reference loss (theta/l)_ref,s=0.0023119, r=0.0066267 Eqs.(18)-(19) matching 3 radial turbines within ~1 pt (p.10-11 PNG)."
+  - id: "021"
+    pages_checked: [1, 2, 3, 4, 5, 6, 7]
+    png_rendered_pages: []
+    verification_level: "CFD/FEA + RIG TEST"
+    role: "Primary"
+    notes: "Fu et al. (2015) JZUS Xi'an Jiaotong Univ.: 100 kW MGT radial turbine (Table 1 p.2: TIT 1173.15 K, PR 2.96, 45k rpm, 1.1267 kg/s, D=230 mm, >300 kW); 3-step aero-strength-mass integrated optimization cut wheel mass 7.2->3.8 kg (-47.2%, p.3); 0.75x cold similarity rig (D=172.5 mm, 308 K, 30k rpm, 40-110% N, ISO G1.0 balance, 1500 N axial thrust, p.5-6) validated eta_ts=84.3% at DP (p.7). Boundary: cold-air rig, no hot creep test."
+  - id: "100"
+    pages_checked: [1, 3, 10, 13, 14]
+    png_rendered_pages: []
+    verification_level: "RIG TEST + AI / SURROGATE BENCHMARK"
+    role: "Primary"
+    notes: "Dong et al. (2022) MSAM Central South Univ.: STRICTLY SEBM Inconel 718 (NOT IN713C and SEBM != LPBF!) — Sailong-Y150 vacuum SEBM, 900 C bed preheat, 50 um layer, 63 builds, GPR/SVR >99.5% density (p.1, 3); Table 5 p.10 as-built room-temperature tensile: P2 YS=954.5 MPa, UTS=1270 MPa, El=34.0% vs P1 same energy density El=7.6% due to brittle Nb/Mo-rich Laves/delta phases & unmelted powder (p.10, 13). Boundary: SEBM != LPBF, room-temp as-built only, zero heat treatment or hot creep-rupture data; does NOT relax IN718 hot-rotor prohibition."
+  - id: "101"
+    pages_checked: [1, 2, 3, 4, 5, 6, 8, 9, 10, 11, 15, 16, 17]
+    png_rendered_pages: []
+    verification_level: "CFD/FEA"
+    role: "Primary"
+    notes: "Loir, Saracoglu & Verstraete (2025) VKI IJTPP: discrete adjoint CFD (1.3M SA) + CSM (500k tet) MDO of LPBF single-print mixed-flow turbine (Table 1-2 p.5: Pt0=357 kPa, Tt0=1100 K, alpha=61 deg, 58k rpm, 1.898 kg/s, 341 kW, Z=10, c=0.6 mm); enforces <=55 deg overhang, TE cutback, TE thickness >=1.0 mm (>=0.8 mm min 3 laser passes, p.2-3) and volume-weighted p-Norm stress (Eq.1 p.5); raises eta_is,tt 87.33%->89.61% while dropping sigma_vM,max 861.3->696.3 MPa (SF=1.2, Table 3 p.9) via less bowing/rake & larger hub fillet (2.8->2.97 mm). CRITICAL BOUNDARIES: omitted hub fillet from CFD mesh (p.11), omitted roughness (ks=4-12 um, p.4), omitted center hole (p.10), and checked IN718 static yield 830 MPa @ 1000 K WITHOUT creep or gamma''->delta overaging (p.5)."
+  - id: "038"
+    pages_checked: [5, 9, 11, 17, 18, 21, 22, 24]
+    png_rendered_pages: [11, 18, 21, 24]
+    verification_level: "RIG TEST + ENGINE HOT-FIRE"
+    role: "Secondary"
+    notes: "Dengler (1975) NASA TM-X-71782 (1975 scan verified via 4 PNGs): integrally investment-cast Stellite 31 (AMS 5382) 35-vane stator + IN-100 (AMS 5397, Table I p.24 PNG) 57-blade solid-disk rotor (D_tip=24.5 cm, U_tip=487 m/s @ 38k rpm, 157 h hot-fire up to 1256 K, p.5, 9); as-cast stator throat was -5% under design forcing 10% press opening that initiated non-propagating TE fillet cracks (p.17-18 PNG); CRITICAL HCF LESSON p.18 & p.21 PNG: integral blisk lacks root friction damping -> 2nd harmonic (6EO) of 3 downstream tailcone struts excited 1st bending (3064 Hz @ 30,640 rpm) fracturing a rotor blade at 35 hours!"
+  - id: "039"
+    pages_checked: [2, 3, 6, 21]
+    png_rendered_pages: []
+    verification_level: "ENGINE HOT-FIRE"
+    role: "Secondary"
+    notes: "Dengler & Macioce (1976) NASA TM-X-3392 Part 1: cast IN-100 uncooled axial turbine rotor survived 157 h / 4 engines up to 1255 K with solid-center bolted stub shaft and compressor-bleed rear-bearing cooling."
+  - id: "040"
+    pages_checked: [5, 19, 20]
+    png_rendered_pages: []
+    verification_level: "ENGINE HOT-FIRE"
+    role: "Secondary"
+    notes: "NASA TM-X-3463 Part 2 (1976): hot-fire up to TIT 1272 K & 107% overspeed qualification (Table II p.20); constant choked NGV flow capacity across SLS/Cruise (Table I p.19)."
+  - id: "042"
+    pages_checked: [10, 11, 12, 17]
+    png_rendered_pages: []
+    verification_level: "TỔNG QUAN + CFD/FEA"
+    role: "Secondary"
+    notes: "Sheykhpoor et al. (2023) IJAMT: documents LPBF CM247 stage-1 turbine blade (SGT-400 Fig.7d p.10), LPBF IN738 NGV samples tested at RT & 900 C with HIP and build-slope anisotropy (Sotov, p.10), EBM TiAl blade (Fig.8a p.10), and ABD-900AM hot-section superalloy (p.12, 17)."
+  - id: "045"
+    pages_checked: [3, 9]
+    png_rendered_pages: []
+    verification_level: "TỔNG QUAN"
+    role: "Secondary"
+    notes: "Boretti (2026) Frontiers: micro-scale roughness penalty (-3-5% eta) and tip clearance (up to 20% of losses, p.3); Alloyed Argive A300 microturbine using ABD-900AM (cited creep strength up to 900 C, 4x part reduction, p.9); warns of IN718 brittle Laves phase and TiAl peritectic cracking (p.9)."
+  - id: "049"
+    pages_checked: [1, 8, 15]
+    png_rendered_pages: []
+    verification_level: "AI / SURROGATE BENCHMARK + CFD/FEA"
+    role: "Secondary"
+    notes: "Huang & di Mare (2026) arXiv:2611.05691: PINN pressure-driven turbine-blade inverse design with homotopy continuation on 2D LS89 cascade (PS 1.13% / SS 2.21% RMSE in 13.7 min CPU); explicit boundary: 2D steady inviscid Euler cascade only, mandates independent viscous forward CFD (SharC) verification (p.1, 15)."
+  - id: "050"
+    pages_checked: [3, 4, 6, 7, 8]
+    png_rendered_pages: []
+    verification_level: "AI / SURROGATE BENCHMARK + CFD/FEA"
+    role: "Secondary"
+    notes: "Wang et al. (2023/arXiv 2026): EMFS/MSFO multi-fidelity Co-Kriging + DBSCAN local HF Kriging applied to GE-E3 turbine blade (cut profile loss 3.98%->3.20%, post-loaded profile, p.6) and turbine endwall cooling layout (p.7); preserves Eq.(9) denominator correction from Pass 02."
+  - id: "051"
+    pages_checked: [1, 2, 19]
+    png_rendered_pages: []
+    verification_level: "AI / SURROGATE BENCHMARK + CFD/FEA"
+    role: "Secondary"
+    notes: "Ghosh et al. (2021) GE Research PMI: explicit probabilistic inverse design (MFGP 231 HF + 249 LF CFD -> cINN, >98% vs MFGP) for 3D gas turbine blade airfoils with posterior epistemic UQ (p.2, 19); industrial gas turbine scale boundary, CFD-only."
+  - id: "064"
+    pages_checked: [7, 24, 27, 42]
+    png_rendered_pages: []
+    verification_level: "AI / SURROGATE BENCHMARK + CFD/FEA"
+    role: "Secondary"
+    notes: "MDO Agent (2025) arXiv:2511.17511: 4-agent LLM workflow (Designer/Modeler/Verifier/Optimizer) on gas turbine blade case (80% Pass@5, 70% FEA automation, Table 12 p.42); Table 3 p.27 notes IN718 candidate required internal impingement + pin-fin cooling + TBC (NOT uncooled) and stresses human-in-the-loop verification (p.42)."
+  - id: "083"
+    pages_checked: [1, 5, 22]
+    png_rendered_pages: []
+    verification_level: "TỔNG QUAN"
+    role: "Secondary"
+    notes: "Patel, Sharma & Guo (2025): PIML microstructure review linking melt-pool thermal gradient G & solidification rate R to columnar grain width/aspect ratio, Laves phase segregation in IN718 (p.5), and anisotropic creep/fatigue behavior in metal AM superalloys (p.22)."
+  - id: "086"
+    pages_checked: [1, 3, 4, 14]
+    png_rendered_pages: []
+    verification_level: "0D/1D / GIẢI TÍCH + CFD/FEA + ENGINE HOT-FIRE"
+    role: "Secondary (Cross-ref)"
+    notes: "Benini & Giacometti (2007): 200 N turbojet steel axial turbine (eta_t=0.80, >500 h at low TIT=950 K); p.14 explicitly concludes Ni superalloys/ceramics are mandatory above 950 K."
+  - id: "087"
+    pages_checked: [4, 6]
+    png_rendered_pages: []
+    verification_level: "CFD/FEA"
+    role: "Secondary (Cross-ref)"
+    notes: "Verstraete et al. (2007) VKI 3D CHT: turbine gas heat loss -43 to -424 W on 10-40 mm MGTs; 2 mm stator thermal break reduces NGV heat loss 208->128 W (Table 2 p.4, Table 4 p.6)."
+  - id: "088"
+    pages_checked: [3, 4]
+    png_rendered_pages: []
+    verification_level: "0D/1D / GIẢI TÍCH + MÔ PHỎNG"
+    role: "Secondary (Cross-ref)"
+    notes: "Verstraete & Bowkett (2015): combustor-between-C-and-T layout raises turbine heat loss 39->195 W, cutting non-adiabatic turbine polytropic efficiency 80%->75% on 1.1 kW MGT (p.3-4)."
+  - id: "106"
+    pages_checked: [1, 2, 3, 6, 7]
+    png_rendered_pages: [3]
+    verification_level: "TỔNG QUAN + 0D/1D / GIẢI TÍCH"
+    role: "Secondary"
+    notes: "Kidd (1973) SAE 730364 (scanned 1973 verified via PNG p.3): Harpoon J402-CA-400 integrally cast IN-100 axial turbine wheel (TIT=2350 R = 1305.6 K, eta_ad=86%, 30 min expendable mission, 60% casting material yield vs 15-20% machined)."
+  - id: "107"
+    pages_checked: [1, 3, 7, 11, 12]
+    png_rendered_pages: [11, 12]
+    verification_level: "ENGINE HOT-FIRE"
+    role: "Secondary"
+    notes: "Barbeau (1981) ASME 81-GT-205 (scanned 1981 verified via PNGs p.11, 12): J402 family (1,216 engines, 97.7-99.2% flight reliability); Model 372-11A retapered turbine rotor for higher temp/speed (+15% thrust, p.11 PNG); Model 373-5 cast IN-100 uncooled rotor rated 1054 C (1930 F) for 50 h life vs 373-5B single-crystal 1140 C (2080 F) with regeneratively cooled NGV (p.12 PNG) — confirms rotor blade is prime life-limiting element."
+  - id: "108"
+    pages_checked: [1, 5, 6, 7, 8, 12, 13]
+    png_rendered_pages: [5, 6, 7, 8, 12]
+    verification_level: "ENGINE HOT-FIRE + RIG TEST"
+    role: "Secondary"
+    notes: "Jones (1987) AIAA-87-2140 GEMJET (scanned 1987 verified via 5 PNGs including zero-OCR p.7): 6-in 44-lbf cast IN 713LC monorotor radial turbine (Table 3 p.8 PNG: TIT 1430 F = 1050 K, PR_tt=2.15, U_tip=448 m/s, Ns=0.78, U/C0=0.68, eta_tt=0.85, Z_r=13, Z_n=23); Table 2 p.6 PNG quantifies +0.010 in (+0.254 mm) radial turbine clearance -> -1.7 pt eta, -1.6% thrust, +1.5% SFC; p.8 PNG gives non-adiabatic turbine PR law R_T(K_h) (K_h=0.038 -> <0.5 pt loss); p.12 PNG estimates IN 713LC monorotor TIT limit 2000-2100 F (with backside compressor cooling!) and traces high test SFC to excessive tip-seal leakage."
+  - id: "110"
+    pages_checked: [1, 4]
+    png_rendered_pages: []
+    verification_level: "TỔNG QUAN"
+    role: "Secondary"
+    notes: "Han (2017) Engineering: warns AM hot-section turbine components still lack constitutive load-microstructure equations, formal design criteria, and airworthiness regulations (p.4)."
+  - id: "060"
+    pages_checked: [3]
+    png_rendered_pages: []
+    verification_level: "AI / SURROGATE BENCHMARK + CFD/FEA"
+    role: "Secondary (Cross-ref)"
+    notes: "CFD Forge (2026) p.3: unassisted LLM approved 12/13 planted faults; enforces strict deterministic gate ownership."
+  - id: "062"
+    pages_checked: [5, 6]
+    png_rendered_pages: []
+    verification_level: "AI / SURROGATE BENCHMARK"
+    role: "Secondary (Cross-ref)"
+    notes: "Song et al. (2024) p.5-6: pure text LLM fails gas-path thermodynamics; forbids LLM velocity-triangle, Zweifel, loss-stack, or AnN2 text arithmetic."
+
+parameters:
+  # =========================================================================
+  # GROUP A: CANONICAL BUS VARIABLES OWNED BY 04_turbine_hot_section (3)
+  # =========================================================================
+  - name: "eta_t_is"
+    symbol: "eta_t,is"
+    description: "Hot-section single-stage turbine adiabatic total-to-total isentropic efficiency returned to 0D cycle via Loop L3 (Canonical Bus)"
+    kind: "output"
+    unit: "dimensionless"
+    valid_range: [0.65, 0.90]
+    je180_golden_value: 0.84
+    owner_subsystem: "04_turbine_hot_section"
+    upstream_from: ["01_cycle_thermo_cht", "02_compressor_diffuser", "05_fea_rotordynamics", "07_dfam_mfg_qa"]
+    downstream_to: ["01_cycle_thermo_cht", "06_inlet_nozzle_control", "08_software_arch_llm_mdo"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "018"
+        pages: [3, 6, 12, 13]
+        level: "RIG TEST"
+        note: "NASA TN D-7625 cold rig eta_tt=0.91 minus 3.5 pt hot-engine delta -> 0.875-0.88 on 24.7 cm stage (conservatively 0.84 at JE-180 14.5 cm scale)"
+      - id: "106"
+        pages: [3]
+        level: "TỔNG QUAN + 0D/1D / GIẢI TÍCH"
+        note: "J402-CA-400 integrally cast IN-100 turbine stage adiabatic efficiency = 0.86 (p.3 PNG)"
+      - id: "108"
+        pages: [8]
+        level: "ENGINE HOT-FIRE + RIG TEST"
+        note: "Table 3 p.8 PNG: GEMJET 6-in radial monorotor design eta_tt = 0.85"
+
+  - name: "A4_ngv_throat_m2"
+    symbol: "A_4,NGV"
+    description: "Turbine nozzle guide vane (NGV) geometric throat flow area controlling off-design compressor-turbine matching via Loop L3 (Canonical Bus)"
+    kind: "output"
+    unit: "m2"
+    valid_range: [0.0001, 0.015]
+    je180_golden_value: 0.002959
+    owner_subsystem: "04_turbine_hot_section"
+    upstream_from: ["01_cycle_thermo_cht", "07_dfam_mfg_qa"]
+    downstream_to: ["01_cycle_thermo_cht", "06_inlet_nozzle_control", "07_dfam_mfg_qa", "08_software_arch_llm_mdo"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "018"
+        pages: [3, 6, 11, 13]
+        level: "RIG TEST"
+        note: "Stator throat -9.4% directly dropped mass flow -9.5%; hot thermal expansion adds +2.5% area vs cold build"
+      - id: "038"
+        pages: [17]
+        level: "RIG TEST + ENGINE HOT-FIRE"
+        note: "As-cast Stellite 31 stator throat -5% under design caused engine matching error requiring 10% throat opening"
+
+  - name: "turbine_AnN2_in2_rpm2"
+    symbol: "An*N^2"
+    description: "Turbine exit annulus area times speed squared centrifugal stress index (in2*rpm2) constraining N_des_rpm in Loop L2_SPEED (Canonical Bus)"
+    kind: "output"
+    unit: "in2*rpm2"
+    valid_range: [1.0e+9, 6.0e+10]
+    je180_golden_value: 4.2785e+10
+    owner_subsystem: "04_turbine_hot_section"
+    upstream_from: ["01_cycle_thermo_cht", "02_compressor_diffuser"]
+    downstream_to: ["02_compressor_diffuser", "05_fea_rotordynamics", "08_software_arch_llm_mdo"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "019"
+        pages: [83, 113]
+        level: "0D/1D / GIẢI TÍCH + TỔNG QUAN"
+        note: "Centrifugal blade root stress scales linearly with An * N^2 and blade taper factor K_taper"
+      - id: "JE180_INTERNAL"
+        pages: []
+        level: "0D/1D"
+        note: "JE-180 golden An=66.82 cm2 (10.357 in2), N=64,274.4 rpm -> AnN2 = 4.2785e+10 <= 4.5e+10 in2*rpm2 (Gate G2.3 PASS)"
+
+  # =========================================================================
+  # GROUP B: INHERITED INPUTS FROM PASS 01, PASS 02, PASS 03 & PASS 05 (31)
+  # Exact 100% match on name, unit, owner_subsystem, valid_range & JE-180 Golden!
+  # =========================================================================
+  - name: "F_sls_target_N"
+    symbol: "F_SLS,target"
+    description: "Required sea-level static nominal net thrust driving turbine scale and radial-vs-axial architecture regime (inherited from Pass 01)"
+    kind: "input"
+    unit: "N"
+    valid_range: [20.0, 2000.0]
+    je180_golden_value: 800.0
+    owner_subsystem: "01_cycle_thermo_cht"
+    upstream_from: ["01_cycle_thermo_cht"]
+    downstream_to: ["04_turbine_hot_section"]
+    optimization_role: "fixed_requirement"
+    evidence:
+      - id: "086"
+        pages: [1, 4]
+        level: "ENGINE HOT-FIRE"
+        note: "200 N axial turbojet lower axial transition scale"
+      - id: "108"
+        pages: [1, 12]
+        level: "ENGINE HOT-FIRE + RIG TEST"
+        note: "196 N (44 lbf) radial monorotor micro-turbojet scale"
+
+  - name: "OD_max_m"
+    symbol: "OD_max"
+    description: "Maximum allowable outer casing diameter constraining turbine outer shroud and radial volute/nozzle OD (inherited from Pass 01)"
+    kind: "input"
+    unit: "m"
+    valid_range: [0.055, 0.350]
+    je180_golden_value: 0.220
+    owner_subsystem: "01_cycle_thermo_cht"
+    upstream_from: ["01_cycle_thermo_cht"]
+    downstream_to: ["04_turbine_hot_section"]
+    optimization_role: "fixed_requirement"
+    evidence:
+      - id: "108"
+        pages: [1, 6]
+        level: "ENGINE HOT-FIRE + RIG TEST"
+        note: "6-in (152.4 mm) OD GEMJET monorotor envelope"
+      - id: "038"
+        pages: [5, 9]
+        level: "RIG TEST + ENGINE HOT-FIRE"
+        note: "290-300 mm OD NASA expendable engine housing 245 mm turbine rotor"
+
+  - name: "mdot_air_kg_s"
+    symbol: "mdot_a"
+    description: "Compressor inlet air mass flow rate prior to secondary bleed extraction (inherited from Pass 01)"
+    kind: "input"
+    unit: "kg/s"
+    valid_range: [0.008, 6.50]
+    je180_golden_value: 1.348827
+    owner_subsystem: "01_cycle_thermo_cht"
+    upstream_from: ["01_cycle_thermo_cht"]
+    downstream_to: ["04_turbine_hot_section"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "018"
+        pages: [13]
+        level: "RIG TEST"
+        note: "Table I p.13 PNG: 3.28 kg/s engine turbine flow"
+      - id: "101"
+        pages: [5]
+        level: "CFD/FEA"
+        note: "Table 2 p.5: 1.898 kg/s mixed-flow turbine matching flow"
+
+  - name: "Tt3_K"
+    symbol: "T_t3"
+    description: "Compressor exit total temperature entering combustor, used in canonical OTDF/RTDF hot-streak evaluation T4_max = Tt4 + OTDF*(Tt4 - Tt3) (inherited from Pass 01)"
+    kind: "input"
+    unit: "K"
+    valid_range: [250.0, 750.0]
+    je180_golden_value: 484.593
+    owner_subsystem: "01_cycle_thermo_cht"
+    upstream_from: ["01_cycle_thermo_cht"]
+    downstream_to: ["04_turbine_hot_section"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "040"
+        pages: [19]
+        level: "ENGINE HOT-FIRE"
+        note: "Table I Tt3 = 455 K SLS driving combustor temperature rise (Tt4 - Tt3)"
+
+  - name: "Tt4_K"
+    symbol: "T_t4"
+    description: "Turbine inlet mass-averaged total temperature at Station 4 (TIT; inherited from Pass 01; coupled in Loop L3_COMB_TURB_PROFILE)"
+    kind: "input"
+    unit: "K"
+    valid_range: [800.0, 1400.0]
+    je180_golden_value: 1200.0
+    owner_subsystem: "01_cycle_thermo_cht"
+    upstream_from: ["01_cycle_thermo_cht", "03_combustor_injection"]
+    downstream_to: ["04_turbine_hot_section"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "039"
+        pages: [2, 21]
+        level: "ENGINE HOT-FIRE"
+        note: "Cast IN-100 uncooled turbine hot-fired up to 1255 K (157 h)"
+      - id: "107"
+        pages: [12]
+        level: "ENGINE HOT-FIRE"
+        note: "p.12 PNG: cast IN-100 1054 C (1327 K) 50 h life with cooled NGV vs 1140 C SX"
+
+  - name: "Pt4_Pa"
+    symbol: "P_t4"
+    description: "Turbine inlet total pressure at Station 4 entering NGV (inherited from Pass 01; coupled in Loop L3_COMB_TURB_PROFILE)"
+    kind: "input"
+    unit: "Pa"
+    valid_range: [18000.0, 1450000.0]
+    je180_golden_value: 428832.73
+    owner_subsystem: "01_cycle_thermo_cht"
+    upstream_from: ["01_cycle_thermo_cht", "03_combustor_injection"]
+    downstream_to: ["04_turbine_hot_section"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "018"
+        pages: [13]
+        level: "RIG TEST"
+        note: "Table I p.13 PNG: engine Pt4 = 263.4 kPa"
+      - id: "101"
+        pages: [5]
+        level: "CFD/FEA"
+        note: "Table 1 p.5: Pt4 = 357 kPa"
+
+  - name: "Tt5_K"
+    symbol: "T_t5"
+    description: "Turbine exit mass-averaged total temperature (canonical EGT station; inherited from Pass 01)"
+    kind: "input"
+    unit: "K"
+    valid_range: [500.0, 1260.0]
+    je180_golden_value: 1029.91
+    owner_subsystem: "01_cycle_thermo_cht"
+    upstream_from: ["01_cycle_thermo_cht"]
+    downstream_to: ["04_turbine_hot_section"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "040"
+        pages: [19, 20]
+        level: "ENGINE HOT-FIRE"
+        note: "Table I SLS Tt5 = 979 K; 107% overspeed up to 1173 K"
+      - id: "108"
+        pages: [12]
+        level: "ENGINE HOT-FIRE + RIG TEST"
+        note: "p.12 PNG: GEMJET 44 lbf test JPT = 1320 F (989 K)"
+
+  - name: "Pt5_Pa"
+    symbol: "P_t5"
+    description: "Turbine exit total pressure at Station 5 (inherited from Pass 01)"
+    kind: "input"
+    unit: "Pa"
+    valid_range: [12000.0, 700000.0]
+    je180_golden_value: 197985.25
+    owner_subsystem: "01_cycle_thermo_cht"
+    upstream_from: ["01_cycle_thermo_cht"]
+    downstream_to: ["04_turbine_hot_section"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "040"
+        pages: [19]
+        level: "ENGINE HOT-FIRE"
+        note: "Table I SLS Pt5 = 191.68 kPa"
+
+  - name: "PR_t"
+    symbol: "PR_t"
+    description: "Turbine total-to-total expansion ratio Pt4 / Pt5 (inherited from Pass 01)"
+    kind: "input"
+    unit: "dimensionless"
+    valid_range: [1.15, 3.50]
+    je180_golden_value: 2.16598
+    owner_subsystem: "01_cycle_thermo_cht"
+    upstream_from: ["01_cycle_thermo_cht"]
+    downstream_to: ["04_turbine_hot_section"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "018"
+        pages: [13]
+        level: "RIG TEST"
+        note: "Table I p.13 PNG: single-stage axial PR_tt = 1.862 (engine) / 1.909 (equiv)"
+      - id: "108"
+        pages: [8]
+        level: "ENGINE HOT-FIRE + RIG TEST"
+        note: "Table 3 p.8 PNG: GEMJET single-stage radial PR_tt = 2.15"
+      - id: "021"
+        pages: [2]
+        level: "CFD/FEA + RIG TEST"
+        note: "Table 1 p.2: 100 kW MGT radial PR = 2.96"
+
+  - name: "W_c_W"
+    symbol: "W_c"
+    description: "Compressor shaft power required driving turbine Euler work balance (inherited from Pass 01)"
+    kind: "input"
+    unit: "W"
+    valid_range: [500.0, 1800000.0]
+    je180_golden_value: 268563.09
+    owner_subsystem: "01_cycle_thermo_cht"
+    upstream_from: ["01_cycle_thermo_cht"]
+    downstream_to: ["04_turbine_hot_section"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "101"
+        pages: [5]
+        level: "CFD/FEA"
+        note: "Single-shaft turbine work matches compressor power plus bearing/accessory losses"
+
+  - name: "W_t_W"
+    symbol: "W_t"
+    description: "Required turbine shaft power extracted across single stage (inherited from Pass 01)"
+    kind: "input"
+    unit: "W"
+    valid_range: [520.0, 1850000.0]
+    je180_golden_value: 274175.72
+    owner_subsystem: "01_cycle_thermo_cht"
+    upstream_from: ["01_cycle_thermo_cht"]
+    downstream_to: ["04_turbine_hot_section"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "101"
+        pages: [5, 9]
+        level: "CFD/FEA"
+        note: "Table 2-3 p.5, 9: mixed-flow turbine matched 341 kW (+/-3%)"
+      - id: "021"
+        pages: [2]
+        level: "CFD/FEA + RIG TEST"
+        note: "Table 1 p.2: 100 kW MGT radial turbine >300 kW gross shaft power"
+
+  - name: "ngv_flow_capacity_SI"
+    symbol: "K_NGV"
+    description: "Turbine NGV choked mass-flow capacity mdot_t * sqrt(Tt4) / Pt4 coupled in Loop L3 (inherited from Pass 01)"
+    kind: "input"
+    unit: "kg*sqrt(K)/(s*Pa)"
+    valid_range: [2.0e-6, 5.0e-4]
+    je180_golden_value: 0.000108459
+    owner_subsystem: "01_cycle_thermo_cht"
+    upstream_from: ["01_cycle_thermo_cht"]
+    downstream_to: ["04_turbine_hot_section"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "040"
+        pages: [19]
+        level: "ENGINE HOT-FIRE"
+        note: "Choked NGV flow function remains nearly invariant between SLS and Cruise"
+      - id: "108"
+        pages: [12]
+        level: "ENGINE HOT-FIRE + RIG TEST"
+        note: "p.12 PNG: too large turbine flow function pushed compressor toward choke side"
+
+  - name: "combustor_heat_loss_frac"
+    symbol: "q_loss,comb"
+    description: "Combustor wall heat loss fraction affecting hot-section thermal boundary (inherited from Pass 01)"
+    kind: "input"
+    unit: "dimensionless"
+    valid_range: [0.0, 0.20]
+    je180_golden_value: 0.030
+    owner_subsystem: "01_cycle_thermo_cht"
+    upstream_from: ["01_cycle_thermo_cht"]
+    downstream_to: ["04_turbine_hot_section"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "088"
+        pages: [3, 4]
+        level: "0D/1D / GIẢI TÍCH + MÔ PHỎNG"
+        note: "Combustor casing heat loss couples into adjacent turbine housing thermal network"
+
+  - name: "Q_ht_turb_W"
+    symbol: "Q_ht,t"
+    description: "Net internal CHT heat transfer to turbine gas path (<=0 denotes heat lost from hot gas to rotor/NGV/casing; inherited from Pass 01)"
+    kind: "input"
+    unit: "W"
+    valid_range: [-35000.0, 0.0]
+    je180_golden_value: 0.0
+    owner_subsystem: "01_cycle_thermo_cht"
+    upstream_from: ["01_cycle_thermo_cht", "05_fea_rotordynamics"]
+    downstream_to: ["04_turbine_hot_section"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "087"
+        pages: [4, 6]
+        level: "CFD/FEA"
+        note: "Table 2 & Table 4: turbine heat outflow -43 to -424 W on 10-40 mm MGTs"
+      - id: "088"
+        pages: [3, 4]
+        level: "0D/1D / GIẢI TÍCH + MÔ PHỎNG"
+        note: "Micro-turbojet layout raises turbine heat loss -39 -> -195 W"
+
+  - name: "eta_t_diabatic_app"
+    symbol: "eta_t,diab"
+    description: "Diabatic work-based turbine total-to-total efficiency accounting for CHT heat outflow Q_ht_turb_W (inherited from Pass 01)"
+    kind: "input"
+    unit: "dimensionless"
+    valid_range: [0.55, 0.90]
+    je180_golden_value: 0.84
+    owner_subsystem: "01_cycle_thermo_cht"
+    upstream_from: ["01_cycle_thermo_cht"]
+    downstream_to: ["04_turbine_hot_section"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "088"
+        pages: [3, 4]
+        level: "0D/1D / GIẢI TÍCH + MÔ PHỎNG"
+        note: "Heat loss drops non-adiabatic turbine polytropic efficiency 80% -> 75%"
+      - id: "108"
+        pages: [8]
+        level: "ENGINE HOT-FIRE + RIG TEST"
+        note: "p.8 PNG: K_h = 0.038 on GEMJET causes <0.5 pt diabatic expansion efficiency loss"
+
+  - name: "cht_coupling_enabled"
+    symbol: "flag_CHT"
+    description: "Flag enabling non-adiabatic turbine/NGV CHT heat-loss coupling (inherited from Pass 01; mandatory advisory < 300 N)"
+    kind: "input"
+    unit: "bool"
+    valid_range: null
+    je180_golden_value: false
+    owner_subsystem: "01_cycle_thermo_cht"
+    upstream_from: ["01_cycle_thermo_cht"]
+    downstream_to: ["04_turbine_hot_section"]
+    optimization_role: "llm_discrete"
+    evidence:
+      - id: "088"
+        pages: [3, 4]
+        level: "0D/1D / GIẢI TÍCH + MÔ PHỎNG"
+        note: "CHT turbine heat loss is significant below 0.30 kg/s (~300 N) and small at >=800 N"
+
+  - name: "far_combustor"
+    symbol: "FAR_comb"
+    description: "Combustor fuel-to-air mass ratio governing NASA-7 hot-gas Cp(T), gamma(T), and R_gas in turbine expansion (inherited from Pass 01)"
+    kind: "input"
+    unit: "dimensionless"
+    valid_range: [0.008, 0.045]
+    je180_golden_value: 0.020945
+    owner_subsystem: "01_cycle_thermo_cht"
+    upstream_from: ["01_cycle_thermo_cht"]
+    downstream_to: ["04_turbine_hot_section"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "040"
+        pages: [19]
+        level: "ENGINE HOT-FIRE"
+        note: "Table I hot combustion gas FAR = 0.0172-0.0183"
+
+  - name: "mdot_fuel_comb_kg_s"
+    symbol: "mdot_f,comb"
+    description: "Combustor burned fuel mass flow added to post-bleed air entering turbine NGV (inherited from Pass 01)"
+    kind: "input"
+    unit: "kg/s"
+    valid_range: [0.0001, 0.160]
+    je180_golden_value: 0.027545
+    owner_subsystem: "01_cycle_thermo_cht"
+    upstream_from: ["01_cycle_thermo_cht"]
+    downstream_to: ["04_turbine_hot_section"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "040"
+        pages: [19]
+        level: "ENGINE HOT-FIRE"
+        note: "Turbine mass flow = mdot_air*(1 - b_sec) + mdot_fuel_comb"
+
+  - name: "N_des_rpm"
+    symbol: "N_des"
+    description: "Nominal single-shaft design rotational speed coupled tightly with turbine AnN2 and velocity triangles in Loop L2_SPEED (inherited from Pass 02)"
+    kind: "input"
+    unit: "rpm"
+    valid_range: [18000.0, 350000.0]
+    je180_golden_value: 64274.4
+    owner_subsystem: "02_compressor_diffuser"
+    upstream_from: ["02_compressor_diffuser"]
+    downstream_to: ["04_turbine_hot_section"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "018"
+        pages: [13]
+        level: "RIG TEST"
+        note: "Table I p.13 PNG: 34,700 rpm on 24.7 cm axial turbine"
+      - id: "101"
+        pages: [5]
+        level: "CFD/FEA"
+        note: "Table 1 p.5: 58,000 rpm single-shaft mixed-flow turbine"
+      - id: "021"
+        pages: [2]
+        level: "CFD/FEA + RIG TEST"
+        note: "Table 1 p.2: 45,000 rpm 100 kW MGT radial turbine"
+
+  - name: "D2_imp_m"
+    symbol: "D_2"
+    description: "Compressor impeller exit outer diameter co-optimized with turbine AnN2 in Loop L2_SPEED (inherited from Pass 02)"
+    kind: "input"
+    unit: "m"
+    valid_range: [0.030, 0.280]
+    je180_golden_value: 0.158
+    owner_subsystem: "02_compressor_diffuser"
+    upstream_from: ["02_compressor_diffuser"]
+    downstream_to: ["04_turbine_hot_section"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "JE180_INTERNAL"
+        pages: []
+        level: "0D/1D"
+        note: "Raising D2_imp_m 0.140 -> 0.158 m dropped N_des 76k -> 64.3k rpm, cutting turbine AnN2 by ~30% to 4.2785e+10"
+
+  - name: "combustor_dp_frac"
+    symbol: "Delta_Pt34_frac"
+    description: "Combustor fractional total pressure drop setting Pt4_Pa entering NGV (inherited from Pass 03)"
+    kind: "input"
+    unit: "dimensionless"
+    valid_range: [0.02, 0.12]
+    je180_golden_value: 0.050
+    owner_subsystem: "03_combustor_injection"
+    upstream_from: ["03_combustor_injection"]
+    downstream_to: ["04_turbine_hot_section"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "101"
+        pages: [5]
+        level: "CFD/FEA"
+        note: "Assumes 5% combustor total pressure drop upstream of turbine inlet"
+
+  - name: "pattern_factor_otdf"
+    symbol: "OTDF"
+    description: "Combustor exit Overall Temperature Distribution Factor governing stationary NGV local hot streak T4_max_local_K (inherited from Pass 03; Loop L3_COMB_TURB_PROFILE)"
+    kind: "input"
+    unit: "dimensionless"
+    valid_range: [0.08, 0.45]
+    je180_golden_value: 0.183
+    owner_subsystem: "03_combustor_injection"
+    upstream_from: ["03_combustor_injection"]
+    downstream_to: ["04_turbine_hot_section"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "018"
+        pages: [6]
+        level: "RIG TEST"
+        note: "Nonuniform turbine-inlet temperature gradients degrade efficiency and impose peak NGV thermal stress"
+
+  - name: "radial_profile_factor_rtdf"
+    symbol: "RTDF"
+    description: "Combustor exit Radial Temperature Distribution Factor governing rotating blade spanwise peak metal temperature T_rotor_metal_max_K (inherited from Pass 03; Loop L3_COMB_TURB_PROFILE)"
+    kind: "input"
+    unit: "dimensionless"
+    valid_range: [0.02, 0.25]
+    je180_golden_value: 0.100
+    owner_subsystem: "03_combustor_injection"
+    upstream_from: ["03_combustor_injection"]
+    downstream_to: ["04_turbine_hot_section"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "018"
+        pages: [6]
+        level: "RIG TEST"
+        note: "Radial inlet temperature profile governs rotating blade midspan/75%-span creep exposure"
+
+  - name: "D_liner_in_m"
+    symbol: "D_L,in"
+    description: "Combustor inner liner exit diameter aligning with NGV inlet inner annulus (inherited from Pass 03; Loop L3_COMB_TURB_PROFILE)"
+    kind: "input"
+    unit: "m"
+    valid_range: [0.022, 0.150]
+    je180_golden_value: 0.0780
+    owner_subsystem: "03_combustor_injection"
+    upstream_from: ["03_combustor_injection"]
+    downstream_to: ["04_turbine_hot_section"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "JE180_INTERNAL"
+        pages: []
+        level: "0D/1D"
+        note: "Smooth transition from 78.0 mm inner liner to 117.34 mm NGV hub via converging transition lip"
+
+  - name: "D_liner_out_m"
+    symbol: "D_L,out"
+    description: "Combustor outer liner exit diameter aligning with NGV inlet outer annulus (inherited from Pass 03; Loop L3_COMB_TURB_PROFILE)"
+    kind: "input"
+    unit: "m"
+    valid_range: [0.040, 0.300]
+    je180_golden_value: 0.1740
+    owner_subsystem: "03_combustor_injection"
+    upstream_from: ["03_combustor_injection"]
+    downstream_to: ["04_turbine_hot_section"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "JE180_INTERNAL"
+        pages: []
+        level: "0D/1D"
+        note: "Smooth transition from 174.0 mm outer liner to 138.66 mm NGV shroud"
+
+  - name: "D_liner_mean_m"
+    symbol: "D_L,m"
+    description: "Combustor flame-tube mean diameter aligned coaxially with axial turbine D_turb_mean_m (inherited from Pass 03)"
+    kind: "input"
+    unit: "m"
+    valid_range: [0.031, 0.225]
+    je180_golden_value: 0.1260
+    owner_subsystem: "03_combustor_injection"
+    upstream_from: ["03_combustor_injection"]
+    downstream_to: ["04_turbine_hot_section"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "JE180_INTERNAL"
+        pages: []
+        level: "0D/1D"
+        note: "JE-180 straight-through alignment: D_liner_mean = 126.0 mm vs D_turb_mean = 128.0 mm (delta = 2.0 mm)"
+
+  - name: "H_L_m"
+    symbol: "H_L"
+    description: "Combustor flame-tube radial height constraining combustor-to-NGV transition convergence ratio (inherited from Pass 03)"
+    kind: "input"
+    unit: "m"
+    valid_range: [0.008, 0.095]
+    je180_golden_value: 0.0480
+    owner_subsystem: "03_combustor_injection"
+    upstream_from: ["03_combustor_injection"]
+    downstream_to: ["04_turbine_hot_section"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "JE180_INTERNAL"
+        pages: []
+        level: "0D/1D"
+        note: "JE-180 combustor H_L = 48.0 mm transitions smoothly into h4_ngv = 10.66 mm"
+
+  - name: "n_injectors"
+    symbol: "N_inj"
+    description: "Number of upstream combustor fuel stations checked for anti-synchronous coprime safety against Z_rotor_blades (inherited from Pass 03)"
+    kind: "input"
+    unit: "dimensionless"
+    valid_range: [6, 24]
+    je180_golden_value: 12
+    owner_subsystem: "03_combustor_injection"
+    upstream_from: ["03_combustor_injection"]
+    downstream_to: ["04_turbine_hot_section"]
+    optimization_role: "llm_discrete"
+    evidence:
+      - id: "038"
+        pages: [18, 21]
+        level: "RIG TEST + ENGINE HOT-FIRE"
+        note: "Integral turbine blisks lack root friction damping; circumferential hot-streak harmonic n_injectors must not coincide with Z_rotor_blades"
+
+  - name: "secondary_air_bleed_frac"
+    symbol: "b_sec"
+    description: "Total compressor bleed fraction subtracted before combustor/turbine and supplying turbine disk rim-seal purge (inherited from Pass 05)"
+    kind: "input"
+    unit: "dimensionless"
+    valid_range: [0.0, 0.06]
+    je180_golden_value: 0.025
+    owner_subsystem: "05_fea_rotordynamics"
+    upstream_from: ["05_fea_rotordynamics"]
+    downstream_to: ["04_turbine_hot_section"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "039"
+        pages: [21]
+        level: "ENGINE HOT-FIRE"
+        note: "Compressor discharge bleed protects turbine disk front cavity and rear bearing"
+      - id: "107"
+        pages: [11]
+        level: "ENGINE HOT-FIRE"
+        note: "p.11 PNG: compressor discharge air buffers heat flow from turbine disk to rear bearing"
+
+  - name: "bearing_dmN_mm_rpm"
+    symbol: "dm*N"
+    description: "Bearing speed factor co-constraining N_des_rpm alongside turbine AnN2 (inherited from Pass 05)"
+    kind: "input"
+    unit: "mm*rpm"
+    valid_range: [5.0e+5, 3.0e+6]
+    je180_golden_value: 1.9925e+06
+    owner_subsystem: "05_fea_rotordynamics"
+    upstream_from: ["05_fea_rotordynamics"]
+    downstream_to: ["04_turbine_hot_section"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "JE180_INTERNAL"
+        pages: []
+        level: "0D/1D"
+        note: "Jointly constrains single-shaft speed N_des <= 64,274 rpm with turbine AnN2 <= 4.5e+10"
+
+  - name: "stator_thermal_break_m"
+    symbol: "t_gap,stat"
+    description: "Insulating air-gap slot width in stator reducing NGV-to-diffuser conduction heat loss (inherited from Pass 05)"
+    kind: "input"
+    unit: "m"
+    valid_range: [0.0, 0.010]
+    je180_golden_value: 0.0025
+    owner_subsystem: "05_fea_rotordynamics"
+    upstream_from: ["05_fea_rotordynamics"]
+    downstream_to: ["04_turbine_hot_section"]
+    optimization_role: "llm_discrete"
+    evidence:
+      - id: "087"
+        pages: [4, 6]
+        level: "CFD/FEA"
+        note: "2 mm stator thermal break cut NGV heat loss from 208 W down to 128 W"
+
+  # =========================================================================
+  # GROUP C: DISCRETE TURBINE ARCHITECTURE, COOLING & SUPERALLOY SWITCHES (8)
+  # =========================================================================
+  - name: "turbine_arch_type"
+    symbol: "Type_turb"
+    description: "Discrete single-stage turbine architecture (axial_1stage | radial_inflow_1stage | mixed_flow_1stage)"
+    kind: "design_var"
+    unit: "enum"
+    valid_range: null
+    je180_golden_value: "axial_1stage"
+    owner_subsystem: "04_turbine_hot_section"
+    upstream_from: ["01_cycle_thermo_cht", "02_compressor_diffuser"]
+    downstream_to: ["05_fea_rotordynamics", "06_inlet_nozzle_control", "07_dfam_mfg_qa", "08_software_arch_llm_mdo"]
+    optimization_role: "llm_discrete"
+    evidence:
+      - id: "019"
+        pages: [288, 290, 292]
+        level: "0D/1D / GIẢI TÍCH + TỔNG QUAN"
+        note: "Radial-inflow excels at low Ns (0.35-0.70, 20-250 N); axial dominates above Ns>=0.70 and >=250-2000 N"
+      - id: "018"
+        pages: [3, 13]
+        level: "RIG TEST"
+        note: "Single-stage axial turbine straight-through annular matching"
+      - id: "101"
+        pages: [1, 2, 17]
+        level: "CFD/FEA"
+        note: "Mixed-flow turbine enables support-free single-print LPBF (<=55 deg overhang) with TE cutback"
+
+  - name: "turbine_cooling_mode"
+    symbol: "Mode_cool,t"
+    description: "Hot-section cooling regime strictly separating uncooled vs cooled models (uncooled | ngv_regenerative_cooled_only | film_cooled_future)"
+    kind: "design_var"
+    unit: "enum"
+    valid_range: null
+    je180_golden_value: "uncooled"
+    owner_subsystem: "04_turbine_hot_section"
+    upstream_from: ["01_cycle_thermo_cht"]
+    downstream_to: ["05_fea_rotordynamics", "07_dfam_mfg_qa", "08_software_arch_llm_mdo"]
+    optimization_role: "llm_discrete"
+    evidence:
+      - id: "107"
+        pages: [12]
+        level: "ENGINE HOT-FIRE"
+        note: "p.12 PNG: J402/Model 373 pairs uncooled cast IN-100 rotor (1054 C / 50 h) with regeneratively cooled NGV"
+      - id: "064"
+        pages: [27]
+        level: "AI / SURROGATE BENCHMARK + CFD/FEA"
+        note: "Separates internally cooled industrial blades from uncooled small turbojet rotors"
+
+  - name: "turbine_rotor_material"
+    symbol: "Mat_rot,t"
+    description: "Turbine rotor blisk superalloy strictly paired with matching mfg route (IN713C_cast_HIP | MAR_M247_cast_HIP | IN100_cast_HIP | IN738LC_LPBF_HIP | ABD900AM_LPBF_HIP | CM247LC_LPBF_HIP | IN738LC_SEBM_HIP | SS310_or_A286_low_TIT | IN718_PROHIBITED_HOT_ROTOR)"
+    kind: "design_var"
+    unit: "enum"
+    valid_range: null
+    je180_golden_value: "IN713C_cast_HIP"
+    owner_subsystem: "04_turbine_hot_section"
+    upstream_from: ["01_cycle_thermo_cht", "07_dfam_mfg_qa"]
+    downstream_to: ["05_fea_rotordynamics", "07_dfam_mfg_qa", "08_software_arch_llm_mdo"]
+    optimization_role: "llm_discrete"
+    evidence:
+      - id: "108"
+        pages: [12]
+        level: "ENGINE HOT-FIRE + RIG TEST"
+        note: "p.12 PNG: GEMJET integrally cast IN 713LC monorotor"
+      - id: "038"
+        pages: [5, 9, 24]
+        level: "RIG TEST + ENGINE HOT-FIRE"
+        note: "Table I p.24 PNG: NASA integrally cast IN-100 (AMS 5397) rotor (157 h up to 1256 K)"
+      - id: "107"
+        pages: [12]
+        level: "ENGINE HOT-FIRE"
+        note: "p.12 PNG: cast IN-100 1054 C / 50 h vs single-crystal 1140 C"
+      - id: "042"
+        pages: [10, 12, 17]
+        level: "TỔNG QUAN"
+        note: "LPBF CM247 stage-1 blade, LPBF IN738, and ABD-900AM hot-section superalloys"
+      - id: "045"
+        pages: [9]
+        level: "TỔNG QUAN"
+        note: "Argive A300 microturbine using ABD-900AM (creep strength cited up to 900 C)"
+      - id: "086"
+        pages: [14]
+        level: "ENGINE HOT-FIRE"
+        note: "Steel turbine limited to <=950 K; Ni superalloys mandatory above"
+
+  - name: "in718_rotor_allowed"
+    symbol: "flag_IN718_rot"
+    description: "Hard material safety lock strictly prohibiting Inconel 718 (gamma''->delta overaging >650-700 C) on hot rotating turbine wheels (HARD_BLOCK == false by GATE-04-09)"
+    kind: "constant"
+    unit: "bool"
+    valid_range: null
+    je180_golden_value: false
+    owner_subsystem: "04_turbine_hot_section"
+    upstream_from: []
+    downstream_to: ["05_fea_rotordynamics", "07_dfam_mfg_qa", "08_software_arch_llm_mdo"]
+    optimization_role: "fixed_requirement"
+    evidence:
+      - id: "100"
+        pages: [10, 13]
+        level: "RIG TEST + AI / SURROGATE BENCHMARK"
+        note: "SEBM IN718 tested ONLY at room temp as-built; documents Laves/delta embrittlement inhibiting gamma'/gamma''"
+      - id: "045"
+        pages: [9]
+        level: "TỔNG QUAN"
+        note: "Documents IN718 brittle Laves phase limitation vs ABD-900AM for 900 C hot rotors"
+      - id: "JE180_INTERNAL"
+        pages: []
+        level: "0D/1D"
+        note: "JE-180 Gate G2.3 hard material safety lock: in718_rotor_allowed == False"
+
+  - name: "ngv_material"
+    symbol: "Mat_NGV"
+    description: "Stationary NGV alloy (IN713C_cast | MAR_M247_cast | Stellite31_cast | IN738LC_LPBF_HIP | ABD900AM_LPBF_HIP | IN625_LPBF | IN718_LPBF_short_life_static)"
+    kind: "design_var"
+    unit: "enum"
+    valid_range: null
+    je180_golden_value: "IN718_LPBF_short_life_static"
+    owner_subsystem: "04_turbine_hot_section"
+    upstream_from: ["03_combustor_injection", "07_dfam_mfg_qa"]
+    downstream_to: ["05_fea_rotordynamics", "07_dfam_mfg_qa", "08_software_arch_llm_mdo"]
+    optimization_role: "llm_discrete"
+    evidence:
+      - id: "038"
+        pages: [5, 24]
+        level: "RIG TEST + ENGINE HOT-FIRE"
+        note: "Table I p.24 PNG: Stellite 31 (AMS 5382) Co-base integral cast turbine stator"
+      - id: "042"
+        pages: [10, 12, 17]
+        level: "TỔNG QUAN"
+        note: "LPBF IN738 NGV samples tested at 900 C with HIP; ABD-900AM and IN625 static hot sections"
+
+  - name: "turbine_rotor_mfg_route"
+    symbol: "Mfg_rot,t"
+    description: "Turbine rotor fabrication route strictly separating vacuum investment casting, LPBF, and SEBM (investment_cast_HIP_CNC | LPBF_HIP_CNC | SEBM_HIP_CNC)"
+    kind: "design_var"
+    unit: "enum"
+    valid_range: null
+    je180_golden_value: "investment_cast_HIP_CNC"
+    owner_subsystem: "04_turbine_hot_section"
+    upstream_from: ["07_dfam_mfg_qa"]
+    downstream_to: ["05_fea_rotordynamics", "07_dfam_mfg_qa", "08_software_arch_llm_mdo"]
+    optimization_role: "llm_discrete"
+    evidence:
+      - id: "038"
+        pages: [5, 9]
+        level: "RIG TEST + ENGINE HOT-FIRE"
+        note: "Integrally investment-cast IN-100 rotor proven 157 h hot-fire"
+      - id: "106"
+        pages: [3, 6]
+        level: "TỔNG QUAN + 0D/1D / GIẢI TÍCH"
+        note: "60% raw material yield for integrally cast turbine wheels vs 15-20% machined"
+      - id: "100"
+        pages: [1, 3, 10]
+        level: "RIG TEST + AI / SURROGATE BENCHMARK"
+        note: "Strictly separates vacuum 900 C preheated SEBM from argon-chamber LPBF (SEBM != LPBF)"
+      - id: "101"
+        pages: [2, 3, 4]
+        level: "CFD/FEA"
+        note: "LPBF single-print turbine requires <=55 deg overhang and >=0.8-1.0 mm TE thickness"
+
+  - name: "turbine_disk_hub_type"
+    symbol: "Type_hub,t"
+    description: "Turbine disk bore architecture (solid_cob_bolted_stub | monorotor_back_to_back | through_bore_low_speed)"
+    kind: "design_var"
+    unit: "enum"
+    valid_range: null
+    je180_golden_value: "solid_cob_bolted_stub"
+    owner_subsystem: "04_turbine_hot_section"
+    upstream_from: ["05_fea_rotordynamics"]
+    downstream_to: ["05_fea_rotordynamics", "07_dfam_mfg_qa"]
+    optimization_role: "llm_discrete"
+    evidence:
+      - id: "038"
+        pages: [9]
+        level: "RIG TEST + ENGINE HOT-FIRE"
+        note: "Solid-center IN-100 cast blisk bolted with 6 holes + integral rear stub shaft"
+      - id: "101"
+        pages: [10]
+        level: "CFD/FEA"
+        note: "Warns center through-hole sharply increases circumferential hub stress"
+      - id: "108"
+        pages: [6, 8]
+        level: "ENGINE HOT-FIRE + RIG TEST"
+        note: "Back-to-back cast IN 713LC monorotor conducts turbine hub heat to compressor side"
+
+  - name: "lmp_creep_data_verified"
+    symbol: "flag_LMP_ok"
+    description: "Boolean tracking ingestion of verified local PDF Larson-Miller Parameter (LMP) 750-950 C creep curves closing GAP-P0-LMP-CREEP-750-950C (false in current 118-PDF library)"
+    kind: "input"
+    unit: "bool"
+    valid_range: null
+    je180_golden_value: false
+    owner_subsystem: "04_turbine_hot_section"
+    upstream_from: ["08_software_arch_llm_mdo"]
+    downstream_to: ["05_fea_rotordynamics", "08_software_arch_llm_mdo"]
+    optimization_role: "fixed_requirement"
+    evidence:
+      - id: "DATA_GAP_P0"
+        pages: []
+        level: "DATA_GAP_P0"
+        note: "GAP-P0-LMP-CREEP-750-950C: verified 750-950 C LMP creep-rupture curves absent from local 118-PDF library"
+      - id: "110"
+        pages: [4]
+        level: "TỔNG QUAN"
+        note: "Confirms lack of constitutive/certification design criteria for AM hot-section alloys"
+
+  # =========================================================================
+  # GROUP D: AXIAL TURBINE VELOCITY TRIANGLES, REACTION & GEOMETRY (36)
+  # =========================================================================
+  - name: "mdot_turb_kg_s"
+    symbol: "mdot_t"
+    description: "Actual hot-gas mass flow rate expanding through turbine: mdot_air_kg_s*(1 - secondary_air_bleed_frac) + mdot_fuel_comb_kg_s"
+    kind: "derived"
+    unit: "kg/s"
+    valid_range: [0.008, 6.60]
+    je180_golden_value: 1.342651
+    owner_subsystem: "04_turbine_hot_section"
+    upstream_from: ["01_cycle_thermo_cht", "05_fea_rotordynamics"]
+    downstream_to: ["06_inlet_nozzle_control"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "040"
+        pages: [19]
+        level: "ENGINE HOT-FIRE"
+        note: "Station 4 turbine flow equals post-bleed combustor air plus fuel flow"
+
+  - name: "D_turb_mean_m"
+    symbol: "D_m,t"
+    description: "Axial turbine stage mean-line diameter (primary continuous sizing variable aligned with combustor D_liner_mean_m)"
+    kind: "design_var"
+    unit: "m"
+    valid_range: [0.024, 0.280]
+    je180_golden_value: 0.1280
+    owner_subsystem: "04_turbine_hot_section"
+    upstream_from: ["03_combustor_injection"]
+    downstream_to: ["05_fea_rotordynamics", "07_dfam_mfg_qa"]
+    optimization_role: "numerical_optimizer"
+    evidence:
+      - id: "018"
+        pages: [13]
+        level: "RIG TEST"
+        note: "Table II p.13 PNG: r_mean = 10.35 cm (D_m = 0.207 m)"
+      - id: "JE180_INTERNAL"
+        pages: []
+        level: "0D/1D"
+        note: "JE-180 D_mean = 128.0 mm aligned straight-through with 126.0 mm combustor mean diameter"
+
+  - name: "D4_turb_hub_m"
+    symbol: "D_4h"
+    description: "NGV exit / rotor inlet hub diameter (D_turb_mean_m - h4_ngv_m)"
+    kind: "derived"
+    unit: "m"
+    valid_range: [0.016, 0.240]
+    je180_golden_value: 0.11734
+    owner_subsystem: "04_turbine_hot_section"
+    upstream_from: []
+    downstream_to: ["05_fea_rotordynamics", "07_dfam_mfg_qa"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "018"
+        pages: [13, 14]
+        level: "RIG TEST"
+        note: "Table II p.13 PNG: stator exit hub radius 8.36 cm (D4_hub = 0.1672 m)"
+
+  - name: "D4_turb_tip_m"
+    symbol: "D_4t"
+    description: "NGV exit / rotor inlet tip (shroud) diameter (D_turb_mean_m + h4_ngv_m)"
+    kind: "derived"
+    unit: "m"
+    valid_range: [0.030, 0.310]
+    je180_golden_value: 0.13866
+    owner_subsystem: "04_turbine_hot_section"
+    upstream_from: []
+    downstream_to: ["07_dfam_mfg_qa"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "018"
+        pages: [13, 14]
+        level: "RIG TEST"
+        note: "Table II p.13 PNG: stator exit tip radius 12.35 cm (D4_tip = 0.2470 m)"
+
+  - name: "D5_turb_hub_m"
+    symbol: "D_5h"
+    description: "Axial rotor exit hub diameter (D_turb_mean_m - h5_rotor_m) defining blisk disk rim OD"
+    kind: "derived"
+    unit: "m"
+    valid_range: [0.014, 0.230]
+    je180_golden_value: 0.11138
+    owner_subsystem: "04_turbine_hot_section"
+    upstream_from: []
+    downstream_to: ["05_fea_rotordynamics", "07_dfam_mfg_qa"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "018"
+        pages: [13, 14]
+        level: "RIG TEST"
+        note: "Fig.2 p.14: rotor exit hub radius 8.03 cm flared slightly inward from 8.36 cm"
+
+  - name: "D5_turb_tip_m"
+    symbol: "D_5t"
+    description: "Axial rotor exit blade tip diameter (D_turb_mean_m + h5_rotor_m) governing U_turb_tip_m_s and outer shroud OD"
+    kind: "derived"
+    unit: "m"
+    valid_range: [0.032, 0.320]
+    je180_golden_value: 0.14462
+    owner_subsystem: "04_turbine_hot_section"
+    upstream_from: []
+    downstream_to: ["05_fea_rotordynamics", "06_inlet_nozzle_control", "07_dfam_mfg_qa"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "018"
+        pages: [3, 13]
+        level: "RIG TEST"
+        note: "24.70 cm tip diameter single-stage axial turbine"
+      - id: "038"
+        pages: [9]
+        level: "RIG TEST + ENGINE HOT-FIRE"
+        note: "24.5 cm machined tip diameter IN-100 blisk"
+
+  - name: "h4_ngv_m"
+    symbol: "h_4"
+    description: "NGV exit annular vane height A4_annulus / (pi * D_turb_mean_m)"
+    kind: "derived"
+    unit: "m"
+    valid_range: [0.0025, 0.065]
+    je180_golden_value: 0.01066
+    owner_subsystem: "04_turbine_hot_section"
+    upstream_from: []
+    downstream_to: ["07_dfam_mfg_qa"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "018"
+        pages: [13]
+        level: "RIG TEST"
+        note: "Table II p.13 PNG: stator vane height 39.9 mm"
+      - id: "JE180_INTERNAL"
+        pages: []
+        level: "0D/1D"
+        note: "JE-180 h4 = 10.66 mm"
+
+  - name: "h5_rotor_m"
+    symbol: "h_5"
+    description: "Rotor exit blade span An_turb_exit_m2 / (pi * D_turb_mean_m) governing tip-clearance ratio c/h5 and secondary loss"
+    kind: "derived"
+    unit: "m"
+    valid_range: [0.0035, 0.080]
+    je180_golden_value: 0.01662
+    owner_subsystem: "04_turbine_hot_section"
+    upstream_from: []
+    downstream_to: ["05_fea_rotordynamics", "07_dfam_mfg_qa"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "019"
+        pages: [230, 234]
+        level: "0D/1D / GIẢI TÍCH + TỔNG QUAN"
+        note: "Smaller blade height h5 magnifies tip-clearance loss fraction c/h5 steeply on small turbines"
+
+  - name: "turb_hub_tip_ratio_exit"
+    symbol: "r_h/r_t"
+    description: "Axial turbine exit hub-to-tip diameter ratio D5_turb_hub_m / D5_turb_tip_m controlling free-vortex hub reaction drop"
+    kind: "derived"
+    unit: "dimensionless"
+    valid_range: [0.45, 0.90]
+    je180_golden_value: 0.7702
+    owner_subsystem: "04_turbine_hot_section"
+    upstream_from: []
+    downstream_to: ["05_fea_rotordynamics"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "019"
+        pages: [95, 234]
+        level: "0D/1D / GIẢI TÍCH + TỔNG QUAN"
+        note: "Low hub/tip (<0.60) aggravates hub reaction drop & twist; high hub/tip (>0.85) magnifies tip-clearance loss"
+      - id: "018"
+        pages: [13, 14]
+        level: "RIG TEST"
+        note: "NASA TN D-7625 exit hub/tip = 8.03/12.36 = 0.650"
+
+  - name: "An_turb_exit_m2"
+    symbol: "A_n"
+    description: "Turbine rotor exit annulus area mdot_t / (rho5 * Vx5 * (1 - B5)) driving AnN2 centrifugal root stress"
+    kind: "derived"
+    unit: "m2"
+    valid_range: [0.0002, 0.035]
+    je180_golden_value: 0.006682
+    owner_subsystem: "04_turbine_hot_section"
+    upstream_from: []
+    downstream_to: ["05_fea_rotordynamics", "06_inlet_nozzle_control"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "019"
+        pages: [83, 113]
+        level: "0D/1D / GIẢI TÍCH + TỔNG QUAN"
+        note: "Exit annulus area An directly sets centrifugal blade root pull rho*K*omega^2*An/(2*pi)"
+
+  - name: "D_turb_shroud_od_m"
+    symbol: "OD_shroud,t"
+    description: "Turbine outer shroud / casing structural OD (D5_turb_tip_m + 2*t_shroud_casing) checked against OD_max_m"
+    kind: "derived"
+    unit: "m"
+    valid_range: [0.045, 0.340]
+    je180_golden_value: 0.16862
+    owner_subsystem: "04_turbine_hot_section"
+    upstream_from: []
+    downstream_to: ["05_fea_rotordynamics", "07_dfam_mfg_qa"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "038"
+        pages: [9]
+        level: "RIG TEST + ENGINE HOT-FIRE"
+        note: "Integral stator outer shroud extends aft over rotor blade tips"
+
+  - name: "U_turb_mean_m_s"
+    symbol: "U_m"
+    description: "Mean-section rotor blade speed 0.5 * omega * D_turb_mean_m"
+    kind: "derived"
+    unit: "m/s"
+    valid_range: [180.0, 560.0]
+    je180_golden_value: 430.77
+    owner_subsystem: "04_turbine_hot_section"
+    upstream_from: ["02_compressor_diffuser"]
+    downstream_to: []
+    optimization_role: "computed_state"
+    evidence:
+      - id: "018"
+        pages: [13]
+        level: "RIG TEST"
+        note: "Table I p.13 PNG: Um = 376 m/s (11.26 * sqrt(1089))"
+
+  - name: "U_turb_tip_m_s"
+    symbol: "U_tip,t"
+    description: "Rotor blade outer tip speed 0.5 * omega * D5_turb_tip_m (or D4_tip for radial turbine)"
+    kind: "derived"
+    unit: "m/s"
+    valid_range: [220.0, 620.0]
+    je180_golden_value: 486.69
+    owner_subsystem: "04_turbine_hot_section"
+    upstream_from: ["02_compressor_diffuser"]
+    downstream_to: ["05_fea_rotordynamics"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "038"
+        pages: [9]
+        level: "RIG TEST + ENGINE HOT-FIRE"
+        note: "IN-100 cast blisk ran 487 m/s (1600 ft/s) at 38,000 rpm overspeed"
+      - id: "108"
+        pages: [8]
+        level: "ENGINE HOT-FIRE + RIG TEST"
+        note: "Table 3 p.8 PNG: IN 713LC radial monorotor tip speed 1470 ft/s = 448 m/s"
+
+  - name: "psi_t"
+    symbol: "psi_t"
+    description: "Axial turbine stage work (loading) coefficient dh_t / U_m^2 (Smith chart ordinate; Gate G2.3 <= 1.60)"
+    kind: "derived"
+    unit: "dimensionless"
+    valid_range: [0.70, 2.20]
+    je180_golden_value: 1.1005
+    owner_subsystem: "04_turbine_hot_section"
+    upstream_from: ["01_cycle_thermo_cht", "02_compressor_diffuser"]
+    downstream_to: ["08_software_arch_llm_mdo"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "018"
+        pages: [13]
+        level: "RIG TEST"
+        note: "Table I p.13 PNG: conservative single-stage axial work factor psi_t = 1.153"
+      - id: "019"
+        pages: [54, 78, 82]
+        level: "0D/1D / GIẢI TÍCH + TỔNG QUAN"
+        note: "Eq.(2-67) & Fig.3-4 p.82 PNG: high total efficiency plateau for psi_t = 1/lambda in [1.0, 1.6-2.0]"
+
+  - name: "phi_t"
+    symbol: "phi_t"
+    description: "Axial turbine stage flow coefficient Vx / U_m (Smith chart abscissa)"
+    kind: "derived"
+    unit: "dimensionless"
+    valid_range: [0.35, 1.25]
+    je180_golden_value: 0.8726
+    owner_subsystem: "04_turbine_hot_section"
+    upstream_from: []
+    downstream_to: ["08_software_arch_llm_mdo"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "019"
+        pages: [55, 70]
+        level: "0D/1D / GIẢI TÍCH + TỔNG QUAN"
+        note: "Eq.(2-75) flow coefficient phi = Vx/U pairing with psi_t on Smith efficiency correlation"
+
+  - name: "lambda_speed_work"
+    symbol: "lambda_t"
+    description: "Glassman speed-work parameter U_m^2 / dh_t = 1 / psi_t (must stay >= 0.50 to avoid negative reaction in zero-swirl diagrams)"
+    kind: "derived"
+    unit: "dimensionless"
+    valid_range: [0.45, 1.45]
+    je180_golden_value: 0.9087
+    owner_subsystem: "04_turbine_hot_section"
+    upstream_from: []
+    downstream_to: []
+    optimization_role: "computed_state"
+    evidence:
+      - id: "019"
+        pages: [53, 78, 81, 82]
+        level: "0D/1D / GIẢI TÍCH + TỔNG QUAN"
+        note: "Eq.(2-66), Fig.3-3 p.78 PNG & Fig.3-4 p.82 PNG: peak efficiency at lambda ~ 0.65-1.0, drops steeply below 0.5"
+
+  - name: "Ns_turb_ts"
+    symbol: "N_s,t"
+    description: "Dimensionless turbine total-to-static specific speed omega * sqrt(Q5) / dh_is_ts^(3/4) governing automatic Radial vs. Axial architecture switch"
+    kind: "derived"
+    unit: "dimensionless"
+    valid_range: [0.20, 1.60]
+    je180_golden_value: 0.7909
+    owner_subsystem: "04_turbine_hot_section"
+    upstream_from: ["01_cycle_thermo_cht", "02_compressor_diffuser"]
+    downstream_to: ["08_software_arch_llm_mdo"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "019"
+        pages: [60, 288, 290, 292]
+        level: "0D/1D / GIẢI TÍCH + TỔNG QUAN"
+        note: "Eq.(10-2) & Figs.10-7..10-11 p.290-292 PNG: radial-inflow optimum Ns in [0.40, 0.70]; axial preferred for Ns >= 0.70-0.75"
+      - id: "108"
+        pages: [8]
+        level: "ENGINE HOT-FIRE + RIG TEST"
+        note: "Table 3 p.8 PNG: GEMJET radial monorotor Ns = 0.78 (near upper radial transition edge)"
+
+  - name: "R_mean_turb"
+    symbol: "R_m"
+    description: "Axial turbine mean-section degree of reaction 1 - (Vu4 + Vu5)/(2*U_m)"
+    kind: "derived"
+    unit: "dimensionless"
+    valid_range: [0.20, 0.80]
+    je180_golden_value: 0.6352
+    owner_subsystem: "04_turbine_hot_section"
+    upstream_from: []
+    downstream_to: []
+    optimization_role: "computed_state"
+    evidence:
+      - id: "019"
+        pages: [78, 95, 231]
+        level: "0D/1D / GIẢI TÍCH + TỔNG QUAN"
+        note: "Governs free-vortex hub reaction margin and tip-clearance loss sensitivity (Fig.8-3 p.231 PNG)"
+
+  - name: "R_hub_turb"
+    symbol: "R_hub"
+    description: "Free-vortex rotor hub degree of reaction 1 - (1 - R_mean_turb)*(r_m/r_hub)^2 (must remain >= 0.15 to prevent hub diffusion/separation)"
+    kind: "derived"
+    unit: "dimensionless"
+    valid_range: [0.05, 0.75]
+    je180_golden_value: 0.5183
+    owner_subsystem: "04_turbine_hot_section"
+    upstream_from: []
+    downstream_to: ["08_software_arch_llm_mdo"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "019"
+        pages: [78, 95]
+        level: "0D/1D / GIẢI TÍCH + TỔNG QUAN"
+        note: "p.95 proves hub is the critical minimum-reaction section in free-vortex turbines; negative reaction causes severe separation"
+      - id: "018"
+        pages: [11]
+        level: "RIG TEST"
+        note: "Undersized stator throat induced unwanted negative hub reaction in cold rig tests"
+
+  - name: "R_tip_turb"
+    symbol: "R_tip"
+    description: "Free-vortex rotor tip degree of reaction 1 - (1 - R_mean_turb)*(r_m/r_tip)^2 driving pressure differential across unshrouded blade tip"
+    kind: "derived"
+    unit: "dimensionless"
+    valid_range: [0.30, 0.88]
+    je180_golden_value: 0.7142
+    owner_subsystem: "04_turbine_hot_section"
+    upstream_from: []
+    downstream_to: []
+    optimization_role: "computed_state"
+    evidence:
+      - id: "019"
+        pages: [96, 230, 231]
+        level: "0D/1D / GIẢI TÍCH + TỔNG QUAN"
+        note: "p.96 explicitly warns very high tip reaction amplifies over-tip clearance leakage"
+
+  - name: "alpha4_ngv_exit_deg"
+    symbol: "alpha_4"
+    description: "NGV exit absolute gas flow angle measured from axial direction"
+    kind: "derived"
+    unit: "deg"
+    valid_range: [40.0, 76.0]
+    je180_golden_value: 46.36
+    owner_subsystem: "04_turbine_hot_section"
+    upstream_from: []
+    downstream_to: ["07_dfam_mfg_qa"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "018"
+        pages: [14]
+        level: "RIG TEST"
+        note: "Fig.1 p.14: stator exit mean angle 66.0 deg (hub 70.0, tip 61.4)"
+      - id: "019"
+        pages: [58, 118]
+        level: "0D/1D / GIẢI TÍCH + TỔNG QUAN"
+        note: "Typical axial stator exit 45-75 deg; balances NGV Mach against throat area"
+
+  - name: "alpha5_exit_swirl_deg"
+    symbol: "alpha_5"
+    description: "Rotor exit absolute residual swirl angle measured from axial (negative = counter-rotation adding Euler work; |alpha5| <= 20 deg)"
+    kind: "design_var"
+    unit: "deg"
+    valid_range: [-25.0, 15.0]
+    je180_golden_value: -12.0
+    owner_subsystem: "04_turbine_hot_section"
+    upstream_from: []
+    downstream_to: ["06_inlet_nozzle_control"]
+    optimization_role: "numerical_optimizer"
+    evidence:
+      - id: "018"
+        pages: [3, 12, 14]
+        level: "RIG TEST"
+        note: "Exit swirl causes rating-vs-total whirl loss (~1 pt in TN D-7625 at ~-3.8 deg mean / -5.8 hub)"
+      - id: "019"
+        pages: [78, 82]
+        level: "0D/1D / GIẢI TÍCH + TỔNG QUAN"
+        note: "Slight negative exit swirl reduces NGV Mach without penalizing exhaust nozzle recovery severely"
+
+  - name: "beta4_rotor_inlet_deg"
+    symbol: "beta_4"
+    description: "Rotor inlet mean-section relative flow angle measured from axial direction"
+    kind: "derived"
+    unit: "deg"
+    valid_range: [-45.0, 55.0]
+    je180_golden_value: -5.56
+    owner_subsystem: "04_turbine_hot_section"
+    upstream_from: []
+    downstream_to: ["07_dfam_mfg_qa"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "018"
+        pages: [14]
+        level: "RIG TEST"
+        note: "Fig.1 p.14: beta2 = 52.4 deg (hub), 23.2 deg (mean), -15.7 deg (tip)"
+
+  - name: "beta5_rotor_exit_deg"
+    symbol: "beta_5"
+    description: "Rotor exit mean-section relative flow angle measured from axial direction (negative = opposite to U)"
+    kind: "derived"
+    unit: "deg"
+    valid_range: [-75.0, -40.0]
+    je180_golden_value: -53.64
+    owner_subsystem: "04_turbine_hot_section"
+    upstream_from: []
+    downstream_to: ["07_dfam_mfg_qa"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "018"
+        pages: [14]
+        level: "RIG TEST"
+        note: "Fig.1 p.14: beta3 = -53.3 (hub), -54.6 (mean), -58.0 (tip)"
+
+  - name: "M4_ngv_exit"
+    symbol: "M_4,NGV"
+    description: "NGV exit mean-section absolute Mach number (subsonic/low-transonic <= 1.05 avoids strong oblique trailing shocks)"
+    kind: "derived"
+    unit: "dimensionless"
+    valid_range: [0.45, 1.15]
+    je180_golden_value: 0.8538
+    owner_subsystem: "04_turbine_hot_section"
+    upstream_from: []
+    downstream_to: []
+    optimization_role: "computed_state"
+    evidence:
+      - id: "018"
+        pages: [14]
+        level: "RIG TEST"
+        note: "High subsonic/low-transonic stator exit keeps trailing-edge shock loss small"
+      - id: "019"
+        pages: [221]
+        level: "0D/1D / GIẢI TÍCH + TỔNG QUAN"
+        note: "Fig.7-9 p.221: low stator loss band for V/Vcr in 0.65-0.95"
+
+  - name: "M4_rel_rotor_inlet"
+    symbol: "M_4,rel"
+    description: "Rotor inlet mean-section relative Mach number"
+    kind: "derived"
+    unit: "dimensionless"
+    valid_range: [0.20, 0.85]
+    je180_golden_value: 0.5921
+    owner_subsystem: "04_turbine_hot_section"
+    upstream_from: []
+    downstream_to: []
+    optimization_role: "computed_state"
+    evidence:
+      - id: "019"
+        pages: [246]
+        level: "0D/1D / GIẢI TÍCH + TỔNG QUAN"
+        note: "Subsonic rotor inlet relative Mach (<0.75) prevents bow-shock incidence losses"
+
+  - name: "M5_abs_exit"
+    symbol: "M_5,abs"
+    description: "Rotor exit absolute Mach number entering exhaust tailcone/nozzle (controls exit kinetic energy & nozzle duct losses)"
+    kind: "design_var"
+    unit: "dimensionless"
+    valid_range: [0.30, 0.72]
+    je180_golden_value: 0.6339
+    owner_subsystem: "04_turbine_hot_section"
+    upstream_from: []
+    downstream_to: ["06_inlet_nozzle_control"]
+    optimization_role: "numerical_optimizer"
+    evidence:
+      - id: "018"
+        pages: [12, 14]
+        level: "RIG TEST"
+        note: "Controlling exit Mach limits leaving loss (12 pts total-to-static delta in TN D-7625) and exhaust diffuser losses"
+
+  - name: "M5_rel_rotor_exit"
+    symbol: "M_5,rel"
+    description: "Rotor exit mean-section relative Mach number (M_w2; transonic <= 1.15 keeps shock/TE losses controlled)"
+    kind: "derived"
+    unit: "dimensionless"
+    valid_range: [0.55, 1.25]
+    je180_golden_value: 1.0459
+    owner_subsystem: "04_turbine_hot_section"
+    upstream_from: []
+    downstream_to: []
+    optimization_role: "computed_state"
+    evidence:
+      - id: "019"
+        pages: [221]
+        level: "0D/1D / GIẢI TÍCH + TỔNG QUAN"
+        note: "Low-transonic rotor exit (M_w2 <= 1.15) avoids strong supersonic trailing-edge shock penalties"
+      - id: "JE180_INTERNAL"
+        pages: []
+        level: "0D/1D"
+        note: "JE-180 M5_rel = 1.0459 (low transonic, verified for SU2 3D CFD)"
+
+  - name: "Z_ngv_vanes"
+    symbol: "Z_NGV"
+    description: "Number of turbine nozzle guide vanes (prime/coprime against Z_rotor_blades and n_injectors)"
+    kind: "design_var"
+    unit: "dimensionless"
+    valid_range: [11, 47]
+    je180_golden_value: 23
+    owner_subsystem: "04_turbine_hot_section"
+    upstream_from: []
+    downstream_to: ["05_fea_rotordynamics", "07_dfam_mfg_qa"]
+    optimization_role: "llm_discrete"
+    evidence:
+      - id: "018"
+        pages: [13]
+        level: "RIG TEST"
+        note: "Table II p.13 PNG: 35 stator vanes paired with 57 rotor blades"
+      - id: "108"
+        pages: [8]
+        level: "ENGINE HOT-FIRE + RIG TEST"
+        note: "p.8 PNG: 23 nozzle vanes paired with 13 radial rotor blades (coprime)"
+
+  - name: "Z_rotor_blades"
+    symbol: "Z_rot,t"
+    description: "Number of turbine rotor blades (coprime against Z_ngv_vanes, n_injectors, and non-multiple of n_exhaust_struts & 2*n_exhaust_struts)"
+    kind: "design_var"
+    unit: "dimensionless"
+    valid_range: [9, 67]
+    je180_golden_value: 31
+    owner_subsystem: "04_turbine_hot_section"
+    upstream_from: []
+    downstream_to: ["05_fea_rotordynamics", "07_dfam_mfg_qa"]
+    optimization_role: "llm_discrete"
+    evidence:
+      - id: "038"
+        pages: [18, 21]
+        level: "RIG TEST + ENGINE HOT-FIRE"
+        note: "p.18 & p.21 PNG: 57-blade IN-100 blisk suffered 35 h fracture from 2nd harmonic (6EO) of 3 tailcone struts"
+      - id: "101"
+        pages: [4]
+        level: "CFD/FEA"
+        note: "10 blades for mixed-flow LPBF turbine"
+
+  - name: "n_exhaust_struts"
+    symbol: "N_strut"
+    description: "Number of downstream exhaust tailcone struts checked for 1st & 2nd harmonic excitation (N_strut, 2*N_strut EO) on integral blisks"
+    kind: "input"
+    unit: "dimensionless"
+    valid_range: [3, 7]
+    je180_golden_value: 3
+    owner_subsystem: "04_turbine_hot_section"
+    upstream_from: ["06_inlet_nozzle_control"]
+    downstream_to: ["05_fea_rotordynamics"]
+    optimization_role: "llm_discrete"
+    evidence:
+      - id: "038"
+        pages: [18, 21]
+        level: "RIG TEST + ENGINE HOT-FIRE"
+        note: "p.21 PNG: 2nd harmonic of 3 downstream struts (6EO) 3.2 cm aft of rotor caused 35 h blade fracture on undamped integral blisk"
+
+  - name: "cx_ngv_m"
+    symbol: "c_x,NGV"
+    description: "NGV mean-section axial chord sized via Zweifel loading coefficient"
+    kind: "derived"
+    unit: "m"
+    valid_range: [0.006, 0.045]
+    je180_golden_value: 0.02055
+    owner_subsystem: "04_turbine_hot_section"
+    upstream_from: []
+    downstream_to: ["05_fea_rotordynamics", "07_dfam_mfg_qa"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "018"
+        pages: [13]
+        level: "RIG TEST"
+        note: "Table II p.13 PNG: stator mean axial chord 19.00 mm (solidity 1.022)"
+      - id: "019"
+        pages: [110, 117]
+        level: "0D/1D / GIẢI TÍCH + TỔNG QUAN"
+        note: "Eq.(4-14) Zweifel solidity sizing"
+
+  - name: "cx_rotor_m"
+    symbol: "c_x,rot"
+    description: "Rotor blade mean-section axial chord sized via Zweifel loading coefficient"
+    kind: "derived"
+    unit: "m"
+    valid_range: [0.005, 0.040]
+    je180_golden_value: 0.01353
+    owner_subsystem: "04_turbine_hot_section"
+    upstream_from: []
+    downstream_to: ["05_fea_rotordynamics", "07_dfam_mfg_qa"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "018"
+        pages: [13]
+        level: "RIG TEST"
+        note: "Table II p.13 PNG: rotor mean axial chord 17.57 mm (hub 20.90, tip 14.25 tapered)"
+
+  - name: "zweifel_ngv"
+    symbol: "psi_Z,NGV"
+    description: "NGV Zweifel tangential loading coefficient 2*(s/cx)*cos^2(alpha4)*|tan(alpha4)| (optimum 0.75-0.95)"
+    kind: "design_var"
+    unit: "dimensionless"
+    valid_range: [0.65, 1.15]
+    je180_golden_value: 0.85
+    owner_subsystem: "04_turbine_hot_section"
+    upstream_from: []
+    downstream_to: []
+    optimization_role: "numerical_optimizer"
+    evidence:
+      - id: "019"
+        pages: [110, 117, 118]
+        level: "0D/1D / GIẢI TÍCH + TỔNG QUAN"
+        note: "p.117 & Fig.4-5 p.118 PNG: minimum loss near Zweifel loading coefficient psi_z = 0.80 (modern airfoils 0.80-0.95)"
+
+  - name: "zweifel_rotor"
+    symbol: "psi_Z,rot"
+    description: "Rotor Zweifel tangential loading coefficient 2*(s/cx)*cos^2(beta5)*|tan(beta4)-tan(beta5)| (optimum 0.75-0.95)"
+    kind: "design_var"
+    unit: "dimensionless"
+    valid_range: [0.65, 1.15]
+    je180_golden_value: 0.85
+    owner_subsystem: "04_turbine_hot_section"
+    upstream_from: []
+    downstream_to: []
+    optimization_role: "numerical_optimizer"
+    evidence:
+      - id: "019"
+        pages: [110, 117, 118]
+        level: "0D/1D / GIẢI TÍCH + TỔNG QUAN"
+        note: "Eq.(4-14) p.110 PNG & Fig.4-5 p.118 PNG"
+
+  - name: "L_turb_stage_m"
+    symbol: "L_stg,t"
+    description: "Total turbine stage axial length (cx_ngv + axial_gap + cx_rotor, or radial rotor+nozzle length) feeding rotor overhang in Pass 05"
+    kind: "derived"
+    unit: "m"
+    valid_range: [0.015, 0.120]
+    je180_golden_value: 0.04007
+    owner_subsystem: "04_turbine_hot_section"
+    upstream_from: []
+    downstream_to: ["05_fea_rotordynamics", "07_dfam_mfg_qa"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "JE180_INTERNAL"
+        pages: []
+        level: "0D/1D"
+        note: "JE-180 axial stage length 40.07 mm (20.55 + 6.0 + 13.53 mm) vs 52.21 mm radial rotor alone"
+
+  # =========================================================================
+  # GROUP E: RADIAL-INFLOW, MIXED-FLOW & BLADE DFAM GEOMETRY SUB-MODEL (12)
+  # =========================================================================
+  - name: "rad_U4_over_C0"
+    symbol: "U_4/C_0"
+    description: "Radial/mixed-flow turbine blade-jet (spouting) speed ratio U4 / sqrt(2*dh_is_ts) (active in radial_inflow_1stage / mixed_flow_1stage; optimal 0.68-0.70)"
+    kind: "design_var"
+    unit: "dimensionless"
+    valid_range: [0.55, 0.76]
+    je180_golden_value: null
+    owner_subsystem: "04_turbine_hot_section"
+    upstream_from: []
+    downstream_to: ["08_software_arch_llm_mdo"]
+    optimization_role: "numerical_optimizer"
+    evidence:
+      - id: "019"
+        pages: [292]
+        level: "0D/1D / GIẢI TÍCH + TỔNG QUAN"
+        note: "Fig.10-11 p.292 PNG: optimum U1/Vj = 0.68-0.70 across Ns = 0.25-0.80"
+      - id: "108"
+        pages: [8]
+        level: "ENGINE HOT-FIRE + RIG TEST"
+        note: "Table 3 p.8 PNG: GEMJET radial turbine U/C0 = 0.68"
+
+  - name: "rad_D4_tip_m"
+    symbol: "D_4,rad"
+    description: "Radial/mixed-flow turbine rotor inlet tip diameter 2*U4/omega (active in radial/mixed-flow mode)"
+    kind: "derived"
+    unit: "m"
+    valid_range: [0.028, 0.250]
+    je180_golden_value: null
+    owner_subsystem: "04_turbine_hot_section"
+    upstream_from: ["02_compressor_diffuser"]
+    downstream_to: ["05_fea_rotordynamics", "07_dfam_mfg_qa"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "020"
+        pages: [10, 16]
+        level: "0D/1D / GIẢI TÍCH"
+        note: "Calibrated across 3.50-in (89 mm), 4.59-in (117 mm), 6.02-in (153 mm) and 14.46-in radial turbines"
+      - id: "021"
+        pages: [2]
+        level: "CFD/FEA + RIG TEST"
+        note: "100 kW MGT radial wheel D = 230 mm (0.75x rig 172.5 mm)"
+
+  - name: "rad_b4_inlet_m"
+    symbol: "b_4,rad"
+    description: "Radial-inflow turbine rotor inlet blade width from continuity mdot_t / (pi*D4*rho4*Vm4*(1-B4))"
+    kind: "derived"
+    unit: "m"
+    valid_range: [0.0018, 0.045]
+    je180_golden_value: null
+    owner_subsystem: "04_turbine_hot_section"
+    upstream_from: []
+    downstream_to: ["07_dfam_mfg_qa"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "019"
+        pages: [291]
+        level: "0D/1D / GIẢI TÍCH + TỔNG QUAN"
+        note: "Fig.10-9 p.291: optimum stator/rotor inlet height ratio vs specific speed Ns"
+
+  - name: "rad_D5_exducer_tip_over_D4"
+    symbol: "D_5t/D_4"
+    description: "Radial/mixed-flow exducer tip-to-inlet diameter ratio (hard-capped <= 0.70 for radial_inflow_1stage per Glassman SP-290 Fig.10-10; <= 0.78 for mixed_flow_1stage)"
+    kind: "design_var"
+    unit: "dimensionless"
+    valid_range: [0.35, 0.80]
+    je180_golden_value: null
+    owner_subsystem: "04_turbine_hot_section"
+    upstream_from: []
+    downstream_to: ["06_inlet_nozzle_control"]
+    optimization_role: "numerical_optimizer"
+    evidence:
+      - id: "019"
+        pages: [292]
+        level: "0D/1D / GIẢI TÍCH + TỔNG QUAN"
+        note: "Fig.10-10 p.292 PNG: optimum Dt2/D1 rises with Ns up to hard ceiling 0.70 at Ns >= 0.60"
+
+  - name: "rad_D5_hub_over_tip"
+    symbol: "D_5h/D_5t"
+    description: "Radial-inflow exducer hub-to-tip diameter ratio (>= 0.35 prevents exducer root blockage)"
+    kind: "design_var"
+    unit: "dimensionless"
+    valid_range: [0.30, 0.65]
+    je180_golden_value: null
+    owner_subsystem: "04_turbine_hot_section"
+    upstream_from: []
+    downstream_to: ["05_fea_rotordynamics"]
+    optimization_role: "numerical_optimizer"
+    evidence:
+      - id: "020"
+        pages: [3, 6]
+        level: "0D/1D / GIẢI TÍCH"
+        note: "Controls exducer exit area and Wiesner radius-ratio correction Krr Eqs.(5)-(6) p.6 PNG"
+
+  - name: "rad_alpha4_nozzle_deg"
+    symbol: "alpha_4,rad"
+    description: "Radial-inflow nozzle exit absolute angle measured from radial direction (optimal 68-78 deg vs Ns)"
+    kind: "design_var"
+    unit: "deg"
+    valid_range: [60.0, 82.0]
+    je180_golden_value: null
+    owner_subsystem: "04_turbine_hot_section"
+    upstream_from: []
+    downstream_to: []
+    optimization_role: "numerical_optimizer"
+    evidence:
+      - id: "019"
+        pages: [290, 291, 293]
+        level: "0D/1D / GIẢI TÍCH + TỔNG QUAN"
+        note: "Fig.10-8 p.291 & Fig.10-12 p.293: 81 deg at Ns=0.23, 75 deg at Ns=0.54, 60 deg at Ns=1.16"
+
+  - name: "rad_Z_rotor_min_eq11"
+    symbol: "Z_r,min,11"
+    description: "Glassman RTD Eq.(11) zero-PS-reversal total rotor-inlet blade count (full + splitter; default splitter trigger >= 16, user-overridable per #020 p.7 PNG)"
+    kind: "derived"
+    unit: "dimensionless"
+    valid_range: [9, 40]
+    je180_golden_value: null
+    owner_subsystem: "04_turbine_hot_section"
+    upstream_from: []
+    downstream_to: []
+    optimization_role: "computed_state"
+    evidence:
+      - id: "020"
+        pages: [7, 17]
+        level: "0D/1D / GIẢI TÍCH"
+        note: "Eq.(11) p.7 PNG & Appendix p.17: exact zero-PS-velocity blade count; splitter blades default when n_r >= 16"
+
+  - name: "rad_backface_scallop_ratio"
+    symbol: "r_bf/r_1a"
+    description: "Radial wheel scalloped backface effective radius ratio reducing windage loss K_bf = (r_bf/r_1a)^4.6 and overhung mass"
+    kind: "design_var"
+    unit: "dimensionless"
+    valid_range: [0.50, 1.00]
+    je180_golden_value: null
+    owner_subsystem: "04_turbine_hot_section"
+    upstream_from: []
+    downstream_to: ["05_fea_rotordynamics"]
+    optimization_role: "numerical_optimizer"
+    evidence:
+      - id: "020"
+        pages: [8]
+        level: "0D/1D / GIẢI TÍCH"
+        note: "Eqs.(13)-(14) p.8 PNG: K_bf = (r_bf/r_1a)^4.6 directly scales backface disk friction"
+      - id: "021"
+        pages: [2, 3]
+        level: "CFD/FEA + RIG TEST"
+        note: "Backface/hub optimization cut radial wheel mass 7.2 -> 3.8 kg (-47.2%)"
+
+  - name: "rad_OD_casing_m"
+    symbol: "OD_rad,t"
+    description: "Radial turbine outer diameter including annular nozzle ring (~1.35*D4) or scroll volute (~1.58*D4) checked against OD_max_m"
+    kind: "derived"
+    unit: "m"
+    valid_range: [0.045, 0.340]
+    je180_golden_value: null
+    owner_subsystem: "04_turbine_hot_section"
+    upstream_from: []
+    downstream_to: ["07_dfam_mfg_qa"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "108"
+        pages: [6, 8]
+        level: "ENGINE HOT-FIRE + RIG TEST"
+        note: "Annular radial nozzle ring saves radial envelope vs scroll volute inside compact 6-in OD"
+
+  - name: "am_blade_overhang_max_deg"
+    symbol: "phi_AM,max"
+    description: "Maximum blade/endwall print overhang angle from vertical build axis (must be <= 55 deg for support-free LPBF per VKI #101; 0 for cast)"
+    kind: "design_var"
+    unit: "deg"
+    valid_range: [0.0, 65.0]
+    je180_golden_value: 0.0
+    owner_subsystem: "04_turbine_hot_section"
+    upstream_from: ["07_dfam_mfg_qa"]
+    downstream_to: ["07_dfam_mfg_qa"]
+    optimization_role: "fixed_requirement"
+    evidence:
+      - id: "101"
+        pages: [2, 3, 17]
+        level: "CFD/FEA"
+        note: "Support-free single-print LPBF constrains construction & blade angles to <= 55 deg with TE cutback"
+
+  - name: "blade_te_thickness_m"
+    symbol: "t_TE"
+    description: "Turbine rotor/NGV minimum trailing-edge thickness (>= 0.50 mm investment cast; >= 0.80-1.00 mm LPBF 3-pass minimum)"
+    kind: "design_var"
+    unit: "m"
+    valid_range: [0.0004, 0.0025]
+    je180_golden_value: 0.00065
+    owner_subsystem: "04_turbine_hot_section"
+    upstream_from: ["07_dfam_mfg_qa"]
+    downstream_to: ["05_fea_rotordynamics", "07_dfam_mfg_qa"]
+    optimization_role: "fixed_requirement"
+    evidence:
+      - id: "101"
+        pages: [3]
+        level: "CFD/FEA"
+        note: "LPBF minimum overall thickness >= 0.8 mm (3 laser passes) with TE control point maintained >= 1.0 mm"
+      - id: "019"
+        pages: [221]
+        level: "0D/1D / GIẢI TÍCH + TỔNG QUAN"
+        note: "Trailing-edge blockage accounts for ~25% of stator blade-row loss"
+
+  - name: "blade_root_fillet_m"
+    symbol: "r_fillet,t"
+    description: "Turbine blade-to-hub root fillet radius (>= 1.0 mm for Kt <= 1.35; must be modeled in 3D CFD when > 2.0 mm)"
+    kind: "design_var"
+    unit: "m"
+    valid_range: [0.0005, 0.0050]
+    je180_golden_value: 0.0015
+    owner_subsystem: "04_turbine_hot_section"
+    upstream_from: ["05_fea_rotordynamics"]
+    downstream_to: ["05_fea_rotordynamics", "07_dfam_mfg_qa"]
+    optimization_role: "numerical_optimizer"
+    evidence:
+      - id: "101"
+        pages: [9, 11]
+        level: "CFD/FEA"
+        note: "Increasing hub fillet 2.8 -> 2.97 mm cut peak SS stress, but omitting large fillets from CFD biases blockage & choke flow"
+      - id: "JE180_INTERNAL"
+        pages: []
+        level: "0D/1D"
+        note: "JE-180 Gate G3.1 root fillet >= 1.0 mm (1.25 mm NGV, 1.50 mm rotor blisk)"
+
+  # =========================================================================
+  # GROUP F: LOSS STACK, TIP CLEARANCE, ROUGHNESS, NGV TOLERANCE & CHT (13)
+  # =========================================================================
+  - name: "turb_tip_clearance_hot_m"
+    symbol: "c_tip,hot,t"
+    description: "Hot running radial blade-tip clearance at SLS design point reconciled with Pass 05 cold-to-hot stack-up (Loop L5_TURB_STRUCT_CLEARANCE)"
+    kind: "input"
+    unit: "m"
+    valid_range: [0.00010, 0.00120]
+    je180_golden_value: 0.000297
+    owner_subsystem: "04_turbine_hot_section"
+    upstream_from: ["05_fea_rotordynamics", "07_dfam_mfg_qa"]
+    downstream_to: ["05_fea_rotordynamics", "08_software_arch_llm_mdo"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "018"
+        pages: [6]
+        level: "RIG TEST"
+        note: "0.28 mm (cold rig) vs 0.79 mm (hot engine) on 24.7 cm axial stage cost -3.0 pts efficiency"
+      - id: "108"
+        pages: [6, 12]
+        level: "ENGINE HOT-FIRE + RIG TEST"
+        note: "Table 2 p.6 PNG: +0.254 mm (+0.010 in) turbine gap cost -1.7 pt eta, -1.6% thrust, +1.5% SFC"
+      - id: "101"
+        pages: [15]
+        level: "CFD/FEA"
+        note: "0.60 mm AM manufacturing clearance modeled in 3D CFD"
+
+  - name: "turb_tip_clearance_ratio_pct"
+    symbol: "c_tip/h_5,pct"
+    description: "Hot turbine tip clearance expressed as percent of exit blade height (100 * c_tip / h5 or h_r2; capped <=4.5% axial / <=7.0% radial)"
+    kind: "derived"
+    unit: "pct"
+    valid_range: [0.50, 8.00]
+    je180_golden_value: 1.79
+    owner_subsystem: "04_turbine_hot_section"
+    upstream_from: ["05_fea_rotordynamics"]
+    downstream_to: ["05_fea_rotordynamics", "08_software_arch_llm_mdo"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "019"
+        pages: [229, 230, 231]
+        level: "0D/1D / GIẢI TÍCH + TỔNG QUAN"
+        note: "Figs.8-1..8-3 p.229-231 PNG: efficiency degrades linearly with c/h at reaction-dependent slope 1.63-3.00% per 1% c/h"
+      - id: "020"
+        pages: [8]
+        level: "0D/1D / GIẢI TÍCH"
+        note: "Eq.(12) p.8 PNG radial parabolic correlation calibrated strictly up to 7.0%"
+
+  - name: "turb_surface_roughness_Ra_um"
+    symbol: "R_a,t"
+    description: "Finished turbine airfoil/endwall arithmetic mean surface roughness Ra (um) driving hydraulically rough friction escalation (Re_ks > 90)"
+    kind: "input"
+    unit: "um"
+    valid_range: [0.4, 25.0]
+    je180_golden_value: 3.2
+    owner_subsystem: "04_turbine_hot_section"
+    upstream_from: ["07_dfam_mfg_qa"]
+    downstream_to: ["07_dfam_mfg_qa"]
+    optimization_role: "fixed_requirement"
+    evidence:
+      - id: "101"
+        pages: [4]
+        level: "CFD/FEA"
+        note: "Typical LPBF IN718 sand-grain roughness ks = 4-12 um (Ra ~ 1.6-4.8 um polished/tuned)"
+      - id: "045"
+        pages: [3]
+        level: "TỔNG QUAN"
+        note: "As-built micro-AM surface roughness cuts turbomachinery efficiency 3-5% without finishing"
+
+  - name: "turb_reynolds_chord_exit"
+    symbol: "Re_c,t"
+    description: "Rotor exit true-chord Reynolds number rho5 * W5 * c_rot / mu5 governing low-Re profile loss penalty (< 2.0e+5; spans down to ~5.6e+3 for 20 N at 15 km)"
+    kind: "derived"
+    unit: "dimensionless"
+    valid_range: [3.0e+3, 2.0e+6]
+    je180_golden_value: 141811.0
+    owner_subsystem: "04_turbine_hot_section"
+    upstream_from: []
+    downstream_to: []
+    optimization_role: "computed_state"
+    evidence:
+      - id: "020"
+        pages: [10]
+        level: "0D/1D / GIẢI TÍCH"
+        note: "Eq.(17) p.10 PNG: passage loss scales as 0.3 + 0.7 * Re^-0.2 over >10x Reynolds range"
+      - id: "019"
+        pages: [53]
+        level: "0D/1D / GIẢI TÍCH + TỔNG QUAN"
+        note: "Low chord Reynolds number thickens laminar/transitional blade boundary layers on micro turbines"
+
+  - name: "Y_loss_ngv_total"
+    symbol: "Y_NGV"
+    description: "Total NGV stagnation pressure-loss coefficient (profile*f_Re*f_rough + secondary + trailing-edge)"
+    kind: "derived"
+    unit: "dimensionless"
+    valid_range: [0.025, 0.250]
+    je180_golden_value: 0.0686
+    owner_subsystem: "04_turbine_hot_section"
+    upstream_from: []
+    downstream_to: []
+    optimization_role: "computed_state"
+    evidence:
+      - id: "019"
+        pages: [221]
+        level: "0D/1D / GIẢI TÍCH + TỔNG QUAN"
+        note: "Fig.7-9 p.221: stator losses decompose into ~50% profile friction, ~25% TE, ~15% endwall, ~10% mixing"
+      - id: "050"
+        pages: [6]
+        level: "AI / SURROGATE BENCHMARK + CFD/FEA"
+        note: "GE-E3 turbine profile energy loss 3.20-3.98% before secondary/TE additions"
+
+  - name: "Y_loss_rotor_total"
+    symbol: "Y_rot"
+    description: "Total rotor relative stagnation pressure-loss coefficient (profile*f_Re*f_rough + secondary + TE + tip clearance + incidence)"
+    kind: "derived"
+    unit: "dimensionless"
+    valid_range: [0.045, 0.380]
+    je180_golden_value: 0.1251
+    owner_subsystem: "04_turbine_hot_section"
+    upstream_from: []
+    downstream_to: []
+    optimization_role: "computed_state"
+    evidence:
+      - id: "019"
+        pages: [221, 230, 231, 246]
+        level: "0D/1D / GIẢI TÍCH + TỔNG QUAN"
+        note: "Combines profile, secondary, trailing-edge, unshrouded clearance, and off-design incidence losses"
+
+  - name: "eta_t_is_1d_pred"
+    symbol: "eta_t,1D"
+    description: "1D meanline physics-predicted stage adiabatic total-to-total efficiency (AMDC-KO + Glassman Fig.8-3 / RTD loss stack) closed against cycle eta_t_is in Loop L3"
+    kind: "derived"
+    unit: "dimensionless"
+    valid_range: [0.65, 0.92]
+    je180_golden_value: 0.8413
+    owner_subsystem: "04_turbine_hot_section"
+    upstream_from: []
+    downstream_to: ["01_cycle_thermo_cht", "08_software_arch_llm_mdo"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "019"
+        pages: [80, 221, 231]
+        level: "0D/1D / GIẢI TÍCH + TỔNG QUAN"
+        note: "Closed-form enthalpy loss stack Eq.(3-14) + Fig.8-3 clearance penalty reproduces JE-180 golden 0.84 within 0.0013"
+      - id: "020"
+        pages: [10, 11]
+        level: "0D/1D / GIẢI TÍCH"
+        note: "RTD calibrated radial loss model reproduces 3 measured radial turbines within +/-1 pt"
+
+  - name: "eta_t_cold_rig_equiv"
+    symbol: "eta_t,rig"
+    description: "Equivalent cold-air rig total-to-total efficiency (eta_t_is + 0.035) accounting for hot-engine tip clearance, inlet T-gradient, and hub leakage"
+    kind: "derived"
+    unit: "dimensionless"
+    valid_range: [0.68, 0.94]
+    je180_golden_value: 0.875
+    owner_subsystem: "04_turbine_hot_section"
+    upstream_from: []
+    downstream_to: ["08_software_arch_llm_mdo"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "018"
+        pages: [3, 6, 12]
+        level: "RIG TEST"
+        note: "NASA TN D-7625 established 3.5 percentage-point offset between cold rig (0.915/0.91) and hot engine (0.88)"
+
+  - name: "delta_eta_tip_cl_pts"
+    symbol: "Delta_eta_cl"
+    description: "Stage total efficiency loss attributable to hot running tip clearance (percentage points)"
+    kind: "derived"
+    unit: "pct"
+    valid_range: [0.5, 15.0]
+    je180_golden_value: 4.44
+    owner_subsystem: "04_turbine_hot_section"
+    upstream_from: ["05_fea_rotordynamics"]
+    downstream_to: ["05_fea_rotordynamics"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "019"
+        pages: [230, 231]
+        level: "0D/1D / GIẢI TÍCH + TỔNG QUAN"
+        note: "Fig.8-3 p.231 PNG: K_cl(R=0.635)=2.777 * 1.79% = 4.96% relative -> 4.44 pts on JE-180"
+      - id: "018"
+        pages: [6]
+        level: "RIG TEST"
+        note: "+0.51 mm extra clearance cost 3.0 pts on 24.7 cm turbine"
+
+  - name: "delta_eta_exit_swirl_pts"
+    symbol: "Delta_eta_swirl"
+    description: "Turbine rating-vs-total efficiency penalty due to exit tangential swirl kinetic energy 0.5*Vu5^2 / dh_is_tt (percentage points)"
+    kind: "derived"
+    unit: "pct"
+    valid_range: [0.0, 5.0]
+    je180_golden_value: 1.31
+    owner_subsystem: "04_turbine_hot_section"
+    upstream_from: []
+    downstream_to: ["06_inlet_nozzle_control"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "018"
+        pages: [3, 12]
+        level: "RIG TEST"
+        note: "1.0 percentage-point exit-whirl loss between total (0.91) and rating (0.90) efficiency"
+
+  - name: "ngv_throat_tol_pct"
+    symbol: "tol_A4,pct"
+    description: "Allowable bilateral +/- percentage manufacturing tolerance on NGV geometric throat area (HARD_BLOCK <= 1.5%)"
+    kind: "design_var"
+    unit: "pct"
+    valid_range: [0.5, 5.0]
+    je180_golden_value: 1.5
+    owner_subsystem: "04_turbine_hot_section"
+    upstream_from: ["07_dfam_mfg_qa"]
+    downstream_to: ["01_cycle_thermo_cht", "07_dfam_mfg_qa"]
+    optimization_role: "fixed_requirement"
+    evidence:
+      - id: "018"
+        pages: [3, 11]
+        level: "RIG TEST"
+        note: "-9.4% throat area caused -9.5% flow loss; +/-1.5% cap keeps matching shift <= +/-1.5%"
+      - id: "038"
+        pages: [17]
+        level: "RIG TEST + ENGINE HOT-FIRE"
+        note: "As-cast -5% throat error forced destructive mechanical vane opening"
+
+  - name: "ngv_hot_area_growth_pct"
+    symbol: "dA4_hot,pct"
+    description: "Calculated cold-to-hot thermal expansion increase of NGV throat area (~2*alpha_NGV*Delta_T*100%) requiring cold-build undercut"
+    kind: "derived"
+    unit: "pct"
+    valid_range: [0.5, 4.0]
+    je180_golden_value: 2.5
+    owner_subsystem: "04_turbine_hot_section"
+    upstream_from: ["05_fea_rotordynamics"]
+    downstream_to: ["07_dfam_mfg_qa"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "018"
+        pages: [6]
+        level: "RIG TEST"
+        note: "p.6 explicitly documents +2.5% thermal throat area expansion from cold build to hot engine operation"
+
+  - name: "turb_cht_Kh_ratio"
+    symbol: "K_h,t"
+    description: "Non-adiabatic turbine heat-loss ratio |Q_ht_turb_W| / W_t_W driving expansion PR shift R_T(K_h)"
+    kind: "derived"
+    unit: "dimensionless"
+    valid_range: [0.0, 0.15]
+    je180_golden_value: 0.0
+    owner_subsystem: "04_turbine_hot_section"
+    upstream_from: ["01_cycle_thermo_cht", "05_fea_rotordynamics"]
+    downstream_to: ["01_cycle_thermo_cht"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "108"
+        pages: [8]
+        level: "ENGINE HOT-FIRE + RIG TEST"
+        note: "p.8 PNG: K_h = Delta_Th / Delta_Te = 0.038 on GEMJET radial monorotor"
+      - id: "088"
+        pages: [3, 4]
+        level: "0D/1D / GIẢI TÍCH + MÔ PHỎNG"
+        note: "Rising K_h in 10-40 mm micro-turbojet layout degrades non-adiabatic turbine efficiency 80%->75%"
+
+  # =========================================================================
+  # GROUP G: UNCOOLED HOT-SECTION THERMAL EXPOSURE, STRESS & LIFE (13)
+  # =========================================================================
+  - name: "turb_operating_speed_pct"
+    symbol: "N_op,pct"
+    description: "Evaluated shaft mechanical speed percentage separating rated continuous operation (<= 100%) from short-term 107% overspeed qualification (CP-8)"
+    kind: "input"
+    unit: "pct"
+    valid_range: [30.0, 110.0]
+    je180_golden_value: 100.0
+    owner_subsystem: "04_turbine_hot_section"
+    upstream_from: ["01_cycle_thermo_cht", "06_inlet_nozzle_control"]
+    downstream_to: ["05_fea_rotordynamics"]
+    optimization_role: "fixed_requirement"
+    evidence:
+      - id: "040"
+        pages: [20]
+        level: "ENGINE HOT-FIRE"
+        note: "Table II p.20 PNG separates 100% rated hot-fire from 107% short-term overspeed qualification"
+      - id: "JE180_INTERNAL"
+        pages: []
+        level: "0D/1D"
+        note: "Aligns GATE-04-08 with Pass 01 GATE-01-05/06 across CP-1..CP-10 including CP-8 107% overspeed"
+  - name: "T4_max_local_K"
+    symbol: "T_4,max,loc"
+    description: "Peak local combustor hot-streak temperature striking stationary NGV leading edge: Tt4_K + pattern_factor_otdf*(Tt4_K - Tt3_K)"
+    kind: "derived"
+    unit: "K"
+    valid_range: [850.0, 1650.0]
+    je180_golden_value: 1330.92
+    owner_subsystem: "04_turbine_hot_section"
+    upstream_from: ["01_cycle_thermo_cht", "03_combustor_injection"]
+    downstream_to: ["05_fea_rotordynamics", "07_dfam_mfg_qa", "08_software_arch_llm_mdo"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "018"
+        pages: [6]
+        level: "RIG TEST"
+        note: "Circumferential inlet hot streak governs stationary NGV oxidation and thermal-fatigue cracking (#038 p.18)"
+      - id: "JE180_INTERNAL"
+        pages: []
+        level: "0D/1D"
+        note: "JE-180: 1200 + 0.183*(1200 - 484.593) = 1330.92 K (1057.8 C)"
+
+  - name: "T4_rad_avg_max_K"
+    symbol: "T_4,rad,max"
+    description: "Circumferentially averaged radial peak gas temperature seen by rotating turbine blade: Tt4_K + radial_profile_factor_rtdf*(Tt4_K - Tt3_K)"
+    kind: "derived"
+    unit: "K"
+    valid_range: [820.0, 1550.0]
+    je180_golden_value: 1271.54
+    owner_subsystem: "04_turbine_hot_section"
+    upstream_from: ["01_cycle_thermo_cht", "03_combustor_injection"]
+    downstream_to: ["05_fea_rotordynamics", "08_software_arch_llm_mdo"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "018"
+        pages: [6]
+        level: "RIG TEST"
+        note: "Rotating blades average circumferential streaks and experience the radial peak profile"
+      - id: "JE180_INTERNAL"
+        pages: []
+        level: "0D/1D"
+        note: "JE-180: 1200 + 0.100*(1200 - 484.593) = 1271.54 K (998.4 C)"
+
+  - name: "T_rotor_metal_nom_K"
+    symbol: "T_m,rot,nom"
+    description: "Estimated nominal uncooled rotor blade metal temperature from relative total temperature T4s + W4^2/(2*cp4)"
+    kind: "derived"
+    unit: "K"
+    valid_range: [750.0, 1300.0]
+    je180_golden_value: 1136.07
+    owner_subsystem: "04_turbine_hot_section"
+    upstream_from: ["01_cycle_thermo_cht"]
+    downstream_to: ["05_fea_rotordynamics", "08_software_arch_llm_mdo"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "086"
+        pages: [14]
+        level: "ENGINE HOT-FIRE"
+        note: "Metallic uncooled blade temperature determines superalloy class boundary (>950 K)"
+      - id: "JE180_INTERNAL"
+        pages: []
+        level: "0D/1D"
+        note: "Exact match to aero1d/turbine_1d.json: 862.9 C = 1136.07 K (far above IN718 650-700 C limit)"
+
+  - name: "T_rotor_metal_max_K"
+    symbol: "T_m,rot,max"
+    description: "Peak spanwise uncooled rotor blade metal temperature under combustor RTDF: T_rotor_metal_nom_K + RTDF*(Tt4 - Tt3) (monotonically >= T_rotor_metal_nom_K, conservative r_rec=1.0)"
+    kind: "output"
+    unit: "K"
+    valid_range: [780.0, 1450.0]
+    je180_golden_value: 1207.61
+    owner_subsystem: "04_turbine_hot_section"
+    upstream_from: ["01_cycle_thermo_cht", "03_combustor_injection"]
+    downstream_to: ["05_fea_rotordynamics", "07_dfam_mfg_qa", "08_software_arch_llm_mdo"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "107"
+        pages: [12]
+        level: "ENGINE HOT-FIRE"
+        note: "p.12 PNG: cast IN-100 uncooled rotor limit 1054 C rotor-inlet gas / ~950 C metal for 50 h life"
+      - id: "045"
+        pages: [9]
+        level: "TỔNG QUAN"
+        note: "ABD-900AM creep envelope cited up to 900 C (1173 K); triggers GAP-P0-LMP-CREEP-750-950C verification"
+      - id: "DATA_GAP_P0"
+        pages: []
+        level: "DATA_GAP_P0"
+        note: "JE-180 peak 934.5 C (1207.61 K) falls directly inside unverified 750-950 C LMP creep gap"
+
+  - name: "K_taper_blade"
+    symbol: "K_taper"
+    description: "Rotor blade hub-to-tip cross-sectional area taper stress-relief factor (0.55-0.75; 1.0 = untapered)"
+    kind: "design_var"
+    unit: "dimensionless"
+    valid_range: [0.45, 1.00]
+    je180_golden_value: 0.65
+    owner_subsystem: "04_turbine_hot_section"
+    upstream_from: []
+    downstream_to: ["05_fea_rotordynamics", "07_dfam_mfg_qa"]
+    optimization_role: "numerical_optimizer"
+    evidence:
+      - id: "019"
+        pages: [113]
+        level: "0D/1D / GIẢI TÍCH + TỔNG QUAN"
+        note: "p.113: hub-to-tip rotor taper is simultaneously aerodynamically and mechanically desirable to cut root stress"
+      - id: "107"
+        pages: [11]
+        level: "ENGINE HOT-FIRE"
+        note: "p.11 PNG: Model 372-11A retapered turbine rotor enabled +15% growth thrust at higher speed/temp"
+      - id: "101"
+        pages: [9]
+        level: "CFD/FEA"
+        note: "Adjoint optimizer thinned shroud/mid-span and thickened hub root to relieve centrifugal stress"
+
+  - name: "sigma_blade_root_MPa"
+    symbol: "sigma_root,100"
+    description: "Nominal 100%-speed centrifugal blade root tensile stress rho_alloy * K_taper * (omega^2 / (2*pi)) * An_turb_exit_m2"
+    kind: "output"
+    unit: "MPa"
+    valid_range: [15.0, 450.0]
+    je180_golden_value: 247.8
+    owner_subsystem: "04_turbine_hot_section"
+    upstream_from: ["02_compressor_diffuser"]
+    downstream_to: ["05_fea_rotordynamics", "08_software_arch_llm_mdo"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "019"
+        pages: [83, 113]
+        level: "0D/1D / GIẢI TÍCH + TỔNG QUAN"
+        note: "Classical tapered-blade centrifugal root pull formula"
+      - id: "JE180_INTERNAL"
+        pages: []
+        level: "0D/1D"
+        note: "JE-180 IN713C (7913 kg/m3): 247.8 MPa; IN738LC/ABD-900AM (8110): 254.0 MPa; MAR-M247 (8540): 267.4 MPa"
+
+  - name: "sigma_blade_root_107pct_MPa"
+    symbol: "sigma_root,107"
+    description: "107% overspeed qualification centrifugal blade root stress (1.07^2 * sigma_blade_root_MPa)"
+    kind: "derived"
+    unit: "MPa"
+    valid_range: [17.0, 520.0]
+    je180_golden_value: 283.7
+    owner_subsystem: "04_turbine_hot_section"
+    upstream_from: []
+    downstream_to: ["05_fea_rotordynamics"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "040"
+        pages: [20]
+        level: "ENGINE HOT-FIRE"
+        note: "107% overspeed qualification point governs short-term burst and creep margin"
+
+  - name: "turb_wheel_mass_kg"
+    symbol: "m_wheel,t"
+    description: "Estimated integral turbine blisk wheel mass handed off to Pass 05 rotordynamics overhung-load model"
+    kind: "output"
+    unit: "kg"
+    valid_range: [0.04, 5.00]
+    je180_golden_value: 1.450
+    owner_subsystem: "04_turbine_hot_section"
+    upstream_from: []
+    downstream_to: ["05_fea_rotordynamics", "08_software_arch_llm_mdo"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "021"
+        pages: [1, 3, 7]
+        level: "CFD/FEA + RIG TEST"
+        note: "Reducing radial turbine wheel mass (7.2->3.8 kg) directly widens bearing and critical-speed margins"
+      - id: "JE180_INTERNAL"
+        pages: []
+        level: "0D/1D"
+        note: "JE-180 1D axial blisk estimate 1.450 kg (1.412 kg in solid-cob 1D-FEM) vs 2.063 kg radial comparison"
+
+  - name: "turb_wheel_Ip_kg_m2"
+    symbol: "I_p,t"
+    description: "Turbine wheel polar mass moment of inertia handed off to Pass 05 gyroscopic rotordynamics & Pass 06 transient acceleration"
+    kind: "output"
+    unit: "kg*m2"
+    valid_range: [5.0e-6, 0.020]
+    je180_golden_value: 0.002849
+    owner_subsystem: "04_turbine_hot_section"
+    upstream_from: []
+    downstream_to: ["05_fea_rotordynamics", "06_inlet_nozzle_control"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "108"
+        pages: [8]
+        level: "ENGINE HOT-FIRE + RIG TEST"
+        note: "Lower turbine rotor inertia improves rapid transient acceleration and rotordynamic stability"
+      - id: "JE180_INTERNAL"
+        pages: []
+        level: "0D/1D"
+        note: "JE-180 1D axial blisk Ip = 0.002849 kg*m2 (0.002510 kg*m2 3D CAD) vs 0.004556 kg*m2 radial comparison"
+
+  - name: "turb_mission_life_target_h"
+    symbol: "t_life,req"
+    description: "Required full-power hot-section creep/rupture mission endurance (0.5-5 h expendable vs 50-500 h reusable)"
+    kind: "input"
+    unit: "h"
+    valid_range: [0.5, 500.0]
+    je180_golden_value: 5.0
+    owner_subsystem: "04_turbine_hot_section"
+    upstream_from: ["01_cycle_thermo_cht"]
+    downstream_to: ["05_fea_rotordynamics", "08_software_arch_llm_mdo"]
+    optimization_role: "fixed_requirement"
+    evidence:
+      - id: "106"
+        pages: [7]
+        level: "TỔNG QUAN + 0D/1D / GIẢI TÍCH"
+        note: "Expendable missile J402 designed for 30 min (0.5 h) flight life"
+      - id: "107"
+        pages: [12]
+        level: "ENGINE HOT-FIRE"
+        note: "Model 373-5 cast IN-100 rated for 50 h design life at 1054 C"
+      - id: "086"
+        pages: [14]
+        level: "ENGINE HOT-FIRE"
+        note: "Low-TIT (950 K) reusable small turbojet exceeded 500 h"
+
+  - name: "turb_rim_seal_purge_frac"
+    symbol: "b_rim,t"
+    description: "Fraction of compressor inlet air devoted to turbine front disk rim-seal purge preventing hot-gas ingestion (subset of secondary_air_bleed_frac)"
+    kind: "design_var"
+    unit: "dimensionless"
+    valid_range: [0.003, 0.030]
+    je180_golden_value: 0.012
+    owner_subsystem: "04_turbine_hot_section"
+    upstream_from: ["05_fea_rotordynamics"]
+    downstream_to: ["05_fea_rotordynamics"]
+    optimization_role: "numerical_optimizer"
+    evidence:
+      - id: "019"
+        pages: [234]
+        level: "0D/1D / GIẢI TÍCH + TỔNG QUAN"
+        note: "Fig.8-6(b) p.234: outward purge air cools turbine rotor disk front face and prevents hot-gas ingress"
+      - id: "107"
+        pages: [11]
+        level: "ENGINE HOT-FIRE"
+        note: "p.11 PNG: compressor discharge air buffers heat flow from turbine disk toward rear bearing"
+
+  - name: "hot_section_signoff_requested"
+    symbol: "flag_hot_signoff"
+    description: "Workflow release switch enabling hardware creep-life certification gate GATE-04-12 (false during preliminary 1D/3D digital sizing)"
+    kind: "input"
+    unit: "bool"
+    valid_range: null
+    je180_golden_value: false
+    owner_subsystem: "04_turbine_hot_section"
+    upstream_from: ["08_software_arch_llm_mdo"]
+    downstream_to: ["08_software_arch_llm_mdo"]
+    optimization_role: "fixed_requirement"
+    evidence:
+      - id: "DATA_GAP_P0"
+        pages: []
+        level: "DATA_GAP_P0"
+        note: "Blocks final MRR/hot-fire hardware release until GAP-P0-LMP-CREEP-750-950C curves are ingested"
+
+  # =========================================================================
+  # GROUP H: REMOTE 3D SU2/OPENFOAM CFD & CALCULIX THERMAL-CREEP PROTOCOL (9)
+  # =========================================================================
+  - name: "turb_cfd_run_completed"
+    symbol: "flag_CFD,t"
+    description: "Boolean indicating whether Remote 3D SU2/OpenFOAM steady/URANS turbine stage CFD has been executed"
+    kind: "input"
+    unit: "bool"
+    valid_range: null
+    je180_golden_value: false
+    owner_subsystem: "04_turbine_hot_section"
+    upstream_from: ["08_software_arch_llm_mdo"]
+    downstream_to: ["08_software_arch_llm_mdo"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "101"
+        pages: [4, 8, 9]
+        level: "CFD/FEA"
+        note: "3D structured RANS (1.3M cells) + CSM (500k tets) coupled MDO verification"
+      - id: "060"
+        pages: [3]
+        level: "AI / SURROGATE BENCHMARK + CFD/FEA"
+        note: "Separates 1D design sign-off from Remote 3D CFD deterministic gate checks"
+
+  - name: "turb_cfd_mass_err_pct"
+    symbol: "err_m,CFD,t"
+    description: "Inlet-to-outlet mass flow conservation residual from Remote 3D SU2/OpenFOAM turbine CFD (<= 0.3%)"
+    kind: "output"
+    unit: "pct"
+    valid_range: [0.0, 5.0]
+    je180_golden_value: null
+    owner_subsystem: "04_turbine_hot_section"
+    upstream_from: ["08_software_arch_llm_mdo"]
+    downstream_to: ["08_software_arch_llm_mdo"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "060"
+        pages: [3]
+        level: "AI / SURROGATE BENCHMARK + CFD/FEA"
+        note: "Deterministic conservation check mandatory on every remote CFD result"
+
+  - name: "turb_cfd_y_plus_actual"
+    symbol: "y+_CFD,t"
+    description: "Blade and endwall dimensionless wall distance y+ achieved in Remote 3D turbine CFD (<= 5.0; target ~1 for CHT/transition)"
+    kind: "output"
+    unit: "dimensionless"
+    valid_range: [0.1, 30.0]
+    je180_golden_value: null
+    owner_subsystem: "04_turbine_hot_section"
+    upstream_from: ["08_software_arch_llm_mdo"]
+    downstream_to: ["08_software_arch_llm_mdo"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "101"
+        pages: [4]
+        level: "CFD/FEA"
+        note: "Boundary-layer resolved structured fluid mesh required to capture passage vortex & tip leakage"
+
+  - name: "turb_cfd_grid_delta_eta_pts"
+    symbol: "d_eta_grid,t"
+    description: "Grid-independence efficiency change between medium and fine meshes in Remote 3D turbine CFD (<= 0.5 pts)"
+    kind: "output"
+    unit: "pct"
+    valid_range: [0.0, 5.0]
+    je180_golden_value: null
+    owner_subsystem: "04_turbine_hot_section"
+    upstream_from: ["08_software_arch_llm_mdo"]
+    downstream_to: ["08_software_arch_llm_mdo"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "050"
+        pages: [6]
+        level: "AI / SURROGATE BENCHMARK + CFD/FEA"
+        note: "Demonstrates coarse-vs-fine mesh discrepancy requiring fine-mesh HF anchor on turbine blades"
+
+  - name: "turb_cfd_tip_clearance_modeled"
+    symbol: "flag_cl_CFD,t"
+    description: "Boolean proving non-zero hot blade tip clearance was explicitly meshed in Remote 3D turbine CFD"
+    kind: "input"
+    unit: "bool"
+    valid_range: null
+    je180_golden_value: false
+    owner_subsystem: "04_turbine_hot_section"
+    upstream_from: ["08_software_arch_llm_mdo"]
+    downstream_to: ["08_software_arch_llm_mdo"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "019"
+        pages: [230, 231]
+        level: "0D/1D / GIẢI TÍCH + TỔNG QUAN"
+        note: "Omitting tip clearance overpredicts reaction-stage efficiency by 4-8+ pts"
+      - id: "101"
+        pages: [15]
+        level: "CFD/FEA"
+        note: "Explicitly meshed 0.6 mm tip clearance in 3D CFD"
+
+  - name: "turb_cfd_fillet_modeled"
+    symbol: "flag_fillet_CFD,t"
+    description: "Boolean tracking whether blade-to-hub fillets were resolved in 3D CFD (mandatory when blade_root_fillet_m > 0.0020 m per VKI #101 p.11)"
+    kind: "input"
+    unit: "bool"
+    valid_range: null
+    je180_golden_value: false
+    owner_subsystem: "04_turbine_hot_section"
+    upstream_from: ["08_software_arch_llm_mdo"]
+    downstream_to: ["08_software_arch_llm_mdo"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "101"
+        pages: [11]
+        level: "CFD/FEA"
+        note: "p.11 warns large structurally-driven hub fillets increase blockage & cut choking mass flow if omitted from CFD"
+
+  - name: "turb_cfd_eta_t_is_actual"
+    symbol: "eta_t,CFD"
+    description: "Stage total-to-total isentropic efficiency returned from Remote 3D SU2/OpenFOAM turbine CFD"
+    kind: "output"
+    unit: "dimensionless"
+    valid_range: [0.60, 0.94]
+    je180_golden_value: null
+    owner_subsystem: "04_turbine_hot_section"
+    upstream_from: ["08_software_arch_llm_mdo"]
+    downstream_to: ["01_cycle_thermo_cht", "08_software_arch_llm_mdo"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "101"
+        pages: [9]
+        level: "CFD/FEA"
+        note: "Table 3 p.9: 3D RANS turbine eta_is,tt improved 87.33% -> 89.61%"
+
+  - name: "turb_cfd_ngv_throat_err_pct"
+    symbol: "err_A4,3D,pct"
+    description: "Percentage discrepancy between 3D CAD/CFD measured NGV throat area and 1D cycle target A4_ngv_throat_m2 (<= 0.5% per Gate G3.1)"
+    kind: "output"
+    unit: "pct"
+    valid_range: [0.0, 10.0]
+    je180_golden_value: 0.0
+    owner_subsystem: "04_turbine_hot_section"
+    upstream_from: ["07_dfam_mfg_qa", "08_software_arch_llm_mdo"]
+    downstream_to: ["01_cycle_thermo_cht", "07_dfam_mfg_qa"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "018"
+        pages: [3, 11]
+        level: "RIG TEST"
+        note: "Tight 3D-vs-1D throat closure prevents built-in mass-flow matching error before casting/LPBF"
+      - id: "JE180_INTERNAL"
+        pages: []
+        level: "0D/1D"
+        note: "JE-180 cad/blades_3d_report.json: 29.59 cm2 3D vs 29.59 cm2 1D (0.0% err <= 0.5%)"
+
+  - name: "turb_fea_pnorm_sf"
+    symbol: "SF_pNorm,t"
+    description: "Safety factor between alloy operating-temperature yield strength and 3D CalculiX/CSM von Mises stress (targeted >= 1.20 via p-Norm per VKI #101 p.5, 8)"
+    kind: "output"
+    unit: "dimensionless"
+    valid_range: [0.80, 3.00]
+    je180_golden_value: null
+    owner_subsystem: "04_turbine_hot_section"
+    upstream_from: ["05_fea_rotordynamics", "08_software_arch_llm_mdo"]
+    downstream_to: ["05_fea_rotordynamics", "08_software_arch_llm_mdo"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "101"
+        pages: [5, 8, 9]
+        level: "CFD/FEA"
+        note: "Eq.(1) p.5 & Table 3 p.9: volume-weighted p-Norm optimization achieves SF = 1.20 on peak von Mises stress (note: static yield only, creep checked separately!)"
+
+equations:
+  - id: "EQ-04-01"
+    name: "Hot-Gas Turbine Mass Flow, Spouting Velocity C0 & Specific Speed Ns_ts Architecture Switch"
+    formula: "mdot_turb_kg_s = mdot_air_kg_s * (1.0 - secondary_air_bleed_frac) + mdot_fuel_comb_kg_s; dh_is_tt = h_gas(Tt4_K, far) - h_gas(T_is(Tt4_K, Pt5_Pa/Pt4_Pa, far), far); dh_is_ts = h_gas(Tt4_K, far) - h_gas(T_is(Tt4_K, P5s/Pt4_Pa, far), far); C0_ts = sqrt(2.0 * dh_is_ts); Q5 = mdot_turb_kg_s / rho5; Ns_turb_ts = omega * sqrt(Q5) / (dh_is_ts^0.75)"
+    variables: ["mdot_turb_kg_s", "mdot_air_kg_s", "secondary_air_bleed_frac", "mdot_fuel_comb_kg_s", "Tt4_K", "Pt4_Pa", "Pt5_Pa", "far_combustor", "N_des_rpm", "Ns_turb_ts"]
+    validity_bounds: "Real-gas NASA-7 properties from Pass 01; Ns_turb_ts in [0.35, 0.70] (typically 20-250 N) favors radial_inflow_1stage; Ns_turb_ts >= 0.70-0.75 (200-2000 N) favors axial_1stage (#019 Figs.10-7..10-11 p.290-292 PNG)"
+    evidence:
+      - id: "019"
+        pages: [54, 60, 288, 290, 292]
+        level: "0D/1D / GIẢI TÍCH + TỔNG QUAN"
+      - id: "040"
+        pages: [19]
+        level: "ENGINE HOT-FIRE"
+
+  - id: "EQ-04-02"
+    name: "Axial Meanline Velocity Triangles, Euler Work, Smith-Chart (psi_t, phi_t) & Speed-Work Parameter"
+    formula: "omega = 2*pi*N_des_rpm/60.0; U_turb_mean_m_s = 0.5*omega*D_turb_mean_m; dh_t = W_t_W / mdot_turb_kg_s; psi_t = dh_t / (U_turb_mean_m_s^2); lambda_speed_work = 1.0 / psi_t; Vx = M5_abs_exit*a5*cos(alpha5_rad); phi_t = Vx / U_turb_mean_m_s; Vu5 = Vx*tan(alpha5_rad); Vu4 = Vu5 + dh_t / U_turb_mean_m_s; alpha4_ngv_exit_deg = deg(atan2(Vu4, Vx)); Wu4 = Vu4 - U_turb_mean_m_s; Wu5 = Vu5 - U_turb_mean_m_s; beta4_rotor_inlet_deg = deg(atan2(Wu4, Vx)); beta5_rotor_exit_deg = deg(atan2(Wu5, Vx))"
+    variables: ["N_des_rpm", "D_turb_mean_m", "U_turb_mean_m_s", "W_t_W", "mdot_turb_kg_s", "psi_t", "phi_t", "lambda_speed_work", "M5_abs_exit", "alpha5_exit_swirl_deg", "alpha4_ngv_exit_deg", "beta4_rotor_inlet_deg", "beta5_rotor_exit_deg"]
+    validity_bounds: "Constant axial velocity (Vx4 = Vx5) meanline; negative alpha5_exit_swirl_deg adds Euler work and moderates NGV Mach; Smith optimum band psi_t in [0.85, 1.45] (hard ceiling 1.60, lambda >= 0.625)"
+    evidence:
+      - id: "019"
+        pages: [53, 54, 55, 78, 82]
+        level: "0D/1D / GIẢI TÍCH + TỔNG QUAN"
+      - id: "018"
+        pages: [13, 14]
+        level: "RIG TEST"
+
+  - id: "EQ-04-03"
+    name: "Free-Vortex Radial Equilibrium, Degree of Reaction R(r) & Exit Annulus Geometry"
+    formula: "An_turb_exit_m2 = mdot_turb_kg_s / (rho5 * Vx * (1.0 - B5)); h5_rotor_m = An_turb_exit_m2 / (pi * D_turb_mean_m); D5_turb_hub_m = D_turb_mean_m - h5_rotor_m; D5_turb_tip_m = D_turb_mean_m + h5_rotor_m; turb_hub_tip_ratio_exit = D5_turb_hub_m / D5_turb_tip_m; R_mean_turb = 1.0 - (Vu4 + Vu5)/(2.0 * U_turb_mean_m_s); R_hub_turb = 1.0 - (1.0 - R_mean_turb)*(D_turb_mean_m / D5_turb_hub_m)^2; R_tip_turb = 1.0 - (1.0 - R_mean_turb)*(D_turb_mean_m / D5_turb_tip_m)^2"
+    variables: ["An_turb_exit_m2", "mdot_turb_kg_s", "D_turb_mean_m", "h5_rotor_m", "D5_turb_hub_m", "D5_turb_tip_m", "turb_hub_tip_ratio_exit", "R_mean_turb", "R_hub_turb", "R_tip_turb"]
+    validity_bounds: "Free-vortex r*Vu = const yields radially uniform work & axial velocity (#019 p.95); default exit endwall blockage B5 = 0.03; enforces R_hub_turb >= 0.15 preventing hub flow diffusion"
+    evidence:
+      - id: "019"
+        pages: [78, 95, 96]
+        level: "0D/1D / GIẢI TÍCH + TỔNG QUAN"
+      - id: "018"
+        pages: [5, 11, 14]
+        level: "RIG TEST"
+
+  - id: "EQ-04-04"
+    name: "Exact Zweifel Tangential Loading & Axial/Actual Solidity Sizing"
+    formula: "s_row = pi * D_turb_mean_m / Z_row; sigma_x_row = cx_row / s_row = (2.0 / zweifel_row) * (cos(theta_out)^2) * abs(tan(theta_in) - tan(theta_out)) = (2.0 / zweifel_row) * (cos(theta_out) / cos(theta_in)) * abs(sin(theta_in - theta_out)); sigma_actual = sigma_x_row / cos(alpha_stagger)"
+    variables: ["D_turb_mean_m", "Z_ngv_vanes", "Z_rotor_blades", "cx_ngv_m", "cx_rotor_m", "zweifel_ngv", "zweifel_rotor", "alpha4_ngv_exit_deg", "beta4_rotor_inlet_deg", "beta5_rotor_exit_deg"]
+    validity_bounds: "Exact algebraic identity verified directly on #019 Eq.(4-14) p.110 PNG & Eq.(4-25) p.117 PNG; optimal zweifel_row = 0.80-0.90 (JE-180 uses 0.85)"
+    evidence:
+      - id: "019"
+        pages: [110, 117, 118]
+        level: "0D/1D / GIẢI TÍCH + TỔNG QUAN"
+
+  - id: "EQ-04-05"
+    name: "Choked NGV Throat Area, Flow Capacity K_NGV, Thermal Growth & 1:1 Tolerance Sensitivity"
+    formula: "A4_annulus = mdot_turb_kg_s / (rho4 * Vx * (1.0 - B4)); A4_ngv_throat_m2 = A4_annulus * cos(alpha4_rad); A4_ngv_cold_build = A4_ngv_throat_m2 / (1.0 + ngv_hot_area_growth_pct/100.0); ngv_flow_capacity_SI = mdot_turb_kg_s * sqrt(Tt4_K) / Pt4_Pa; d_mdot_over_mdot = d_A4_over_A4 (choked 1:1 sensitivity)"
+    variables: ["A4_ngv_throat_m2", "mdot_turb_kg_s", "alpha4_ngv_exit_deg", "Tt4_K", "Pt4_Pa", "ngv_flow_capacity_SI", "ngv_hot_area_growth_pct", "ngv_throat_tol_pct"]
+    validity_bounds: "B4 = 0.02; hot thermal throat growth ~2.5% (#018 p.6) MUST be backed out of cold CAD/CNC drawing; bilateral tolerance <= +/-1.5% limits flow/matching shift to <= +/-1.5% (#018 p.3, 11; #038 p.17)"
+    evidence:
+      - id: "018"
+        pages: [3, 6, 11]
+        level: "RIG TEST"
+      - id: "038"
+        pages: [17]
+        level: "RIG TEST + ENGINE HOT-FIRE"
+      - id: "040"
+        pages: [19]
+        level: "ENGINE HOT-FIRE"
+
+  - id: "EQ-04-06"
+    name: "Axial Blade-Row Loss Stack (AMDC / Kacker-Okapuu Profile, Low-Re, Secondary, TE & Surface Roughness)"
+    formula: "f_Re = (turb_reynolds_chord_exit / 2.0e+5)^(-0.4) if turb_reynolds_chord_exit < 2.0e+5 else 1.0; k_s = 2.5e-6 * turb_surface_roughness_Ra_um; Re_ks = W_out * k_s / nu_out; f_rough = 1.0 if Re_ks <= 90.0 else 1.0 + 0.12*ln(Re_ks / 90.0); Y_row_no_cl = Y_p_AMDC * K_mod_KO * f_Re * f_rough + Y_sec_KO(AR, Z_L) + Y_te_KO(blade_te_thickness_m / o_throat)"
+    variables: ["Y_loss_ngv_total", "Y_loss_rotor_total", "turb_reynolds_chord_exit", "turb_surface_roughness_Ra_um", "blade_te_thickness_m", "h4_ngv_m", "h5_rotor_m", "cx_ngv_m", "cx_rotor_m"]
+    validity_bounds: "K_mod_KO = 0.67 for modern contoured airfoils; hydraulically smooth below Re_ks = 90 (JE-180 polished Ra=3.2 um -> Re_ks ~ 55 smooth; as-built LPBF Ra=12-20 um -> Re_ks > 200 rough penalty matching #045 p.3 3-5% loss)"
+    evidence:
+      - id: "019"
+        pages: [221]
+        level: "0D/1D / GIẢI TÍCH + TỔNG QUAN"
+      - id: "045"
+        pages: [3]
+        level: "TỔNG QUAN"
+      - id: "101"
+        pages: [4]
+        level: "CFD/FEA"
+
+  - id: "EQ-04-07"
+    name: "Axial Reaction-Dependent Tip-Clearance Loss (Glassman Fig.8-3), Exit-Swirl Penalty & Hot-vs-Cold Rig Offset"
+    formula: "turb_tip_clearance_ratio_pct = 100.0 * turb_tip_clearance_hot_m / h5_rotor_m; K_cl_ax = 1.63 + 0.25*R_mean_turb + 2.45*(R_mean_turb^2); eta_zero_cl = dh_t / (dh_t + Y_loss_ngv_total*0.5*V4^2 + Y_rot_no_cl*0.5*W5^2); eta_t_is_1d_pred = eta_zero_cl * (1.0 - K_cl_ax*(turb_tip_clearance_hot_m / h5_rotor_m)); delta_eta_tip_cl_pts = 100.0*(eta_zero_cl - eta_t_is_1d_pred); delta_eta_exit_swirl_pts = 100.0*(0.5*Vu5^2)/dh_is_tt; eta_t_cold_rig_equiv = eta_t_is + 0.035"
+    variables: ["turb_tip_clearance_hot_m", "h5_rotor_m", "turb_tip_clearance_ratio_pct", "R_mean_turb", "Y_loss_ngv_total", "Y_loss_rotor_total", "eta_t_is_1d_pred", "eta_t_is", "eta_t_cold_rig_equiv", "delta_eta_tip_cl_pts", "delta_eta_exit_swirl_pts"]
+    validity_bounds: "K_cl_ax(R) digitized directly from #019 Fig.8-3 p.231 PNG (matches R=0..0.7 within <= +/-0.0020 on kinetic reaction over c/h<=3%, linearly extended to 4.5%; reaction slope ~2x impulse); reproduces #018 p.6 -3.0 pt clearance delta and JE-180 golden eta=0.8413 vs 0.8400 (0.0013 residual)"
+    evidence:
+      - id: "019"
+        pages: [80, 229, 230, 231]
+        level: "0D/1D / GIẢI TÍCH + TỔNG QUAN"
+      - id: "018"
+        pages: [3, 6, 12]
+        level: "RIG TEST"
+
+  - id: "EQ-04-08"
+    name: "Radial-Inflow Turbine 1D Sizing: U4/C0, Wiesner Slip & Exact Iterative Blade Count (Glassman RTD)"
+    formula: "U4 = rad_U4_over_C0 * C0_ts; rad_D4_tip_m = 2.0 * U4 / omega; Vu4_opt = K_rr * U4 * (1.0 - sqrt(cos(beta_b4)) / (Z_rotor_blades^0.7)) / (1.0 - tan(beta_b4)/tan(rad_alpha4_rad)); eps_lim = exp(-8.16*cos(beta_b4)/Z_rotor_blades); rad_Z_rotor_min_eq11 = pi*(cos(beta4_rad)^2)*(2*tan(rad_alpha4_rad) - tan(beta4_rad)*(1 + 1/(1 - exp(-1.42*pi/rad_Z_rotor_min_eq11)))); Z_rohlik_full_min = ceil((pi/30.0)*(110.0 - rad_alpha4_nozzle_deg)*tan(rad_alpha4_rad)); rad_b4_inlet_m = mdot_turb_kg_s / (pi*rad_D4_tip_m*rho4*Vm4*0.94)"
+    variables: ["rad_U4_over_C0", "rad_D4_tip_m", "rad_b4_inlet_m", "rad_alpha4_nozzle_deg", "rad_Z_rotor_min_eq11", "Z_rotor_blades", "N_des_rpm", "mdot_turb_kg_s"]
+    validity_bounds: "Active for radial_inflow_1stage / mixed_flow_1stage; Wiesner slip Eqs.(4)-(7) p.6 PNG & Glassman Eq.(11) p.7/17-18 PNG total (full + splitter) zero-PS-velocity blade count (beta4 < 0 at optimum incidence -> 20-36 total inlet blades, default splitter trigger >= 16, user-overridable; practical full-blade floor Z_rohlik_full_min ~ 10-16 matches GEMJET #108 Z=13 & JE-180 radial Z=13); D5_tip/D4 <= 0.70 radial (#019 Fig.10-10 p.292 PNG)"
+    evidence:
+      - id: "020"
+        pages: [6, 7, 17]
+        level: "0D/1D / GIẢI TÍCH"
+      - id: "019"
+        pages: [288, 290, 291, 292]
+        level: "0D/1D / GIẢI TÍCH + TỔNG QUAN"
+      - id: "108"
+        pages: [8]
+        level: "ENGINE HOT-FIRE + RIG TEST"
+
+  - id: "EQ-04-09"
+    name: "Radial-Inflow Loss Stack (Clamped Glassman Eq.12 Clearance, Scalloped Disk Friction, TE Blockage & Re Scaling)"
+    formula: "x_cl = min(0.07, turb_tip_clearance_hot_m / h_r2); d_eta_cl_rad = 1.9522*x_cl - 11.207*(x_cl^2); K_bf = rad_backface_scallop_ratio^4.6; dh_df_rad = 0.02125*K_bf*rho4*(U4^3)*(r4^2) / (mdot_turb_kg_s * (rho4*U4*r4/mu4)^0.2); dP_te_s = 0.5*rho4*(V4^2)*(Z_ngv*t_s/(pi*D4*cos(alpha4)))^2; dP_te_r = 0.5*rho5*(W5^2)*(Z_rot*t_r/(pi*D5m*cos(beta5)))^2; f_Re_rad = 0.3 + 0.7*(Re_rad / Re_ref)^(-0.2)"
+    variables: ["turb_tip_clearance_hot_m", "rad_backface_scallop_ratio", "rad_D4_tip_m", "Z_ngv_vanes", "Z_rotor_blades", "blade_te_thickness_m", "turb_reynolds_chord_exit", "eta_t_is_1d_pred"]
+    validity_bounds: "SI units strictly (g=J=1); EXPLICITLY CLAMPS x_cl <= 0.07 to eliminate non-physical parabolic turnover above 8.71% in #020 Eq.(12) p.8 PNG; resolves duplicate Eq.(13)-(14) numbering between p.8 & p.9 PNG; validated within +/-1 pt across 3 radial turbines (#020 p.10-11 PNG)"
+    evidence:
+      - id: "020"
+        pages: [8, 9, 10, 11]
+        level: "0D/1D / GIẢI TÍCH"
+      - id: "108"
+        pages: [6]
+        level: "ENGINE HOT-FIRE + RIG TEST"
+    replaces_buggy_source: "#020 Eq.(12) p.8 PNG unclamped parabola turning over above h_cl/h_r2 = 0.0871 and duplicate Eq.(13)-(14) numbering on p.8-9"
+
+  - id: "EQ-04-10"
+    name: "Non-Adiabatic Diabatic Turbine Expansion Ratio & CHT Heat-Loss Coupling"
+    formula: "turb_cht_Kh_ratio = abs(Q_ht_turb_W) / max(1.0, W_t_W); PR_t_diab = (1.0 - (Delta_T_euler / Tt4_K)*(1.0 + turb_cht_Kh_ratio))^((-gamma/(gamma - 1.0)) / (eta_poly_t*(1.0 + turb_cht_Kh_ratio))); eta_t_diabatic_app = W_t_W / (mdot_turb_kg_s * (h_t4 - h_t5s))"
+    variables: ["turb_cht_Kh_ratio", "Q_ht_turb_W", "W_t_W", "Tt4_K", "PR_t", "eta_t_diabatic_app", "stator_thermal_break_m", "cht_coupling_enabled"]
+    validity_bounds: "Directly from GEMJET #108 p.8 PNG reconciled with Pass 01 EQ-01-10 & #088 p.3-4; active when cht_coupling_enabled == true (mandatory advisory < 300 N); stator_thermal_break_m >= 0.002 m reduces NGV heat outflow ~38% (#087 p.4)"
+    evidence:
+      - id: "108"
+        pages: [8]
+        level: "ENGINE HOT-FIRE + RIG TEST"
+      - id: "087"
+        pages: [4, 6]
+        level: "CFD/FEA"
+      - id: "088"
+        pages: [3, 4]
+        level: "0D/1D / GIẢI TÍCH + MÔ PHỎNG"
+
+  - id: "EQ-04-11"
+    name: "Uncooled Hot-Section Thermal Exposure (NGV Local OTDF Streak vs. Rotor Radial RTDF Relative Total Temperature)"
+    formula: "T4_max_local_K = Tt4_K + pattern_factor_otdf * (Tt4_K - Tt3_K); T4_rad_avg_max_K = Tt4_K + radial_profile_factor_rtdf * (Tt4_K - Tt3_K); T_rotor_metal_nom_K = T4s + (W4^2)/(2.0*cp4); T_rotor_metal_max_K = T_rotor_metal_nom_K + radial_profile_factor_rtdf * (Tt4_K - Tt3_K)"
+    variables: ["T4_max_local_K", "T4_rad_avg_max_K", "T_rotor_metal_nom_K", "T_rotor_metal_max_K", "Tt4_K", "Tt3_K", "pattern_factor_otdf", "radial_profile_factor_rtdf"]
+    validity_bounds: "Uses consistent conservative r_rec = 1.0 (T_t4,rel) so T_rotor_metal_max_K >= T_rotor_metal_nom_K monotonically for all RTDF >= 0 (real boundary-layer r_rec ~ 0.89 provides ~6.5 K extra margin on JE-180); strictly applies to uncooled rotors (monorotor radial wheels benefit from conductive hub cooling toward compressor side per #108 p.12, modeled via Pass 05 3D CHT); T_rotor_metal_nom_K matches JE-180 1136.07 K (862.9 C) exactly and T_rotor_metal_max_K = 1207.61 K (934.5 C)"
+    evidence:
+      - id: "018"
+        pages: [6]
+        level: "RIG TEST"
+      - id: "107"
+        pages: [12]
+        level: "ENGINE HOT-FIRE"
+      - id: "JE180_INTERNAL"
+        pages: []
+        level: "0D/1D"
+
+  - id: "EQ-04-12"
+    name: "Turbine Centrifugal Blade Root Stress, AnN2 Stress Index & 107% Overspeed Scaling"
+    formula: "turbine_AnN2_in2_rpm2 = (An_turb_exit_m2 / (0.0254^2)) * (N_des_rpm^2); sigma_blade_root_MPa = rho_alloy(turbine_rotor_material) * K_taper_blade * ((omega^2) / (2.0*pi)) * An_turb_exit_m2 / 1.0e+6; sigma_blade_root_107pct_MPa = (1.07^2) * sigma_blade_root_MPa"
+    variables: ["turbine_AnN2_in2_rpm2", "An_turb_exit_m2", "N_des_rpm", "sigma_blade_root_MPa", "sigma_blade_root_107pct_MPa", "K_taper_blade", "turbine_rotor_material"]
+    validity_bounds: "Alloy densities [kg/m3]: IN713C=7913, IN738LC/ABD-900AM=8110, IN-100=7750, MAR-M247/CM247LC=8540; exact match to JE-180 AnN2=4.2785e+10 & sigma_root=247.8 MPa (IN713C), 254.0 (ABD-900AM), 267.4 (MAR-M247)"
+    evidence:
+      - id: "019"
+        pages: [83, 113]
+        level: "0D/1D / GIẢI TÍCH + TỔNG QUAN"
+      - id: "040"
+        pages: [20]
+        level: "ENGINE HOT-FIRE"
+      - id: "107"
+        pages: [11]
+        level: "ENGINE HOT-FIRE"
+
+  - id: "EQ-04-13"
+    name: "Integral Blisk Inertia Estimation & Anti-Synchronous Harmonic Excitation Screening"
+    formula: "turb_wheel_mass_kg = rho_alloy*(V_disk_hub + V_blades_ring); turb_wheel_Ip_kg_m2 = 0.5*m_disk*(r_hub^2 + r_bore^2) + m_blades*(r_m^2); EO_forbidden = {Z_ngv_vanes, n_injectors, n_exhaust_struts, 2*n_exhaust_struts}; coprime_safe: gcd(Z_ngv_vanes, Z_rotor_blades) == 1 and gcd(Z_rotor_blades, n_injectors) == 1 and Z_rotor_blades % n_exhaust_struts != 0 and Z_rotor_blades % (2*n_exhaust_struts) != 0"
+    variables: ["turb_wheel_mass_kg", "turb_wheel_Ip_kg_m2", "D5_turb_hub_m", "D_turb_mean_m", "Z_ngv_vanes", "Z_rotor_blades", "n_injectors", "n_exhaust_struts"]
+    validity_bounds: "Explicitly encodes NASA #038 p.18 & p.21 PNG lesson: undamped integral blisks can fail from the 2nd harmonic (2*n_exhaust_struts) of downstream tailcone struts; passes EO excitation list directly to Pass 05 Campbell analysis"
+    evidence:
+      - id: "038"
+        pages: [18, 21]
+        level: "RIG TEST + ENGINE HOT-FIRE"
+      - id: "021"
+        pages: [3, 5]
+        level: "CFD/FEA + RIG TEST"
+
+  - id: "EQ-04-14"
+    name: "AM Superalloy Process Energy Density, SEBM vs LPBF Separation & Hard IN718 Gamma'' Overaging Boundary"
+    formula: "E_v_AM = P_beam / (v_scan * h_hatch * t_layer); G_over_R_solidification -> columnar vs equiaxed grain width; IN718_overaging_cliff: T_metal > 923.15 K (650 C) -> rapid gamma'' (Ni3Nb) coarsening to brittle delta phase => in718_rotor_allowed == false (HARD_BLOCK)"
+    variables: ["turbine_rotor_material", "in718_rotor_allowed", "turbine_rotor_mfg_route", "T_rotor_metal_nom_K", "T_rotor_metal_max_K"]
+    validity_bounds: "Strictly separates SEBM (vacuum, 900 C preheat, #100) from LPBF (argon, low preheat, #101/#042) — NEVER transfer SEBM scan parameters to LPBF; blocks IN718 unconditionally on hot uncooled turbine rotors"
+    evidence:
+      - id: "100"
+        pages: [3, 10, 13]
+        level: "RIG TEST + AI / SURROGATE BENCHMARK"
+      - id: "083"
+        pages: [5, 22]
+        level: "TỔNG QUAN"
+      - id: "045"
+        pages: [9]
+        level: "TỔNG QUAN"
+
+  - id: "EQ-04-15"
+    name: "Larson-Miller Parameter (LMP) Creep-Rupture Life Interface Contract (DATA_GAP_P0 Guarded)"
+    formula: "LMP_req = T_rotor_metal_max_K * (C_LMP_alloy + log10(turb_mission_life_target_h)) * 1.0e-3; creep_pass: (lmp_creep_data_verified == true) and (sigma_eff_creep_MPa <= sigma_rupture_minus3sigma(alloy, LMP_req))"
+    variables: ["T_rotor_metal_max_K", "turb_mission_life_target_h", "sigma_blade_root_MPa", "turbine_rotor_material", "lmp_creep_data_verified", "hot_section_signoff_requested"]
+    validity_bounds: "STRICT DATA_GAP_P0 (GAP-P0-LMP-CREEP-750-950C): C_LMP_alloy and -3sigma master rupture curves across 750-950 C for IN713C / MAR-M247 / IN738LC / ABD-900AM are NOT present in local 118-PDF library -> MUST NOT fabricate constants; GATE-04-12 blocks hardware release until verified LMP datasheets are ingested"
+    evidence:
+      - id: "DATA_GAP_P0"
+        pages: []
+        level: "DATA_GAP_P0"
+      - id: "107"
+        pages: [12]
+        level: "ENGINE HOT-FIRE"
+      - id: "110"
+        pages: [4]
+        level: "TỔNG QUAN"
+
+  - id: "EQ-04-16"
+    name: "3D Turbine Blade Parameterization, LPBF Self-Supporting <=55 deg Overhang & p-Norm Stress Adjoint MDO"
+    formula: "sigma_pNorm = ((1/V_solid) * integral_V(sigma_vM^p * dV))^(1/p); turb_fea_pnorm_sf = sigma_yield_T(alloy, T_metal) / sigma_vM_max >= 1.20; LPBF_support_free: max_overhang(hub, shroud, beta, TE_cutback) <= am_blade_overhang_max_deg (55 deg) and blade_te_thickness_m >= 0.0008"
+    variables: ["am_blade_overhang_max_deg", "blade_te_thickness_m", "blade_root_fillet_m", "turb_fea_pnorm_sf", "turbine_rotor_mfg_route"]
+    validity_bounds: "From VKI #101 Eq.(1) p.3-5, 8-11; p-Norm underestimates local peak stress -> calibrate p-Norm cap via initial stress-minimization phase and verify true max sigma_vM + creep separately; include fillet in CFD when r_fillet > 2.0 mm (#101 p.11)"
+    evidence:
+      - id: "101"
+        pages: [2, 3, 5, 8, 9, 11]
+        level: "CFD/FEA"
+      - id: "021"
+        pages: [2, 3]
+        level: "CFD/FEA + RIG TEST"
+
+  - id: "EQ-04-17"
+    name: "Multi-Fidelity Turbine Surrogate (EMFS / PMI) & Remote 3D SU2/OpenFOAM + CalculiX Verification Protocol"
+    formula: "y_EMFS(x) = p_G(x)*y_CoKrig_G(x) + p_L(x)*y_Krig_L(x), p_L = sigmoid(v_G/(v_G+v_L)); verify_CFD: turb_cfd_mass_err_pct <= 0.3 and turb_cfd_y_plus_actual <= 5.0 and turb_cfd_grid_delta_eta_pts <= 0.5 and turb_cfd_tip_clearance_modeled == true"
+    variables: ["turb_cfd_run_completed", "turb_cfd_mass_err_pct", "turb_cfd_y_plus_actual", "turb_cfd_grid_delta_eta_pts", "turb_cfd_tip_clearance_modeled", "turb_cfd_fillet_modeled", "turb_cfd_eta_t_is_actual", "turb_cfd_ngv_throat_err_pct"]
+    validity_bounds: "2D Euler PINN (#049) is strictly limited to 2D blade section warm-start; EMFS (#050) and PMI MFGP+cINN (#051) accelerate 3D blade optimization with epistemic UQ; final acceptance strictly owned by deterministic Remote SU2/OpenFOAM + CalculiX solver gates (#060 p.3, #064 p.42)"
+    evidence:
+      - id: "049"
+        pages: [1, 8, 15]
+        level: "AI / SURROGATE BENCHMARK + CFD/FEA"
+      - id: "050"
+        pages: [3, 4, 6, 7]
+        level: "AI / SURROGATE BENCHMARK + CFD/FEA"
+      - id: "051"
+        pages: [2, 19]
+        level: "AI / SURROGATE BENCHMARK + CFD/FEA"
+      - id: "060"
+        pages: [3]
+        level: "AI / SURROGATE BENCHMARK + CFD/FEA"
+
+gates:
+  - id: "GATE-04-01"
+    name: "Turbine Outer Shroud/Casing Radial Fit Inside OD_max_m, Coaxial Alignment & Hub Architecture Compatibility"
+    expression: "(turbine_arch_type != 'axial_1stage' or (turbine_disk_hub_type != 'monorotor_back_to_back' and D_turb_shroud_od_m <= OD_max_m - max(0.0025, 0.025 * OD_max_m) and abs(D_turb_mean_m - D_liner_mean_m) <= max(0.004, 0.08 * D_liner_mean_m))) and (turbine_arch_type == 'axial_1stage' or (rad_OD_casing_m != null and rad_OD_casing_m <= OD_max_m - max(0.0025, 0.025 * OD_max_m)))"
+    severity: "HARD_BLOCK"
+    evidence:
+      - id: "038"
+        pages: [5, 9]
+        level: "RIG TEST + ENGINE HOT-FIRE"
+      - id: "108"
+        pages: [6]
+        level: "ENGINE HOT-FIRE + RIG TEST"
+
+  - id: "GATE-04-02"
+    name: "Axial Stage Aerodynamic Loading (psi_t <= 1.60), Positive Hub Reaction (R_hub >= 0.15), Exit Swirl & Mach Ceilings"
+    expression: "turbine_arch_type != 'axial_1stage' or (psi_t <= 1.60 and lambda_speed_work >= 0.625 and R_hub_turb >= 0.15 and abs(alpha5_exit_swirl_deg) <= 20.0 and M4_ngv_exit <= 1.05 and M5_rel_rotor_exit <= 1.15 and M5_abs_exit <= 0.70)"
+    severity: "HARD_BLOCK"
+    evidence:
+      - id: "018"
+        pages: [3, 12, 13, 14]
+        level: "RIG TEST"
+      - id: "019"
+        pages: [78, 82, 95]
+        level: "0D/1D / GIẢI TÍCH + TỔNG QUAN"
+      - id: "JE180_INTERNAL"
+        pages: []
+        level: "0D/1D"
+
+  - id: "GATE-04-03"
+    name: "Radial-Inflow / Mixed-Flow Aerodynamic & Geometric Feasibility (U4/C0, Exducer Ratio <= 0.70 Radial / <= 0.78 Mixed, Rohlik Blade Floor)"
+    expression: "turbine_arch_type == 'axial_1stage' or (rad_U4_over_C0 != null and rad_D5_exducer_tip_over_D4 != null and rad_D5_hub_over_tip != null and rad_alpha4_nozzle_deg != null and 0.60 <= rad_U4_over_C0 <= 0.74 and rad_D5_hub_over_tip >= 0.35 and ((turbine_arch_type == 'radial_inflow_1stage' and rad_D5_exducer_tip_over_D4 <= 0.70 and Z_rotor_blades >= max(10, ceil((pi/30.0) * (110.0 - rad_alpha4_nozzle_deg) * tan(rad_alpha4_nozzle_deg * pi / 180.0)))) or (turbine_arch_type == 'mixed_flow_1stage' and rad_D5_exducer_tip_over_D4 <= 0.78 and Z_rotor_blades >= 9)))"
+    severity: "HARD_BLOCK"
+    evidence:
+      - id: "019"
+        pages: [290, 291, 292]
+        level: "0D/1D / GIẢI TÍCH + TỔNG QUAN"
+      - id: "020"
+        pages: [6, 7, 17]
+        level: "0D/1D / GIẢI TÍCH"
+      - id: "108"
+        pages: [8]
+        level: "ENGINE HOT-FIRE + RIG TEST"
+
+  - id: "GATE-04-04"
+    name: "Centrifugal Stress Index Ceiling (AnN2 <= 4.5e+10 in2*rpm2), Bearing dmN & Root Stress Bounds (Loop L2_SPEED)"
+    expression: "turbine_AnN2_in2_rpm2 <= 4.5e+10 and bearing_dmN_mm_rpm <= 2.2e+6 and sigma_blade_root_MPa <= 310.0 and sigma_blade_root_107pct_MPa <= 360.0 and U_turb_tip_m_s <= 540.0"
+    severity: "HARD_BLOCK"
+    evidence:
+      - id: "019"
+        pages: [83, 113]
+        level: "0D/1D / GIẢI TÍCH + TỔNG QUAN"
+      - id: "038"
+        pages: [9]
+        level: "RIG TEST + ENGINE HOT-FIRE"
+      - id: "JE180_INTERNAL"
+        pages: []
+        level: "0D/1D"
+
+  - id: "GATE-04-05"
+    name: "Choked NGV Throat Area Manufacturing Tolerance (+/-1.5%) & 3D-vs-1D Throat Closure (<= 0.5%)"
+    expression: "ngv_throat_tol_pct <= 1.5 and (turb_cfd_ngv_throat_err_pct == null or turb_cfd_ngv_throat_err_pct <= 0.5)"
+    severity: "HARD_BLOCK"
+    evidence:
+      - id: "018"
+        pages: [3, 6, 11]
+        level: "RIG TEST"
+      - id: "038"
+        pages: [17]
+        level: "RIG TEST + ENGINE HOT-FIRE"
+
+  - id: "GATE-04-06"
+    name: "Hot Blade-Tip Clearance Bounds & Radial Parabolic Model Validity Ceiling (<= 4.5% Axial / <= 7.0% Radial)"
+    expression: "turb_tip_clearance_hot_m >= 0.00015 and ((turbine_arch_type == 'axial_1stage' and turb_tip_clearance_ratio_pct <= 4.5) or (turbine_arch_type != 'axial_1stage' and turb_tip_clearance_ratio_pct <= 7.0))"
+    severity: "HARD_BLOCK"
+    evidence:
+      - id: "019"
+        pages: [230, 231]
+        level: "0D/1D / GIẢI TÍCH + TỔNG QUAN"
+      - id: "020"
+        pages: [8]
+        level: "0D/1D / GIẢI TÍCH"
+      - id: "018"
+        pages: [6]
+        level: "RIG TEST"
+      - id: "108"
+        pages: [6]
+        level: "ENGINE HOT-FIRE + RIG TEST"
+
+  - id: "GATE-04-07"
+    name: "Integral Blisk Anti-Synchronous-Resonance Blade/Vane/Injector/Exhaust-Strut Harmonic Lock (NASA #038 Lesson)"
+    expression: "((turbine_arch_type == 'axial_1stage' and gcd(Z_ngv_vanes, Z_rotor_blades) == 1) or (turbine_arch_type != 'axial_1stage' and Z_ngv_vanes != Z_rotor_blades and Z_ngv_vanes % Z_rotor_blades != 0 and Z_rotor_blades % Z_ngv_vanes != 0)) and (Z_rotor_blades % n_injectors != 0 and n_injectors % Z_rotor_blades != 0) and (Z_rotor_blades % n_exhaust_struts != 0) and (Z_rotor_blades % (2 * n_exhaust_struts) != 0)"
+    severity: "HARD_BLOCK"
+    evidence:
+      - id: "038"
+        pages: [18, 21]
+        level: "RIG TEST + ENGINE HOT-FIRE"
+      - id: "018"
+        pages: [13]
+        level: "RIG TEST"
+      - id: "108"
+        pages: [8]
+        level: "ENGINE HOT-FIRE + RIG TEST"
+
+  - id: "GATE-04-08"
+    name: "Uncooled Metallic TIT, EGT & Combustor Exit OTDF/RTDF Hot-Streak Ceilings (Rated <=100% vs 107% Overspeed & #107 Regen-NGV)"
+    expression: "(Tt4_K <= (1273.15 if turbine_cooling_mode == 'uncooled' else 1330.0) if turb_operating_speed_pct <= 100.0 else Tt4_K <= 1400.0) and (Tt5_K <= 1123.15 if turb_operating_speed_pct <= 100.0 else Tt5_K <= 1223.15) and pattern_factor_otdf <= 0.30 and radial_profile_factor_rtdf <= 0.15 and (turbine_cooling_mode != 'uncooled' or turb_operating_speed_pct > 100.0 or T4_max_local_K <= 1473.15)"
+    severity: "HARD_BLOCK"
+    evidence:
+      - id: "039"
+        pages: [2, 21]
+        level: "ENGINE HOT-FIRE"
+      - id: "040"
+        pages: [5, 20]
+        level: "ENGINE HOT-FIRE"
+      - id: "107"
+        pages: [12]
+        level: "ENGINE HOT-FIRE"
+
+  - id: "GATE-04-09"
+    name: "HARD MATERIAL SAFETY LOCK: Absolute Prohibition of IN718 on Hot Turbine Rotor, Tiered Superalloy Thermal Ceilings & Rim-Seal Purge"
+    expression: "in718_rotor_allowed == false and turbine_rotor_material != 'IN718_PROHIBITED_HOT_ROTOR' and (turbine_rotor_material != 'SS310_or_A286_low_TIT' or (Tt4_K <= 973.15 and T_rotor_metal_max_K <= 923.15)) and (turbine_rotor_material not in ('IN713C_cast_HIP', 'IN738LC_LPBF_HIP', 'ABD900AM_LPBF_HIP', 'IN738LC_SEBM_HIP') or turb_operating_speed_pct > 100.0 or T_rotor_metal_max_K <= 1223.15) and (turbine_rotor_material not in ('MAR_M247_cast_HIP', 'IN100_cast_HIP', 'CM247LC_LPBF_HIP') or turb_operating_speed_pct > 100.0 or T_rotor_metal_max_K <= 1263.15) and turb_rim_seal_purge_frac >= 0.005 and turb_rim_seal_purge_frac <= secondary_air_bleed_frac"
+    severity: "HARD_BLOCK"
+    evidence:
+      - id: "086"
+        pages: [14]
+        level: "ENGINE HOT-FIRE"
+      - id: "038"
+        pages: [5, 9, 24]
+        level: "RIG TEST + ENGINE HOT-FIRE"
+      - id: "107"
+        pages: [12]
+        level: "ENGINE HOT-FIRE"
+      - id: "045"
+        pages: [9]
+        level: "TỔNG QUAN"
+      - id: "100"
+        pages: [10, 13]
+        level: "RIG TEST + AI / SURROGATE BENCHMARK"
+      - id: "JE180_INTERNAL"
+        pages: []
+        level: "0D/1D"
+
+  - id: "GATE-04-10"
+    name: "Blade Trailing-Edge Thickness, Root Fillet Radius, LPBF <=55 deg Overhang & Strict Alloy-Process Segregation (Cast vs LPBF vs SEBM)"
+    expression: "blade_root_fillet_m >= 0.0010 and ((turbine_rotor_mfg_route == 'investment_cast_HIP_CNC' and turbine_rotor_material in ('IN713C_cast_HIP', 'MAR_M247_cast_HIP', 'IN100_cast_HIP', 'SS310_or_A286_low_TIT') and blade_te_thickness_m >= 0.0005) or (turbine_rotor_mfg_route == 'LPBF_HIP_CNC' and turbine_rotor_material in ('IN738LC_LPBF_HIP', 'ABD900AM_LPBF_HIP', 'CM247LC_LPBF_HIP') and blade_te_thickness_m >= 0.0008 and am_blade_overhang_max_deg <= 55.0) or (turbine_rotor_mfg_route == 'SEBM_HIP_CNC' and turbine_rotor_material in ('IN738LC_SEBM_HIP',) and blade_te_thickness_m >= 0.0008))"
+    severity: "HARD_BLOCK"
+    evidence:
+      - id: "101"
+        pages: [2, 3, 9, 11]
+        level: "CFD/FEA"
+      - id: "100"
+        pages: [1, 3, 10]
+        level: "RIG TEST + AI / SURROGATE BENCHMARK"
+      - id: "JE180_INTERNAL"
+        pages: []
+        level: "0D/1D"
+
+  - id: "GATE-04-11"
+    name: "Remote 3D SU2/OpenFOAM Turbine CFD & CalculiX FEA Fidelity Protocol (Blocks Zero-Clearance & Unmodeled Large-Fillet CFD)"
+    expression: "turb_cfd_run_completed == false or (turb_cfd_mass_err_pct != null and turb_cfd_y_plus_actual != null and turb_cfd_grid_delta_eta_pts != null and turb_cfd_mass_err_pct <= 0.3 and turb_cfd_y_plus_actual <= 5.0 and turb_cfd_grid_delta_eta_pts <= 0.5 and turb_cfd_tip_clearance_modeled == true and (blade_root_fillet_m <= 0.0020 or turb_cfd_fillet_modeled == true) and (turb_fea_pnorm_sf == null or turb_fea_pnorm_sf >= 1.20))"
+    severity: "HARD_BLOCK"
+    evidence:
+      - id: "101"
+        pages: [4, 5, 8, 11, 15]
+        level: "CFD/FEA"
+      - id: "060"
+        pages: [3]
+        level: "AI / SURROGATE BENCHMARK + CFD/FEA"
+      - id: "064"
+        pages: [42]
+        level: "AI / SURROGATE BENCHMARK + CFD/FEA"
+
+  - id: "GATE-04-12"
+    name: "DATA_GAP_P0 Creep-Rupture LMP 750-950 C Hardware Release Blocker (Zero Fabricated LMP Constants)"
+    expression: "hot_section_signoff_requested == false or T_rotor_metal_max_K < 1023.15 or lmp_creep_data_verified == true"
+    severity: "HARD_BLOCK"
+    evidence:
+      - id: "DATA_GAP_P0"
+        pages: []
+        level: "DATA_GAP_P0"
+      - id: "107"
+        pages: [12]
+        level: "ENGINE HOT-FIRE"
+      - id: "110"
+        pages: [4]
+        level: "TỔNG QUAN"
+
+  - id: "GATE-04-13"
+    name: "1D-to-Cycle Efficiency Closure, Smith-Chart Optimum Band, Specific-Speed Match & Glassman Eq.(11) Radial Splitter Advisory"
+    expression: "abs(eta_t_is_1d_pred - eta_t_is) <= 0.025 and (turbine_arch_type != 'axial_1stage' or (0.85 <= psi_t <= 1.45 and 0.50 <= phi_t <= 1.00 and Ns_turb_ts >= 0.65)) and (turbine_arch_type != 'radial_inflow_1stage' or (0.35 <= Ns_turb_ts <= 0.78 and (rad_Z_rotor_min_eq11 == null or Z_rotor_blades >= rad_Z_rotor_min_eq11)))"
+    severity: "WARNING"
+    evidence:
+      - id: "019"
+        pages: [82, 290, 292]
+        level: "0D/1D / GIẢI TÍCH + TỔNG QUAN"
+      - id: "020"
+        pages: [10, 11]
+        level: "0D/1D / GIẢI TÍCH"
+
+  - id: "GATE-04-14"
+    name: "Static IN718 NGV Hot-Streak & Endurance Upgrade Advisory (> 900 C Local Streak or > 5 h Mission)"
+    expression: "ngv_material != 'IN718_LPBF_short_life_static' or (T4_max_local_K <= 1173.15 and turb_mission_life_target_h <= 5.0)"
+    severity: "WARNING"
+    evidence:
+      - id: "042"
+        pages: [10, 12, 17]
+        level: "TỔNG QUAN"
+      - id: "038"
+        pages: [18]
+        level: "RIG TEST + ENGINE HOT-FIRE"
+      - id: "107"
+        pages: [12]
+        level: "ENGINE HOT-FIRE"
+
+  - id: "GATE-04-15"
+    name: "Low-Reynolds Micro-Turbine, As-Built AM Roughness & Non-Adiabatic CHT Coupling Advisory"
+    expression: "turb_reynolds_chord_exit >= 1.0e+5 and turb_surface_roughness_Ra_um <= 6.3 and (F_sls_target_N >= 300.0 or cht_coupling_enabled == true)"
+    severity: "WARNING"
+    evidence:
+      - id: "020"
+        pages: [10]
+        level: "0D/1D / GIẢI TÍCH"
+      - id: "045"
+        pages: [3]
+        level: "TỔNG QUAN"
+      - id: "088"
+        pages: [3, 4]
+        level: "0D/1D / GIẢI TÍCH + MÔ PHỎNG"
+
+coupling_loops:
+  - id: "L3"
+    from_subsystem: "04_turbine_hot_section"
+    to_subsystem: "01_cycle_thermo_cht"
+    variables: ["eta_t_is", "A4_ngv_throat_m2", "ngv_flow_capacity_SI"]
+    convergence_criterion: "abs(delta_eta_t_is) < 0.002 and abs(delta_A4_ngv_throat_m2_rel) < 0.005"
+
+  - id: "L2_SPEED"
+    from_subsystem: "02_compressor_diffuser"
+    to_subsystem: "04_turbine_hot_section"
+    variables: ["N_des_rpm", "D2_imp_m", "turbine_AnN2_in2_rpm2"]
+    convergence_criterion: "abs(N_des_rpm_comp - N_des_rpm_turb) < 0.5 and turbine_AnN2_in2_rpm2 <= 4.5e10"
+
+  - id: "L3_COMB_TURB_PROFILE"
+    from_subsystem: "03_combustor_injection"
+    to_subsystem: "04_turbine_hot_section"
+    variables: ["pattern_factor_otdf", "radial_profile_factor_rtdf", "Tt4_K", "Pt4_Pa", "D_liner_in_m", "D_liner_out_m"]
+    convergence_criterion: "pattern_factor_otdf <= 0.30 and radial_profile_factor_rtdf <= 0.15 and abs(delta_D_annulus_exit_m) < 0.002"
+
+  - id: "L5_TURB_STRUCT_CLEARANCE"
+    from_subsystem: "04_turbine_hot_section"
+    to_subsystem: "05_fea_rotordynamics"
+    variables: ["turbine_AnN2_in2_rpm2", "sigma_blade_root_MPa", "T_rotor_metal_max_K", "turb_tip_clearance_hot_m", "turb_wheel_mass_kg", "turb_wheel_Ip_kg_m2", "Z_ngv_vanes", "Z_rotor_blades", "n_exhaust_struts", "turb_rim_seal_purge_frac"]
+    convergence_criterion: "abs(delta_turb_tip_clearance_hot_m) < 2.0e-5 and burst_speed_ratio >= 1.20 and campbell_eo_margin_pct >= 15.0 and zero_rub_107pct == true"
+
+  - id: "L7_DFAM_TURB"
+    from_subsystem: "07_dfam_mfg_qa"
+    to_subsystem: "04_turbine_hot_section"
+    variables: ["A4_ngv_throat_m2", "ngv_throat_tol_pct", "turb_surface_roughness_Ra_um", "blade_te_thickness_m", "blade_root_fillet_m", "turbine_rotor_material", "turbine_rotor_mfg_route", "ngv_material"]
+    convergence_criterion: "ngv_throat_tol_pct <= 1.5 and abs(turb_cfd_ngv_throat_err_pct) <= 0.5 and in718_rotor_allowed == false"
+
+  - id: "L4_TURB_CHT"
+    from_subsystem: "05_fea_rotordynamics"
+    to_subsystem: "04_turbine_hot_section"
+    variables: ["Q_ht_turb_W", "stator_thermal_break_m", "secondary_air_bleed_frac", "turb_cht_Kh_ratio"]
+    convergence_criterion: "abs(delta_Q_ht_turb_W) / max(1.0, W_t_W) < 0.002"
+
+pitfalls_and_exclusions:
+  - id: "100"
+    severity: "PROCESS_ALLOY_AND_TEMP_BOUNDARY"
+    detail: "Dong et al. (2022) MSAM verified on PDF p.1, 3, 10, 13 is STRICTLY SEBM Inconel 718 (vacuum, 900 C bed preheat, 50 um layer) — NOT IN713C and NOT LPBF! Mechanical tests (Table 5 p.10: YS 876-954.5 MPa, El 7.6-34.0%) are room-temperature as-built only, with zero post-heat-treatment or elevated-temperature creep-rupture data, and explicitly show brittle Laves/delta phases collapsing ductility to 7.6% at equal energy density. Never transfer SEBM parameters to LPBF and never use #100 to permit IN718 on hot turbine rotors."
+  - id: "101"
+    severity: "IN718_NO_CREEP_AND_CFD_OMISSIONS"
+    detail: "Loir, Saracoglu & Verstraete (2025) VKI IJTPP verified on PDF p.4-5, 10-11: (1) checked IN718 static yield (830 MPa @ 1000 K, SF=1.2) WITHOUT creep-rupture or gamma''->delta overaging verification (>650-700 C) — prohibited as justification for IN718 hot rotors in our software; (2) omitted hub fillets (2.8-2.97 mm) from the CFD mesh (p.11), omitted surface roughness (ks=4-12 um, p.4), and omitted a center shaft bore (p.10); (3) CFD/CSM numerical-only with no printed or hot-fired hardware."
+  - id: "020"
+    severity: "PARABOLIC_CLEARANCE_TURNOVER_AND_EQ_NUMBERING"
+    detail: "Glassman (1995) NASA CR-195454 verified via PNGs p.8-9: (1) Eq.(12) p.8 PNG L_cl/dh' = -1.9522*(h_cl/h_r2) + 11.207*(h_cl/h_r2)^2 is fit ONLY up to 7% clearance and turns over non-physically above 8.71% (changing sign at 17.4%) — software EQ-04-09 clamps x_cl <= 0.07 and GATE-04-06 hard-blocks >7%; (2) p.8 and p.9 reuse equation numbers (13) and (14) twice (disk friction/K_bf on p.8 vs stator/rotor TE blockage on p.9)."
+  - id: "018"
+    severity: "COLD_AIR_RIG_AND_THROAT_SENSITIVITY_BOUNDARY"
+    detail: "Kofskey et al. (1974) NASA TN D-7625 tested cold air (310 K) with tight 0.28 mm rig clearance (eta_tt=0.91 vs 0.88 engine = -3.5 pt hot penalty, p.6) and zero thermal/creep loads; never equate cold-rig turbine efficiency directly to hot-engine cycle efficiency, and always back out +2.5% hot thermal throat expansion from cold NGV machining drawings (p.6)."
+  - id: "038"
+    severity: "UNDAMPED_BLISK_STRUT_HARMONIC_FRACTURE"
+    detail: "Dengler (1975) NASA TM-X-71782 p.18 & p.21 PNG proved integrally cast blisks lack root friction damping: even when primary 1/2/3/35EO crossings were avoided, the 2nd harmonic (6EO) of 3 downstream tailcone struts fractured an IN-100 rotor blade at 35 hours. Enforced via GATE-04-07 & Loop L5_TURB_STRUCT_CLEARANCE."
+  - id: "108"
+    severity: "MONOROTOR_CONDUCTIVE_COOLING_AND_OCR_GAP"
+    detail: "Jones (1987) GEMJET p.7 has zero embedded OCR text (verified via PNG render p.5-8, 12). The estimated 2000-2100 F IN 713LC monorotor TIT limit (p.12 PNG) benefits from direct conductive cooling into the back-to-back compressor impeller and CANNOT be extrapolated directly to isolated uncooled axial blisks without 3D CHT + LMP creep proof."
+  - id: "049"
+    severity: "INVISCID_2D_CASCADE_BOUNDARY"
+    detail: "Huang & di Mare (2026) PINN blade redesign solves 2D steady inviscid compressible Euler equations on a stationary cascade (LS89) without 3D rotation, tip leakage, or viscosity (p.1, 15). Use only for 2D airfoil section warm-start verified by viscous 3D SU2 CFD."
+  - id: "064"
+    severity: "COOLED_INDUSTRIAL_BLADE_BOUNDARY"
+    detail: "MDO Agent (2025) Table 3 p.27 lists an IN718 turbine blade candidate ONLY because it includes internal impingement + pin-fin cooling + external TBC (NOT an uncooled micro-turbojet rotor). Never allow RAG retrieval of #064 Table 3 to override GATE-04-09."
+  - id: "050"
+    severity: "PRINTED_EQUATION_TYPO"
+    detail: "Wang et al. (2023/2026) Eq.(9) p.4 prints R_GG twice in denominator instead of v_G + v_L; software EQ-04-17 implements exact v_G/(v_G+v_L)."
+  - id: "032"
+    severity: "PROHIBITED_OUT_OF_DOMAIN"
+    detail: "Mislabeled METU English Language Teaching thesis (Oktay Aslan 2009). 100% prohibited from RAG retrieval, evidence, and citations."
+  - id: "099"
+    severity: "PROHIBITED_SIZING"
+    detail: "Zhou et al. (2026) evaporator paper has disqualifying internal numerical contradictions. 100% prohibited for any sizing, gates, or LLM actions."
+
+data_gaps_p0:
+  - gap_id: "GAP-P0-LMP-CREEP-750-950C"
+    description: "CRITICAL P0 GAP: The 118-PDF local library contains ZERO experimental Larson-Miller Parameter (LMP) stress-rupture tables or -3sigma master curves across 750-950 C (1023-1223 K) for uncooled turbine rotor superalloys (IN713C, MAR-M247, IN-100, IN738LC, CM247LC, ABD-900AM — neither vacuum investment-cast + HIP nor LPBF/SEBM + HIP). Local PDFs provide only single-point engine survival anchors (#039 157 h IN-100 <=1255 K; #106 30 min IN-100 1306 K; #107 50 h IN-100 1054 C; #045 qualitative 'up to 900 C' for ABD-900AM; #100 room-temp SEBM IN718)."
+    affected_parameters: ["T_rotor_metal_max_K", "sigma_blade_root_MPa", "sigma_blade_root_107pct_MPa", "turbine_rotor_material", "turb_mission_life_target_h", "lmp_creep_data_verified"]
+    fallback_policy: "Strictly PROHIBIT fabricating LMP constants C_LMP or creep-rupture hours; allow preliminary 1D/3D thermo-mechanical screening under GATE-04-04/08/09, and HARD-BLOCK final hot-section hardware sign-off via GATE-04-12 (hot_section_signoff_requested == true and T_rotor_metal_max_K >= 1023.15 K) until verified OEM/ASM/MMPDS LMP creep PDFs (750-950 C) are ingested into papers/00_inbox/ via 'Cập nhật kho'."
+  - gap_id: "GAP-P0-LPBF-SUPERALLOY-ROTOR-FATIGUE"
+    description: "Local library lacks elevated-temperature (750-900 C) HCF/LCF Goodman endurance curves and hot-spin rig data for LPBF-fabricated gamma'-rich Ni superalloy blisks (ABD-900AM, IN738LC, CM247LC). #042 p.10 cites short-term static IN738 NGV tensile tests only; #100 is room-temp SEBM IN718; #101 is numerical-only IN718 static yield."
+    affected_parameters: ["turbine_rotor_material", "turbine_rotor_mfg_route", "blade_root_fillet_m", "turb_fea_pnorm_sf"]
+    fallback_policy: "Default MVP v1.0 hot rotor fabrication to vacuum investment-cast + HIP IN713C or MAR-M247 (#038, #039, #108); if LPBF_HIP_CNC rotor is selected, mandate Pass 07 witness coupon SEM (Laves/micro-crack) + ASTM E21 hot tensile + hot-spin rig qualification prior to flight."
+  - gap_id: "GAP-P0-TURB-ROUGHNESS-MICRO-RIG"
+    description: "Local library lacks controlled turbine rig measurements quantifying surface roughness Ra (3-20 um) impact on efficiency and NGV throat discharge coefficient specifically for 10-20 mm micro/small turbine airfoils (#045 p.3 states generic 3-5% review estimate; #101 p.4 ignored roughness in CFD)."
+    affected_parameters: ["turb_surface_roughness_Ra_um", "A4_ngv_throat_m2", "eta_t_is", "Y_loss_ngv_total", "Y_loss_rotor_total"]
+    fallback_policy: "Apply conservative Moody/Kacker-Okapuu roughness multiplier (Re_ks > 90 in EQ-04-06), enforce post-finishing Ra <= 6.3 um (GATE-04-15) and pin-gauge/CMM/flow-bench verification of NGV throat within +/-1.5% (GATE-04-05), and run sand-grain sensitivity ks = {0, 8, 20} um in Remote SU2 CFD."
+  - gap_id: "GAP-P0-OEM12"
+    description: "Inherited Category 12 gap: official OEM datasheets for Kratos TDI-J85, P&W TJ150 (radial turbine), PBS TJ80-120, and PBS TJ100 (turbine alloy, EGT limits, and overhaul TBO) are absent from papers/12_oem_datasheets_benchmarks/."
+    affected_parameters: ["turbine_arch_type", "turbine_rotor_material", "Tt5_K", "turb_mission_life_target_h"]
+    fallback_policy: "Tag external OEM turbine architectures/alloys strictly as [External OEM] / DATA_GAP_P0; never treat as verified local PDF gate evidence."
+
+ai_optimization_contract:
+  numerical_optimizer_vars:
+    - "D_turb_mean_m"
+    - "M5_abs_exit"
+    - "alpha5_exit_swirl_deg"
+    - "zweifel_ngv"
+    - "zweifel_rotor"
+    - "K_taper_blade"
+    - "blade_root_fillet_m"
+    - "turb_rim_seal_purge_frac"
+    - "rad_U4_over_C0"
+    - "rad_D5_exducer_tip_over_D4"
+    - "rad_D5_hub_over_tip"
+    - "rad_alpha4_nozzle_deg"
+    - "rad_backface_scallop_ratio"
+  llm_discrete_actions:
+    - trigger: "F_sls_target_N <= 250.0 and Ns_turb_ts < 0.68 and turbine_arch_type == 'axial_1stage'"
+      action: "Switch turbine_arch_type from 'axial_1stage' to 'radial_inflow_1stage' (U4/C0 ~ 0.70, D5_tip/D4 <= 0.70, scalloped backface r_bf/r1a ~ 0.75-0.85) for superior low-Ns micro-scale efficiency and monolithic manufacturability"
+      evidence_ids: ["019", "020", "108"]
+    - trigger: "turbine_arch_type == 'radial_inflow_1stage' and (F_sls_target_N >= 250.0 or Ns_turb_ts >= 0.75 or (rad_OD_casing_m != null and rad_OD_casing_m > OD_max_m - 0.008))"
+      action: "Switch turbine_arch_type from 'radial_inflow_1stage' to 'axial_1stage' (straight-through annular alignment with combustor, lower overhung mass/Ip) or 'mixed_flow_1stage' if single-print LPBF <=55 deg overhang is mandated"
+      evidence_ids: ["018", "019", "021", "101"]
+    - trigger: "turbine_AnN2_in2_rpm2 > 4.5e+10 or sigma_blade_root_MPa > 310.0"
+      action: "Trigger Loop L2_SPEED escalation to Pass 02 (enlarge D2_imp_m via mixed-flow + crossover diffuser to reduce N_des_rpm), tighten K_taper_blade toward 0.55-0.60, or raise M5_abs_exit slightly (<=0.68) to shrink exit annulus area An"
+      evidence_ids: ["019", "107"]
+    - trigger: "R_hub_turb < 0.15 or psi_t > 1.60"
+      action: "Increase D_turb_mean_m within OD_max_m, add slight negative exit swirl (alpha5 toward -12 to -18 deg), or check Loop L2_SPEED to raise blade speed U_m while keeping AnN2 <= 4.5e+10"
+      evidence_ids: ["018", "019"]
+    - trigger: "(turbine_rotor_material in ('IN713C_cast_HIP', 'IN738LC_LPBF_HIP', 'ABD900AM_LPBF_HIP', 'IN738LC_SEBM_HIP') and T_rotor_metal_max_K > 1223.15) or T_rotor_metal_max_K > 1263.15 or (ngv_material == 'IN718_LPBF_short_life_static' and (T4_max_local_K > 1173.15 or turb_mission_life_target_h > 5.0))"
+      action: "Upgrade turbine_rotor_material from IN713C/ABD-900AM to vacuum-cast MAR-M247 or IN-100 (NEVER IN718!), upgrade static ngv_material to IN738LC_LPBF_HIP / ABD900AM_LPBF_HIP / Stellite31_cast / MAR_M247_cast, or tighten combustor OTDF/RTDF via Loop L3_COMB_TURB_PROFILE"
+      evidence_ids: ["038", "042", "045", "107"]
+    - trigger: "(turbine_arch_type == 'axial_1stage' and turb_tip_clearance_ratio_pct > 4.5) or (turbine_arch_type != 'axial_1stage' and turb_tip_clearance_ratio_pct > 7.0)"
+      action: "Escalate via Loop L5_TURB_STRUCT_CLEARANCE to Pass 05 to tighten cold-to-hot thermal stack-up, or lower M5_abs_exit / adjust D_turb_mean_m to increase blade height h5_rotor_m"
+      evidence_ids: ["018", "019", "020", "108"]
+    - trigger: "turb_cfd_run_completed == false or (blade_root_fillet_m > 0.0020 and turb_cfd_fillet_modeled == false)"
+      action: "Generate Remote Compute Worker Job Bundle (SU2/OpenFOAM 3D steady/URANS turbine stage with resolved hot tip clearance, hub fillets, wall roughness ks={0,8,20} um, and CalculiX coupled thermal-centrifugal p-Norm/creep FEA) for engineer approval; attach GAP-P0-LMP-CREEP-750-950C blocker banner if T_rotor_metal_max_K >= 1023.15 K"
+      evidence_ids: ["050", "051", "064", "101"]
+  prohibited_llm_actions:
+    - "NEVER recommend, approve, or allow Inconel 718 (IN718) on any hot uncooled rotating turbine wheel/blisk — unconditionally blocked by GATE-04-09 due to gamma''->delta overaging above 650-700 C (do NOT cite #100 room-temp SEBM, #101 static-yield-only, or #064 internally-cooled blade to bypass this lock)"
+    - "NEVER fabricate, hallucinate, or silently insert Larson-Miller Parameter (LMP) constants C_LMP or 750-950 C creep-rupture life hours — strictly enforce GAP-P0-LMP-CREEP-750-950C and GATE-04-12"
+    - "NEVER self-approve Pass/Fail on any deterministic gate GATE-04-01..GATE-04-15 (#060 p.3; #064 p.42)"
+    - "NEVER compute velocity triangles, free-vortex reaction, Zweifel solidity, AMDC-KO/Glassman loss stacks, AnN2, or blade root stresses via LLM text arithmetic (#062 p.5-6)"
+    - "NEVER conflate SEBM (#100 vacuum 900 C preheat IN718) with LPBF, cold-air rig efficiency (#018/#021) with hot-engine efficiency, monorotor conductive cooling (#108) with isolated axial blisks, or 2D inviscid Euler PINN (#049) with 3D viscous turbine CFD"
+    - "NEVER retrieve #032 (English Language Teaching thesis), NEVER size from #099 (quarantined), and NEVER extrapolate unclamped #020 Eq.(12) clearance parabola above 7.0%"

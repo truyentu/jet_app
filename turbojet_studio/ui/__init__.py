@@ -1,0 +1,126 @@
+"""Milestone M2 PySide6 Desktop UI package (MVC + QThreadPool + 3D Viewport + 124 Gates + 20 DATA_GAP_P0)."""
+
+from turbojet_studio.ui.env_probe import (
+    BACKEND_OFFSCREEN_PNG,
+    BACKEND_PYVISTA_VTK,
+    BACKEND_QT3D_LIGHTWEIGHT,
+    DEFAULT_RAM_LIMIT_PCT,
+    GUIEnvironmentReport,
+    MemorySnapshot,
+    PackageStatus,
+    VALID_VIEWPORT_BACKENDS,
+    ViewportBackendDecision,
+    format_environment_summary,
+    measure_memory,
+    probe_gui_environment,
+    select_viewport_backend,
+)
+from turbojet_studio.ui.controller import (
+    FastMDAWorker,
+    LLMAdvisorWorker,
+    MDOWorker,
+    SolveHistoryPoint,
+    StudioController,
+    THRUST_PRESETS,
+)
+from turbojet_studio.ui.data_gap_bar import DataGapBarWidget, DataGapDetailDialog
+from turbojet_studio.ui.llm_advisor_dock import LLMAdvisorDockWidget, LLMAdvisorWidget
+from turbojet_studio.ui.spec_editor import SpecEditorWidget
+from turbojet_studio.ui.viewport_3d import (
+    ENGINE_STL_SPECS,
+    SECTION_MODES,
+    STLPartMesh,
+    Viewport3DWidget,
+    load_binary_stl_numpy,
+    load_engine_stl_parts,
+    render_software_multiview_image,
+)
+from turbojet_studio.ui.gate_inspector import (
+    GateInspectorWidget,
+    STATUS_FILTER_OPTIONS,
+    classify_pending_3d_reason,
+)
+from turbojet_studio.ui.pareto_plots import (
+    MDAConvergenceCanvas,
+    ParetoPlotsWidget,
+    ParetoScatterCanvas,
+    SAE_AS755_STATIONS,
+    StationProfileCanvas,
+    extract_sae_station_rows,
+)
+from turbojet_studio.ui.blueprint_2d import (
+    Blueprint2DWidget,
+    BlueprintGeometryMM,
+    compute_blueprint_geometry,
+    export_blueprint_pdf,
+    export_blueprint_png,
+    export_blueprint_svg,
+)
+from turbojet_studio.ui.component_spec_view import ComponentSpecWidget
+from turbojet_studio.ui.theme import (
+    DEFAULT_THEME,
+    THEME_DARK_SLATE,
+    THEME_LIGHT_MODERN,
+    ThemePalette,
+    get_app_qss,
+    get_palette,
+)
+from turbojet_studio.ui.main_window import TurbojetMainWindow, main
+
+__all__ = [
+    "BACKEND_PYVISTA_VTK",
+    "BACKEND_QT3D_LIGHTWEIGHT",
+    "BACKEND_OFFSCREEN_PNG",
+    "DEFAULT_RAM_LIMIT_PCT",
+    "VALID_VIEWPORT_BACKENDS",
+    "PackageStatus",
+    "MemorySnapshot",
+    "GUIEnvironmentReport",
+    "ViewportBackendDecision",
+    "probe_gui_environment",
+    "measure_memory",
+    "select_viewport_backend",
+    "format_environment_summary",
+    "THRUST_PRESETS",
+    "SolveHistoryPoint",
+    "FastMDAWorker",
+    "MDOWorker",
+    "LLMAdvisorWorker",
+    "StudioController",
+    "DataGapDetailDialog",
+    "DataGapBarWidget",
+    "LLMAdvisorWidget",
+    "LLMAdvisorDockWidget",
+    "SpecEditorWidget",
+    "ENGINE_STL_SPECS",
+    "SECTION_MODES",
+    "STLPartMesh",
+    "load_binary_stl_numpy",
+    "load_engine_stl_parts",
+    "render_software_multiview_image",
+    "Viewport3DWidget",
+    "STATUS_FILTER_OPTIONS",
+    "classify_pending_3d_reason",
+    "GateInspectorWidget",
+    "SAE_AS755_STATIONS",
+    "extract_sae_station_rows",
+    "MDAConvergenceCanvas",
+    "StationProfileCanvas",
+    "ParetoScatterCanvas",
+    "ParetoPlotsWidget",
+    "BlueprintGeometryMM",
+    "compute_blueprint_geometry",
+    "export_blueprint_svg",
+    "export_blueprint_png",
+    "export_blueprint_pdf",
+    "Blueprint2DWidget",
+    "ComponentSpecWidget",
+    "DEFAULT_THEME",
+    "THEME_LIGHT_MODERN",
+    "THEME_DARK_SLATE",
+    "ThemePalette",
+    "get_palette",
+    "get_app_qss",
+    "TurbojetMainWindow",
+    "main",
+]

@@ -1,0 +1,42 @@
+# Python & build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+env/
+
+# Secrets & local environment
+.env
+.env.*
+*.pem
+*.key
+
+# IDE & OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Large local PDF research archive (~674 MB); keep only the Local RAG index & evidence ledger
+papers/*
+!papers/_research_index/
+!papers/_research_index/**
+
+# Large local debug renders, screenshots & temporary test outputs (~187 MB); keep sprint verification reports
+debug_output/*
+!debug_output/ui_sprint1_verification.md
+!debug_output/ui_sprint2_verification.md
+
+# Always ignore Python bytecode even inside re-included folders
+**/__pycache__/
+*.py[cod]
+*$py.class

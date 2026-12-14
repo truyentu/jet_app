@@ -1,0 +1,23 @@
+case: JE-180_Step4_2_Combustor_1of12_Sector_30deg
+status: TEMPLATE_READY_PENDING_WSL2_OPENFOAM
+sector_angle_deg: 30.0
+air_inlet_CP1_SLS:
+  mdot_sector_kg_s: 0.109592
+  Pt3_Pa: 451402.88
+  Tt3_K: 484.59
+  swirl_angle_in_deg: 12.0
+fuel_inlet_vaporizer_stick_CP1_SLS:
+  fuel: Pre-vaporized C12H23 (Jet-A) + 10% carrier air (Option A primary)
+  mdot_fuel_sector_kg_s: 0.002295
+  T_vapor_in_K: 560.0
+outlet_CP1_SLS:
+  Pt4_target_Pa: 428832.73
+  Tt4_target_K: 1200.0
+  max_dP_over_Pt3_gate: 0.06
+  max_pattern_factor_PF_gate: 0.35
+  max_liner_wall_T_C_gate: 950.0
+mandatory_corner_checks:
+- CP1_SLS
+- CP4_SL_M08
+- CP6_9km_M08_LBO
+- CP7_SLS_Idle_50pct_LBO

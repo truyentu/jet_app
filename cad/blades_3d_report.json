@@ -1,0 +1,76 @@
+{
+  "parablade_configs": [
+    "cad/parablade/impeller_mixed_flow.cfg",
+    "cad/parablade/crossover_diffuser.cfg",
+    "cad/parablade/turbine_ngv.cfg",
+    "cad/parablade/turbine_rotor.cfg"
+  ],
+  "blade_solids": {
+    "impeller_mixed_flow": {
+      "watertight_2manifold": true,
+      "triangles": 12904,
+      "boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "orientation_mismatches": 0,
+      "degenerate_triangles": 0,
+      "nan_vertices": 0,
+      "volume_cm3": 382.622,
+      "surface_area_cm2": 1849.2,
+      "alloy": "Ti-6Al-4V (CNC 5-axis forged billet)",
+      "mass_kg_from_3d_volume": 1.695,
+      "te_thickness_min_mm": 0.7,
+      "root_fillet_spec_mm": 1.5
+    },
+    "crossover_diffuser_vanes": {
+      "watertight_2manifold": true,
+      "triangles": 4000,
+      "boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "orientation_mismatches": 0,
+      "degenerate_triangles": 0,
+      "nan_vertices": 0,
+      "volume_cm3": 15.878,
+      "surface_area_cm2": 515.66,
+      "alloy": "Inconel 718 (LPBF integral with outer casing)",
+      "Z_diffuser_vanes": 25,
+      "te_thickness_min_mm": 0.8,
+      "root_fillet_spec_mm": 1.2
+    },
+    "turbine_ngv": {
+      "watertight_2manifold": true,
+      "triangles": 5292,
+      "boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "orientation_mismatches": 0,
+      "degenerate_triangles": 0,
+      "nan_vertices": 0,
+      "volume_cm3": 69.141,
+      "surface_area_cm2": 560.45,
+      "alloy": "Inconel 718 (LPBF integral with combustor monolith)",
+      "Z_ngv_vanes": 23,
+      "alpha_metal_calibrated_deg": 41.44,
+      "throat_1d_target_cm2": 29.59,
+      "throat_3d_measured_cm2": 29.59,
+      "throat_3d_vs_1d_err_pct": -0.0,
+      "te_thickness_min_mm": 0.75,
+      "root_fillet_spec_mm": 1.25,
+      "mass_kg_from_3d_volume": 0.566
+    },
+    "turbine_rotor_blisk": {
+      "watertight_2manifold": true,
+      "triangles": 7020,
+      "boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "orientation_mismatches": 0,
+      "degenerate_triangles": 0,
+      "nan_vertices": 0,
+      "volume_cm3": 126.731,
+      "surface_area_cm2": 471.06,
+      "alloy": "IN713C / MAR-M247 (integral cast) or ABD-900AM / IN738LC (LPBF+HIP) — IN718 PROHIBITED",
+      "Z_rotor_blades": 31,
+      "te_thickness_min_mm": 0.65,
+      "root_fillet_spec_mm": 1.5,
+      "mass_kg_IN713C_from_3d_volume": 1.003
+    }
+  }
+}

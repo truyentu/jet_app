@@ -1,0 +1,162 @@
+{
+  "metadata": {
+    "engine_code": "JE-180",
+    "step": "Phase 5 - Step 5.2 (Nonlinear Transient Dynamics & Digital FADEC Verification)",
+    "verification_level": "0D/1D_TRANSIENT_ODE (re-run with SU2 Step 4.1 compressor map via Loop L1)",
+    "J_rotor_kg_m2": 0.005894,
+    "control_loop_ms": 5.0
+  },
+  "ground_start_sequence": {
+    "starter_spec": "Coaxial 1.5 kW PMG / 3.6 kW peak 5-s BLDC start burst (Decision D4, T_max=3.8 N*m)",
+    "lightoff_speed_pct": 15.0,
+    "lightoff_rpm": 9641.0,
+    "t_lightoff_s": 1.74,
+    "t_starter_cutoff_38pct_s": 3.76,
+    "t_self_sustaining_idle_50pct_s": 5.28,
+    "max_start_EGT_est_C": 745.0,
+    "target_max_start_s": 7.0,
+    "pass_start_time": true
+  },
+  "maneuvers": {
+    "SnapAccel_75_to_100pct": {
+      "scenario": "SnapAccel_75_to_100pct",
+      "fault_mode": "NONE",
+      "N_init_pct": 75.0,
+      "N_target_pct": 100.0,
+      "t_95pct_response_s": 1.765,
+      "N_final_pct": 100.04,
+      "max_N_overshoot_pct": 0.27,
+      "min_SM_trans_pct": 11.41,
+      "min_FAR_combustor": 0.0139,
+      "max_EGT_C": 827.1,
+      "max_Tt4_K": 1276.5,
+      "fault_detected_time_s": null
+    },
+    "SlamAccel_50_to_100pct": {
+      "scenario": "SlamAccel_50_to_100pct",
+      "fault_mode": "NONE",
+      "N_init_pct": 50.0,
+      "N_target_pct": 100.0,
+      "t_95pct_response_s": 3.12,
+      "N_final_pct": 100.07,
+      "max_N_overshoot_pct": 0.27,
+      "min_SM_trans_pct": 10.97,
+      "min_FAR_combustor": 0.01558,
+      "max_EGT_C": 833.9,
+      "max_Tt4_K": 1276.5,
+      "fault_detected_time_s": null
+    },
+    "SnapDecel_100_to_50pct": {
+      "scenario": "SnapDecel_100_to_50pct",
+      "fault_mode": "NONE",
+      "N_init_pct": 100.0,
+      "N_target_pct": 50.0,
+      "t_95pct_response_s": 3.88,
+      "N_final_pct": 49.86,
+      "max_N_overshoot_pct": 0.0,
+      "min_SM_trans_pct": 21.34,
+      "min_FAR_combustor": 0.00901,
+      "max_EGT_C": 756.8,
+      "max_Tt4_K": 1200.0,
+      "fault_detected_time_s": null
+    },
+    "FailOp_P3_Dropout_75_to_100pct": {
+      "scenario": "FailOp_P3_Dropout_75_to_100pct",
+      "fault_mode": "P3_SENSOR_DROPOUT",
+      "N_init_pct": 75.0,
+      "N_target_pct": 100.0,
+      "t_95pct_response_s": 2.19,
+      "N_final_pct": 100.05,
+      "max_N_overshoot_pct": 0.19,
+      "min_SM_trans_pct": 11.41,
+      "min_FAR_combustor": 0.0139,
+      "max_EGT_C": 826.8,
+      "max_Tt4_K": 1265.6,
+      "fault_detected_time_s": 0.4
+    },
+    "FailOp_N_Tach_Dropout_75_to_100pct": {
+      "scenario": "FailOp_N_Tach_Dropout_75_to_100pct",
+      "fault_mode": "N_TACH_DROPOUT",
+      "N_init_pct": 75.0,
+      "N_target_pct": 100.0,
+      "t_95pct_response_s": 1.88,
+      "N_final_pct": 100.05,
+      "max_N_overshoot_pct": 0.18,
+      "min_SM_trans_pct": 11.41,
+      "min_FAR_combustor": 0.0139,
+      "max_EGT_C": 826.8,
+      "max_Tt4_K": 1270.9,
+      "fault_detected_time_s": 0.4
+    }
+  },
+  "bldc_pump_deadtime_sensitivity_104": [
+    {
+      "case": "JE180_Nominal_CloseCoupled",
+      "fuel_tau_s": 0.035,
+      "fuel_dead_time_s": 0.0,
+      "accel_t_95pct_s": 1.765,
+      "accel_max_N_overshoot_pct": 0.27,
+      "accel_min_SM_trans_pct": 11.41,
+      "accel_max_EGT_C": 827.1,
+      "decel_t_95pct_s": 3.88,
+      "decel_N_at_5_3s_pct": 49.87,
+      "pass_accel_G5_2": true,
+      "pass_decel_lt_4s_G5_2": true,
+      "pass_combined_G5_2": true
+    },
+    {
+      "case": "MaxSpec_Decel4s_Boundary",
+      "fuel_tau_s": 0.05,
+      "fuel_dead_time_s": 0.025,
+      "accel_t_95pct_s": 1.865,
+      "accel_max_N_overshoot_pct": 0.27,
+      "accel_min_SM_trans_pct": 12.27,
+      "accel_max_EGT_C": 822.0,
+      "decel_t_95pct_s": 3.99,
+      "decel_N_at_5_3s_pct": 49.89,
+      "pass_accel_G5_2": true,
+      "pass_decel_lt_4s_G5_2": true,
+      "pass_combined_G5_2": true
+    },
+    {
+      "case": "LongLine_Degraded_100ms",
+      "fuel_tau_s": 0.1,
+      "fuel_dead_time_s": 0.1,
+      "accel_t_95pct_s": 2.2,
+      "accel_max_N_overshoot_pct": 0.29,
+      "accel_min_SM_trans_pct": 14.41,
+      "accel_max_EGT_C": 812.7,
+      "decel_t_95pct_s": 4.345,
+      "decel_N_at_5_3s_pct": 49.98,
+      "pass_accel_G5_2": true,
+      "pass_decel_lt_4s_G5_2": false,
+      "pass_combined_G5_2": false
+    },
+    {
+      "case": "Fozo_104_Unmitigated_iSTC21v",
+      "fuel_tau_s": 0.3,
+      "fuel_dead_time_s": 0.6,
+      "accel_t_95pct_s": 4.115,
+      "accel_max_N_overshoot_pct": 0.82,
+      "accel_min_SM_trans_pct": 19.35,
+      "accel_max_EGT_C": 789.6,
+      "decel_t_95pct_s": null,
+      "decel_N_at_5_3s_pct": 60.14,
+      "pass_accel_G5_2": true,
+      "pass_decel_lt_4s_G5_2": false,
+      "pass_combined_G5_2": false
+    }
+  ],
+  "gate_G5_2_checks": {
+    "ground_start_le_7s": true,
+    "snap_accel_75_100_lt_5s": true,
+    "snap_accel_SM_ge_5pct": true,
+    "snap_decel_100_50_lt_4s": true,
+    "idle_steady_FAR_ge_0014_and_decel_phi_pz_ge_042": true,
+    "egt_within_transient_cap": true,
+    "fail_op_P3_safe_completion": true,
+    "fail_op_N_safe_completion": true,
+    "fadec_loop_le_10ms": true
+  },
+  "gate_G5_2_status": "PASS_0D_MAP_PRELIMINARY"
+}

@@ -1,0 +1,3908 @@
+schema_version: "1.0"
+pass_id: "06"
+subsystem_id: "06_inlet_nozzle_control"
+title: "Inlet & S-Duct Aerodynamics (Wellborn, KD2/DC60, pi_inlet), Fixed Convergent/Ejector Nozzle & Thrust Calibration (Cv/Cd/Cj), Nonlinear Single-Shaft Transient ODE, BLDC Fuel Pump Dynamics (tau/Td, SnapDecel < 4 s), 200 Hz Deterministic Fail-Operational FADEC, Multi-Point EGT/EMI-Shielded RPM & HIL Verification, Ground & Air-Launch Windmilling Start, and Offline Digital Twin Boundary (20-2000 N)"
+updated_date: "2026-12-09"
+status: "VERIFIED_LOCAL_PDF"
+primary_categories: ["06", "07"]
+secondary_categories: ["01", "02", "03", "04", "05", "08", "09", "10", "11"]
+
+sources_reviewed:
+  - id: "027"
+    pages_checked: [1, 2, 3, 10, 11, 30, 31, 44, 45, 46, 55, 56, 62]
+    png_rendered_pages: [30]
+    verification_level: "0D/1D / GIẢI TÍCH + MÔ PHỎNG"
+    role: "Primary"
+    notes: "Seldner, Mihaloew & Blaha (1972) NASA TN D-6610 (1972 scan verified via p.30 PNG): derives exact single-shaft rotor angular-momentum ODE Eq.(44)-(47) on p.30 PNG (dN/dt = (30/pi)^2 * (J/(N*I)) * [(W5*h4 - W8*h5) - (W3*h3 + Wb*hb - W2*h2)], correcting JE-180's loose p.44 citation which is actually compressor frequency response!) and lumped-volume stage gas-storage dynamics Eq.(4)-(6) p.11 & Eq.(D1)-(D8) p.55-56 (noting combustor modeling is least rigorous and constant-speed assumption introduces phase lag below 10 Hz, p.44-45). Scale boundary: 8-stage axial GE J85-13."
+  - id: "028"
+    pages_checked: [1, 2, 3, 9, 10, 12, 13, 14, 23, 24]
+    png_rendered_pages: [12, 23]
+    verification_level: "ENGINE HOT-FIRE"
+    role: "Primary"
+    notes: "Arpasi, Cwynar & Wallhagen (1972) NASA TN D-6936 (1972 scan verified via p.12, 23 PNGs): full digital replacement of hydromechanical FCU on J85-13 (1,227 words, 1.4 ms compute, p.3). Fig.4 p.12 PNG documents Min-Max Wf/P3 vs N/sqrt(theta) accel/decel & droop-line schedules. Fig.13-14 p.23 PNG & p.24 prove sampling intervals up to 25 ms match 2 ms uncompensated response on J85-13, while 150 ms degrades response unless lead-compensated Eq.(8)-(10) p.24 (which risks high-RPM fuel oscillation & T2 sensitivity). Scale boundary: J85-13 inertia >> micro-turbojet, requiring Ts <= 5 ms (200 Hz) for 20-2000 N micro rotors."
+  - id: "029"
+    pages_checked: [1, 3, 5, 10, 11, 13, 14, 16, 17, 18, 25]
+    png_rendered_pages: [10, 25]
+    verification_level: "ENGINE HOT-FIRE"
+    role: "Primary"
+    notes: "Wallhagen & Arpasi (1974) NASA TM X-3043 (1974 scan verified via p.10, 25 PNGs): sea-level hot-fire proof of self-teaching digital fail-operational control (tables N(p3) & p3(N) learned in <5 min, p.13, 17). Catastrophic fault detection via sample-to-sample rate limits (6.4% N / 4.4 N/cm^2 at 15 ms = 430%/s & 290 N/(cm^2*s), requiring 4 consecutive out-of-limit ticks to reject noise spikes -> 4*5 ms = 20 ms max at 200 Hz, p.13). Above 98% N, fail-op engages command rate limit eliminating overshoot (p.10 PNG, p.17), maintaining within 1% max speed and >92% max thrust on single N or p3 failure (Fig.10-11 p.25 PNG) and >87% thrust on combined open-loop failure (30 s accel, p.17). Scale boundary: J85-13 sea-level stand."
+  - id: "030"
+    pages_checked: [1, 2, 4, 5, 17]
+    png_rendered_pages: []
+    verification_level: "MÔ PHỎNG"
+    role: "Primary (Architecture Boundary)"
+    notes: "Haid & Gamble (2011) NASA/CR HiTECC TBCC Dynamic Simulation: modular 4-system architecture (Propulsion / Thermal-Fuel / Hydraulics-Kinematics / Control, Fig.1 p.4) coupling transient 1D fuel/thermal flow with propulsion control logic and illustrating gain-scheduling failure causing inlet unstart (p.17). STRICT BOUNDARY: supersonic/hypersonic Mach 2.5-7 TBCC scramjet mode transition — referenced solely for modular dynamic simulator software architecture, ZERO sizing parameters applicable to subsonic 20-2000 N micro-turbojets."
+  - id: "031"
+    pages_checked: [1, 2, 3, 4, 5, 6, 7, 10, 11]
+    png_rendered_pages: [1, 4, 7]
+    verification_level: "0D/1D / GIẢI TÍCH + MÔ PHỎNG"
+    role: "Primary"
+    notes: "Derbel & Beneda (2025) Period. Polytech. Transp. Eng. 53(2):194-205 (verified via p.1, 4, 7 PNGs): defines Rolls-Royce Turbofan Power Ratio Eq.(1) p.1 PNG TPR = (Pt3/Pt2)*sqrt(Tt5/Tt2) using existing compressor-exit Pt3 (no hot Pt5 rake needed); subsonic intake recovery Eq.(4) p.4 PNG sigma_intake = 0.97 - 0.03*|0.6 - M0|^1.35 (M0 <= 0.95); fixed convergent nozzle choked/unchoked model Eq.(24)-(27) p.7 PNG with tailpipe recovery sigma_D=0.98 and eta_N=0.96; shows TPR partially recovers up to 5.5% thrust loss under compressor deterioration (-1% eta_c, -1.2% PR, p.10-11). TWO CRITICAL VISUAL PNG TYPOS CAUGHT: (1) Eq.(5)-(6) p.4 PNG erroneously multiply n * sqrt(Tt2/288.15) instead of dividing n / sqrt(Tt2/288.15); (2) Eq.(25) p.7 PNG omits the minus sign in pi_N^(-(k_N-1)/k_N), giving a negative radicand for pi_N > 1 — both flagged in pitfalls_and_exclusions! Also purely quasi-steady (not a shaft inertia ODE paper)."
+  - id: "102"
+    pages_checked: [1, 2, 5, 6, 7, 8, 9]
+    png_rendered_pages: [7, 9]
+    verification_level: "ENGINE HOT-FIRE + CFD/FEA"
+    role: "Primary"
+    notes: "Xia et al. (2013) CJA MTE-D (D=12 cm) Windmill Starting (verified via p.7, 9 PNGs): ground wind-tunnel hot-fire + CFD defining propane ignition envelope (Ma0 0.063-0.130, f_propane 0.502-1.343%, p.5, 9), propane flameout stability (Ma0 0.063-0.315, 0.12-14.4%, p.9), minimum combustor preheat T_comb >= 465 K (head 870 K, p.6, 9) and N_min >= 6,000 rpm for kerosene light-off, optimal 'first fast then slow' fuel law (p.8), and FADEC total start to 80% N in 35.6 s (windmill 9.6 s + propane 5.6 s + fuel start 10.5 s = 25.7 s to idle + 9.9 s accel, Fig.21 p.9 PNG). VISUAL PNG CATCH: Fig.16 p.7 PNG shows kerosene ignition envelope closing at Ma0 ~ 0.16 (vs text 0.315 which is propane stability limit), and Conclusion (5) p.9 writes 27 s vs Section 6.4/Fig.21 35.6 s — documented in pitfalls_and_exclusions. Boundary: sea-level ground wind tunnel with propane preheat (no altitude/cold-fuel test)."
+  - id: "103"
+    pages_checked: [1, 4, 8, 9, 10]
+    png_rendered_pages: []
+    verification_level: "AI / SURROGATE BENCHMARK"
+    role: "Primary (Offline Boundary)"
+    notes: "Xiong et al. (2021) IJAMT Implicit Digital Twin (IDT): Savitzky-Golay denoising + supervised LSTM Health Index (RMSE=0.0365, MAPE=0.0568, R2=0.9980, Table 3 p.9) and RUL prediction (RMSE=13.12 cycles, Fig.10 p.9) on NASA C-MAPSS simulated civil turbofan fleet (p.10). STRICT BOUNDARY: offline fleet predictive maintenance only — strictly prohibited inside 200 Hz flight-critical FADEC."
+  - id: "104"
+    pages_checked: [1, 5, 6, 7, 13, 14, 15, 16, 17]
+    png_rendered_pages: [6, 15]
+    verification_level: "MÔ PHỎNG + RIG TEST + ENGINE HOT-FIRE"
+    role: "Primary"
+    notes: "Fozo & Andoga (2022) Aerospace 9(10):607 iSTC-21v Electric BLDC Fuel-Oil Pump (verified via p.6, 15 PNGs): bench-identified nonlinear transfer function Eq.(1)-(4) p.5-6 PNG F_pump(s) = (a2*PWM^2 + a1*PWM + a0)/(0.3*s + 1) * exp(-0.6*s) (MAPE 1.82%, 0-1.5 L/min). Proves direct inverse open-loop control fails under running-engine backpressure (mean error 0.08 L/min, error surface 0.9, Fig.16-18 p.15 PNG), while 5-rule Fuzzy-PID cuts rise time 3.1->2.26 s (Table 5 p.16, noting caption typo 'test bench' vs Section 4.2 p.14 working engine) and ignition time 11->4 s. Boundary: ambient sea-level only, no cold-soak/altitude cavitation data; unmitigated tau=0.3 s / Td=0.6 s FAILS JE-180 SnapDecel < 4.0 s."
+  - id: "105"
+    pages_checked: [1, 5, 6, 7, 11, 12, 13, 14, 17, 18, 19, 20, 21]
+    png_rendered_pages: [6, 18, 21]
+    verification_level: "MÔ PHỎNG + ENGINE HOT-FIRE"
+    role: "Primary (Offline Boundary)"
+    notes: "Hu et al. (2023) CJA Gas Turbine Digital Twin Fault Warning (verified via p.6, 18, 21 PNGs): defines gas-path deviation degree Eq.(12) p.6 PNG r = |Pm - Ps| / ((Pmax - Pmin)/2) * 100% normalized by half the simulated ambient envelope span, paired with Gaussian KDE optimal-bandwidth h_AMISE 99.7%-confidence self-learning thresholds Eq.(13)-(20) p.7, 17 (Table 13 / Fig.22 p.18 PNG: 30.2-52.5% r-thresholds achieving 100% detection of LM2500+ HPT fouling & blade tip fracture verified by borescope, p.18-19). Rotor error module cuts convergence from 0.9-2.35 s to <=0.2 s (error < +/-1.5%, mostly < +/-1%, p.12-14). STRICT BOUNDARY p.21 PNG: verified only on large industrial LM2500+ at ground monitoring cadence (>=1 s telemetry / <=0.2 s solve = 40-200x slower than 5 ms FADEC) -> ground-station post-run/health-monitoring only."
+  - id: "033"
+    pages_checked: [1, 2, 3, 4, 5, 6, 7, 8, 9, 15]
+    png_rendered_pages: [4, 15]
+    verification_level: "0D/1D / GIẢI TÍCH + ENGINE HOT-FIRE"
+    role: "Primary"
+    notes: "Sivo & Fenn (1954) NACA RM E53J15 In-Flight Jet Thrust Measurement (1954 scan verified via p.4, 15 PNGs): derives altitude-independent choked convergent nozzle thrust equation Eq.(5)-(7) p.4 PNG Fj,m = Cj * An * (1.25 * Pt_noz - P0) (1.24 at gamma=1.25 to 1.265 at gamma=1.34), verified 10k-54k ft, M=0.4-1.1 on 4 turbojets (Fig.3b p.15 PNG: Engine A Cj=0.98, Engine B Cj=0.97). Achieves +/-1.5% accuracy when nozzle Cj calibrated, or +/-3% using mean Cj=0.97 uncalibrated (p.2, 8). Strict validity: choked non-ejector convergent nozzle only; ideal for flight-test UAV thrustmeter without load cell."
+  - id: "034"
+    pages_checked: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 17, 32, 33]
+    png_rendered_pages: [10, 17, 32]
+    verification_level: "ENGINE HOT-FIRE"
+    role: "Primary"
+    notes: "Straight & Cullom (1983) NASA TP-2171 2D-CD Exhaust Nozzle on J85-13 at Altitude (1983 scan verified via p.10, 17, 32 PNGs): exact test-stand gross thrust tare balance Eq.(1)-(2) p.10 PNG (Fg,m = Fm + F1 + Fls + Fsp + Fd + Ff with F1 = m1*V1 + A1*(Ps1-P0); load-cell accuracy +/-18 N on 22,250 N cell, p.7). Fig.18 p.17 PNG & p.32 PNG show smooth scale-model Cd ~ 0.98-0.99 vs full-scale sealed-throat Cd = 0.965 (dry) / 0.957 (max AB) (-2% drop from throat steps/seals), and peak Cfg >= 0.985 above NPR=4 dropping to 0.958 at NPR=2.5 (overexpanded Ae/At=1.2) — confirming fixed convergent nozzles avoid overexpansion loss at subsonic micro-turbojet NPR 1.5-3.2."
+  - id: "035"
+    pages_checked: [1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 12, 13]
+    png_rendered_pages: [4, 9]
+    verification_level: "RIG TEST"
+    role: "Primary"
+    notes: "Wellborn, Reichert & Okiishi (1992) NASA TM-105809 / AIAA-92-3622 Diffusing S-Duct Benchmark (1992 scan verified via p.4, 9 PNGs): exact S-duct centerline & cubic radius Eqs.(1)-(2) p.4 PNG, Mach_in=0.60, Re_d1=2.6e6, 5 measurement planes (s/d=-0.50 to 5.73, 930 pts at Plane E, Table 1 p.4 PNG). Proves large streamwise separation (2.0 < s/d < 3.2, downstream Cp=0.466 at s/d=9.0, p.8) and counter-rotating vortices lifting low-Pt fluid (Cp0 <= 0.70, Fig.10 p.9 PNG) above duct centerline. Boundary: uncoupled wind-tunnel duct without rotating compressor downstream."
+  - id: "036"
+    pages_checked: [1, 4, 5, 15, 21, 22, 41, 68, 69, 70, 71, 72, 73, 74, 75, 79, 80, 81, 82, 83]
+    png_rendered_pages: [21, 70]
+    verification_level: "RIG TEST + CFD/FEA"
+    role: "Primary"
+    notes: "Wellborn, Okiishi & Reichert (1993) NASA TM-106411 Full Compressible S-Duct Study (verified via p.21, 70 PNGs): benchmark geometry r1=10.21 cm, r2=12.57 cm, A2/A1=1.52, R=102.1 cm (5*d1), theta_max/2=30 deg (p.22; note p.21 PNG text typo writes 'diameter' instead of radius!). Fig.VI.25 p.70 PNG & p.74, 81 prove CFD/PNS/RANS severely underpredicts upward vortex convection of low-Pt core into upper half (turbulence modeling anisotropy limitation), motivating mandatory 3D CFD validation + counter-rotating vortex generators (p.83) for submerged S-ducts."
+  - id: "037"
+    pages_checked: [1, 2, 3, 4, 7, 10, 11, 16, 17, 18]
+    png_rendered_pages: []
+    verification_level: "TỔNG QUAN + CFD/FEA + ENGINE HOT-FIRE"
+    role: "Primary"
+    notes: "Schmidt & Hupfer (2021) CEAS Aero. J. 12:923-940 Ejector Nozzles for Very Small Turbojets (180 N hot-fire + CFX CFD): compares SN, CVN, LMN, LMN-SC primary nozzles + ejector shroud (up to +9% static thrust augmentation & major EGT reduction, p.17; L/D reduced from 4-8 to 1.0 or 0.25 scalloped, p.3). Proves lobe count saturates at 10 lobes (12 lobes degrades beta_mix and loses 1% thrust to friction vs 6 lobes, p.16, 18), loop-lobe (beta_III=77.5 deg) gives best beta_mix=1.26 vs star-lobe 1.4, and highlights extreme 800 C / 2 mm thermal gradients challenging TC spatial/lag resolution (p.11)."
+  - id: "089"
+    pages_checked: [3, 16, 17]
+    png_rendered_pages: []
+    verification_level: "CFD/FEA + ENGINE HOT-FIRE"
+    role: "Secondary"
+    notes: "Lee et al. KARI (2024) JetCat P300-RX (300 N): proves single-point EGT measurement exhibits >10% error vs plane-averaged CFD temperature at low RPM (p.16) -> mandates circumferential >=3-4 EGT thermocouple ring averaged by FADEC; also confirms fuel-lubrication tap must be budgeted in fuel pump & TSFC accounting (p.3, 16)."
+  - id: "090"
+    pages_checked: [1, 5, 6, 7, 8, 9, 14, 15, 16, 18]
+    png_rendered_pages: [15]
+    verification_level: "TỔNG QUAN"
+    role: "Secondary"
+    notes: "Shehata & Schoen (2025) Machines 13:989 Survey (verified via p.15 PNG): Table 1 p.7 compares Type K/N/R-S TC & Pt100 RTD; p.8 documents EMI corrupting RPM measurements near ECU, EGT radiation/recovery bias, thrust-stand tares/alignment errors, and missing in-situ TIT/high-BW combustor pressure sensors; Fig.10-11 p.15 PNG establish mandatory ECU-in-the-Loop HIL simulation and system-identification validation workflow."
+  - id: "107"
+    pages_checked: [1, 4, 5, 6, 7, 8]
+    png_rendered_pages: [5]
+    verification_level: "ENGINE HOT-FIRE"
+    role: "Secondary"
+    notes: "Barbeau (1981) ASME 81-GT-205 J402-CA-400 (1981 scan verified via p.5 PNG): Harpoon flush submerged inlet starts 0->41,000 rpm in ~6 s after booster/inlet-cover ejection (0.1 s dynamic pop-valve altitude test, p.4-5); Fig.13 p.5 PNG & p.6 quantify distortion index KD2 (text p.6 states no performance loss below KD2=600; Fig.13 shows spec line flat to KD2=1000 sloping to -8% at 1600 while measured least-squares fit begins gentle drop near 400-600 reaching ~3.8-4% thrust loss and <=1% EGT rise at KD2=1600 with zero surge); redundant dual pyro start/ignition cartridges and static electrical BIT checkout rejecting ~3% latent connector/FCU faults across 1,216 engines (p.7)."
+  - id: "109"
+    pages_checked: [1, 6, 7, 9, 10, 11]
+    png_rendered_pages: [10, 11]
+    verification_level: "ENGINE HOT-FIRE + RIG TEST"
+    role: "Secondary"
+    notes: "Rideau et al. (2008) AIAA 2008-4590 Microturbo TR60/TR40 (verified via p.10-11 PNGs): all-electric TR40 (350 daN, D=280 mm) features 270 VDC brushless Fuel Metering Pump + Fuel Pump Controller (FPC) with 10 um class-6 filtration & lubrication tap (Fig.18 p.10 PNG), SmCo embedded PMG (-40 to 250 C, >115% overspeed/5-s overload, p.10), >200 windmilling starts up to 20,000 ft / Mach 0.9 at -35 C fuel soak, and demonstrated inlet distortion compliance to DC60 < -1.2 (Fig.20 p.11 PNG). Scale boundary: 3.5 kN multi-stage axial missile turbojet (~4.4x JE-180)."
+  - id: "013"
+    pages_checked: [18]
+    png_rendered_pages: []
+    verification_level: "RIG TEST"
+    role: "Secondary (Cross-ref)"
+    notes: "Fear (1973) NASA TM X-2857 p.18: low-cost annular combustor rig proves idle blowout imminent below FAR = 0.014 at 50% N -> hard steady idle FAR floor."
+  - id: "024"
+    pages_checked: [11]
+    png_rendered_pages: []
+    verification_level: "TỔNG QUAN"
+    role: "Secondary (Cross-ref)"
+    notes: "DellaCorte & Pinkus (2002) NASA TM-2000-210059 p.11: expendable cruise-missile rapid start requirement <= 6 s after >10 yr storage (JE-180 ground start gate <= 7.0 s)."
+  - id: "040"
+    pages_checked: [12, 13, 17]
+    png_rendered_pages: []
+    verification_level: "ENGINE HOT-FIRE"
+    role: "Secondary (Cross-ref)"
+    notes: "NASA TM X-3463 (1976) p.12-13, 17: single-shaft snap acceleration (<0.5 s throttle step from 75% to 105% N without surge/flameout), 107% overspeed 1 h endurance, air-launch windmill starts, and RNI >= 0.5 generalization limit."
+  - id: "053"
+    pages_checked: [1, 8, 15]
+    png_rendered_pages: []
+    verification_level: "AI / SURROGATE BENCHMARK"
+    role: "Secondary"
+    notes: "Ashraf et al. (2025) MAD-OPT arXiv:2507.08697: domain-informed Mahalanobis-constrained ANN + conformal UQ for industrial gas turbine operational optimization (CDP, CDT, fuel flow top SHAP features, p.8, 15). Boundary: 185-395 MW stationary power turbine offline optimization only."
+  - id: "060"
+    pages_checked: [3, 21]
+    png_rendered_pages: []
+    verification_level: "AI / SURROGATE BENCHMARK + CFD/FEA"
+    role: "Secondary"
+    notes: "CFD Forge (2026) arXiv:2610.14104 p.3, 21: unassisted LLM falsely approved 12/13 planted faults (including nozzle cases) -> deterministic Python gates retain sole Pass/Fail sign-off authority."
+  - id: "062"
+    pages_checked: [1, 5, 6]
+    png_rendered_pages: []
+    verification_level: "AI / SURROGATE BENCHMARK"
+    role: "Secondary"
+    notes: "LLM ReAct Gas Path Analysis (2024) arXiv:2406.07572 p.5-6: proves pure-text LLM fails quantitative gas-path/nozzle calculations without deterministic physics tools."
+  - id: "114"
+    pages_checked: [6]
+    png_rendered_pages: []
+    verification_level: "TỔNG QUAN"
+    role: "Secondary (Cross-ref)"
+    notes: "Fang et al. (2026) AI Combustor Review Table 1 p.6: LLM/Agent code execution != physical accuracy -> zero LLM inside real-time flight FADEC."
+  - id: "116"
+    pages_checked: [11]
+    png_rendered_pages: []
+    verification_level: "AI / SURROGATE BENCHMARK"
+    role: "Secondary (Cross-ref)"
+    notes: "Makatura et al. MIT (2024) Table 1 p.11: LLM verification hallucinations and weak math/constraint scaling -> prohibits unverified LLM overrides on flight controls."
+  - id: "118"
+    pages_checked: [13]
+    png_rendered_pages: []
+    verification_level: "AI / SURROGATE BENCHMARK + RIG TEST"
+    role: "Secondary (Cross-ref)"
+    notes: "Jadhav et al. CMU (2025) Section 5.4 p.13: strict edge-cloud separation forbidding external LLM from overwriting safety-critical low-level control loops (boundary: MEX polymer 3D printing, architectural safety principle only)."
+
+parameters:
+  # ============================================================================
+  # GROUP A: 5 CANONICAL SHARED BUS PARAMETERS OWNED BY 06_inlet_nozzle_control
+  # (100% locked contract matching 00_SCHEMA_CONTRACT.md & Passes 01-05)
+  # ============================================================================
+  - name: "pi_inlet"
+    symbol: "pi_inlet"
+    description: "Inlet total pressure recovery ratio Pt2/Pt0 across bellmouth, pitot, flush, or submerged S-duct intake"
+    kind: "output"
+    unit: "dimensionless"
+    valid_range: [0.88, 1.0]
+    je180_golden_value: 0.99
+    owner_subsystem: "06_inlet_nozzle_control"
+    upstream_from: ["01_cycle_thermo_cht"]
+    downstream_to: ["01_cycle_thermo_cht", "02_compressor_diffuser", "08_software_arch_llm_mdo"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "031"
+        pages: [4]
+        level: "0D/1D / GIẢI TÍCH"
+        note: "Subsonic intake recovery correlation sigma_intake = 0.97 - 0.03*|0.6-M0|^1.35 (p.4 PNG)"
+      - id: "035"
+        pages: [2, 9]
+        level: "RIG TEST"
+        note: "Wellborn diffusing S-duct total pressure loss driven by separation & counter-rotating vortices (Fig.10 p.9 PNG)"
+
+  - name: "nozzle_eff"
+    symbol: "eta_n"
+    description: "Adiabatic convergent exhaust nozzle kinetic energy efficiency (eta_n = Cv^2)"
+    kind: "output"
+    unit: "dimensionless"
+    valid_range: [0.9, 0.995]
+    je180_golden_value: 0.970225
+    owner_subsystem: "06_inlet_nozzle_control"
+    upstream_from: ["04_turbine_hot_section"]
+    downstream_to: ["01_cycle_thermo_cht", "08_software_arch_llm_mdo"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "031"
+        pages: [7]
+        level: "0D/1D / GIẢI TÍCH"
+        note: "Fixed convergent nozzle choked/unchoked velocity Eq.(25) with eta_N = 0.96 (p.7 PNG)"
+      - id: "034"
+        pages: [32]
+        level: "ENGINE HOT-FIRE"
+        note: "Full-scale nozzle thrust efficiency benchmark (JE-180 Cv = 0.985 -> eta_n = 0.970225)"
+
+  - name: "nozzle_discharge_coeff"
+    symbol: "C_d"
+    description: "Exhaust nozzle effective-to-geometric throat area ratio (A9_eff / A9_geom) accounting for vena contracta and wall boundary layer"
+    kind: "output"
+    unit: "dimensionless"
+    valid_range: [0.92, 0.995]
+    je180_golden_value: 0.98
+    owner_subsystem: "06_inlet_nozzle_control"
+    upstream_from: ["01_cycle_thermo_cht", "07_dfam_mfg_qa"]
+    downstream_to: ["01_cycle_thermo_cht", "07_dfam_mfg_qa", "08_software_arch_llm_mdo"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "034"
+        pages: [17, 32]
+        level: "ENGINE HOT-FIRE"
+        note: "Fig.18 p.17 PNG & p.32: smooth scale-model Cd ~ 0.98-0.99 vs sealed full-scale 0.957-0.965"
+      - id: "033"
+        pages: [4]
+        level: "0D/1D / GIẢI TÍCH + ENGINE HOT-FIRE"
+        note: "Vena contracta effective area reduction embedded in convergent nozzle jet thrust correlation"
+
+  - name: "fuel_pump_tau_s"
+    symbol: "tau_f"
+    description: "First-order dynamic lag time constant of BLDC fuel metering pump & ESC inner loop"
+    kind: "design_var"
+    unit: "s"
+    valid_range: [0.005, 0.5]
+    je180_golden_value: 0.035
+    owner_subsystem: "06_inlet_nozzle_control"
+    upstream_from: []
+    downstream_to: ["03_combustor_injection", "08_software_arch_llm_mdo"]
+    optimization_role: "numerical_optimizer"
+    evidence:
+      - id: "104"
+        pages: [5, 6]
+        level: "RIG TEST + ENGINE HOT-FIRE"
+        note: "iSTC-21v unoptimized BLDC fuel-oil pump identified T = 0.30 s (Eq.3 p.6 PNG); JE-180 close-coupled spec <= 0.050 s (nominal 0.035 s)"
+
+  - name: "fuel_pump_dead_time_s"
+    symbol: "T_d"
+    description: "Pure hydraulic/transport dead-time delay between BLDC fuel pump command and combustor manifold delivery"
+    kind: "design_var"
+    unit: "s"
+    valid_range: [0.0, 0.8]
+    je180_golden_value: 0.0
+    owner_subsystem: "06_inlet_nozzle_control"
+    upstream_from: []
+    downstream_to: ["03_combustor_injection", "08_software_arch_llm_mdo"]
+    optimization_role: "numerical_optimizer"
+    evidence:
+      - id: "104"
+        pages: [5, 6]
+        level: "RIG TEST + ENGINE HOT-FIRE"
+        note: "iSTC-21v identified pure transport delay Td = 0.60 s (Eq.3 & Fig.4 p.6 PNG), failing SnapDecel < 4 s on JE-180 -> max spec <= 0.025 s"
+
+  # ============================================================================
+  # GROUP B: 72 INHERITED UPSTREAM PARAMETERS FROM PASSES 01-05
+  # (Exact 100% match of name, unit, owner_subsystem, valid_range, je180_golden_value)
+  # ============================================================================
+  # --- B1: From 01_cycle_thermo_cht (34 parameters) ---
+  - name: "F_sls_target_N"
+    symbol: "F_SLS"
+    description: "Required sea-level static net thrust design target"
+    kind: "input"
+    unit: "N"
+    valid_range: [20.0, 2000.0]
+    je180_golden_value: 800.0
+    owner_subsystem: "01_cycle_thermo_cht"
+    upstream_from: ["01_cycle_thermo_cht"]
+    downstream_to: []
+    optimization_role: "fixed_requirement"
+    evidence:
+      - id: "037"
+        pages: [1, 2]
+        level: "TỔNG QUAN"
+        note: "Micro-turbojet thrust range up to 1000-2000 N (JE-180 golden = 800 N SLS)"
+
+  - name: "OD_max_m"
+    symbol: "OD_max"
+    description: "Maximum allowable outer casing diameter envelope"
+    kind: "input"
+    unit: "m"
+    valid_range: [0.055, 0.35]
+    je180_golden_value: 0.22
+    owner_subsystem: "01_cycle_thermo_cht"
+    upstream_from: ["01_cycle_thermo_cht"]
+    downstream_to: []
+    optimization_role: "fixed_requirement"
+    evidence:
+      - id: "109"
+        pages: [10]
+        level: "ENGINE HOT-FIRE"
+        note: "TR40 280 mm OD benchmark; JE-180 220 mm OD constrains inlet/nozzle packaging"
+
+  - name: "alt_m"
+    symbol: "h_alt"
+    description: "Operating flight altitude above mean sea level"
+    kind: "input"
+    unit: "m"
+    valid_range: [-500.0, 15000.0]
+    je180_golden_value: 0.0
+    owner_subsystem: "01_cycle_thermo_cht"
+    upstream_from: ["01_cycle_thermo_cht"]
+    downstream_to: []
+    optimization_role: "fixed_requirement"
+    evidence:
+      - id: "033"
+        pages: [2, 15]
+        level: "ENGINE HOT-FIRE"
+        note: "Choked thrustmeter verified 10,000-54,000 ft"
+
+  - name: "M0"
+    symbol: "M_0"
+    description: "Freestream flight Mach number"
+    kind: "input"
+    unit: "dimensionless"
+    valid_range: [0.0, 1.2]
+    je180_golden_value: 0.0
+    owner_subsystem: "01_cycle_thermo_cht"
+    upstream_from: ["01_cycle_thermo_cht"]
+    downstream_to: []
+    optimization_role: "fixed_requirement"
+    evidence:
+      - id: "031"
+        pages: [4]
+        level: "0D/1D / GIẢI TÍCH"
+        note: "Subsonic intake recovery model valid up to M0 = 0.95"
+
+  - name: "delta_T_isa_K"
+    symbol: "dT_ISA"
+    description: "Ambient static temperature deviation from ISA standard day"
+    kind: "input"
+    unit: "K"
+    valid_range: [-40.0, 35.0]
+    je180_golden_value: 0.0
+    owner_subsystem: "01_cycle_thermo_cht"
+    upstream_from: ["01_cycle_thermo_cht"]
+    downstream_to: []
+    optimization_role: "fixed_requirement"
+    evidence:
+      - id: "031"
+        pages: [4]
+        level: "0D/1D / GIẢI TÍCH"
+        note: "Off-standard ISA day temperature shift Eq.(2) p.4 PNG"
+
+  - name: "T0_K"
+    symbol: "T_0"
+    description: "Ambient static temperature at station 0"
+    kind: "input"
+    unit: "K"
+    valid_range: [190.0, 335.0]
+    je180_golden_value: 288.15
+    owner_subsystem: "01_cycle_thermo_cht"
+    upstream_from: ["01_cycle_thermo_cht"]
+    downstream_to: []
+    optimization_role: "computed_state"
+    evidence:
+      - id: "031"
+        pages: [4]
+        level: "0D/1D / GIẢI TÍCH"
+        note: "ISA ambient static temperature"
+
+  - name: "P0_Pa"
+    symbol: "P_0"
+    description: "Ambient static pressure at station 0"
+    kind: "input"
+    unit: "Pa"
+    valid_range: [12000.0, 110000.0]
+    je180_golden_value: 101325.0
+    owner_subsystem: "01_cycle_thermo_cht"
+    upstream_from: ["01_cycle_thermo_cht"]
+    downstream_to: []
+    optimization_role: "computed_state"
+    evidence:
+      - id: "033"
+        pages: [4]
+        level: "0D/1D / GIẢI TÍCH + ENGINE HOT-FIRE"
+        note: "Ambient backpressure governing choked nozzle expansion and thrustmeter parameter"
+
+  - name: "Tt2_K"
+    symbol: "T_t2"
+    description: "Compressor inlet stagnation temperature at station 2"
+    kind: "input"
+    unit: "K"
+    valid_range: [190.0, 430.0]
+    je180_golden_value: 288.15
+    owner_subsystem: "01_cycle_thermo_cht"
+    upstream_from: ["01_cycle_thermo_cht"]
+    downstream_to: []
+    optimization_role: "computed_state"
+    evidence:
+      - id: "028"
+        pages: [12]
+        level: "ENGINE HOT-FIRE"
+        note: "Schedules corrected speed Nc = N/sqrt(Tt2/288.15) and Wf/P3 accel limit (p.12 PNG)"
+
+  - name: "Pt2_Pa"
+    symbol: "P_t2"
+    description: "Compressor inlet stagnation pressure at station 2 (Pt0 * pi_inlet)"
+    kind: "input"
+    unit: "Pa"
+    valid_range: [10000.0, 270000.0]
+    je180_golden_value: 100311.75
+    owner_subsystem: "01_cycle_thermo_cht"
+    upstream_from: ["01_cycle_thermo_cht"]
+    downstream_to: []
+    optimization_role: "computed_state"
+    evidence:
+      - id: "031"
+        pages: [4]
+        level: "0D/1D / GIẢI TÍCH"
+        note: "Station 2 total pressure after inlet recovery"
+
+  - name: "rni_inlet"
+    symbol: "RNI"
+    description: "Inlet Reynolds Number Index relative to sea-level standard day"
+    kind: "input"
+    unit: "dimensionless"
+    valid_range: [0.1, 2.5]
+    je180_golden_value: 0.99
+    owner_subsystem: "01_cycle_thermo_cht"
+    upstream_from: ["01_cycle_thermo_cht"]
+    downstream_to: []
+    optimization_role: "computed_state"
+    evidence:
+      - id: "040"
+        pages: [17]
+        level: "ENGINE HOT-FIRE"
+        note: "Generalization breaks down below RNI = 0.50 (p.17) -> FADEC altitude schedule derating flag"
+
+  - name: "mdot_air_kg_s"
+    symbol: "mdot_a"
+    description: "Total compressor inlet air mass flow rate"
+    kind: "input"
+    unit: "kg/s"
+    valid_range: [0.008, 6.5]
+    je180_golden_value: 1.348827
+    owner_subsystem: "01_cycle_thermo_cht"
+    upstream_from: ["01_cycle_thermo_cht"]
+    downstream_to: []
+    optimization_role: "computed_state"
+    evidence:
+      - id: "027"
+        pages: [30]
+        level: "0D/1D / GIẢI TÍCH + MÔ PHỎNG"
+        note: "Air mass flow entering compressor in transient shaft balance"
+
+  - name: "PR_c"
+    symbol: "PR_c"
+    description: "Compressor total-to-total pressure ratio at design point"
+    kind: "input"
+    unit: "dimensionless"
+    valid_range: [1.5, 6.0]
+    je180_golden_value: 4.5
+    owner_subsystem: "01_cycle_thermo_cht"
+    upstream_from: ["01_cycle_thermo_cht"]
+    downstream_to: []
+    optimization_role: "computed_state"
+    evidence:
+      - id: "028"
+        pages: [23]
+        level: "ENGINE HOT-FIRE"
+        note: "Transient compressor PR trajectory vs surge line (Fig.14 p.23 PNG)"
+
+  - name: "Tt3_K"
+    symbol: "T_t3"
+    description: "Compressor discharge total temperature at station 3"
+    kind: "input"
+    unit: "K"
+    valid_range: [250.0, 750.0]
+    je180_golden_value: 484.593
+    owner_subsystem: "01_cycle_thermo_cht"
+    upstream_from: ["01_cycle_thermo_cht"]
+    downstream_to: []
+    optimization_role: "computed_state"
+    evidence:
+      - id: "053"
+        pages: [8, 15]
+        level: "AI / SURROGATE BENCHMARK"
+        note: "Compressor discharge temperature is a primary gas-path health feature; Block 1 Al-2618 cap < 473.15 K"
+
+  - name: "Pt3_Pa"
+    symbol: "P_t3"
+    description: "Compressor discharge total pressure at station 3 (primary FADEC ratio scheduling pressure)"
+    kind: "input"
+    unit: "Pa"
+    valid_range: [20000.0, 1500000.0]
+    je180_golden_value: 451402.88
+    owner_subsystem: "01_cycle_thermo_cht"
+    upstream_from: ["01_cycle_thermo_cht"]
+    downstream_to: []
+    optimization_role: "computed_state"
+    evidence:
+      - id: "028"
+        pages: [12]
+        level: "ENGINE HOT-FIRE"
+        note: "Primary pressure denominator for Wf/P3 accel/decel limiter schedules"
+      - id: "029"
+        pages: [10, 17]
+        level: "ENGINE HOT-FIRE"
+        note: "Synthesized via P3(N) table during fail-operational sensor dropout"
+
+  - name: "Tt4_K"
+    symbol: "T_t4"
+    description: "Turbine inlet total temperature at station 4"
+    kind: "input"
+    unit: "K"
+    valid_range: [800.0, 1400.0]
+    je180_golden_value: 1200.0
+    owner_subsystem: "01_cycle_thermo_cht"
+    upstream_from: ["01_cycle_thermo_cht"]
+    downstream_to: []
+    optimization_role: "computed_state"
+    evidence:
+      - id: "090"
+        pages: [8]
+        level: "TỔNG QUAN"
+        note: "Unmeasured in-situ on micro-turbojets; protected indirectly via Wf/Pt3 schedule and multi-point EGT"
+
+  - name: "Pt4_Pa"
+    symbol: "P_t4"
+    description: "Turbine inlet total pressure at station 4"
+    kind: "input"
+    unit: "Pa"
+    valid_range: [18000.0, 1450000.0]
+    je180_golden_value: 428832.73
+    owner_subsystem: "01_cycle_thermo_cht"
+    upstream_from: ["01_cycle_thermo_cht"]
+    downstream_to: []
+    optimization_role: "computed_state"
+    evidence:
+      - id: "027"
+        pages: [30]
+        level: "0D/1D / GIẢI TÍCH + MÔ PHỎNG"
+        note: "NGV choking matching pressure in instantaneous transient plant"
+
+  - name: "far_combustor"
+    symbol: "FAR"
+    description: "Combustor fuel-to-air mass ratio at design point"
+    kind: "input"
+    unit: "dimensionless"
+    valid_range: [0.008, 0.045]
+    je180_golden_value: 0.020945
+    owner_subsystem: "01_cycle_thermo_cht"
+    upstream_from: ["01_cycle_thermo_cht"]
+    downstream_to: []
+    optimization_role: "computed_state"
+    evidence:
+      - id: "013"
+        pages: [18]
+        level: "RIG TEST"
+        note: "Reference design FAR relative to LBO floor"
+
+  - name: "combustor_heat_loss_frac"
+    symbol: "q_loss"
+    description: "External casing heat loss fraction of combustor fuel energy"
+    kind: "input"
+    unit: "dimensionless"
+    valid_range: [0.0, 0.2]
+    je180_golden_value: 0.03
+    owner_subsystem: "01_cycle_thermo_cht"
+    upstream_from: ["01_cycle_thermo_cht"]
+    downstream_to: []
+    optimization_role: "computed_state"
+    evidence:
+      - id: "090"
+        pages: [5]
+        level: "TỔNG QUAN"
+        note: "Higher surface-to-volume heat loss in MTEs directly shifts steady fuel schedule and EGT"
+
+  - name: "fuel_lhv_J_kg"
+    symbol: "LHV"
+    description: "Lower heating value of aviation fuel (Jet-A / JP-8 / kerosene)"
+    kind: "input"
+    unit: "J/kg"
+    valid_range: [38000000.0, 46000000.0]
+    je180_golden_value: 43100000.0
+    owner_subsystem: "01_cycle_thermo_cht"
+    upstream_from: ["01_cycle_thermo_cht"]
+    downstream_to: []
+    optimization_role: "fixed_requirement"
+    evidence:
+      - id: "034"
+        pages: [9]
+        level: "ENGINE HOT-FIRE"
+        note: "ASTM-A-1 / Jet-A standard heating value used in transient energy balance"
+
+  - name: "mdot_fuel_comb_kg_s"
+    symbol: "mdot_f_comb"
+    description: "Combustor fuel mass flow rate at SLS design point"
+    kind: "input"
+    unit: "kg/s"
+    valid_range: [0.0001, 0.16]
+    je180_golden_value: 0.027545
+    owner_subsystem: "01_cycle_thermo_cht"
+    upstream_from: ["01_cycle_thermo_cht"]
+    downstream_to: []
+    optimization_role: "computed_state"
+    evidence:
+      - id: "104"
+        pages: [6, 15]
+        level: "ENGINE HOT-FIRE"
+        note: "Commanded combustor fuel mass flow normalizing PI governor gains across 20-2000 N"
+
+  - name: "mdot_fuel_total_tank_kg_s"
+    symbol: "mdot_f_tot"
+    description: "Total fuel mass flow drawn from tank including bearing total-loss lubrication tap"
+    kind: "input"
+    unit: "kg/s"
+    valid_range: [0.0001, 0.18]
+    je180_golden_value: 0.028371
+    owner_subsystem: "01_cycle_thermo_cht"
+    upstream_from: ["01_cycle_thermo_cht"]
+    downstream_to: []
+    optimization_role: "computed_state"
+    evidence:
+      - id: "089"
+        pages: [3, 16]
+        level: "CFD/FEA + ENGINE HOT-FIRE"
+        note: "BLDC fuel pump must size total flow = combustor + bearing lubrication branch"
+      - id: "109"
+        pages: [10]
+        level: "ENGINE HOT-FIRE"
+        note: "TR40 FMP splits metered output to main fuel manifold + front bearing lubrication (Fig.18 p.10 PNG)"
+
+  - name: "P_elec_W"
+    symbol: "P_elec"
+    description: "Continuous coaxial PMG shaft electrical power offtake"
+    kind: "input"
+    unit: "W"
+    valid_range: [0.0, 5000.0]
+    je180_golden_value: 1500.0
+    owner_subsystem: "01_cycle_thermo_cht"
+    upstream_from: ["01_cycle_thermo_cht"]
+    downstream_to: []
+    optimization_role: "fixed_requirement"
+    evidence:
+      - id: "109"
+        pages: [10]
+        level: "ENGINE HOT-FIRE"
+        note: "Embedded PMG continuous electrical load subtracted directly in shaft ODE"
+
+  - name: "W_c_W"
+    symbol: "W_c"
+    description: "Compressor shaft power demand at design point"
+    kind: "input"
+    unit: "W"
+    valid_range: [500.0, 1800000.0]
+    je180_golden_value: 268563.09
+    owner_subsystem: "01_cycle_thermo_cht"
+    upstream_from: ["01_cycle_thermo_cht"]
+    downstream_to: []
+    optimization_role: "computed_state"
+    evidence:
+      - id: "027"
+        pages: [30]
+        level: "0D/1D / GIẢI TÍCH + MÔ PHỎNG"
+        note: "Compressor enthalpy power term in rotor ODE Eq.(46)-(47) p.30 PNG"
+
+  - name: "W_t_W"
+    symbol: "W_t"
+    description: "Turbine shaft power output at design point"
+    kind: "input"
+    unit: "W"
+    valid_range: [520.0, 1850000.0]
+    je180_golden_value: 274175.72
+    owner_subsystem: "01_cycle_thermo_cht"
+    upstream_from: ["01_cycle_thermo_cht"]
+    downstream_to: []
+    optimization_role: "computed_state"
+    evidence:
+      - id: "027"
+        pages: [30]
+        level: "0D/1D / GIẢI TÍCH + MÔ PHỎNG"
+        note: "Turbine enthalpy power term in rotor ODE Eq.(46)-(47) p.30 PNG"
+
+  - name: "PR_t"
+    symbol: "PR_t"
+    description: "Turbine total-to-total expansion pressure ratio Pt4/Pt5"
+    kind: "input"
+    unit: "dimensionless"
+    valid_range: [1.15, 3.5]
+    je180_golden_value: 2.16598
+    owner_subsystem: "01_cycle_thermo_cht"
+    upstream_from: ["01_cycle_thermo_cht"]
+    downstream_to: []
+    optimization_role: "computed_state"
+    evidence:
+      - id: "027"
+        pages: [30, 62]
+        level: "0D/1D / GIẢI TÍCH + MÔ PHỎNG"
+        note: "Turbine expansion ratio matched simultaneously with nozzle throat in 2D Newton transient step"
+
+  - name: "ngv_flow_capacity_SI"
+    symbol: "k_NGV"
+    description: "Choked turbine NGV corrected flow parameter mdot_t * sqrt(Tt4) / Pt4"
+    kind: "input"
+    unit: "kg*sqrt(K)/(s*Pa)"
+    valid_range: [2.0e-06, 0.0005]
+    je180_golden_value: 0.000108459
+    owner_subsystem: "01_cycle_thermo_cht"
+    upstream_from: ["01_cycle_thermo_cht"]
+    downstream_to: []
+    optimization_role: "computed_state"
+    evidence:
+      - id: "027"
+        pages: [30]
+        level: "0D/1D / GIẢI TÍCH + MÔ PHỎNG"
+        note: "Fixes NGV flow continuity residual r_ngv during off-design and transient matching"
+
+  - name: "Tt5_K"
+    symbol: "T_t5"
+    description: "Turbine exit total temperature (true Exhaust Gas Temperature EGT at station 5)"
+    kind: "input"
+    unit: "K"
+    valid_range: [500.0, 1260.0]
+    je180_golden_value: 1029.91
+    owner_subsystem: "01_cycle_thermo_cht"
+    upstream_from: ["01_cycle_thermo_cht"]
+    downstream_to: []
+    optimization_role: "computed_state"
+    evidence:
+      - id: "089"
+        pages: [16]
+        level: "CFD/FEA + ENGINE HOT-FIRE"
+        note: "Plane-averaged Tt5 is true EGT requiring >=3-4 circumferential probes"
+      - id: "090"
+        pages: [6, 7]
+        level: "TỔNG QUAN"
+        note: "Primary thermal limit sensed for FADEC ceiling trim"
+
+  - name: "Pt5_Pa"
+    symbol: "P_t5"
+    description: "Turbine exit / nozzle inlet total pressure at station 5"
+    kind: "input"
+    unit: "Pa"
+    valid_range: [12000.0, 700000.0]
+    je180_golden_value: 197985.25
+    owner_subsystem: "01_cycle_thermo_cht"
+    upstream_from: ["01_cycle_thermo_cht"]
+    downstream_to: []
+    optimization_role: "computed_state"
+    evidence:
+      - id: "033"
+        pages: [4, 7]
+        level: "0D/1D / GIẢI TÍCH + ENGINE HOT-FIRE"
+        note: "Used directly in in-flight choked nozzle thrustmeter Fj = Cj*A9*(1.25*Pt5*sigma_D - P0)"
+
+  - name: "NPR"
+    symbol: "NPR"
+    description: "Nozzle pressure ratio Pt5 / P0 across fixed exhaust nozzle"
+    kind: "input"
+    unit: "dimensionless"
+    valid_range: [1.01, 6.0]
+    je180_golden_value: 1.95396
+    owner_subsystem: "01_cycle_thermo_cht"
+    upstream_from: ["01_cycle_thermo_cht"]
+    downstream_to: []
+    optimization_role: "computed_state"
+    evidence:
+      - id: "034"
+        pages: [17, 32]
+        level: "ENGINE HOT-FIRE"
+        note: "Determines choking state, Cd, and gross thrust coefficient Cfg"
+
+  - name: "T9_K"
+    symbol: "T_9"
+    description: "Nozzle exit static gas temperature (distinct from total EGT Tt5)"
+    kind: "input"
+    unit: "K"
+    valid_range: [450.0, 1150.0]
+    je180_golden_value: 885.47
+    owner_subsystem: "01_cycle_thermo_cht"
+    upstream_from: ["01_cycle_thermo_cht"]
+    downstream_to: []
+    optimization_role: "computed_state"
+    evidence:
+      - id: "031"
+        pages: [7]
+        level: "0D/1D / GIẢI TÍCH"
+        note: "Nozzle exit static temperature governing local sonic velocity and plume density"
+
+  - name: "V9_m_s"
+    symbol: "V_9"
+    description: "Exhaust jet exit velocity at station 9"
+    kind: "input"
+    unit: "m/s"
+    valid_range: [80.0, 850.0]
+    je180_golden_value: 581.56
+    owner_subsystem: "01_cycle_thermo_cht"
+    upstream_from: ["01_cycle_thermo_cht"]
+    downstream_to: []
+    optimization_role: "computed_state"
+    evidence:
+      - id: "031"
+        pages: [7]
+        level: "0D/1D / GIẢI TÍCH"
+        note: "Choked/unchoked nozzle exit velocity Eq.(25) p.7 PNG"
+
+  - name: "A9_geom_m2"
+    symbol: "A_9,geom"
+    description: "Geometric exhaust nozzle exit area (A9_eff / Cd)"
+    kind: "input"
+    unit: "m2"
+    valid_range: [0.0002, 0.025]
+    je180_golden_value: 0.005716
+    owner_subsystem: "01_cycle_thermo_cht"
+    upstream_from: ["01_cycle_thermo_cht"]
+    downstream_to: ["07_dfam_mfg_qa"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "033"
+        pages: [4, 6]
+        level: "ENGINE HOT-FIRE"
+        note: "Measured geometric nozzle exit area An multiplying (1.25*Pt5 - P0) in thrustmeter Eq.(6)-(7)"
+
+  - name: "F_net_N"
+    symbol: "F_net"
+    description: "Installed net thrust (gross thrust minus ram drag)"
+    kind: "input"
+    unit: "N"
+    valid_range: [0.5, 3400.0]
+    je180_golden_value: 800.0
+    owner_subsystem: "01_cycle_thermo_cht"
+    upstream_from: ["01_cycle_thermo_cht"]
+    downstream_to: []
+    optimization_role: "computed_state"
+    evidence:
+      - id: "031"
+        pages: [7]
+        level: "0D/1D / GIẢI TÍCH"
+        note: "Net thrust Eq.(27) p.7 PNG with pressure thrust term when choked"
+
+  - name: "SM_0D_pct"
+    symbol: "SM_0D"
+    description: "0D cycle-level compressor surge margin anchor"
+    kind: "input"
+    unit: "pct"
+    valid_range: [5.0, 50.0]
+    je180_golden_value: 21.34
+    owner_subsystem: "01_cycle_thermo_cht"
+    upstream_from: ["01_cycle_thermo_cht"]
+    downstream_to: []
+    optimization_role: "computed_state"
+    evidence:
+      - id: "028"
+        pages: [12, 23]
+        level: "ENGINE HOT-FIRE"
+        note: "Steady baseline surge margin before transient accel excursion and inlet distortion debit"
+
+  # --- B2: From 02_compressor_diffuser (7 parameters) ---
+  - name: "eta_c_is"
+    symbol: "eta_c"
+    description: "Compressor stage total-to-total isentropic efficiency"
+    kind: "input"
+    unit: "dimensionless"
+    valid_range: [0.55, 0.86]
+    je180_golden_value: 0.78
+    owner_subsystem: "02_compressor_diffuser"
+    upstream_from: ["02_compressor_diffuser"]
+    downstream_to: []
+    optimization_role: "computed_state"
+    evidence:
+      - id: "031"
+        pages: [6, 10]
+        level: "0D/1D / GIẢI TÍCH + MÔ PHỎNG"
+        note: "Compressor efficiency anchor and deterioration sensitivity (-1% eta_c -> -5.5% thrust)"
+
+  - name: "N_des_rpm"
+    symbol: "N_des"
+    description: "Design 100% mechanical shaft rotational speed"
+    kind: "input"
+    unit: "rpm"
+    valid_range: [18000.0, 350000.0]
+    je180_golden_value: 64274.4
+    owner_subsystem: "02_compressor_diffuser"
+    upstream_from: ["02_compressor_diffuser"]
+    downstream_to: []
+    optimization_role: "computed_state"
+    evidence:
+      - id: "029"
+        pages: [10, 17]
+        level: "ENGINE HOT-FIRE"
+        note: "100% speed reference for digital governor and fail-op rate limiting"
+
+  - name: "omega_des_rad_s"
+    symbol: "omega_des"
+    description: "Design 100% shaft angular velocity (2*pi*N_des/60)"
+    kind: "input"
+    unit: "rad/s"
+    valid_range: [1880.0, 36700.0]
+    je180_golden_value: 6730.8
+    owner_subsystem: "02_compressor_diffuser"
+    upstream_from: ["02_compressor_diffuser"]
+    downstream_to: []
+    optimization_role: "computed_state"
+    evidence:
+      - id: "027"
+        pages: [30]
+        level: "0D/1D / GIẢI TÍCH + MÔ PHỎNG"
+        note: "Angular speed normalizing rotor ODE d(omega)/dt = P_net / (J_rotor * omega)"
+
+  - name: "D1t_imp_m"
+    symbol: "D_1t"
+    description: "Compressor inducer shroud tip diameter (inlet exit interface diameter d2)"
+    kind: "input"
+    unit: "m"
+    valid_range: [0.018, 0.22]
+    je180_golden_value: 0.10389
+    owner_subsystem: "02_compressor_diffuser"
+    upstream_from: ["02_compressor_diffuser"]
+    downstream_to: []
+    optimization_role: "computed_state"
+    evidence:
+      - id: "036"
+        pages: [22]
+        level: "RIG TEST"
+        note: "Matches S-duct aerodynamic interface plane (AIP) exit diameter 2*r2"
+
+  - name: "M1_axial"
+    symbol: "M_1,ax"
+    description: "Axial Mach number at compressor inducer face (AIP)"
+    kind: "input"
+    unit: "dimensionless"
+    valid_range: [0.3, 0.7]
+    je180_golden_value: 0.56
+    owner_subsystem: "02_compressor_diffuser"
+    upstream_from: ["02_compressor_diffuser"]
+    downstream_to: []
+    optimization_role: "computed_state"
+    evidence:
+      - id: "035"
+        pages: [2, 5]
+        level: "RIG TEST"
+        note: "Target diffuser exit / AIP Mach number (Wellborn tested M_in = 0.60)"
+
+  - name: "SM_nasa_pct"
+    symbol: "SM_NASA"
+    description: "Clean-inlet compressor surge margin at SLS design point (NASA constant-flow definition)"
+    kind: "input"
+    unit: "pct"
+    valid_range: [5.0, 50.0]
+    je180_golden_value: 21.34
+    owner_subsystem: "02_compressor_diffuser"
+    upstream_from: ["02_compressor_diffuser"]
+    downstream_to: []
+    optimization_role: "computed_state"
+    evidence:
+      - id: "107"
+        pages: [5, 6]
+        level: "ENGINE HOT-FIRE"
+        note: "Clean-inlet SM debited by S-duct/flush distortion KD2/DC60 via Loop L6_INLET_DISTORTION"
+
+  - name: "comp_impeller_material"
+    symbol: "Mat_imp"
+    description: "Selected compressor impeller material from Pass 02 (Al-2618-T61_CNC | Al-7075-T6_CNC | Ti-6Al-4V_forged_CNC | 17-4PH_cast | IN718_LPBF_CNC; determines Block 1 Al vs Ti/Ni overspeed cap)"
+    kind: "input"
+    unit: "enum"
+    valid_range: null
+    je180_golden_value: "Ti-6Al-4V_forged_CNC"
+    owner_subsystem: "02_compressor_diffuser"
+    upstream_from: ["02_compressor_diffuser"]
+    downstream_to: []
+    optimization_role: "llm_discrete"
+    evidence:
+      - id: "040"
+        pages: [12, 13]
+        level: "ENGINE HOT-FIRE"
+        note: "JE-180 enforces 90% N cap / 94% hard cut for Block 1 Al-2618-T61_CNC / Al-7075-T6_CNC vs 100%/108.5% for Ti-6Al-4V_forged_CNC"
+
+  # --- B3: From 03_combustor_injection (12 parameters) ---
+  - name: "combustor_dp_frac"
+    symbol: "dP_b_frac"
+    description: "Combustor total pressure loss fraction (Pt3 - Pt4) / Pt3"
+    kind: "input"
+    unit: "dimensionless"
+    valid_range: [0.02, 0.12]
+    je180_golden_value: 0.05
+    owner_subsystem: "03_combustor_injection"
+    upstream_from: ["03_combustor_injection"]
+    downstream_to: []
+    optimization_role: "computed_state"
+    evidence:
+      - id: "031"
+        pages: [6]
+        level: "0D/1D / GIẢI TÍCH"
+        note: "Combustor pressure recovery 0.95 (5% loss) used in transient station matching"
+
+  - name: "eta_b"
+    symbol: "eta_b"
+    description: "Combustor burning efficiency at design point"
+    kind: "input"
+    unit: "dimensionless"
+    valid_range: [0.85, 0.995]
+    je180_golden_value: 0.96
+    owner_subsystem: "03_combustor_injection"
+    upstream_from: ["03_combustor_injection"]
+    downstream_to: []
+    optimization_role: "computed_state"
+    evidence:
+      - id: "013"
+        pages: [18]
+        level: "RIG TEST"
+        note: "Design efficiency anchor; degrades at low PR/idle during transient start and decel"
+
+  - name: "fuel_injection_type"
+    symbol: "Inj_type"
+    description: "Selected combustor fuel injection architecture from Pass 03 (vaporizer_plain_bore | swirler_simplex | swirler_dual_orifice | rotary_slinger)"
+    kind: "input"
+    unit: "enum"
+    valid_range: null
+    je180_golden_value: "vaporizer_plain_bore"
+    owner_subsystem: "03_combustor_injection"
+    upstream_from: ["03_combustor_injection"]
+    downstream_to: []
+    optimization_role: "llm_discrete"
+    evidence:
+      - id: "102"
+        pages: [6, 9]
+        level: "ENGINE HOT-FIRE"
+        note: "Vaporizer tubes require >= 465 K combustor preheat before kerosene windmill light-off"
+
+  - name: "ignition_system_type"
+    symbol: "Ign_type"
+    description: "Selected ignition hardware from Pass 03 (torch_starter_rail | high_energy_spark_main | glow_plug_vaporizer | propane_or_pyro_pilot)"
+    kind: "input"
+    unit: "enum"
+    valid_range: null
+    je180_golden_value: "torch_starter_rail"
+    owner_subsystem: "03_combustor_injection"
+    upstream_from: ["03_combustor_injection"]
+    downstream_to: []
+    optimization_role: "llm_discrete"
+    evidence:
+      - id: "107"
+        pages: [4, 7]
+        level: "ENGINE HOT-FIRE"
+        note: "Redundant dual pyrotechnic cartridges on J402 (propane_or_pyro_pilot); propane/torch preheat on MTE-D (#102 p.6)"
+      - id: "109"
+        pages: [7, 11]
+        level: "ENGINE HOT-FIRE"
+        note: "Pyrotechnic igniters (propane_or_pyro_pilot) enable 20,000 ft / -35 C windmill starts on TR40"
+
+  - name: "far_combustor_idle"
+    symbol: "FAR_idle"
+    description: "Steady-state combustor fuel-air ratio at 50% N idle"
+    kind: "input"
+    unit: "dimensionless"
+    valid_range: [0.005, 0.03]
+    je180_golden_value: 0.01559
+    owner_subsystem: "03_combustor_injection"
+    upstream_from: ["03_combustor_injection"]
+    downstream_to: []
+    optimization_role: "computed_state"
+    evidence:
+      - id: "013"
+        pages: [18]
+        level: "RIG TEST"
+        note: "Steady idle FAR must remain >= 0.014 to avoid imminent blowout (p.18)"
+
+  - name: "phi_pz_idle"
+    symbol: "phi_PZ,idle"
+    description: "Primary-zone equivalence ratio at steady 50% N idle"
+    kind: "input"
+    unit: "dimensionless"
+    valid_range: [0.25, 1.15]
+    je180_golden_value: 0.738
+    owner_subsystem: "03_combustor_injection"
+    upstream_from: ["03_combustor_injection"]
+    downstream_to: []
+    optimization_role: "computed_state"
+    evidence:
+      - id: "013"
+        pages: [18]
+        level: "RIG TEST"
+        note: "Steady idle primary-zone margin above LBO"
+
+  - name: "theta_loading_index_cp7"
+    symbol: "theta_CP7"
+    description: "Lefebvre combustor loading parameter at 50% idle / altitude relight corner CP7"
+    kind: "input"
+    unit: "dimensionless"
+    valid_range: [0.1, 50.0]
+    je180_golden_value: 2.872
+    owner_subsystem: "03_combustor_injection"
+    upstream_from: ["03_combustor_injection"]
+    downstream_to: []
+    optimization_role: "computed_state"
+    evidence:
+      - id: "102"
+        pages: [7]
+        level: "ENGINE HOT-FIRE"
+        note: "Governs narrowing of windmill ignition FAR envelope as air velocity rises"
+
+  - name: "phi_lbo_pred"
+    symbol: "phi_LBO"
+    description: "Predicted primary-zone lean blowout equivalence ratio floor from Pass 03"
+    kind: "input"
+    unit: "dimensionless"
+    valid_range: [0.08, 0.65]
+    je180_golden_value: 0.38
+    owner_subsystem: "03_combustor_injection"
+    upstream_from: ["03_combustor_injection"]
+    downstream_to: []
+    optimization_role: "computed_state"
+    evidence:
+      - id: "013"
+        pages: [18]
+        level: "RIG TEST"
+        note: "Sets minimum transient deceleration LBO protection floor via Loop L8_FUEL_CTRL_LBO"
+
+  - name: "damkohler_pz_idle"
+    symbol: "Da_PZ,idle"
+    description: "Primary-zone Damkohler number at idle (residence time / chemical ignition time)"
+    kind: "input"
+    unit: "dimensionless"
+    valid_range: [0.5, 20.0]
+    je180_golden_value: 2.15
+    owner_subsystem: "03_combustor_injection"
+    upstream_from: ["03_combustor_injection"]
+    downstream_to: []
+    optimization_role: "computed_state"
+    evidence:
+      - id: "102"
+        pages: [5, 7]
+        level: "ENGINE HOT-FIRE"
+        note: "Dwell-time reduction at high inlet Mach narrows reliable windmill ignition band"
+
+  - name: "nozzle_dp_idle_Pa"
+    symbol: "dP_inj,idle"
+    description: "Fuel injector pressure drop required at idle flow"
+    kind: "input"
+    unit: "Pa"
+    valid_range: [50000.0, 3000000.0]
+    je180_golden_value: 250000.0
+    owner_subsystem: "03_combustor_injection"
+    upstream_from: ["03_combustor_injection"]
+    downstream_to: []
+    optimization_role: "computed_state"
+    evidence:
+      - id: "104"
+        pages: [5, 6]
+        level: "RIG TEST"
+        note: "Minimum delivery pressure required by BLDC gear pump at low PWM"
+
+  - name: "nozzle_dp_max_Pa"
+    symbol: "dP_inj,max"
+    description: "Fuel injector pressure drop required at maximum transient acceleration fuel flow"
+    kind: "input"
+    unit: "Pa"
+    valid_range: [200000.0, 8000000.0]
+    je180_golden_value: 500000.0
+    owner_subsystem: "03_combustor_injection"
+    upstream_from: ["03_combustor_injection"]
+    downstream_to: []
+    optimization_role: "computed_state"
+    evidence:
+      - id: "109"
+        pages: [10]
+        level: "ENGINE HOT-FIRE"
+        note: "Sizes BLDC volumetric Fuel Metering Pump peak pressure capability"
+
+  - name: "fuel_kin_viscosity_m2_s"
+    symbol: "nu_fuel"
+    description: "Fuel kinematic viscosity at operating temperature (increases sharply at -35 C cold soak)"
+    kind: "input"
+    unit: "m2/s"
+    valid_range: [5.0e-07, 4.0e-05]
+    je180_golden_value: 1.8e-06
+    owner_subsystem: "03_combustor_injection"
+    upstream_from: ["03_combustor_injection"]
+    downstream_to: []
+    optimization_role: "fixed_requirement"
+    evidence:
+      - id: "109"
+        pages: [11]
+        level: "ENGINE HOT-FIRE"
+        note: "TR40 tested down to -35 C fuel soak; high cold viscosity increases pump lag & line dP (GAP-P0-BLDC-PUMP-COLD-ALT-LAG)"
+
+  # --- B4: From 04_turbine_hot_section (12 parameters) ---
+  - name: "eta_t_is"
+    symbol: "eta_t"
+    description: "Turbine stage total-to-total isentropic efficiency at design point"
+    kind: "input"
+    unit: "dimensionless"
+    valid_range: [0.65, 0.9]
+    je180_golden_value: 0.84
+    owner_subsystem: "04_turbine_hot_section"
+    upstream_from: ["04_turbine_hot_section"]
+    downstream_to: []
+    optimization_role: "computed_state"
+    evidence:
+      - id: "027"
+        pages: [30, 62]
+        level: "0D/1D / GIẢI TÍCH + MÔ PHỎNG"
+        note: "Turbine efficiency anchor in off-design transient plant"
+
+  - name: "A4_ngv_throat_m2"
+    symbol: "A_4,NGV"
+    description: "Total geometric turbine NGV throat area"
+    kind: "input"
+    unit: "m2"
+    valid_range: [0.0001, 0.015]
+    je180_golden_value: 0.002959
+    owner_subsystem: "04_turbine_hot_section"
+    upstream_from: ["04_turbine_hot_section"]
+    downstream_to: []
+    optimization_role: "computed_state"
+    evidence:
+      - id: "027"
+        pages: [30]
+        level: "0D/1D / GIẢI TÍCH + MÔ PHỎNG"
+        note: "Sets choked turbine matching together with fixed convergent nozzle A9"
+
+  - name: "turbine_arch_type"
+    symbol: "Turb_arch"
+    description: "Selected 1-stage turbine architecture (axial_1stage | radial_inflow_1stage | mixed_flow_1stage)"
+    kind: "input"
+    unit: "enum"
+    valid_range: null
+    je180_golden_value: "axial_1stage"
+    owner_subsystem: "04_turbine_hot_section"
+    upstream_from: ["04_turbine_hot_section"]
+    downstream_to: []
+    optimization_role: "llm_discrete"
+    evidence:
+      - id: "031"
+        pages: [7]
+        level: "0D/1D / GIẢI TÍCH"
+        note: "Determines tailpipe diffuser transition geometry into convergent nozzle"
+
+  - name: "mdot_turb_kg_s"
+    symbol: "mdot_t"
+    description: "Total gas mass flow rate passing through turbine and exhaust nozzle"
+    kind: "input"
+    unit: "kg/s"
+    valid_range: [0.008, 6.6]
+    je180_golden_value: 1.342651
+    owner_subsystem: "04_turbine_hot_section"
+    upstream_from: ["04_turbine_hot_section"]
+    downstream_to: []
+    optimization_role: "computed_state"
+    evidence:
+      - id: "034"
+        pages: [10, 13]
+        level: "ENGINE HOT-FIRE"
+        note: "Hot-gas nozzle throat mass flow (excluding unreturned secondary bleed)"
+
+  - name: "D5_turb_tip_m"
+    symbol: "D_5,tip"
+    description: "Turbine exit casing tip diameter entering exhaust tailcone/nozzle"
+    kind: "input"
+    unit: "m"
+    valid_range: [0.032, 0.32]
+    je180_golden_value: 0.14462
+    owner_subsystem: "04_turbine_hot_section"
+    upstream_from: ["04_turbine_hot_section"]
+    downstream_to: []
+    optimization_role: "computed_state"
+    evidence:
+      - id: "037"
+        pages: [1, 4]
+        level: "CFD/FEA + ENGINE HOT-FIRE"
+        note: "Exhaust nozzle inlet flange radius rc5 = D5_turb_tip_m / 2"
+
+  - name: "An_turb_exit_m2"
+    symbol: "A_5,ann"
+    description: "Turbine rotor exit annulus area entering tailpipe"
+    kind: "input"
+    unit: "m2"
+    valid_range: [0.0002, 0.035]
+    je180_golden_value: 0.006682
+    owner_subsystem: "04_turbine_hot_section"
+    upstream_from: ["04_turbine_hot_section"]
+    downstream_to: []
+    optimization_role: "computed_state"
+    evidence:
+      - id: "031"
+        pages: [7]
+        level: "0D/1D / GIẢI TÍCH"
+        note: "Annulus-to-nozzle contraction ratio A5/A9 governs convergent nozzle acceleration"
+
+  - name: "alpha5_exit_swirl_deg"
+    symbol: "alpha_5"
+    description: "Turbine absolute exit swirl angle entering tailpipe/nozzle"
+    kind: "input"
+    unit: "deg"
+    valid_range: [-25.0, 15.0]
+    je180_golden_value: -12.0
+    owner_subsystem: "04_turbine_hot_section"
+    upstream_from: ["04_turbine_hot_section"]
+    downstream_to: []
+    optimization_role: "computed_state"
+    evidence:
+      - id: "031"
+        pages: [7]
+        level: "0D/1D / GIẢI TÍCH"
+        note: "Residual exit swirl causes axial momentum cosine loss 1-cos(alpha5) and tailpipe total pressure drop"
+
+  - name: "M5_abs_exit"
+    symbol: "M_5"
+    description: "Turbine exit absolute Mach number entering tailpipe"
+    kind: "input"
+    unit: "dimensionless"
+    valid_range: [0.3, 0.72]
+    je180_golden_value: 0.6339
+    owner_subsystem: "04_turbine_hot_section"
+    upstream_from: ["04_turbine_hot_section"]
+    downstream_to: []
+    optimization_role: "computed_state"
+    evidence:
+      - id: "031"
+        pages: [7]
+        level: "0D/1D / GIẢI TÍCH"
+        note: "High M5 increases tailpipe strut friction loss and EGT thermocouple velocity recovery error (#090 p.7-8)"
+
+  - name: "turbine_rotor_material"
+    symbol: "Mat_turb"
+    description: "Selected turbine rotor superalloy (sets EGT/Tt4 transient thermal ceiling)"
+    kind: "input"
+    unit: "enum"
+    valid_range: null
+    je180_golden_value: "IN713C_cast_HIP"
+    owner_subsystem: "04_turbine_hot_section"
+    upstream_from: ["04_turbine_hot_section"]
+    downstream_to: []
+    optimization_role: "llm_discrete"
+    evidence:
+      - id: "090"
+        pages: [6, 7]
+        level: "TỔNG QUAN"
+        note: "Uncooled superalloy hot-section sets FADEC EGT steady/transient limit ceiling"
+
+  - name: "rad_D5_exducer_tip_over_D4"
+    symbol: "D_5t/D_4"
+    description: "Radial/mixed-flow turbine exducer tip-to-inlet diameter ratio (null for axial_1stage; sizes exhaust diffuser inlet transition)"
+    kind: "input"
+    unit: "dimensionless"
+    valid_range: [0.35, 0.8]
+    je180_golden_value: null
+    owner_subsystem: "04_turbine_hot_section"
+    upstream_from: ["04_turbine_hot_section"]
+    downstream_to: []
+    optimization_role: "computed_state"
+    evidence:
+      - id: "031"
+        pages: [7]
+        level: "0D/1D / GIẢI TÍCH"
+        note: "Inherited from Pass 04 for radial/mixed-flow turbine tailpipe transition geometry into convergent exhaust nozzle"
+
+  - name: "delta_eta_exit_swirl_pts"
+    symbol: "Delta_eta_swirl"
+    description: "Turbine rating-vs-total efficiency penalty due to exit tangential swirl kinetic energy (percentage points; inherited from Pass 04)"
+    kind: "input"
+    unit: "pct"
+    valid_range: [0.0, 5.0]
+    je180_golden_value: 1.31
+    owner_subsystem: "04_turbine_hot_section"
+    upstream_from: ["04_turbine_hot_section"]
+    downstream_to: []
+    optimization_role: "computed_state"
+    evidence:
+      - id: "031"
+        pages: [7]
+        level: "0D/1D / GIẢI TÍCH"
+        note: "Couples turbine exit swirl kinetic energy loss directly to tailpipe/nozzle swirl penalty via Loop L6_TURB_NOZZLE_MATCH"
+
+  - name: "turb_wheel_Ip_kg_m2"
+    symbol: "I_p,t"
+    description: "Turbine wheel polar mass moment of inertia component contributing to total J_rotor_kg_m2 (inherited from Pass 04)"
+    kind: "input"
+    unit: "kg*m2"
+    valid_range: [5.0e-06, 0.02]
+    je180_golden_value: 0.002849
+    owner_subsystem: "04_turbine_hot_section"
+    upstream_from: ["04_turbine_hot_section"]
+    downstream_to: []
+    optimization_role: "computed_state"
+    evidence:
+      - id: "027"
+        pages: [30]
+        level: "0D/1D / GIẢI TÍCH + MÔ PHỎNG"
+        note: "Major hot-end inertia fraction (~48% of JE-180 J_rotor=0.005894) driving transient spool-up response"
+
+  # --- B5: From 05_fea_rotordynamics (7 parameters) ---
+  - name: "J_rotor_kg_m2"
+    symbol: "J_rotor"
+    description: "Total polar moment of inertia of rotating assembly (PMG + impeller + hollow shaft + turbine blisk)"
+    kind: "input"
+    unit: "kg*m2"
+    valid_range: [2.0e-06, 0.1]
+    je180_golden_value: 0.005894
+    owner_subsystem: "05_fea_rotordynamics"
+    upstream_from: ["05_fea_rotordynamics"]
+    downstream_to: []
+    optimization_role: "computed_state"
+    evidence:
+      - id: "027"
+        pages: [30]
+        level: "0D/1D / GIẢI TÍCH + MÔ PHỎNG"
+        note: "Governs shaft angular acceleration d(omega)/dt = P_net / (J_rotor * omega) via Loop L5_INERTIA_CONTROL"
+
+  - name: "m_rotor_kg"
+    symbol: "m_rotor"
+    description: "Total mass of rotating assembly from 3D CAD"
+    kind: "input"
+    unit: "kg"
+    valid_range: [0.08, 25.0]
+    je180_golden_value: 4.352
+    owner_subsystem: "05_fea_rotordynamics"
+    upstream_from: ["05_fea_rotordynamics"]
+    downstream_to: []
+    optimization_role: "computed_state"
+    evidence:
+      - id: "027"
+        pages: [30]
+        level: "0D/1D / GIẢI TÍCH + MÔ PHỎNG"
+        note: "Coupled mass/inertia anchor inherited via Loop L5_INERTIA_CONTROL"
+
+  - name: "eta_m"
+    symbol: "eta_m"
+    description: "Mechanical transmission efficiency accounting for bearing & windage friction"
+    kind: "input"
+    unit: "dimensionless"
+    valid_range: [0.94, 0.995]
+    je180_golden_value: 0.985
+    owner_subsystem: "05_fea_rotordynamics"
+    upstream_from: ["05_fea_rotordynamics"]
+    downstream_to: []
+    optimization_role: "computed_state"
+    evidence:
+      - id: "027"
+        pages: [30]
+        level: "0D/1D / GIẢI TÍCH + MÔ PHỎNG"
+        note: "Multiplies Wt in transient shaft power balance Wt*eta_m - Wc - P_PMG"
+      - id: "102"
+        pages: [1, 9]
+        level: "ENGINE HOT-FIRE"
+        note: "Low-speed mechanical friction dominates sub-idle windmilling balance speed"
+
+  - name: "secondary_air_bleed_frac"
+    symbol: "b_sec"
+    description: "Total compressor-exit secondary air bleed fraction for bearing cooling and turbine rim purge"
+    kind: "input"
+    unit: "dimensionless"
+    valid_range: [0.0, 0.06]
+    je180_golden_value: 0.025
+    owner_subsystem: "05_fea_rotordynamics"
+    upstream_from: ["05_fea_rotordynamics"]
+    downstream_to: []
+    optimization_role: "computed_state"
+    evidence:
+      - id: "089"
+        pages: [16, 17]
+        level: "CFD/FEA + ENGINE HOT-FIRE"
+        note: "Subtracted from compressor air before combustor FAR calculation; varies with RPM in real engine"
+
+  - name: "bearing_lube_fuel_frac"
+    symbol: "f_lube"
+    description: "Fraction of combustor fuel tapped for total-loss fuel-oil bearing lubrication"
+    kind: "input"
+    unit: "dimensionless"
+    valid_range: [0.0, 0.1]
+    je180_golden_value: 0.03
+    owner_subsystem: "05_fea_rotordynamics"
+    upstream_from: ["05_fea_rotordynamics"]
+    downstream_to: []
+    optimization_role: "computed_state"
+    evidence:
+      - id: "089"
+        pages: [3, 16]
+        level: "CFD/FEA + ENGINE HOT-FIRE"
+        note: "Must be included in BLDC fuel metering pump total capacity and TSFC calibration"
+      - id: "109"
+        pages: [10]
+        level: "ENGINE HOT-FIRE"
+        note: "TR40 FMP outlet branches directly into front-bearing lubrication line (Fig.18 p.10 PNG)"
+
+  - name: "bearing_lube_system"
+    symbol: "Lube_sys"
+    description: "Selected bearing lubrication system from Pass 05"
+    kind: "input"
+    unit: "enum"
+    valid_range: null
+    je180_golden_value: "fuel_oil_total_loss_mist"
+    owner_subsystem: "05_fea_rotordynamics"
+    upstream_from: ["05_fea_rotordynamics"]
+    downstream_to: []
+    optimization_role: "llm_discrete"
+    evidence:
+      - id: "104"
+        pages: [5, 6]
+        level: "ENGINE HOT-FIRE"
+        note: "Combined fuel-oil BLDC pump requires oil-compatible seals and tight viscosity lag management"
+
+  - name: "bearing_temp_rear_K"
+    symbol: "T_brg,rear"
+    description: "Rear turbine-side bearing temperature monitored by FADEC RTD PT1000"
+    kind: "input"
+    unit: "K"
+    valid_range: [300.0, 750.0]
+    je180_golden_value: 455.15
+    owner_subsystem: "05_fea_rotordynamics"
+    upstream_from: ["05_fea_rotordynamics"]
+    downstream_to: []
+    optimization_role: "computed_state"
+    evidence:
+      - id: "090"
+        pages: [7]
+        level: "TỔNG QUAN"
+        note: "Pt100/Pt1000 RTD monitors bearing health below 473.15 K (200 C) thermal limit"
+
+  # ============================================================================
+  # GROUP C: ARCHITECTURE SELECTORS & HARD SAFETY LOCKS (9 parameters)
+  # ============================================================================
+  - name: "inlet_arch_type"
+    symbol: "Inlet_arch"
+    description: "Inlet duct architecture (pitot_axisymmetric | bellmouth_test_stand | s_duct_submerged | flush_naca_missile)"
+    kind: "design_var"
+    unit: "enum"
+    valid_range: null
+    je180_golden_value: "pitot_axisymmetric"
+    owner_subsystem: "06_inlet_nozzle_control"
+    upstream_from: ["01_cycle_thermo_cht"]
+    downstream_to: ["01_cycle_thermo_cht", "02_compressor_diffuser", "07_dfam_mfg_qa", "08_software_arch_llm_mdo"]
+    optimization_role: "llm_discrete"
+    evidence:
+      - id: "035"
+        pages: [2, 4]
+        level: "RIG TEST"
+        note: "Submerged diffusing S-duct benchmark geometry vs clean straight pitot/bellmouth"
+      - id: "107"
+        pages: [4, 5]
+        level: "ENGINE HOT-FIRE"
+        note: "Harpoon flush submerged inlet maximizes missile fuel volume at cost of higher KD2 distortion"
+
+  - name: "nozzle_arch_type"
+    symbol: "Noz_arch"
+    description: "Exhaust nozzle architecture (fixed_convergent_conical | fixed_convergent_annular_plug | lobed_ejector_static_ir)"
+    kind: "design_var"
+    unit: "enum"
+    valid_range: null
+    je180_golden_value: "fixed_convergent_conical"
+    owner_subsystem: "06_inlet_nozzle_control"
+    upstream_from: ["04_turbine_hot_section"]
+    downstream_to: ["01_cycle_thermo_cht", "07_dfam_mfg_qa", "08_software_arch_llm_mdo"]
+    optimization_role: "llm_discrete"
+    evidence:
+      - id: "033"
+        pages: [5, 6]
+        level: "ENGINE HOT-FIRE"
+        note: "Fixed conical convergent exhaust nozzle baseline (Cj = 0.97-0.98)"
+      - id: "037"
+        pages: [1, 17, 18]
+        level: "CFD/FEA + ENGINE HOT-FIRE"
+        note: "Lobed mixer + ejector shroud for static thrust augmentation (+9%) and IR/EGT suppression"
+
+  - name: "start_arch_type"
+    symbol: "Start_arch"
+    description: "Engine starting system architecture (coaxial_bldc_pmg_ground_and_windmill_reserve | external_air_or_starter_motor | windmill_air_launch_primary | pyrotechnic_cartridge_air_launch)"
+    kind: "design_var"
+    unit: "enum"
+    valid_range: null
+    je180_golden_value: "coaxial_bldc_pmg_ground_and_windmill_reserve"
+    owner_subsystem: "06_inlet_nozzle_control"
+    upstream_from: ["05_fea_rotordynamics"]
+    downstream_to: ["08_software_arch_llm_mdo"]
+    optimization_role: "llm_discrete"
+    evidence:
+      - id: "102"
+        pages: [2, 9]
+        level: "ENGINE HOT-FIRE"
+        note: "Air-launch windmill starting replaces ground compressed-air/electric crank on micro-turbojets"
+      - id: "107"
+        pages: [4, 7]
+        level: "ENGINE HOT-FIRE"
+        note: "Dual redundant pyrotechnic cartridge starters achieve ~6 s start on Harpoon J402"
+      - id: "109"
+        pages: [7, 11]
+        level: "ENGINE HOT-FIRE"
+        note: "TR40 air-launch windmill + pyrotechnic igniters qualified to 20,000 ft / Mach 0.9"
+
+  - name: "fuel_pump_arch_type"
+    symbol: "Pump_arch"
+    description: "Fuel metering actuator architecture (bldc_gear_close_coupled | bldc_gear_remote_tank | shaft_driven_hydromechanical_fcu)"
+    kind: "design_var"
+    unit: "enum"
+    valid_range: null
+    je180_golden_value: "bldc_gear_close_coupled"
+    owner_subsystem: "06_inlet_nozzle_control"
+    upstream_from: ["03_combustor_injection"]
+    downstream_to: ["03_combustor_injection", "08_software_arch_llm_mdo"]
+    optimization_role: "llm_discrete"
+    evidence:
+      - id: "104"
+        pages: [5, 6]
+        level: "RIG TEST + ENGINE HOT-FIRE"
+        note: "Remote BLDC pump tubing introduces Td=0.60 s dead-time; close-coupled mounting minimizes Td"
+      - id: "109"
+        pages: [10]
+        level: "ENGINE HOT-FIRE"
+        note: "TR40 all-electric brushless volumetric Fuel Metering Pump + FPC (Fig.18 p.10 PNG)"
+
+  - name: "fadec_primary_control_mode"
+    symbol: "Ctrl_mode"
+    description: "Primary closed-loop thrust/speed governor variable (corrected_speed_Nc_minmax | tpr_thrust_parameter_minmax | open_loop_degraded_backup)"
+    kind: "design_var"
+    unit: "enum"
+    valid_range: null
+    je180_golden_value: "corrected_speed_Nc_minmax"
+    owner_subsystem: "06_inlet_nozzle_control"
+    upstream_from: []
+    downstream_to: ["08_software_arch_llm_mdo"]
+    optimization_role: "llm_discrete"
+    evidence:
+      - id: "028"
+        pages: [12, 24]
+        level: "ENGINE HOT-FIRE"
+        note: "Digital Min-Max corrected rotor speed & Wf/P3 governor"
+      - id: "031"
+        pages: [1, 3, 10, 11]
+        level: "0D/1D / GIẢI TÍCH + MÔ PHỎNG"
+        note: "Optional Turbofan Power Ratio TPR = (Pt3/Pt2)*sqrt(Tt5/Tt2) (Eq.1 p.1 PNG) uses existing cold Pt3 + EGT sensors (no hot Pt5 rake) and partially recovers up to 5.5% deterioration thrust loss"
+
+  - name: "ai_in_fadec_loop_allowed"
+    symbol: "AI_in_FADEC"
+    description: "HARD SAFETY LOCK: strictly false — prohibits LLM or non-deterministic ML inference inside real-time flight FADEC control loop"
+    kind: "constant"
+    unit: "bool"
+    valid_range: null
+    je180_golden_value: false
+    owner_subsystem: "06_inlet_nozzle_control"
+    upstream_from: []
+    downstream_to: ["08_software_arch_llm_mdo"]
+    optimization_role: "fixed_requirement"
+    evidence:
+      - id: "060"
+        pages: [3]
+        level: "AI / SURROGATE BENCHMARK"
+        note: "Unassisted LLM fails safety verification (12/13 false approvals)"
+      - id: "105"
+        pages: [12, 21]
+        level: "MÔ PHỎNG + ENGINE HOT-FIRE"
+        note: "Digital twin/ML operates strictly offline/ground monitoring (>=0.2-1 s cycle), never in 200 Hz flight loop"
+      - id: "114"
+        pages: [6]
+        level: "TỔNG QUAN"
+        note: "LLM/Agent execution does not guarantee physical accuracy"
+      - id: "118"
+        pages: [13]
+        level: "AI / SURROGATE BENCHMARK"
+        note: "Edge-cloud separation prohibits external LLM from overwriting safety-critical real-time control"
+
+  - name: "rpm_sensor_arch_type"
+    symbol: "RPM_arch"
+    description: "Primary shaft speed sensing hardware (dual_hall_shielded_plus_pmg_emf | variable_reluctance_shielded | optical_bench_only)"
+    kind: "design_var"
+    unit: "enum"
+    valid_range: null
+    je180_golden_value: "dual_hall_shielded_plus_pmg_emf"
+    owner_subsystem: "06_inlet_nozzle_control"
+    upstream_from: ["05_fea_rotordynamics"]
+    downstream_to: ["08_software_arch_llm_mdo"]
+    optimization_role: "llm_discrete"
+    evidence:
+      - id: "090"
+        pages: [7, 8]
+        level: "TỔNG QUAN"
+        note: "Optical tachometers suited to bench only; magnetic Hall/VR near ECU requires EMI shielding"
+
+  - name: "fail_operational_enabled"
+    symbol: "FailOp_en"
+    description: "Enable NASA self-teaching fail-operational sensor synthesis for P3 and N dropout"
+    kind: "design_var"
+    unit: "bool"
+    valid_range: null
+    je180_golden_value: true
+    owner_subsystem: "06_inlet_nozzle_control"
+    upstream_from: []
+    downstream_to: ["08_software_arch_llm_mdo"]
+    optimization_role: "fixed_requirement"
+    evidence:
+      - id: "029"
+        pages: [3, 10, 17]
+        level: "ENGINE HOT-FIRE"
+        note: "Self-teaching N(p3) & p3(N) tables maintain >92% thrust on single-sensor loss"
+
+  - name: "hil_verification_completed"
+    symbol: "HIL_done"
+    description: "Boolean flag confirming closed-loop ECU-in-the-Loop HIL verification passed prior to engine hot-fire"
+    kind: "input"
+    unit: "bool"
+    valid_range: null
+    je180_golden_value: false
+    owner_subsystem: "06_inlet_nozzle_control"
+    upstream_from: []
+    downstream_to: ["08_software_arch_llm_mdo"]
+    optimization_role: "fixed_requirement"
+    evidence:
+      - id: "090"
+        pages: [14, 15]
+        level: "TỔNG QUAN"
+        note: "ECU-in-the-Loop HIL mandatory to test fault injection & control logic safely before hot-fire (Fig.10 p.15 PNG)"
+
+  # ============================================================================
+  # GROUP D: INLET AERODYNAMICS, WELLBORN S-DUCT & DISTORTION (14 parameters)
+  # ============================================================================
+  - name: "inlet_lip_contraction_ratio"
+    symbol: "A_hl_A_th"
+    description: "Inlet highlight-to-throat area contraction ratio (prevents lip separation at static SLS M0=0)"
+    kind: "design_var"
+    unit: "dimensionless"
+    valid_range: [1.02, 2.5]
+    je180_golden_value: 1.25
+    owner_subsystem: "06_inlet_nozzle_control"
+    upstream_from: ["01_cycle_thermo_cht"]
+    downstream_to: ["07_dfam_mfg_qa"]
+    optimization_role: "numerical_optimizer"
+    evidence:
+      - id: "035"
+        pages: [3]
+        level: "RIG TEST"
+        note: "Bellmouth contraction eliminates lip separation on static stands; flight pitot uses 1.15-1.35"
+
+  - name: "inlet_throat_mach"
+    symbol: "M_th,in"
+    description: "Mean aerodynamic throat Mach number at inlet highlight/throat plane"
+    kind: "derived"
+    unit: "dimensionless"
+    valid_range: [0.25, 0.78]
+    je180_golden_value: 0.56
+    owner_subsystem: "06_inlet_nozzle_control"
+    upstream_from: ["02_compressor_diffuser"]
+    downstream_to: []
+    optimization_role: "computed_state"
+    evidence:
+      - id: "035"
+        pages: [2, 5]
+        level: "RIG TEST"
+        note: "Wellborn benchmark tested M_in = 0.60; keeping M_th <= 0.72 avoids shock/choking losses in subsonic intake"
+
+  - name: "s_duct_area_ratio_A2_A1"
+    symbol: "AR_sduct"
+    description: "Diffusing S-duct exit-to-inlet cross-sectional area ratio A2/A1 (1.0 for straight pitot; 1.52 Wellborn benchmark)"
+    kind: "design_var"
+    unit: "dimensionless"
+    valid_range: [1.0, 1.8]
+    je180_golden_value: 1.0
+    owner_subsystem: "06_inlet_nozzle_control"
+    upstream_from: ["02_compressor_diffuser"]
+    downstream_to: ["07_dfam_mfg_qa"]
+    optimization_role: "numerical_optimizer"
+    evidence:
+      - id: "035"
+        pages: [4]
+        level: "RIG TEST"
+        note: "Wellborn Eq.(2) p.4 PNG cubic radius expansion r(theta)"
+      - id: "036"
+        pages: [22]
+        level: "RIG TEST"
+        note: "Wellborn benchmark r1=10.21 cm, r2=12.57 cm -> A2/A1 = 1.52"
+
+  - name: "s_duct_length_to_d1_ratio"
+    symbol: "L_d1_sduct"
+    description: "Axial length to inlet diameter ratio L/d1 of S-duct centerline (0.0 for straight pitot; 5.0 Wellborn benchmark)"
+    kind: "design_var"
+    unit: "dimensionless"
+    valid_range: [0.0, 8.0]
+    je180_golden_value: 0.0
+    owner_subsystem: "06_inlet_nozzle_control"
+    upstream_from: []
+    downstream_to: ["07_dfam_mfg_qa"]
+    optimization_role: "numerical_optimizer"
+    evidence:
+      - id: "035"
+        pages: [4]
+        level: "RIG TEST"
+        note: "Wellborn Eq.(1) p.4 PNG with R=5*d1, theta_max=60 deg -> L/d1=5.0, arc s/d1=5.236"
+      - id: "036"
+        pages: [22]
+        level: "RIG TEST"
+        note: "Short L/d1 < 2.5 intensifies adverse pressure gradient and owl-face separation"
+
+  - name: "s_duct_offset_to_d1_ratio"
+    symbol: "dz_d1_sduct"
+    description: "Vertical centerline offset to inlet diameter ratio dz/d1 of submerged S-duct (0.0 for straight pitot; 1.34 Wellborn)"
+    kind: "design_var"
+    unit: "dimensionless"
+    valid_range: [0.0, 2.5]
+    je180_golden_value: 0.0
+    owner_subsystem: "06_inlet_nozzle_control"
+    upstream_from: []
+    downstream_to: ["07_dfam_mfg_qa"]
+    optimization_role: "numerical_optimizer"
+    evidence:
+      - id: "035"
+        pages: [4, 9]
+        level: "RIG TEST"
+        note: "Wellborn offset dz/d1 = 2*(R/d1)*(1 - cos(30 deg)) = 1.34 generates strong counter-rotating vortices"
+
+  - name: "s_duct_turn_angle_half_deg"
+    symbol: "theta_half"
+    description: "Subtended bend angle of each circular arc in Wellborn S-duct (theta_max/2; 30 deg Wellborn, 0 deg pitot)"
+    kind: "design_var"
+    unit: "deg"
+    valid_range: [0.0, 45.0]
+    je180_golden_value: 0.0
+    owner_subsystem: "06_inlet_nozzle_control"
+    upstream_from: []
+    downstream_to: []
+    optimization_role: "numerical_optimizer"
+    evidence:
+      - id: "035"
+        pages: [4]
+        level: "RIG TEST"
+        note: "Wellborn Fig.2 & Eq.(1) p.4 PNG: two symmetric circular arcs of subtended angle theta_max/2 = 30 deg"
+
+  - name: "s_duct_vortex_generators_enabled"
+    symbol: "VG_sduct"
+    description: "Passive embedded counter-rotating vortex generators in S-duct first bend to suppress boundary-layer separation"
+    kind: "design_var"
+    unit: "bool"
+    valid_range: null
+    je180_golden_value: false
+    owner_subsystem: "06_inlet_nozzle_control"
+    upstream_from: []
+    downstream_to: ["07_dfam_mfg_qa"]
+    optimization_role: "llm_discrete"
+    evidence:
+      - id: "036"
+        pages: [83]
+        level: "RIG TEST + CFD/FEA"
+        note: "Wellborn Ch.IX p.83 explicitly recommends embedded counter-rotating VGs to manage S-duct separation"
+
+  - name: "inlet_dc60_index"
+    symbol: "DC_60"
+    description: "60-degree worst-sector circumferential total pressure distortion coefficient (Pt_min60 - Pt_avg)/q_avg (negative convention)"
+    kind: "output"
+    unit: "dimensionless"
+    valid_range: [-1.5, 0.0]
+    je180_golden_value: -0.02
+    owner_subsystem: "06_inlet_nozzle_control"
+    upstream_from: []
+    downstream_to: ["02_compressor_diffuser", "08_software_arch_llm_mdo"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "109"
+        pages: [11]
+        level: "ENGINE HOT-FIRE + RIG TEST"
+        note: "TR40 Fig.20 p.11 PNG: clean bellmouth near 0 vs submerged missile intake down to DC60 < -1.2"
+      - id: "036"
+        pages: [70, 74]
+        level: "RIG TEST + CFD/FEA"
+        note: "Plane E low-Pt vortex core (Cp0 <= 0.70, Fig.VI.25 p.70 PNG) drives high negative DC60"
+
+  - name: "inlet_kd2_index"
+    symbol: "K_D2"
+    description: "Circumferential ring-weighted inlet distortion index KD2 (Teledyne/SAE convention; 0 = uniform)"
+    kind: "output"
+    unit: "dimensionless"
+    valid_range: [0.0, 1800.0]
+    je180_golden_value: 50.0
+    owner_subsystem: "06_inlet_nozzle_control"
+    upstream_from: []
+    downstream_to: ["02_compressor_diffuser", "08_software_arch_llm_mdo"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "107"
+        pages: [5, 6]
+        level: "ENGINE HOT-FIRE"
+        note: "J402 Fig.13 p.5 PNG & p.6: KD2 <= 600 incurs zero thrust loss; qualified surge-free to KD2 = 1600"
+
+  - name: "inlet_sm_loss_distortion_pct"
+    symbol: "dSM_dist"
+    description: "Compressor surge margin debit caused by inlet total-pressure distortion DC60/KD2"
+    kind: "output"
+    unit: "pct"
+    valid_range: [0.0, 20.0]
+    je180_golden_value: 0.3
+    owner_subsystem: "06_inlet_nozzle_control"
+    upstream_from: ["02_compressor_diffuser"]
+    downstream_to: ["02_compressor_diffuser", "08_software_arch_llm_mdo"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "107"
+        pages: [5, 6]
+        level: "ENGINE HOT-FIRE"
+        note: "Coupled via Loop L6_INLET_DISTORTION; micro-scale S-duct transfer curve flagged as GAP-P0-SDUCT-MICRO-DISTORTION-MAP"
+      - id: "109"
+        pages: [11]
+        level: "ENGINE HOT-FIRE + RIG TEST"
+        note: "High negative DC60 directly erodes compressor surge margin across flight speeds"
+
+  - name: "sm_effective_installed_pct"
+    symbol: "SM_inst"
+    description: "Installed steady compressor surge margin after inlet distortion debit (SM_nasa_pct - inlet_sm_loss_distortion_pct)"
+    kind: "output"
+    unit: "pct"
+    valid_range: [0.0, 50.0]
+    je180_golden_value: 21.04
+    owner_subsystem: "06_inlet_nozzle_control"
+    upstream_from: ["02_compressor_diffuser"]
+    downstream_to: ["02_compressor_diffuser", "08_software_arch_llm_mdo"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "107"
+        pages: [6]
+        level: "ENGINE HOT-FIRE"
+        note: "Must retain >= 12% steady installed SM so transient acceleration stays >= 5% SM_trans"
+
+  - name: "inlet_thrust_loss_distortion_pct"
+    symbol: "dF_dist"
+    description: "Installed net thrust degradation percentage due to circumferential inlet distortion (KD2 > 600)"
+    kind: "derived"
+    unit: "pct"
+    valid_range: [0.0, 10.0]
+    je180_golden_value: 0.0
+    owner_subsystem: "06_inlet_nozzle_control"
+    upstream_from: []
+    downstream_to: ["01_cycle_thermo_cht"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "107"
+        pages: [5, 6]
+        level: "ENGINE HOT-FIRE"
+        note: "Fig.13 p.5 PNG: 0% for KD2 <= 600, linear ~0.4% per 100 KD2 (~4% at KD2=1600)"
+
+  - name: "inlet_egt_rise_distortion_pct"
+    symbol: "dEGT_dist"
+    description: "Percentage EGT rise caused by inlet pressure distortion reducing compressor efficiency"
+    kind: "derived"
+    unit: "pct"
+    valid_range: [0.0, 5.0]
+    je180_golden_value: 0.0
+    owner_subsystem: "06_inlet_nozzle_control"
+    upstream_from: []
+    downstream_to: []
+    optimization_role: "computed_state"
+    evidence:
+      - id: "107"
+        pages: [5]
+        level: "ENGINE HOT-FIRE"
+        note: "Fig.13 p.5 PNG: least-squares EGT rise remains <= 1.0% up to KD2 = 1600"
+
+  - name: "s_duct_3d_cfd_verified"
+    symbol: "SDuct_CFD_ok"
+    description: "Boolean flag confirming 3D anisotropic-turbulence/URANS CFD verification of S-duct AIP DC60/pi_inlet"
+    kind: "input"
+    unit: "bool"
+    valid_range: null
+    je180_golden_value: false
+    owner_subsystem: "06_inlet_nozzle_control"
+    upstream_from: []
+    downstream_to: ["08_software_arch_llm_mdo"]
+    optimization_role: "fixed_requirement"
+    evidence:
+      - id: "036"
+        pages: [70, 81, 83]
+        level: "RIG TEST + CFD/FEA"
+        note: "Standard RANS underpredicts low-Pt vortex lift (Fig.VI.25 p.70 PNG) -> mandatory 3D CFD check for S-ducts"
+
+  # ============================================================================
+  # GROUP E: CONVERGENT/EJECTOR NOZZLE & THRUST CALIBRATION (15 parameters)
+  # ============================================================================
+  - name: "nozzle_velocity_coeff_Cv"
+    symbol: "C_v"
+    description: "Nozzle actual-to-ideal jet exit velocity coefficient (Cv = sqrt(nozzle_eff))"
+    kind: "design_var"
+    unit: "dimensionless"
+    valid_range: [0.948, 0.9975]
+    je180_golden_value: 0.985
+    owner_subsystem: "06_inlet_nozzle_control"
+    upstream_from: []
+    downstream_to: ["01_cycle_thermo_cht"]
+    optimization_role: "numerical_optimizer"
+    evidence:
+      - id: "031"
+        pages: [7]
+        level: "0D/1D / GIẢI TÍCH"
+        note: "Eq.(25) p.7 PNG multiplies ideal velocity by sqrt(eta_N) = Cv (JE-180 Cv = 0.985 -> eta_n = 0.970225)"
+
+  - name: "nozzle_gross_thrust_coeff_Cfg"
+    symbol: "C_Fg"
+    description: "Diagnostic actual-to-ideal isentropic gross thrust ratio F_gross / F_ideal_isentropic (Eq.1 #034 p.10 PNG; NOT a second multiplier on top of nozzle_eff)"
+    kind: "output"
+    unit: "dimensionless"
+    valid_range: [0.92, 0.998]
+    je180_golden_value: 0.9858
+    owner_subsystem: "06_inlet_nozzle_control"
+    upstream_from: []
+    downstream_to: ["01_cycle_thermo_cht", "08_software_arch_llm_mdo"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "034"
+        pages: [10, 32]
+        level: "ENGINE HOT-FIRE"
+        note: "Eq.(1) p.10 PNG & Summary p.32 PNG: Cfg = Fg/Fi = 0.958-0.985 across NPR 2.5-14 (JE-180 real-gas 800.0/811.52 = 0.9858)"
+      - id: "033"
+        pages: [6, 8]
+        level: "ENGINE HOT-FIRE"
+        note: "Fixed conical convergent nozzles achieve Cj = 0.97-0.98"
+
+  - name: "nozzle_npr_crit"
+    symbol: "NPR_crit"
+    description: "Real-gas critical nozzle pressure ratio for sonic throat choking (M9 = 1.0) accounting for nozzle_eff"
+    kind: "derived"
+    unit: "dimensionless"
+    valid_range: [1.75, 2.05]
+    je180_golden_value: 1.89013
+    owner_subsystem: "06_inlet_nozzle_control"
+    upstream_from: ["01_cycle_thermo_cht"]
+    downstream_to: []
+    optimization_role: "computed_state"
+    evidence:
+      - id: "031"
+        pages: [7]
+        level: "0D/1D / GIẢI TÍCH"
+        note: "Boundary between unchoked and choked nozzle expansion Eq.(25)-(26) p.7 PNG; JE-180 real-gas = 1.89013"
+
+  - name: "nozzle_choked_sls"
+    symbol: "Noz_choked"
+    description: "Boolean indicator that fixed convergent nozzle is choked (NPR >= nozzle_npr_crit) at SLS design point"
+    kind: "output"
+    unit: "bool"
+    valid_range: null
+    je180_golden_value: true
+    owner_subsystem: "06_inlet_nozzle_control"
+    upstream_from: ["01_cycle_thermo_cht"]
+    downstream_to: ["01_cycle_thermo_cht"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "033"
+        pages: [3, 6]
+        level: "0D/1D / GIẢI TÍCH + ENGINE HOT-FIRE"
+        note: "Choking is prerequisite for linear in-flight thrustmeter Eq.(6)-(7) and fixes turbine operating line"
+
+  - name: "nozzle_area_eff_m2"
+    symbol: "A_9,eff"
+    description: "Effective aerodynamic exhaust nozzle throat area (A9_geom * nozzle_discharge_coeff)"
+    kind: "derived"
+    unit: "m2"
+    valid_range: [0.00018, 0.0245]
+    je180_golden_value: 0.0056016
+    owner_subsystem: "06_inlet_nozzle_control"
+    upstream_from: ["01_cycle_thermo_cht"]
+    downstream_to: []
+    optimization_role: "computed_state"
+    evidence:
+      - id: "034"
+        pages: [17, 32]
+        level: "ENGINE HOT-FIRE"
+        note: "Effective throat area governing transient mass-flow residual r_noz (JE-180 = 0.0056016 m2)"
+
+  - name: "nozzle_conv_half_angle_deg"
+    symbol: "theta_conv"
+    description: "Conical convergent exhaust nozzle wall half-angle (controls Cd vena contracta vs length/weight)"
+    kind: "design_var"
+    unit: "deg"
+    valid_range: [4.0, 25.0]
+    je180_golden_value: 12.0
+    owner_subsystem: "06_inlet_nozzle_control"
+    upstream_from: []
+    downstream_to: ["07_dfam_mfg_qa"]
+    optimization_role: "numerical_optimizer"
+    evidence:
+      - id: "033"
+        pages: [5, 6]
+        level: "ENGINE HOT-FIRE"
+        note: "Conical convergent nozzle half-angle typically 8-15 deg balancing Cd >= 0.96 and compact length"
+
+  - name: "tailpipe_pt_recovery"
+    symbol: "sigma_tail"
+    description: "Exhaust diffuser / tailcone total pressure recovery Pt5_noz / Pt5 (1.0 when tailpipe loss is lumped into eta_t_is/nozzle_eff as in JE-180; 0.96-0.985 when explicit long tailpipe diffuser is modeled separately)"
+    kind: "derived"
+    unit: "dimensionless"
+    valid_range: [0.94, 1.0]
+    je180_golden_value: 1.0
+    owner_subsystem: "06_inlet_nozzle_control"
+    upstream_from: ["04_turbine_hot_section"]
+    downstream_to: ["01_cycle_thermo_cht"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "031"
+        pages: [7]
+        level: "0D/1D / GIẢI TÍCH"
+        note: "Eq.(24) p.7 PNG explicit tailpipe diffuser recovery sigma_D = 0.98 (JE-180 0D lumps tailpipe drop into eta_t/nozzle_eff -> Pt9==Pt5, sigma_tail=1.0, NPR=1.95396)"
+
+  - name: "nozzle_swirl_thrust_loss_pct"
+    symbol: "dF_swirl"
+    description: "Axial jet momentum cosine penalty (1 - cos(alpha5_exit_swirl_deg)) * 100 from unstraightened turbine swirl"
+    kind: "derived"
+    unit: "pct"
+    valid_range: [0.0, 8.0]
+    je180_golden_value: 2.19
+    owner_subsystem: "06_inlet_nozzle_control"
+    upstream_from: ["04_turbine_hot_section"]
+    downstream_to: []
+    optimization_role: "computed_state"
+    evidence:
+      - id: "031"
+        pages: [7]
+        level: "0D/1D / GIẢI TÍCH"
+        note: "Axial velocity component scales with cos(alpha5); JE-180 alpha5=-12 deg -> 2.19% momentum projection loss"
+
+  - name: "ejector_lobe_count"
+    symbol: "N_lobes"
+    description: "Number of primary mixer lobes for optional ejector shroud nozzle (0 for plain convergent; 6-10 optimal, 12 degrades mixing)"
+    kind: "design_var"
+    unit: "dimensionless"
+    valid_range: [0, 12]
+    je180_golden_value: 0
+    owner_subsystem: "06_inlet_nozzle_control"
+    upstream_from: []
+    downstream_to: ["07_dfam_mfg_qa"]
+    optimization_role: "llm_discrete"
+    evidence:
+      - id: "037"
+        pages: [16, 18]
+        level: "CFD/FEA + ENGINE HOT-FIRE"
+        note: "180 N micro-turbojet study proves mixing beta_mix saturates at 10 lobes; 12 lobes degrades beta_mix & loses 1% thrust"
+
+  - name: "ejector_thrust_aug_ratio"
+    symbol: "Phi_ej"
+    description: "Static thrust augmentation ratio F_ejector / F_primary (1.0 for plain convergent; up to 1.09 static for lobed ejector)"
+    kind: "output"
+    unit: "dimensionless"
+    valid_range: [0.95, 1.12]
+    je180_golden_value: 1.0
+    owner_subsystem: "06_inlet_nozzle_control"
+    upstream_from: []
+    downstream_to: ["01_cycle_thermo_cht"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "037"
+        pages: [3, 17]
+        level: "CFD/FEA + ENGINE HOT-FIRE"
+        note: "Up to +9% static thrust augmentation & plume cooling at M0=0; degrades at cruise Mach due to secondary ram drag"
+
+  - name: "inflight_thrustmeter_Cj"
+    symbol: "C_j,tm"
+    description: "Calibrated NACA choked-nozzle in-flight jet thrustmeter slope Fj,m / [A9*(1.25*Pt5 - P0)]"
+    kind: "output"
+    unit: "dimensionless"
+    valid_range: [0.93, 0.99]
+    je180_golden_value: 0.97
+    owner_subsystem: "06_inlet_nozzle_control"
+    upstream_from: ["01_cycle_thermo_cht"]
+    downstream_to: ["08_software_arch_llm_mdo"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "033"
+        pages: [4, 6, 8, 15]
+        level: "0D/1D / GIẢI TÍCH + ENGINE HOT-FIRE"
+        note: "Eq.(6)-(7) p.4 PNG & Fig.3b p.15 PNG: mean Cj=0.97 yields +/-3% uncalibrated, +/-1.5% when bench-calibrated"
+
+  - name: "inflight_thrustmeter_err_pct"
+    symbol: "err_Fj_tm"
+    description: "Expected in-flight gross thrust estimation uncertainty using choked nozzle pressure-drop parameter"
+    kind: "output"
+    unit: "pct"
+    valid_range: [0.5, 5.0]
+    je180_golden_value: 1.5
+    owner_subsystem: "06_inlet_nozzle_control"
+    upstream_from: []
+    downstream_to: []
+    optimization_role: "computed_state"
+    evidence:
+      - id: "033"
+        pages: [2, 8]
+        level: "ENGINE HOT-FIRE"
+        note: "Probable error +/-1.5% with calibrated Cj, +/-3.0% uncalibrated (p.2, 8)"
+
+  - name: "test_stand_loadcell_err_pct"
+    symbol: "err_LC"
+    description: "Static thrust-bed strain-gage load-cell calibration uncertainty percentage of rated thrust"
+    kind: "input"
+    unit: "pct"
+    valid_range: [0.05, 3.0]
+    je180_golden_value: 0.5
+    owner_subsystem: "06_inlet_nozzle_control"
+    upstream_from: []
+    downstream_to: []
+    optimization_role: "fixed_requirement"
+    evidence:
+      - id: "034"
+        pages: [5, 7]
+        level: "ENGINE HOT-FIRE"
+        note: "Preloaded dual load-cell thrust bed calibrated pre/post run (+/-18 N on 22.25 kN cell = 0.08% FS)"
+      - id: "090"
+        pages: [7, 8]
+        level: "TỔNG QUAN"
+        note: "Micro-turbojet thrust stands require low-friction flexures, alignment, vibration isolation & regular dead-weight calibration"
+
+  - name: "test_stand_tare_correction_enabled"
+    symbol: "Tare_corr"
+    description: "Mandatory thrust-bed tare accounting (inlet momentum F1, flexure spring Fsp, fuel/cable drag, seal forces)"
+    kind: "input"
+    unit: "bool"
+    valid_range: null
+    je180_golden_value: true
+    owner_subsystem: "06_inlet_nozzle_control"
+    upstream_from: []
+    downstream_to: []
+    optimization_role: "fixed_requirement"
+    evidence:
+      - id: "034"
+        pages: [10]
+        level: "ENGINE HOT-FIRE"
+        note: "Eq.(2) p.10 PNG exact gross thrust balance Fg,m = Fm + F1 + Fls + Fsp + Fd + Ff"
+      - id: "090"
+        pages: [7, 8]
+        level: "TỔNG QUAN"
+        note: "Unaccounted stand tares & fuel-hose stiffness corrupt micro-thrust measurements"
+
+  - name: "nozzle_exit_diameter_m"
+    symbol: "D_9,exit"
+    description: "Circular convergent nozzle exit inner diameter sqrt(4 * A9_geom / pi)"
+    kind: "derived"
+    unit: "m"
+    valid_range: [0.016, 0.18]
+    je180_golden_value: 0.08531
+    owner_subsystem: "06_inlet_nozzle_control"
+    upstream_from: ["01_cycle_thermo_cht"]
+    downstream_to: ["07_dfam_mfg_qa"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "033"
+        pages: [4]
+        level: "ENGINE HOT-FIRE"
+        note: "Circular convergent exit geometry passed to Pass 07 CAD/DfAM (JE-180 = 85.31 mm)"
+
+  # ============================================================================
+  # GROUP F: NONLINEAR 1-SHAFT TRANSIENT ODE, BLDC PUMP & MIN-MAX FADEC (25 vars)
+  # ============================================================================
+  - name: "fadec_loop_dt_ms"
+    symbol: "T_s"
+    description: "Real-time deterministic FADEC closed-loop control sampling period"
+    kind: "design_var"
+    unit: "ms"
+    valid_range: [1.0, 25.0]
+    je180_golden_value: 5.0
+    owner_subsystem: "06_inlet_nozzle_control"
+    upstream_from: []
+    downstream_to: ["08_software_arch_llm_mdo"]
+    optimization_role: "fixed_requirement"
+    evidence:
+      - id: "028"
+        pages: [3, 23, 24]
+        level: "ENGINE HOT-FIRE"
+        note: "J85-13 matched continuous response up to 25 ms (p.24); micro-turbojet low inertia tightens Ts to <=5 ms (200 Hz, max 10 ms)"
+
+  - name: "fadec_loop_freq_Hz"
+    symbol: "f_FADEC"
+    description: "Real-time deterministic FADEC loop update frequency (1000 / fadec_loop_dt_ms)"
+    kind: "derived"
+    unit: "Hz"
+    valid_range: [40.0, 1000.0]
+    je180_golden_value: 200.0
+    owner_subsystem: "06_inlet_nozzle_control"
+    upstream_from: []
+    downstream_to: ["08_software_arch_llm_mdo"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "028"
+        pages: [24]
+        level: "ENGINE HOT-FIRE"
+        note: "200 Hz deterministic embedded loop (5x faster than 40 Hz J85-13 threshold)"
+
+  - name: "rotor_mech_time_const_s"
+    symbol: "tau_rotor"
+    description: "Characteristic single-shaft mechanical time constant J_rotor * omega_des^2 / W_c"
+    kind: "derived"
+    unit: "s"
+    valid_range: [0.05, 5.0]
+    je180_golden_value: 0.994
+    owner_subsystem: "06_inlet_nozzle_control"
+    upstream_from: ["01_cycle_thermo_cht", "02_compressor_diffuser", "05_fea_rotordynamics"]
+    downstream_to: []
+    optimization_role: "computed_state"
+    evidence:
+      - id: "027"
+        pages: [30]
+        level: "0D/1D / GIẢI TÍCH + MÔ PHỎNG"
+        note: "Scales natural spool acceleration time and required FADEC sampling rate (Ts <= 0.02 * tau_rotor)"
+
+  - name: "fuel_pump_tau_max_spec_s"
+    symbol: "tau_f,max"
+    description: "Maximum allowable BLDC fuel pump first-order time constant locking SnapDecel < 4.0 s"
+    kind: "input"
+    unit: "s"
+    valid_range: [0.015, 0.15]
+    je180_golden_value: 0.05
+    owner_subsystem: "06_inlet_nozzle_control"
+    upstream_from: []
+    downstream_to: []
+    optimization_role: "fixed_requirement"
+    evidence:
+      - id: "104"
+        pages: [6]
+        level: "MÔ PHỎNG + RIG TEST"
+        note: "JE-180 ODE sensitivity audit proves tau <= 0.050 s & Td <= 0.025 s is binding ceiling for SnapDecel < 4.0 s"
+
+  - name: "fuel_pump_dead_time_max_spec_s"
+    symbol: "T_d,max"
+    description: "Maximum allowable fuel hydraulic transport dead-time locking SnapDecel < 4.0 s"
+    kind: "input"
+    unit: "s"
+    valid_range: [0.0, 0.08]
+    je180_golden_value: 0.025
+    owner_subsystem: "06_inlet_nozzle_control"
+    upstream_from: []
+    downstream_to: []
+    optimization_role: "fixed_requirement"
+    evidence:
+      - id: "104"
+        pages: [6]
+        level: "MÔ PHỎNG + RIG TEST"
+        note: "At tau=0.050 s, Td=0.025 s JE-180 SnapDecel hits 3.990 s (< 4.0 s); at 0.10/0.10 s it FAILS at 4.345 s"
+
+  - name: "fuel_line_length_m"
+    symbol: "L_fuel_line"
+    description: "Rigid primed fuel line length from BLDC pump outlet to combustor injector manifold"
+    kind: "design_var"
+    unit: "m"
+    valid_range: [0.05, 1.5]
+    je180_golden_value: 0.15
+    owner_subsystem: "06_inlet_nozzle_control"
+    upstream_from: []
+    downstream_to: ["07_dfam_mfg_qa"]
+    optimization_role: "numerical_optimizer"
+    evidence:
+      - id: "104"
+        pages: [6]
+        level: "RIG TEST + ENGINE HOT-FIRE"
+        note: "Close-coupling pump <= 0.25 m from manifold minimizes hydraulic dead-time Td & vapor-lock compliance"
+
+  - name: "fuel_pump_max_dp_Pa"
+    symbol: "dP_pump,max"
+    description: "Rated maximum BLDC volumetric fuel pump discharge differential pressure"
+    kind: "design_var"
+    unit: "Pa"
+    valid_range: [200000.0, 9000000.0]
+    je180_golden_value: 600000.0
+    owner_subsystem: "06_inlet_nozzle_control"
+    upstream_from: ["03_combustor_injection"]
+    downstream_to: []
+    optimization_role: "numerical_optimizer"
+    evidence:
+      - id: "109"
+        pages: [10]
+        level: "ENGINE HOT-FIRE"
+        note: "Must exceed 1.15 * nozzle_dp_max_Pa covering 10 um filter, solenoid valve, and cold-fuel line losses"
+
+  - name: "fuel_filtration_rating_um"
+    symbol: "Filt_um"
+    description: "Absolute micron filtration rating upstream of BLDC gear pump & injector orifices"
+    kind: "input"
+    unit: "um"
+    valid_range: [2.0, 40.0]
+    je180_golden_value: 10.0
+    owner_subsystem: "06_inlet_nozzle_control"
+    upstream_from: []
+    downstream_to: []
+    optimization_role: "fixed_requirement"
+    evidence:
+      - id: "109"
+        pages: [10]
+        level: "ENGINE HOT-FIRE"
+        note: "TR40 Fig.18 p.10 PNG mandates Fuel Class 6, 10 um filtration ahead of brushless Fuel Metering Pump"
+
+  - name: "pmg_regen_brake_power_W"
+    symbol: "P_PMG,brk"
+    description: "Coaxial PMG regenerative dump-load braking power applied during rapid snap deceleration"
+    kind: "design_var"
+    unit: "W"
+    valid_range: [0.0, 10000.0]
+    je180_golden_value: 3500.0
+    owner_subsystem: "06_inlet_nozzle_control"
+    upstream_from: ["01_cycle_thermo_cht"]
+    downstream_to: []
+    optimization_role: "numerical_optimizer"
+    evidence:
+      - id: "109"
+        pages: [10]
+        level: "ENGINE HOT-FIRE"
+        note: "SmCo PMG short-term overload capability enables 3.5 kW regenerative braking on JE-180 keeping SnapDecel < 4.0 s without LBO"
+
+  - name: "N_idle_pct"
+    symbol: "N_idle"
+    description: "Self-sustaining ground idle speed percentage of N_des_rpm"
+    kind: "design_var"
+    unit: "pct"
+    valid_range: [35.0, 65.0]
+    je180_golden_value: 50.0
+    owner_subsystem: "06_inlet_nozzle_control"
+    upstream_from: ["03_combustor_injection"]
+    downstream_to: []
+    optimization_role: "numerical_optimizer"
+    evidence:
+      - id: "013"
+        pages: [18]
+        level: "RIG TEST"
+        note: "50% N ground idle baseline for low-cost expendable turbojet"
+
+  - name: "N_overspeed_qual_pct"
+    symbol: "N_qual"
+    description: "Qualification overspeed test percentage (107% N per NASA TM X-3463)"
+    kind: "input"
+    unit: "pct"
+    valid_range: [102.0, 112.0]
+    je180_golden_value: 107.0
+    owner_subsystem: "06_inlet_nozzle_control"
+    upstream_from: []
+    downstream_to: []
+    optimization_role: "fixed_requirement"
+    evidence:
+      - id: "040"
+        pages: [12, 13, 17]
+        level: "ENGINE HOT-FIRE"
+        note: "1-hour continuous endurance test at 107% rated corrected speed"
+
+  - name: "N_hard_fuel_cut_pct"
+    symbol: "N_cut"
+    description: "FADEC hard overspeed fuel-shutoff solenoid trip percentage (94% Block 1 Al-2618; 108.5% Ti-6Al-4V)"
+    kind: "design_var"
+    unit: "pct"
+    valid_range: [92.0, 115.0]
+    je180_golden_value: 108.5
+    owner_subsystem: "06_inlet_nozzle_control"
+    upstream_from: ["02_compressor_diffuser"]
+    downstream_to: []
+    optimization_role: "numerical_optimizer"
+    evidence:
+      - id: "040"
+        pages: [12, 13]
+        level: "ENGINE HOT-FIRE"
+        note: "Hard cut sits slightly above qualification speed to protect rotor burst margin"
+
+  - name: "block1_al_cap_pct"
+    symbol: "N_cap,Al"
+    description: "Software maximum speed cap enforced when aluminum Al-2618-T61 impeller is installed (90% max; 100% for Ti/Ni)"
+    kind: "derived"
+    unit: "pct"
+    valid_range: [80.0, 100.0]
+    je180_golden_value: 100.0
+    owner_subsystem: "06_inlet_nozzle_control"
+    upstream_from: ["02_compressor_diffuser"]
+    downstream_to: []
+    optimization_role: "computed_state"
+    evidence:
+      - id: "040"
+        pages: [12]
+        level: "ENGINE HOT-FIRE"
+        note: "JE-180 Block 1 Al-2618 enforces 85% first hot-fire / 90% max cap keeping Tt3 < 200 C & Burst >= 1.26"
+
+  - name: "t_snap_accel_75_100_s"
+    symbol: "t_95,acc75"
+    description: "95% speed settling time for snap acceleration throttle step from 75% to 100% N at SLS"
+    kind: "output"
+    unit: "s"
+    valid_range: [0.3, 12.0]
+    je180_golden_value: 1.765
+    owner_subsystem: "06_inlet_nozzle_control"
+    upstream_from: ["05_fea_rotordynamics"]
+    downstream_to: ["08_software_arch_llm_mdo"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "040"
+        pages: [12, 17]
+        level: "ENGINE HOT-FIRE"
+        note: "Single-shaft 75%->105% snap acceleration benchmark without surge or flameout (JE-180 = 1.765 s < 5.0 s)"
+
+  - name: "t_slam_accel_50_100_s"
+    symbol: "t_95,acc50"
+    description: "95% speed settling time for full idle-to-max slam acceleration from 50% to 100% N at SLS"
+    kind: "output"
+    unit: "s"
+    valid_range: [0.5, 15.0]
+    je180_golden_value: 3.12
+    owner_subsystem: "06_inlet_nozzle_control"
+    upstream_from: ["05_fea_rotordynamics"]
+    downstream_to: ["08_software_arch_llm_mdo"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "028"
+        pages: [23]
+        level: "ENGINE HOT-FIRE"
+        note: "Idle-to-military slam acceleration trajectory along Wf/P3 accel limiter (JE-180 = 3.120 s)"
+
+  - name: "t_snap_decel_100_50_s"
+    symbol: "t_95,dec"
+    description: "95% speed settling time for snap deceleration from 100% to 50% N idle (binding constraint on BLDC pump lag/dead-time)"
+    kind: "output"
+    unit: "s"
+    valid_range: [0.5, 12.0]
+    je180_golden_value: 3.88
+    owner_subsystem: "06_inlet_nozzle_control"
+    upstream_from: ["03_combustor_injection", "05_fea_rotordynamics"]
+    downstream_to: ["08_software_arch_llm_mdo"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "104"
+        pages: [6]
+        level: "MÔ PHỎNG + RIG TEST"
+        note: "JE-180 ODE audit proves SnapDecel < 4.0 s is tighter than SnapAccel, locking BLDC pump tau<=0.05 s, Td<=0.025 s"
+
+  - name: "accel_max_N_overshoot_pct"
+    symbol: "OS_N,acc"
+    description: "Maximum rotor speed overshoot percentage above 100% N setpoint during snap/slam acceleration"
+    kind: "output"
+    unit: "pct"
+    valid_range: [0.0, 5.0]
+    je180_golden_value: 0.27
+    owner_subsystem: "06_inlet_nozzle_control"
+    upstream_from: []
+    downstream_to: []
+    optimization_role: "computed_state"
+    evidence:
+      - id: "029"
+        pages: [14, 17]
+        level: "ENGINE HOT-FIRE"
+        note: "Anti-windup PI + accel schedule holds overshoot <= 1.0% (JE-180 = 0.27%)"
+
+  - name: "sm_transient_min_pct"
+    symbol: "SM_trans,min"
+    description: "Global minimum instantaneous compressor surge margin encountered across all snap/slam acceleration maneuvers"
+    kind: "output"
+    unit: "pct"
+    valid_range: [0.0, 40.0]
+    je180_golden_value: 10.97
+    owner_subsystem: "06_inlet_nozzle_control"
+    upstream_from: ["02_compressor_diffuser"]
+    downstream_to: ["08_software_arch_llm_mdo"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "028"
+        pages: [12, 23]
+        level: "ENGINE HOT-FIRE"
+        note: "Wf/P3 accel limiter must maintain SM_trans >= 5.0% hard gate (8.5% design schedule; JE-180 global min = 10.97% on SlamAccel 50->100%, 11.41% on SnapAccel 75->100%)"
+
+  - name: "far_decel_min_transient"
+    symbol: "FAR_dec,min"
+    description: "Minimum instantaneous combustor FAR reached during 100% -> 50% snap deceleration"
+    kind: "output"
+    unit: "dimensionless"
+    valid_range: [0.004, 0.03]
+    je180_golden_value: 0.00901
+    owner_subsystem: "06_inlet_nozzle_control"
+    upstream_from: ["03_combustor_injection"]
+    downstream_to: ["03_combustor_injection"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "013"
+        pages: [18]
+        level: "RIG TEST"
+        note: "Transient decel LBO floor protects flameout while steady 50% idle returns to FAR >= 0.014 (JE-180 = 0.00901)"
+
+  - name: "phi_pz_decel_min_transient"
+    symbol: "phi_PZ,dec"
+    description: "Minimum primary-zone equivalence ratio during 100% -> 50% snap deceleration"
+    kind: "output"
+    unit: "dimensionless"
+    valid_range: [0.15, 1.0]
+    je180_golden_value: 0.426
+    owner_subsystem: "06_inlet_nozzle_control"
+    upstream_from: ["03_combustor_injection"]
+    downstream_to: ["03_combustor_injection", "08_software_arch_llm_mdo"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "013"
+        pages: [18]
+        level: "RIG TEST"
+        note: "Must remain >= max(0.42, 1.10 * phi_lbo_pred) during snap deceleration (JE-180 = 0.426)"
+
+  - name: "egt_transient_max_C"
+    symbol: "EGT_trans,max"
+    description: "Peak turbine exit total temperature EGT (Tt5 - 273.15) encountered across all acceleration transients"
+    kind: "output"
+    unit: "C"
+    valid_range: [400.0, 1050.0]
+    je180_golden_value: 833.9
+    owner_subsystem: "06_inlet_nozzle_control"
+    upstream_from: ["04_turbine_hot_section"]
+    downstream_to: ["08_software_arch_llm_mdo"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "029"
+        pages: [25]
+        level: "ENGINE HOT-FIRE"
+        note: "Peak EGT transient response during idle-to-100% slam (Fig.10 p.25 PNG; JE-180 = 833.9 C <= 865 C)"
+
+  - name: "egt_transient_limit_C"
+    symbol: "EGT_lim,trans"
+    description: "Maximum allowable short-duration transient EGT ceiling enforced by FADEC trim limiter"
+    kind: "input"
+    unit: "C"
+    valid_range: [600.0, 980.0]
+    je180_golden_value: 865.0
+    owner_subsystem: "06_inlet_nozzle_control"
+    upstream_from: ["04_turbine_hot_section"]
+    downstream_to: []
+    optimization_role: "fixed_requirement"
+    evidence:
+      - id: "090"
+        pages: [6, 9]
+        level: "TỔNG QUAN"
+        note: "Protects uncooled superalloy turbine rotor from thermal over-temperature during slam acceleration"
+
+  - name: "Tt4_transient_max_K"
+    symbol: "T_t4,trans"
+    description: "Peak instantaneous turbine inlet total temperature during slam/snap acceleration"
+    kind: "output"
+    unit: "K"
+    valid_range: [800.0, 1450.0]
+    je180_golden_value: 1276.5
+    owner_subsystem: "06_inlet_nozzle_control"
+    upstream_from: ["01_cycle_thermo_cht"]
+    downstream_to: []
+    optimization_role: "computed_state"
+    evidence:
+      - id: "028"
+        pages: [12]
+        level: "ENGINE HOT-FIRE"
+        note: "Bounded indirectly by Wf/Pt3 accel limiter (JE-180 schedule cap 1280 K, actual peak 1276.5 K)"
+
+  - name: "mdot_f_max_accel_kg_s"
+    symbol: "mdot_f,acc"
+    description: "Peak scheduled acceleration fuel flow at 100% N SLS from Wf/Pt3 upper envelope"
+    kind: "output"
+    unit: "kg/s"
+    valid_range: [0.0002, 0.22]
+    je180_golden_value: 0.030517
+    owner_subsystem: "06_inlet_nozzle_control"
+    upstream_from: []
+    downstream_to: ["03_combustor_injection"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "028"
+        pages: [12]
+        level: "ENGINE HOT-FIRE"
+        note: "Upper branch of Min-Max Wf/Pt3 fuel schedule sizing peak BLDC pump capacity (JE-180 = 30.517 g/s)"
+
+  - name: "mdot_f_min_decel_kg_s"
+    symbol: "mdot_f,dec"
+    description: "Minimum scheduled deceleration LBO-floor fuel flow at 50% N SLS"
+    kind: "output"
+    unit: "kg/s"
+    valid_range: [5.0e-05, 0.08]
+    je180_golden_value: 0.004966
+    owner_subsystem: "06_inlet_nozzle_control"
+    upstream_from: []
+    downstream_to: ["03_combustor_injection"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "028"
+        pages: [12]
+        level: "ENGINE HOT-FIRE"
+        note: "Lower branch of Min-Max Wf/Pt3 fuel schedule sizing BLDC pump minimum metering turndown (JE-180 = 4.966 g/s)"
+
+  # ============================================================================
+  # GROUP G: FAIL-OPERATIONAL REDUNDANCY, SENSORS (EGT/RPM/EMI) & HIL (14 vars)
+  # ============================================================================
+  - name: "egt_probe_count"
+    symbol: "N_EGT"
+    description: "Number of circumferentially distributed Type-K/N EGT thermocouples averaged at station 5 (>=3 hard floor, >=4 recommended)"
+    kind: "design_var"
+    unit: "dimensionless"
+    valid_range: [1, 12]
+    je180_golden_value: 4
+    owner_subsystem: "06_inlet_nozzle_control"
+    upstream_from: []
+    downstream_to: ["07_dfam_mfg_qa", "08_software_arch_llm_mdo"]
+    optimization_role: "llm_discrete"
+    evidence:
+      - id: "089"
+        pages: [16]
+        level: "CFD/FEA + ENGINE HOT-FIRE"
+        note: "Single-point EGT probe incurs >10% error vs plane average at low RPM on JetCat P300-RX -> mandates >=3-4 probes"
+      - id: "090"
+        pages: [6, 7]
+        level: "TỔNG QUAN"
+        note: "Circumferential averaging mitigates combustor hot streaks & pattern factor bias"
+
+  - name: "egt_thermocouple_tau_s"
+    symbol: "tau_EGT"
+    description: "First-order thermal response time constant of Inconel-sheathed EGT thermocouple probe"
+    kind: "input"
+    unit: "s"
+    valid_range: [0.05, 1.5]
+    je180_golden_value: 0.3
+    owner_subsystem: "06_inlet_nozzle_control"
+    upstream_from: []
+    downstream_to: []
+    optimization_role: "fixed_requirement"
+    evidence:
+      - id: "090"
+        pages: [7]
+        level: "TỔNG QUAN"
+        note: "Type-K/N probes exhibit finite thermal lag requiring fast Wf/Pt3 feedforward protection during snap accel"
+      - id: "037"
+        pages: [11]
+        level: "ENGINE HOT-FIRE"
+        note: "Thermocouple thermal inertia underestimates steep spatial/temporal exhaust temperature spikes"
+
+  - name: "rpm_emi_shielding_verified"
+    symbol: "EMI_RPM_ok"
+    description: "Mandatory EMI protection flag: shielded twisted-pair RPM harness physically separated from BLDC/ECU power stage"
+    kind: "input"
+    unit: "bool"
+    valid_range: null
+    je180_golden_value: true
+    owner_subsystem: "06_inlet_nozzle_control"
+    upstream_from: []
+    downstream_to: []
+    optimization_role: "fixed_requirement"
+    evidence:
+      - id: "090"
+        pages: [7, 8]
+        level: "TỔNG QUAN"
+        note: "p.8 explicitly identifies EMI near ECU as a recurrent failure mode corrupting MTE RPM measurement"
+
+  - name: "rpm_backup_emf_enabled"
+    symbol: "RPM_EMF_bk"
+    description: "Cross-check backup speed estimation from 3-phase PMG back-EMF frequency"
+    kind: "design_var"
+    unit: "bool"
+    valid_range: null
+    je180_golden_value: true
+    owner_subsystem: "06_inlet_nozzle_control"
+    upstream_from: []
+    downstream_to: []
+    optimization_role: "fixed_requirement"
+    evidence:
+      - id: "109"
+        pages: [10]
+        level: "ENGINE HOT-FIRE"
+        note: "3-phase SmCo embedded PMG provides intrinsic electrical speed redundancy alongside Hall/VR probe"
+
+  - name: "fail_op_detect_time_ms"
+    symbol: "t_det,FO"
+    description: "Elapsed time from catastrophic P3 or N sensor dropout to fail-operational mode engagement (>= 1 FADEC tick, <= 4 ticks / 20 ms)"
+    kind: "output"
+    unit: "ms"
+    valid_range: [1.0, 100.0]
+    je180_golden_value: 5.0
+    owner_subsystem: "06_inlet_nozzle_control"
+    upstream_from: []
+    downstream_to: []
+    optimization_role: "computed_state"
+    evidence:
+      - id: "029"
+        pages: [13, 14]
+        level: "ENGINE HOT-FIRE"
+        note: "Sample-to-sample rate & range fault detection engages within 1-4 digital control ticks (4-tick spike debounce = 20 ms at 200 Hz, p.13; JE-180 = 5 ms)"
+
+  - name: "fail_op_rate_limit_onset_pct"
+    symbol: "N_rl,FO"
+    description: "Rotor speed threshold above which fail-operational command rate limiting engages to eliminate overshoot"
+    kind: "design_var"
+    unit: "pct"
+    valid_range: [90.0, 99.0]
+    je180_golden_value: 96.0
+    owner_subsystem: "06_inlet_nozzle_control"
+    upstream_from: []
+    downstream_to: []
+    optimization_role: "numerical_optimizer"
+    evidence:
+      - id: "029"
+        pages: [10, 16, 17]
+        level: "ENGINE HOT-FIRE"
+        note: "NASA TM X-3043 engages rate limit above 98% N on J85-13 (JE-180 tightens to 96% N for low micro-inertia)"
+
+  - name: "fail_op_ramp_96_to_100_s"
+    symbol: "t_ramp,FO"
+    description: "Command-shaping ramp duration from fail-operational onset threshold up to 100% N (4% / 6%/s = 0.667 s on JE-180)"
+    kind: "design_var"
+    unit: "s"
+    valid_range: [0.2, 5.0]
+    je180_golden_value: 0.667
+    owner_subsystem: "06_inlet_nozzle_control"
+    upstream_from: []
+    downstream_to: []
+    optimization_role: "numerical_optimizer"
+    evidence:
+      - id: "029"
+        pages: [10, 16]
+        level: "ENGINE HOT-FIRE"
+        note: "Controlled throttle command rate limit eliminates 100% N overshoot during P3 or N synthesis"
+
+  - name: "fail_op_p3_t95_s"
+    symbol: "t_95,FOP3"
+    description: "95% speed response time for 75%->100% snap accel with injected P3 open-circuit dropout at t=0.4 s"
+    kind: "output"
+    unit: "s"
+    valid_range: [0.3, 12.0]
+    je180_golden_value: 2.19
+    owner_subsystem: "06_inlet_nozzle_control"
+    upstream_from: []
+    downstream_to: []
+    optimization_role: "computed_state"
+    evidence:
+      - id: "029"
+        pages: [14, 17, 25]
+        level: "ENGINE HOT-FIRE"
+        note: "Synthesizing Pt3_hat(N) preserves near-normal accel time (JE-180 = 2.190 s vs 1.765 s normal)"
+
+  - name: "fail_op_p3_overshoot_pct"
+    symbol: "OS_FOP3"
+    description: "Peak rotor speed overshoot percentage during P3 sensor dropout recovery"
+    kind: "output"
+    unit: "pct"
+    valid_range: [0.0, 5.0]
+    je180_golden_value: 0.19
+    owner_subsystem: "06_inlet_nozzle_control"
+    upstream_from: []
+    downstream_to: []
+    optimization_role: "computed_state"
+    evidence:
+      - id: "029"
+        pages: [17]
+        level: "ENGINE HOT-FIRE"
+        note: "Rate limiting above 96-98% N yields near-zero overshoot (JE-180 = 0.19% <= 1.0%)"
+
+  - name: "fail_op_p3_final_N_pct"
+    symbol: "N_end,FOP3"
+    description: "Final steady rotor speed percentage achieved under P3 fail-operational control"
+    kind: "output"
+    unit: "pct"
+    valid_range: [85.0, 102.0]
+    je180_golden_value: 100.05
+    owner_subsystem: "06_inlet_nozzle_control"
+    upstream_from: []
+    downstream_to: []
+    optimization_role: "computed_state"
+    evidence:
+      - id: "029"
+        pages: [17]
+        level: "ENGINE HOT-FIRE"
+        note: "Matches normal max speed within 1% and delivers >92% normal max thrust (JE-180 = 100.05%)"
+
+  - name: "fail_op_n_t95_s"
+    symbol: "t_95,FON"
+    description: "95% speed response time for 75%->100% snap accel with injected N tachometer dropout at t=0.4 s"
+    kind: "output"
+    unit: "s"
+    valid_range: [0.3, 12.0]
+    je180_golden_value: 1.88
+    owner_subsystem: "06_inlet_nozzle_control"
+    upstream_from: []
+    downstream_to: []
+    optimization_role: "computed_state"
+    evidence:
+      - id: "029"
+        pages: [14, 17, 25]
+        level: "ENGINE HOT-FIRE"
+        note: "Inverting steady table N_hat(Pt3) sustains safe acceleration (JE-180 = 1.880 s)"
+
+  - name: "fail_op_n_overshoot_pct"
+    symbol: "OS_FON"
+    description: "Peak rotor speed overshoot percentage during N tachometer dropout recovery"
+    kind: "output"
+    unit: "pct"
+    valid_range: [0.0, 5.0]
+    je180_golden_value: 0.18
+    owner_subsystem: "06_inlet_nozzle_control"
+    upstream_from: []
+    downstream_to: []
+    optimization_role: "computed_state"
+    evidence:
+      - id: "029"
+        pages: [17]
+        level: "ENGINE HOT-FIRE"
+        note: "JE-180 = 0.18% <= 1.5% gate"
+
+  - name: "fail_op_n_final_N_pct"
+    symbol: "N_end,FON"
+    description: "Final steady rotor speed percentage achieved under N tachometer fail-operational control"
+    kind: "output"
+    unit: "pct"
+    valid_range: [85.0, 102.0]
+    je180_golden_value: 100.05
+    owner_subsystem: "06_inlet_nozzle_control"
+    upstream_from: []
+    downstream_to: []
+    optimization_role: "computed_state"
+    evidence:
+      - id: "029"
+        pages: [17]
+        level: "ENGINE HOT-FIRE"
+        note: "JE-180 = 100.05% >= 98.5% gate"
+
+  - name: "hil_fault_injection_pass_rate_pct"
+    symbol: "HIL_pass"
+    description: "Percentage of closed-loop ECU-in-the-Loop HIL fault-injection scenarios passed (null until HIL executed)"
+    kind: "output"
+    unit: "pct"
+    valid_range: [0.0, 100.0]
+    je180_golden_value: null
+    owner_subsystem: "06_inlet_nozzle_control"
+    upstream_from: []
+    downstream_to: ["08_software_arch_llm_mdo"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "090"
+        pages: [14, 15]
+        level: "TỔNG QUAN"
+        note: "Must reach 100% on real ECU hardware before hot-fire sign-off (honestly null for JE-180 0D ODE prelim)"
+
+  # ============================================================================
+  # GROUP H: GROUND START & AIR-LAUNCH WINDMILL STARTING (13 parameters)
+  # ============================================================================
+  - name: "starter_bldc_peak_power_W"
+    symbol: "P_start,pk"
+    description: "Short-duration (5 s) peak cranking power of coaxial BLDC starter/PMG"
+    kind: "design_var"
+    unit: "W"
+    valid_range: [0.0, 15000.0]
+    je180_golden_value: 3600.0
+    owner_subsystem: "06_inlet_nozzle_control"
+    upstream_from: ["05_fea_rotordynamics"]
+    downstream_to: []
+    optimization_role: "numerical_optimizer"
+    evidence:
+      - id: "109"
+        pages: [10]
+        level: "ENGINE HOT-FIRE"
+        note: "Coaxial SmCo starter-generator short-duration overload rating (JE-180 = 3.6 kW peak 5-s crank burst)"
+
+  - name: "starter_max_torque_Nm"
+    symbol: "T_start,max"
+    description: "Maximum stalled/low-speed breakaway torque of coaxial BLDC starter motor"
+    kind: "design_var"
+    unit: "N*m"
+    valid_range: [0.0, 25.0]
+    je180_golden_value: 3.8
+    owner_subsystem: "06_inlet_nozzle_control"
+    upstream_from: []
+    downstream_to: []
+    optimization_role: "numerical_optimizer"
+    evidence:
+      - id: "024"
+        pages: [11]
+        level: "TỔNG QUAN"
+        note: "Must overcome cold-soak bearing drag and accelerate J_rotor to light-off inside 6-7 s target (JE-180 = 3.8 N*m)"
+
+  - name: "start_lightoff_N_pct"
+    symbol: "N_lightoff"
+    description: "Target rotor speed percentage at which combustor fuel rail and igniter light-off occurs during ground start"
+    kind: "design_var"
+    unit: "pct"
+    valid_range: [6.0, 25.0]
+    je180_golden_value: 15.0
+    owner_subsystem: "06_inlet_nozzle_control"
+    upstream_from: ["03_combustor_injection"]
+    downstream_to: []
+    optimization_role: "numerical_optimizer"
+    evidence:
+      - id: "102"
+        pages: [7, 9]
+        level: "ENGINE HOT-FIRE"
+        note: "Minimum kerosene ignition speed ~6,000 rpm on MTE-D (JE-180 = 15% N = 9,641 rpm at t=1.74 s)"
+
+  - name: "start_starter_cutoff_N_pct"
+    symbol: "N_cutoff"
+    description: "Self-sustaining rotor speed percentage where starter torque disconnects during ground start"
+    kind: "design_var"
+    unit: "pct"
+    valid_range: [25.0, 48.0]
+    je180_golden_value: 38.0
+    owner_subsystem: "06_inlet_nozzle_control"
+    upstream_from: []
+    downstream_to: []
+    optimization_role: "numerical_optimizer"
+    evidence:
+      - id: "102"
+        pages: [8, 9]
+        level: "ENGINE HOT-FIRE"
+        note: "Assisted torque continues until turbine torque cleanly exceeds compressor+bearing drag (JE-180 = 38% N at t=3.76 s)"
+
+  - name: "t_ground_start_idle_s"
+    symbol: "t_start,idle"
+    description: "Total elapsed ground start time from 0 rpm to self-sustaining 50% N idle"
+    kind: "output"
+    unit: "s"
+    valid_range: [1.0, 45.0]
+    je180_golden_value: 5.28
+    owner_subsystem: "06_inlet_nozzle_control"
+    upstream_from: ["05_fea_rotordynamics"]
+    downstream_to: ["08_software_arch_llm_mdo"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "024"
+        pages: [11]
+        level: "TỔNG QUAN"
+        note: "Expendable UAV/missile rapid start target <= 6-7 s (JE-180 = 5.28 s)"
+      - id: "107"
+        pages: [4]
+        level: "ENGINE HOT-FIRE"
+        note: "Harpoon J402 start requirement ~6 s from 0 to full power"
+
+  - name: "t_ground_start_target_max_s"
+    symbol: "t_start,max"
+    description: "Mission requirement ceiling for ground start to self-sustaining idle"
+    kind: "input"
+    unit: "s"
+    valid_range: [3.0, 30.0]
+    je180_golden_value: 7.0
+    owner_subsystem: "06_inlet_nozzle_control"
+    upstream_from: []
+    downstream_to: []
+    optimization_role: "fixed_requirement"
+    evidence:
+      - id: "024"
+        pages: [11]
+        level: "TỔNG QUAN"
+        note: "Williams expendable specification <= 6 s; JE-180 Gate G5.2 <= 7.0 s"
+
+  - name: "start_egt_peak_C"
+    symbol: "EGT_start,pk"
+    description: "Peak exhaust gas temperature during ground or windmill light-off acceleration (hot-start protection)"
+    kind: "output"
+    unit: "C"
+    valid_range: [400.0, 950.0]
+    je180_golden_value: 745.0
+    owner_subsystem: "06_inlet_nozzle_control"
+    upstream_from: []
+    downstream_to: []
+    optimization_role: "computed_state"
+    evidence:
+      - id: "102"
+        pages: [8]
+        level: "ENGINE HOT-FIRE"
+        note: "Excess initial fuel flow causes hot-start EGT spike; optimal initial fuel ~8.4% of full-speed flow (JE-180 = 745 C)"
+
+  - name: "windmill_start_required"
+    symbol: "WM_req"
+    description: "Mission requirement flag indicating primary air-launch windmilling restart capability"
+    kind: "input"
+    unit: "bool"
+    valid_range: null
+    je180_golden_value: false
+    owner_subsystem: "06_inlet_nozzle_control"
+    upstream_from: []
+    downstream_to: []
+    optimization_role: "fixed_requirement"
+    evidence:
+      - id: "102"
+        pages: [1, 2]
+        level: "ENGINE HOT-FIRE"
+        note: "Air-launched UAV/missile engines require validated windmill ignition envelope"
+      - id: "109"
+        pages: [7, 11]
+        level: "ENGINE HOT-FIRE"
+        note: "TR40 qualified >200 windmill air-starts up to 20,000 ft / Mach 0.9"
+
+  - name: "windmill_M0_min"
+    symbol: "M_0,WM,min"
+    description: "Minimum freestream Mach number for reliable air-launch windmill light-off"
+    kind: "derived"
+    unit: "dimensionless"
+    valid_range: [0.04, 0.5]
+    je180_golden_value: 0.15
+    owner_subsystem: "06_inlet_nozzle_control"
+    upstream_from: []
+    downstream_to: []
+    optimization_role: "computed_state"
+    evidence:
+      - id: "102"
+        pages: [7]
+        level: "ENGINE HOT-FIRE"
+        note: "MTE-D kerosene ignition envelope starts at Ma0 = 0.045 (Fig.16 p.7 PNG); JE-180 reserve = 0.15"
+
+  - name: "windmill_M0_max"
+    symbol: "M_0,WM,max"
+    description: "Maximum freestream Mach number before combustor flow velocity blows out windmill ignition"
+    kind: "derived"
+    unit: "dimensionless"
+    valid_range: [0.12, 0.95]
+    je180_golden_value: 0.4
+    owner_subsystem: "06_inlet_nozzle_control"
+    upstream_from: []
+    downstream_to: []
+    optimization_role: "computed_state"
+    evidence:
+      - id: "102"
+        pages: [5, 7]
+        level: "ENGINE HOT-FIRE"
+        note: "MTE-D Fig.16 p.7 PNG closes kerosene light-off at Ma0 ~ 0.16 (propane flameout 0.315)"
+      - id: "109"
+        pages: [11]
+        level: "ENGINE HOT-FIRE"
+        note: "TR40 with pyrotechnic igniters & aerodynamic injectors reaches Mach 0.9"
+
+  - name: "windmill_lightoff_N_rpm"
+    symbol: "N_WM,ign"
+    description: "Minimum free-windmilling rotor speed required prior to kerosene fuel injection"
+    kind: "derived"
+    unit: "rpm"
+    valid_range: [3000.0, 25000.0]
+    je180_golden_value: 6427.4
+    owner_subsystem: "06_inlet_nozzle_control"
+    upstream_from: ["02_compressor_diffuser"]
+    downstream_to: []
+    optimization_role: "computed_state"
+    evidence:
+      - id: "102"
+        pages: [9]
+        level: "ENGINE HOT-FIRE"
+        note: "MTE-D Conclusion (3) p.9 PNG: minimum kerosene windmill ignition speed is 6,000 rpm (JE-180 >= 10% N = 6,427 rpm)"
+
+  - name: "windmill_preheat_T_comb_K"
+    symbol: "T_comb,pre"
+    description: "Minimum combustor exit preheat temperature required before kerosene vaporizer windmill light-off"
+    kind: "derived"
+    unit: "K"
+    valid_range: [350.0, 900.0]
+    je180_golden_value: 465.0
+    owner_subsystem: "06_inlet_nozzle_control"
+    upstream_from: ["03_combustor_injection"]
+    downstream_to: []
+    optimization_role: "computed_state"
+    evidence:
+      - id: "102"
+        pages: [6, 9]
+        level: "ENGINE HOT-FIRE"
+        note: "MTE-D p.6 & Conclusion (3) p.9 PNG: combustor exit T >= 465 K (head 870 K) needed for kerosene evaporation"
+
+  - name: "windmill_altitude_max_m"
+    symbol: "h_WM,max"
+    description: "Maximum flight altitude specified for air-launch windmill restart"
+    kind: "input"
+    unit: "m"
+    valid_range: [0.0, 10000.0]
+    je180_golden_value: 0.0
+    owner_subsystem: "06_inlet_nozzle_control"
+    upstream_from: []
+    downstream_to: []
+    optimization_role: "fixed_requirement"
+    evidence:
+      - id: "109"
+        pages: [11]
+        level: "ENGINE HOT-FIRE"
+        note: "TR40 qualified to 20,000 ft (6,096 m) with pyrotechnic igniters; sub-atmospheric micro vaporizer relight is GAP-P0-ALT-COLD-LIGHT-OFF"
+
+  # ============================================================================
+  # GROUP I: OFFLINE DIGITAL TWIN & HOT-FIRE SIGN-OFF BOUNDARY (7 parameters)
+  # ============================================================================
+  - name: "digital_twin_enabled_ground_only"
+    symbol: "DT_ground"
+    description: "Architectural lock confirming Digital Twin / KDE / LSTM diagnostics run strictly on ground station (never on flight ECU)"
+    kind: "constant"
+    unit: "bool"
+    valid_range: null
+    je180_golden_value: true
+    owner_subsystem: "06_inlet_nozzle_control"
+    upstream_from: []
+    downstream_to: ["08_software_arch_llm_mdo"]
+    optimization_role: "fixed_requirement"
+    evidence:
+      - id: "105"
+        pages: [12, 18, 21]
+        level: "MÔ PHỎNG + ENGINE HOT-FIRE"
+        note: "LM2500+ ground health monitoring & KDE fault warning"
+      - id: "103"
+        pages: [1, 9, 10]
+        level: "AI / SURROGATE BENCHMARK"
+        note: "LSTM RUL predictive maintenance runs strictly offline on recorded flight telemetry"
+
+  - name: "digital_twin_cycle_time_s"
+    symbol: "dt_DT"
+    description: "Ground-station offline Digital Twin / ROM update cadence (>= 0.2 s solve / >= 1.0 s telemetry cadence)"
+    kind: "input"
+    unit: "s"
+    valid_range: [0.2, 60.0]
+    je180_golden_value: 1.0
+    owner_subsystem: "06_inlet_nozzle_control"
+    upstream_from: []
+    downstream_to: ["08_software_arch_llm_mdo"]
+    optimization_role: "fixed_requirement"
+    evidence:
+      - id: "105"
+        pages: [12, 13, 21]
+        level: "MÔ PHỎNG + ENGINE HOT-FIRE"
+        note: "High-precision model 0.9-2.35 s, reduced DT <= 0.2 s at 1 s monitoring cadence (40-200x slower than 5 ms FADEC)"
+
+  - name: "digital_twin_model_rel_err_pct"
+    symbol: "err_DT"
+    description: "Maximum gas-path steady modeling relative error of calibrated ground Digital Twin virtual entity"
+    kind: "output"
+    unit: "pct"
+    valid_range: [0.1, 10.0]
+    je180_golden_value: 1.5
+    owner_subsystem: "06_inlet_nozzle_control"
+    upstream_from: []
+    downstream_to: []
+    optimization_role: "computed_state"
+    evidence:
+      - id: "105"
+        pages: [13, 14]
+        level: "MÔ PHỎNG + ENGINE HOT-FIRE"
+        note: "Calibrated Digital Twin maintains gas-path error < +/-1.5% (mostly < +/-1.0%)"
+
+  - name: "digital_twin_kde_alarm_active"
+    symbol: "DT_alarm"
+    description: "Ground post-run Kernel Density Estimation (KDE) gas-path degradation / fouling / blade-fracture alarm flag"
+    kind: "output"
+    unit: "bool"
+    valid_range: null
+    je180_golden_value: false
+    owner_subsystem: "06_inlet_nozzle_control"
+    upstream_from: []
+    downstream_to: []
+    optimization_role: "computed_state"
+    evidence:
+      - id: "105"
+        pages: [18, 19]
+        level: "ENGINE HOT-FIRE"
+        note: "KDE thresholds on (P2, T2, P4, T4, T5) detected 100% HPT fouling & blade tip fracture on LM2500+ (p.18 PNG)"
+
+  - name: "fadec_hotfire_signoff_requested"
+    symbol: "FADEC_signoff"
+    description: "Release gate flag requesting hot-fire authorization (HARD_BLOCKED until HIL 100% + pump bench ID + 3D CFD comp map)"
+    kind: "input"
+    unit: "bool"
+    valid_range: null
+    je180_golden_value: false
+    owner_subsystem: "06_inlet_nozzle_control"
+    upstream_from: []
+    downstream_to: ["08_software_arch_llm_mdo"]
+    optimization_role: "fixed_requirement"
+    evidence:
+      - id: "090"
+        pages: [14, 15]
+        level: "TỔNG QUAN"
+        note: "Requires HIL validation prior to hot-fire engine test"
+      - id: "060"
+        pages: [3]
+        level: "AI / SURROGATE BENCHMARK"
+        note: "Deterministic software gate blocks premature release"
+
+  - name: "pump_bench_id_completed"
+    symbol: "Pump_ID_ok"
+    description: "Boolean flag confirming BLDC fuel pump (tau, Td) has been experimentally identified on flow bench"
+    kind: "input"
+    unit: "bool"
+    valid_range: null
+    je180_golden_value: false
+    owner_subsystem: "06_inlet_nozzle_control"
+    upstream_from: []
+    downstream_to: ["08_software_arch_llm_mdo"]
+    optimization_role: "fixed_requirement"
+    evidence:
+      - id: "104"
+        pages: [5, 6]
+        level: "RIG TEST"
+        note: "Experimental bench identification required to prove tau <= 0.050 s & Td <= 0.025 s before engine integration"
+
+  - name: "comp_map_3d_cfd_updated"
+    symbol: "Map3D_ok"
+    description: "Boolean flag confirming FADEC Wf/Pt3 schedules have been regenerated using 3D CFD/rig compressor map (Loop L1)"
+    kind: "input"
+    unit: "bool"
+    valid_range: null
+    je180_golden_value: false
+    owner_subsystem: "06_inlet_nozzle_control"
+    upstream_from: ["02_compressor_diffuser"]
+    downstream_to: ["08_software_arch_llm_mdo"]
+    optimization_role: "fixed_requirement"
+    evidence:
+      - id: "027"
+        pages: [10, 31]
+        level: "0D/1D / GIẢI TÍCH + MÔ PHỎNG"
+        note: "Transient schedule fidelity requires verified 3D CFD/experimental compressor map replacing preliminary 0D map"
+
+equations:
+  - id: "EQ-06-01"
+    name: "Subsonic Inlet Total Pressure Recovery (Bellmouth / Pitot / S-Duct)"
+    formula: "Pt2_Pa = Pt0_Pa * pi_inlet; pi_inlet_pitot_flight = 0.97 - 0.03 * abs(0.6 - M0)^1.35 (subsonic M0 <= 0.95; bellmouth static ~0.990-0.995; S-duct debited by separation/vortex loss dPt_sduct)"
+    variables: ["Pt2_Pa", "pi_inlet", "M0", "inlet_arch_type", "inlet_throat_mach"]
+    validity_bounds: "Subsonic intake M0 <= 0.95; normal-shock recovery required if M0 > 1.0"
+    evidence:
+      - id: "031"
+        pages: [4]
+        level: "0D/1D / GIẢI TÍCH"
+      - id: "035"
+        pages: [2, 9]
+        level: "RIG TEST"
+    replaces_buggy_source: "Replaces constant 0.99/0.98 hardcode in JE-180 control/transient_sim.py L186; avoids #031 Eq.(5)-(6) inverted corrected-speed typo"
+
+  - id: "EQ-06-02"
+    name: "Wellborn Diffusing S-Duct Parametric Centerline & Cubic Radius Law"
+    formula: "For 0 <= theta <= theta_max/2: x_cl = R*sin(theta), z_cl = R*(cos(theta)-1); for theta_max/2 <= theta <= theta_max: x_cl = 2*R*sin(theta_max/2) - R*sin(theta_max-theta), z_cl = 2*R*cos(theta_max/2) - R - R*cos(theta_max-theta); r(theta)/r1 = 1 + 3*(r2/r1 - 1)*(theta/theta_max)^2 - 2*(r2/r1 - 1)*(theta/theta_max)^3; dz/d1 = 2*(R/d1)*(1 - cos(theta_max/2))"
+    variables: ["s_duct_area_ratio_A2_A1", "s_duct_length_to_d1_ratio", "s_duct_offset_to_d1_ratio", "s_duct_turn_angle_half_deg", "D1t_imp_m"]
+    validity_bounds: "Circular-section diffusing S-duct benchmark (Wellborn: r1=10.21 cm, r2=12.57 cm, A2/A1=1.52, R=5*d1, theta_max/2=30 deg, dz/d1=1.34, L/d1=5.0); 3D CFD required when dz/d1 > 0.8"
+    evidence:
+      - id: "035"
+        pages: [4]
+        level: "RIG TEST"
+      - id: "036"
+        pages: [22, 70]
+        level: "RIG TEST + CFD/FEA"
+
+  - id: "EQ-06-03"
+    name: "Inlet Circumferential Distortion Indices (DC60 & KD2) and Installed Surge Margin Debit"
+    formula: "inlet_dc60_index = (Pt2_min60_Pa - Pt2_avg_Pa) / q2_avg_Pa (negative convention); inlet_kd2_index = sum_rings(w_r * ((Pt_max_r - Pt_min_r)/Pt_avg_r) * theta_r_deg); sm_effective_installed_pct = SM_nasa_pct - inlet_sm_loss_distortion_pct; inlet_thrust_loss_distortion_pct = max(0, 0.004 * (inlet_kd2_index - 600.0))"
+    variables: ["inlet_dc60_index", "inlet_kd2_index", "SM_nasa_pct", "inlet_sm_loss_distortion_pct", "sm_effective_installed_pct", "inlet_thrust_loss_distortion_pct", "inlet_egt_rise_distortion_pct"]
+    validity_bounds: "KD2 thrust-loss ramp anchored on J402 hot-fire Fig.13 (#107 p.5 PNG: 0% for KD2<=600, ~4% at KD2=1600); micro-scale DC60->dSM transfer curve flagged as GAP-P0-SDUCT-MICRO-DISTORTION-MAP"
+    evidence:
+      - id: "107"
+        pages: [5, 6]
+        level: "ENGINE HOT-FIRE"
+      - id: "109"
+        pages: [11]
+        level: "ENGINE HOT-FIRE + RIG TEST"
+
+  - id: "EQ-06-04"
+    name: "Fixed Convergent Exhaust Nozzle Real-Gas Choked / Unchoked Expansion & Gross Thrust"
+    formula: "NPR = (tailpipe_pt_recovery * Pt5_Pa) / P0_Pa; nozzle_eff = nozzle_velocity_coeff_Cv^2; nozzle_area_eff_m2 = nozzle_discharge_coeff * A9_geom_m2; if NPR >= nozzle_npr_crit: M9 = 1.0, T9 = T_star(Tt5, nozzle_eff), P9 = P_crit, V9 = sqrt(gamma*R*T9), F_gross = mdot_turb_kg_s * V9 + (P9 - P0_Pa) * nozzle_area_eff_m2; else: P9 = P0_Pa, h9 = h_t5 - nozzle_eff*(h_t5 - h9s), V9 = sqrt(2*(h_t5 - h9)), F_gross = mdot_turb_kg_s * V9; nozzle_gross_thrust_coeff_Cfg = F_gross / F_ideal_isentropic"
+    variables: ["NPR", "nozzle_npr_crit", "nozzle_eff", "nozzle_velocity_coeff_Cv", "nozzle_discharge_coeff", "nozzle_area_eff_m2", "A9_geom_m2", "tailpipe_pt_recovery", "Pt5_Pa", "P0_Pa", "Tt5_K", "T9_K", "V9_m_s", "mdot_turb_kg_s", "nozzle_gross_thrust_coeff_Cfg", "F_net_N"]
+    validity_bounds: "Real-gas NASA Glenn polynomials (cycle/thermo.py) matching cycle/on_design.py L246-278 with no double-counting between nozzle_eff=Cv^2 and diagnostic Cfg = F_gross/F_ideal_isentropic (#034 Eq.1 p.10 PNG); swirl cosine momentum loss nozzle_swirl_thrust_loss_pct = (1 - cos(alpha5_exit_swirl_deg))*100"
+    evidence:
+      - id: "031"
+        pages: [7]
+        level: "0D/1D / GIẢI TÍCH"
+      - id: "034"
+        pages: [10, 17, 32]
+        level: "ENGINE HOT-FIRE"
+    replaces_buggy_source: "Replaces #031 p.7 PNG Eq.(25) sign typo (omitted minus sign in pi_N^(-(k_N-1)/k_N)) and avoids double-counting Cfg on top of nozzle_eff=Cv^2"
+
+  - id: "EQ-06-05"
+    name: "NACA Altitude-Independent Choked Convergent Nozzle In-Flight Thrustmeter"
+    formula: "F_jet_measured_N = inflight_thrustmeter_Cj * A9_geom_m2 * (1.25 * tailpipe_pt_recovery * Pt5_Pa - P0_Pa)"
+    variables: ["inflight_thrustmeter_Cj", "A9_geom_m2", "tailpipe_pt_recovery", "Pt5_Pa", "P0_Pa", "nozzle_choked_sls", "inflight_thrustmeter_err_pct"]
+    validity_bounds: "Strictly valid ONLY for choked non-ejector convergent nozzles (NPR >= nozzle_npr_crit); constant 1.25 covers gamma in [1.25, 1.34] (1.24-1.265); accuracy +/-1.5% calibrated, +/-3.0% uncalibrated at Cj=0.97"
+    evidence:
+      - id: "033"
+        pages: [4, 6, 8, 15]
+        level: "0D/1D / GIẢI TÍCH + ENGINE HOT-FIRE"
+
+  - id: "EQ-06-06"
+    name: "Test-Stand Preloaded Load-Cell Gross Thrust Tare Balance"
+    formula: "F_gross_measured_N = F_loadcell_N + F_inlet_mom_N + F_lab_seal_N + F_spring_flexure_N + F_cell_drag_N + F_friction_N; F_inlet_mom_N = mdot_air_kg_s * V1 + A1 * (Ps1 - P0_Pa)"
+    variables: ["F_net_N", "mdot_air_kg_s", "P0_Pa", "test_stand_loadcell_err_pct", "test_stand_tare_correction_enabled"]
+    validity_bounds: "Static sea-level & altitude test cells; requires pre- and post-run dead-weight calibration and flexure/fuel-hose tare subtraction"
+    evidence:
+      - id: "034"
+        pages: [5, 7, 10]
+        level: "ENGINE HOT-FIRE"
+      - id: "090"
+        pages: [7, 8]
+        level: "TỔNG QUAN"
+
+  - id: "EQ-06-07"
+    name: "Optional Lobed-Mixer Ejector Shroud Mixing & Static Thrust Augmentation Trade"
+    formula: "ejector_thrust_aug_ratio = F_ejector / F_primary <= 1.09 (static M0=0, L/D_shroud ~ 1.0 with 6-10 loop lobes); penalty at 12 lobes (-1% thrust, degraded beta_mix) and cruise M0 > 0.30 (secondary ram drag)"
+    variables: ["nozzle_arch_type", "ejector_lobe_count", "ejector_thrust_aug_ratio", "M0", "D5_turb_tip_m"]
+    validity_bounds: "Verified on 180 N micro-turbojet static bench + CFX CFD; not recommended for high-subsonic cruise UAVs (M0 > 0.30)"
+    evidence:
+      - id: "037"
+        pages: [3, 16, 17, 18]
+        level: "CFD/FEA + ENGINE HOT-FIRE"
+
+  - id: "EQ-06-08"
+    name: "Nonlinear Single-Shaft Rotor Angular-Momentum Transient ODE"
+    formula: "J_rotor_kg_m2 * d(omega)/dt = (W_t_W * eta_m - W_c_W - P_PMG_load_W + P_starter_W) / max(omega, omega_min); tau_rotor = J_rotor_kg_m2 * omega_des_rad_s^2 / W_c_W; dN_rpm/dt = (30/pi)^2 * (1/(N_rpm * J_rotor_kg_m2)) * P_net_W"
+    variables: ["J_rotor_kg_m2", "omega_des_rad_s", "N_des_rpm", "W_t_W", "W_c_W", "eta_m", "P_elec_W", "pmg_regen_brake_power_W", "starter_bldc_peak_power_W", "rotor_mech_time_const_s"]
+    validity_bounds: "Single-shaft turbojet with rigid shaft polar inertia J_rotor from 3D CAD; integrated at dt <= min(10 ms, 0.02*tau_rotor)"
+    evidence:
+      - id: "027"
+        pages: [30]
+        level: "0D/1D / GIẢI TÍCH + MÔ PHỎNG"
+    replaces_buggy_source: "Corrects loose '#027 p.44 / #031 p.11' citations in JE-180 control/transient_sim.py L10 -> verified exact derivation on #027 p.30 PNG Eq.(44)-(47)"
+
+  - id: "EQ-06-09"
+    name: "Instantaneous 2D Gas-Path Mass Continuity Matching (NGV + Nozzle) & Optional Volume Storage"
+    formula: "r_ngv(beta, PR_t) = [mdot_turb_kg_s * sqrt(Tt4_K)/Pt4_Pa - ngv_flow_capacity_SI * f_turb(PR_t)] / ngv_flow_capacity_SI = 0; r_noz(beta, PR_t) = [mdot_noz(Tt5_K, Pt5_Pa, P0_Pa, nozzle_eff, nozzle_area_eff_m2) - mdot_turb_kg_s] / mdot_turb_kg_s = 0; optional plenum storage d(rho*V)/dt = mdot_in - mdot_out"
+    variables: ["ngv_flow_capacity_SI", "PR_t", "Tt4_K", "Pt4_Pa", "Tt5_K", "Pt5_Pa", "P0_Pa", "nozzle_eff", "nozzle_area_eff_m2", "mdot_turb_kg_s", "secondary_air_bleed_frac"]
+    validity_bounds: "Warm-started damped 2D Newton converges in <5 iterations per 5 ms tick; add lumped volume ODE Eq.(D2)-(D3) (#027 p.55) for high-frequency >10 Hz surge dynamics"
+    evidence:
+      - id: "027"
+        pages: [10, 11, 55, 56]
+        level: "0D/1D / GIẢI TÍCH + MÔ PHỎNG"
+
+  - id: "EQ-06-10"
+    name: "Corrected Speed & Altitude/Mach-Scaled Wf/Pt3 Schedule Normalization"
+    formula: "theta_2 = Tt2_K / 288.15; delta_2 = Pt2_Pa / 101325.0; Nc_frac = (N_rpm / N_des_rpm) / sqrt(theta_2); Wf_corr_ratio = mdot_fuel_comb_kg_s / (Pt3_Pa * sqrt(theta_2))"
+    variables: ["Tt2_K", "Pt2_Pa", "Pt3_Pa", "N_des_rpm", "mdot_fuel_comb_kg_s", "rni_inlet"]
+    validity_bounds: "Standard gas-turbine similitude valid for RNI >= 0.50 (#040 p.17); below RNI = 0.50 apply altitude surge-margin & efficiency derating (GAP-P0-RNI-MICRO-ALT)"
+    evidence:
+      - id: "028"
+        pages: [9, 12]
+        level: "ENGINE HOT-FIRE"
+      - id: "040"
+        pages: [12, 17]
+        level: "ENGINE HOT-FIRE"
+    replaces_buggy_source: "Explicitly corrects #031 p.4 PNG Eq.(5)-(6) typo that multiplied n * sqrt(Tt2/288.15) instead of dividing by sqrt(theta_2)"
+
+  - id: "EQ-06-11"
+    name: "BLDC Fuel Metering Pump Nonlinear Transfer Function with Transport Dead-Time"
+    formula: "G_pump(s) = mdot_f_act(s) / u_cmd(s) = [K_nl(PWM) / (fuel_pump_tau_s * s + 1)] * exp(-fuel_pump_dead_time_s * s); discrete ring buffer delay_steps = round(fuel_pump_dead_time_s / dt_s); mdot_f_pump_total = mdot_fuel_comb_kg_s * (1 + bearing_lube_fuel_frac)"
+    variables: ["fuel_pump_tau_s", "fuel_pump_dead_time_s", "fuel_line_length_m", "mdot_fuel_comb_kg_s", "bearing_lube_fuel_frac", "mdot_fuel_total_tank_kg_s", "fuel_pump_max_dp_Pa", "nozzle_dp_max_Pa"]
+    validity_bounds: "Identified on iSTC-21v bench (T=0.30 s, Td=0.60 s, MAPE=1.82%, #104 p.6 PNG); JE-180 close-coupled spec requires tau <= 0.050 s & Td <= 0.025 s to keep SnapDecel < 4.0 s"
+    evidence:
+      - id: "104"
+        pages: [5, 6, 15, 16]
+        level: "MÔ PHỎNG + RIG TEST + ENGINE HOT-FIRE"
+      - id: "109"
+        pages: [10]
+        level: "ENGINE HOT-FIRE"
+
+  - id: "EQ-06-12"
+    name: "200 Hz Deterministic Min-Max FADEC Fuel Selector & Scale-Normalized Anti-Windup PI"
+    formula: "mdot_f_cmd = max(mdot_f_decel_LBO, min(mdot_f_PI, mdot_f_accel_surge, mdot_f_EGT_trim, mdot_f_overspeed)); mdot_f_PI = mdot_f_ff(Nc) + mdot_fuel_comb_kg_s * (kp_norm * e_N + ki_norm * int(e_N dt)); mdot_f_accel_surge = (Wf_over_Pt3_max(Nc)) * Pt3_used; mdot_f_decel_LBO = (Wf_over_Pt3_min(Nc)) * Pt3_used"
+    variables: ["fadec_loop_dt_ms", "fadec_loop_freq_Hz", "mdot_fuel_comb_kg_s", "Pt3_Pa", "mdot_f_max_accel_kg_s", "mdot_f_min_decel_kg_s", "egt_transient_limit_C", "N_hard_fuel_cut_pct", "block1_al_cap_pct", "ai_in_fadec_loop_allowed"]
+    validity_bounds: "100% deterministic embedded execution at dt <= 5 ms (200 Hz); ZERO LLM/ML in control loop; normalized gains scale cleanly across 20-2000 N"
+    evidence:
+      - id: "028"
+        pages: [12, 13, 24]
+        level: "ENGINE HOT-FIRE"
+      - id: "060"
+        pages: [3]
+        level: "AI / SURROGATE BENCHMARK"
+
+  - id: "EQ-06-13"
+    name: "Transient Deceleration LBO Floor & Coaxial PMG Regenerative Braking Coupling"
+    formula: "phi_pz_decel_min_transient = far_decel_min_transient / (0.06818 * f_pz_air_frac) >= max(0.42, 1.10 * phi_lbo_pred); during snap decel (N_cmd < N_pct - 2%): P_PMG_load = pmg_regen_brake_power_W -> raises |d(omega)/dt| so t_snap_decel_100_50_s < 4.0 s without crossing LBO"
+    variables: ["far_decel_min_transient", "phi_pz_decel_min_transient", "phi_lbo_pred", "far_combustor_idle", "pmg_regen_brake_power_W", "t_snap_decel_100_50_s"]
+    validity_bounds: "Steady idle must return to far_combustor_idle >= 0.014 (#013 p.18); resolves JE-180 metadata vs solver floor discrepancy"
+    evidence:
+      - id: "013"
+        pages: [18]
+        level: "RIG TEST"
+      - id: "104"
+        pages: [6]
+        level: "MÔ PHỎNG + RIG TEST"
+
+  - id: "EQ-06-14"
+    name: "Self-Teaching Fail-Operational Sensor Fault Detection, Table Synthesis & >96% Command Rate Limit"
+    formula: "Fault P3 if (Pt3_meas < 0.8*P0_Pa or Pt3_meas > 1.5*Pt3_max or |dPt3/dt| > dPt3_lim) -> Pt3_used = Table_Pt3_of_N(N_meas); Fault N if (N_meas < 15% when Pt3 > 1.3*P0 or |dN/dt| > dN_lim) -> switch to PMG 3-phase EMF backup, else N_used = Table_N_of_Pt3(Pt3_meas); if fail_op and N_used >= fail_op_rate_limit_onset_pct: |dN_cmd/dt| <= (100 - fail_op_rate_limit_onset_pct) / fail_op_ramp_96_to_100_s"
+    variables: ["fail_operational_enabled", "fail_op_detect_time_ms", "fail_op_rate_limit_onset_pct", "fail_op_ramp_96_to_100_s", "fail_op_p3_overshoot_pct", "fail_op_p3_final_N_pct", "fail_op_n_overshoot_pct", "fail_op_n_final_N_pct", "rpm_backup_emf_enabled"]
+    validity_bounds: "Dual simultaneous (P3 + N) failure reverts to rate-limited open-loop Wf(throttle) schedule capped at 85-90% thrust (#029 p.16-17)"
+    evidence:
+      - id: "029"
+        pages: [10, 13, 14, 16, 17, 25]
+        level: "ENGINE HOT-FIRE"
+
+  - id: "EQ-06-15"
+    name: "Multi-Point Circumferential EGT Sensor Lag & Plane-Average Rejection of Single-Point Bias"
+    formula: "EGT_plane_avg = (1/N_valid) * sum(EGT_probe_i) with egt_probe_count >= 3 (median/trimmed mean rejecting open/short thermocouple); tau_EGT * d(EGT_sensed)/dt = (Tt5_K - 273.15) - EGT_sensed"
+    variables: ["egt_probe_count", "egt_thermocouple_tau_s", "Tt5_K", "egt_transient_max_C", "egt_transient_limit_C"]
+    validity_bounds: "Eliminates >10% low-RPM circumferential temperature bias observed with single-point probe (#089 p.16); apply velocity recovery & radiation correction on bench (#090 p.7-8)"
+    evidence:
+      - id: "089"
+        pages: [16]
+        level: "CFD/FEA + ENGINE HOT-FIRE"
+      - id: "090"
+        pages: [6, 7, 8]
+        level: "TỔNG QUAN"
+
+  - id: "EQ-06-16"
+    name: "Ground BLDC Coaxial Start & Air-Launch Windmilling Sub-Idle Dynamics"
+    formula: "J_rotor_kg_m2 * d(omega)/dt = T_starter(omega) + T_aero_turb(omega, M0, alt) - T_drag_comp_brg(omega, M0, alt); T_starter = min(starter_max_torque_Nm, starter_bldc_peak_power_W / max(omega, 1.0)) for N < start_starter_cutoff_N_pct; Windmill light-off requires N_wm >= 6,000 rpm, T_comb_preheat >= 465 K (vaporizers), and M0 in [windmill_M0_min, windmill_M0_max]"
+    variables: ["J_rotor_kg_m2", "starter_bldc_peak_power_W", "starter_max_torque_Nm", "start_lightoff_N_pct", "start_starter_cutoff_N_pct", "t_ground_start_idle_s", "start_egt_peak_C", "windmill_M0_min", "windmill_M0_max", "windmill_lightoff_N_rpm", "windmill_preheat_T_comb_K"]
+    validity_bounds: "Ground start <= 7.0 s (#024 p.11); MTE-D ground wind-tunnel kerosene envelope closes at Ma0~0.16 (Fig.16 #102 p.7 PNG); high-altitude -35 C windmill requires pyro/high-dp igniter (#109 p.11) and is flagged GAP-P0-ALT-COLD-LIGHT-OFF"
+    evidence:
+      - id: "102"
+        pages: [5, 6, 7, 8, 9]
+        level: "ENGINE HOT-FIRE + CFD/FEA"
+      - id: "109"
+        pages: [7, 10, 11]
+        level: "ENGINE HOT-FIRE"
+      - id: "024"
+        pages: [11]
+        level: "TỔNG QUAN"
+
+  - id: "EQ-06-17"
+    name: "Optional Turbofan Power Ratio (TPR) Subsonic Thrust Control & Deterioration Index"
+    formula: "TPR = (Pt3_Pa / Pt2_Pa) * sqrt(Tt5_K / Tt2_K); TPR_ref(M0) = TPR_nom * f_mod(M0); Health_deterioration_index = 1000 * (1 - F_act / F_nom)"
+    variables: ["fadec_primary_control_mode", "Pt3_Pa", "Pt2_Pa", "Tt5_K", "Tt2_K", "M0", "F_net_N"]
+    validity_bounds: "Quasi-steady subsonic flight M0 <= 0.95; uses existing cold compressor-exit Pt3 & EGT Tt5 sensors (NO hot-section Pt5 rake needed, unlike EPR) and partially recovers up to 5.5% thrust loss from component deterioration vs pure Nc control (#031 Eq.1 p.1 PNG, p.10-11)"
+    evidence:
+      - id: "031"
+        pages: [1, 3, 10, 11]
+        level: "0D/1D / GIẢI TÍCH + MÔ PHỎNG"
+
+  - id: "EQ-06-18"
+    name: "Offline Ground-Station Digital Twin KDE Gas-Path Fault Warning Statistic"
+    formula: "r_i = |y_meas,i - y_DT,i| / ((y_DT,max,i - y_DT,min,i) / 2) * 100%; Alarm if r_i > [r]_KDE,i where P(x <= [r]_KDE,i) = 1 - alpha (99.7% Gaussian KDE with optimal bandwidth h_AMISE on normal runs); strictly dt_DT >= 0.2-1.0 s off-board"
+    variables: ["digital_twin_enabled_ground_only", "digital_twin_cycle_time_s", "digital_twin_model_rel_err_pct", "digital_twin_kde_alarm_active"]
+    validity_bounds: "Ground-station post-run / test-cell health monitoring ONLY (40-200x slower than 5 ms flight FADEC); denominator (y_DT,max,i - y_DT,min,i)/2 is half the simulated ambient envelope span at current load (#105 Eq.12-20 p.6-7, 17; Table 13 r-thresholds 30.2-52.5% verified on LM2500+ p.18-21)"
+    evidence:
+      - id: "105"
+        pages: [6, 7, 12, 13, 14, 17, 18, 19, 21]
+        level: "MÔ PHỎNG + ENGINE HOT-FIRE"
+      - id: "103"
+        pages: [4, 9]
+        level: "AI / SURROGATE BENCHMARK"
+
+gates:
+  - id: "GATE-06-01"
+    name: "Inlet Total Pressure Recovery & Subsonic Throat Mach Bounds"
+    expression: "0.88 <= pi_inlet <= 1.0 and 0.25 <= inlet_throat_mach <= 0.72 and ((inlet_arch_type in ('pitot_axisymmetric', 'bellmouth_test_stand') and pi_inlet >= 0.96) or (inlet_arch_type in ('s_duct_submerged', 'flush_naca_missile') and pi_inlet >= 0.90))"
+    severity: "HARD_BLOCK"
+    evidence:
+      - id: "031"
+        pages: [4]
+        level: "0D/1D / GIẢI TÍCH"
+      - id: "035"
+        pages: [2, 5, 9]
+        level: "RIG TEST"
+
+  - id: "GATE-06-02"
+    name: "S-Duct / Flush Inlet Distortion Limits (DC60, KD2), Wellborn Geometry & Installed Surge Margin"
+    expression: "inlet_dc60_index >= -1.20 and inlet_kd2_index <= 1600.0 and sm_effective_installed_pct >= 12.0 and abs(sm_effective_installed_pct - (SM_nasa_pct - inlet_sm_loss_distortion_pct)) <= 0.25 and ((inlet_arch_type in ('s_duct_submerged', 'flush_naca_missile') and 1.0 <= s_duct_area_ratio_A2_A1 <= 1.65 and s_duct_length_to_d1_ratio >= 2.5 and 0.0 < s_duct_offset_to_d1_ratio <= 1.80) or (inlet_arch_type in ('pitot_axisymmetric', 'bellmouth_test_stand') and s_duct_offset_to_d1_ratio == 0.0))"
+    severity: "HARD_BLOCK"
+    evidence:
+      - id: "036"
+        pages: [22, 70]
+        level: "RIG TEST + CFD/FEA"
+      - id: "107"
+        pages: [5, 6]
+        level: "ENGINE HOT-FIRE"
+      - id: "109"
+        pages: [11]
+        level: "ENGINE HOT-FIRE + RIG TEST"
+
+  - id: "GATE-06-03"
+    name: "Fixed Convergent / Ejector Nozzle Coefficients (Cv, Cd), NPR Consistency, Choking & Lobe Saturation Cap"
+    expression: "0.90 <= nozzle_eff <= 0.995 and 0.92 <= nozzle_discharge_coeff <= 0.995 and abs(nozzle_eff - nozzle_velocity_coeff_Cv ** 2) <= 0.002 and abs(nozzle_area_eff_m2 - nozzle_discharge_coeff * A9_geom_m2) / A9_geom_m2 <= 0.005 and abs(NPR - tailpipe_pt_recovery * Pt5_Pa / P0_Pa) / NPR <= 0.005 and (nozzle_choked_sls == (NPR >= nozzle_npr_crit)) and ((nozzle_arch_type == 'lobed_ejector_static_ir' and 6 <= ejector_lobe_count <= 10 and ejector_thrust_aug_ratio <= 1.10) or (nozzle_arch_type in ('fixed_convergent_conical', 'fixed_convergent_annular_plug') and ejector_lobe_count == 0 and abs(ejector_thrust_aug_ratio - 1.0) <= 0.001))"
+    severity: "HARD_BLOCK"
+    evidence:
+      - id: "031"
+        pages: [7]
+        level: "0D/1D / GIẢI TÍCH"
+      - id: "034"
+        pages: [17, 32]
+        level: "ENGINE HOT-FIRE"
+      - id: "037"
+        pages: [16, 17, 18]
+        level: "CFD/FEA + ENGINE HOT-FIRE"
+
+  - id: "GATE-06-04"
+    name: "Test-Stand Thrust Tare Accounting & In-Flight Choked Thrustmeter Calibration Bounds"
+    expression: "test_stand_tare_correction_enabled == True and test_stand_loadcell_err_pct <= 1.5 and (not nozzle_choked_sls or (0.93 <= inflight_thrustmeter_Cj <= 0.99 and inflight_thrustmeter_err_pct <= 3.0))"
+    severity: "HARD_BLOCK"
+    evidence:
+      - id: "033"
+        pages: [2, 4, 8]
+        level: "0D/1D / GIẢI TÍCH + ENGINE HOT-FIRE"
+      - id: "034"
+        pages: [7, 10]
+        level: "ENGINE HOT-FIRE"
+      - id: "090"
+        pages: [7, 8]
+        level: "TỔNG QUAN"
+
+  - id: "GATE-06-05"
+    name: "Real-Time Deterministic FADEC Loop Rate (<= 10 ms & <= 2% tau_rotor) and Hard Zero-AI Flight Control Lock"
+    expression: "ai_in_fadec_loop_allowed == False and fadec_loop_dt_ms <= min(10.0, 20.0 * rotor_mech_time_const_s) and abs(fadec_loop_freq_Hz - 1000.0 / fadec_loop_dt_ms) <= 1.0"
+    severity: "HARD_BLOCK"
+    evidence:
+      - id: "028"
+        pages: [24]
+        level: "ENGINE HOT-FIRE"
+      - id: "060"
+        pages: [3]
+        level: "AI / SURROGATE BENCHMARK"
+      - id: "105"
+        pages: [12, 21]
+        level: "MÔ PHỎNG + ENGINE HOT-FIRE"
+
+  - id: "GATE-06-06"
+    name: "BLDC Fuel Pump Dynamic Lag (tau), Transport Dead-Time (Td), Close-Coupled Length, SnapDecel < 4.0 s & Filtration Contract"
+    expression: "fuel_pump_tau_s <= fuel_pump_tau_max_spec_s and fuel_pump_dead_time_s <= fuel_pump_dead_time_max_spec_s and t_snap_decel_100_50_s < 4.0 and fuel_pump_max_dp_Pa >= 1.15 * nozzle_dp_max_Pa and fuel_filtration_rating_um <= 15.0 and (fuel_pump_arch_type != 'bldc_gear_close_coupled' or fuel_line_length_m <= 0.35)"
+    severity: "HARD_BLOCK"
+    evidence:
+      - id: "104"
+        pages: [5, 6]
+        level: "MÔ PHỎNG + RIG TEST + ENGINE HOT-FIRE"
+      - id: "109"
+        pages: [10]
+        level: "ENGINE HOT-FIRE"
+
+  - id: "GATE-06-07"
+    name: "Transient Snap & Slam Acceleration Settling Times (< 5.0 s / < 8.0 s), Surge Margin (>= 5%) & Overshoot (<= 1.0%)"
+    expression: "t_snap_accel_75_100_s < 5.0 and t_snap_accel_75_100_s <= t_slam_accel_50_100_s < 8.0 and sm_transient_min_pct >= 5.0 and accel_max_N_overshoot_pct <= 1.0 and Tt4_transient_max_K <= Tt4_K + 100.0"
+    severity: "HARD_BLOCK"
+    evidence:
+      - id: "028"
+        pages: [12, 23]
+        level: "ENGINE HOT-FIRE"
+      - id: "040"
+        pages: [12, 17]
+        level: "ENGINE HOT-FIRE"
+
+  - id: "GATE-06-08"
+    name: "Transient Deceleration LBO Flameout Floor & Steady Idle FAR >= 0.014 Protection"
+    expression: "far_combustor_idle >= 0.014 and phi_pz_decel_min_transient >= max(0.42, 1.10 * phi_lbo_pred) and far_decel_min_transient >= 0.0085"
+    severity: "HARD_BLOCK"
+    evidence:
+      - id: "013"
+        pages: [18]
+        level: "RIG TEST"
+
+  - id: "GATE-06-09"
+    name: "Transient & Start EGT Ceiling and Material-Aware Overspeed Hard-Cut Protection (Block 1 Al-2618/Al-7075 vs Ti/Ni)"
+    expression: "egt_transient_max_C <= egt_transient_limit_C and start_egt_peak_C <= egt_transient_limit_C and ((comp_impeller_material in ('Al-2618-T61_CNC', 'Al-7075-T6_CNC') and block1_al_cap_pct <= 90.0 and block1_al_cap_pct < N_hard_fuel_cut_pct <= 94.5) or (comp_impeller_material not in ('Al-2618-T61_CNC', 'Al-7075-T6_CNC') and N_overspeed_qual_pct < N_hard_fuel_cut_pct <= 112.0))"
+    severity: "HARD_BLOCK"
+    evidence:
+      - id: "040"
+        pages: [12, 13]
+        level: "ENGINE HOT-FIRE"
+      - id: "090"
+        pages: [6, 9]
+        level: "TỔNG QUAN"
+
+  - id: "GATE-06-10"
+    name: "Circumferential Multi-Point EGT Probe Ring (>= 3) & EMI-Shielded RPM Instrumentation"
+    expression: "egt_probe_count >= 3 and rpm_emi_shielding_verified == True and (rpm_sensor_arch_type != 'optical_bench_only' or (alt_m == 0.0 and M0 == 0.0)) and (start_arch_type != 'coaxial_bldc_pmg_ground_and_windmill_reserve' or rpm_backup_emf_enabled == True)"
+    severity: "HARD_BLOCK"
+    evidence:
+      - id: "089"
+        pages: [16]
+        level: "CFD/FEA + ENGINE HOT-FIRE"
+      - id: "090"
+        pages: [7, 8]
+        level: "TỔNG QUAN"
+
+  - id: "GATE-06-11"
+    name: "Fail-Operational P3 & N Sensor Dropout Detection (1 tick <= t <= 20 ms), Settling (< 6 s) and Overshoot-Free Recovery"
+    expression: "fail_operational_enabled == True and fadec_loop_dt_ms <= fail_op_detect_time_ms <= 20.0 and fail_op_p3_t95_s < 6.0 and fail_op_p3_overshoot_pct <= 1.0 and fail_op_p3_final_N_pct >= 98.5 and fail_op_n_t95_s < 6.0 and fail_op_n_overshoot_pct <= 1.5 and fail_op_n_final_N_pct >= 98.5 and 94.0 <= fail_op_rate_limit_onset_pct <= 98.5"
+    severity: "HARD_BLOCK"
+    evidence:
+      - id: "029"
+        pages: [10, 13, 14, 17, 25]
+        level: "ENGINE HOT-FIRE"
+
+  - id: "GATE-06-12"
+    name: "Ground Start Rapid Time (<= target) & Air-Launch Windmill Ignition Envelope Verification"
+    expression: "t_ground_start_idle_s <= t_ground_start_target_max_s and start_lightoff_N_pct < start_starter_cutoff_N_pct < N_idle_pct and (not (windmill_start_required or start_arch_type == 'windmill_air_launch_primary') or (windmill_M0_min < windmill_M0_max and windmill_lightoff_N_rpm >= 6000.0 and (fuel_injection_type != 'vaporizer_plain_bore' or windmill_preheat_T_comb_K >= 465.0) and (windmill_altitude_max_m <= 1500.0 or ignition_system_type in ('torch_starter_rail', 'propane_or_pyro_pilot'))))"
+    severity: "HARD_BLOCK"
+    evidence:
+      - id: "024"
+        pages: [11]
+        level: "TỔNG QUAN"
+      - id: "102"
+        pages: [6, 7, 9]
+        level: "ENGINE HOT-FIRE"
+      - id: "109"
+        pages: [7, 11]
+        level: "ENGINE HOT-FIRE"
+
+  - id: "GATE-06-13"
+    name: "Offline Digital Twin Ground Boundary & Mandatory HIL / Pump-ID / 3D-CFD Hot-Fire Sign-Off Gate"
+    expression: "digital_twin_enabled_ground_only == True and digital_twin_cycle_time_s >= 0.2 and (not hil_verification_completed or (hil_fault_injection_pass_rate_pct is not None and hil_fault_injection_pass_rate_pct >= 99.9)) and (not fadec_hotfire_signoff_requested or (hil_verification_completed == True and hil_fault_injection_pass_rate_pct is not None and hil_fault_injection_pass_rate_pct >= 99.9 and pump_bench_id_completed == True and comp_map_3d_cfd_updated == True and (inlet_arch_type not in ('s_duct_submerged', 'flush_naca_missile') or s_duct_3d_cfd_verified == True)))"
+    severity: "HARD_BLOCK"
+    evidence:
+      - id: "090"
+        pages: [14, 15]
+        level: "TỔNG QUAN"
+      - id: "104"
+        pages: [6]
+        level: "RIG TEST"
+      - id: "105"
+        pages: [12, 13, 21]
+        level: "MÔ PHỎNG + ENGINE HOT-FIRE"
+      - id: "036"
+        pages: [70, 81]
+        level: "RIG TEST + CFD/FEA"
+
+  - id: "GATE-06-14"
+    name: "Recommended 4-Probe EGT Ring, Close-Coupled Fuel Line (<= 0.25 m) & Transient SM Schedule Floor (>= 8.5%)"
+    expression: "egt_probe_count >= 4 and fuel_line_length_m <= 0.25 and sm_transient_min_pct >= 8.5"
+    severity: "WARNING"
+    evidence:
+      - id: "089"
+        pages: [16]
+        level: "CFD/FEA + ENGINE HOT-FIRE"
+      - id: "104"
+        pages: [6]
+        level: "RIG TEST + ENGINE HOT-FIRE"
+
+  - id: "GATE-06-15"
+    name: "Inlet Zero-Loss Distortion Knee (KD2 <= 600, DC60 >= -0.40) & Turbine Exit Swirl Penalty Advisory"
+    expression: "inlet_kd2_index <= 600.0 and inlet_dc60_index >= -0.40 and abs(alpha5_exit_swirl_deg) <= 15.0"
+    severity: "WARNING"
+    evidence:
+      - id: "107"
+        pages: [5, 6]
+        level: "ENGINE HOT-FIRE"
+      - id: "109"
+        pages: [11]
+        level: "ENGINE HOT-FIRE + RIG TEST"
+
+  - id: "GATE-06-16"
+    name: "S-Duct Vortex Generator Advisory, Ejector Cruise Drag Warning & Rear Bearing RTD Thermal Limit"
+    expression: "(inlet_arch_type not in ('s_duct_submerged', 'flush_naca_missile') or s_duct_offset_to_d1_ratio <= 1.0 or s_duct_vortex_generators_enabled == True) and (nozzle_arch_type != 'lobed_ejector_static_ir' or M0 <= 0.30) and bearing_temp_rear_K <= 473.15"
+    severity: "WARNING"
+    evidence:
+      - id: "036"
+        pages: [83]
+        level: "RIG TEST + CFD/FEA"
+      - id: "037"
+        pages: [17]
+        level: "CFD/FEA + ENGINE HOT-FIRE"
+      - id: "090"
+        pages: [7]
+        level: "TỔNG QUAN"
+
+coupling_loops:
+  - id: "L5"
+    from_subsystem: "06_inlet_nozzle_control"
+    to_subsystem: "01_cycle_thermo_cht"
+    variables: ["pi_inlet", "nozzle_eff", "nozzle_discharge_coeff"]
+    convergence_criterion: "abs(delta_pi_inlet) < 0.002 and abs(delta_nozzle_eff) < 0.002 and abs(delta_nozzle_discharge_coeff) < 0.002"
+
+  - id: "L8_FUEL_CTRL_LBO"
+    from_subsystem: "06_inlet_nozzle_control"
+    to_subsystem: "03_combustor_injection"
+    variables: ["fuel_pump_tau_s", "fuel_pump_dead_time_s", "far_combustor_idle", "phi_lbo_pred"]
+    convergence_criterion: "t_snap_decel_100_50_s < 4.0 and phi_pz_decel_min_transient >= max(0.42, 1.10 * phi_lbo_pred)"
+
+  - id: "L5_INERTIA_CONTROL"
+    from_subsystem: "05_fea_rotordynamics"
+    to_subsystem: "06_inlet_nozzle_control"
+    variables: ["J_rotor_kg_m2", "m_rotor_kg", "eta_m", "bearing_lube_fuel_frac", "secondary_air_bleed_frac"]
+    convergence_criterion: "abs(delta_J_rotor) / J_rotor_kg_m2 < 0.01 and abs(delta_eta_m) < 0.001"
+
+  - id: "L6_INLET_DISTORTION"
+    from_subsystem: "06_inlet_nozzle_control"
+    to_subsystem: "02_compressor_diffuser"
+    variables: ["pi_inlet", "inlet_dc60_index", "inlet_kd2_index", "inlet_sm_loss_distortion_pct", "sm_effective_installed_pct"]
+    convergence_criterion: "sm_effective_installed_pct >= 12.0 and abs(delta_inlet_sm_loss_distortion_pct) < 0.25"
+
+  - id: "L6_TURB_NOZZLE_MATCH"
+    from_subsystem: "04_turbine_hot_section"
+    to_subsystem: "06_inlet_nozzle_control"
+    variables: ["A4_ngv_throat_m2", "An_turb_exit_m2", "alpha5_exit_swirl_deg", "delta_eta_exit_swirl_pts", "M5_abs_exit", "rad_D5_exducer_tip_over_D4", "turb_wheel_Ip_kg_m2", "tailpipe_pt_recovery", "nozzle_swirl_thrust_loss_pct"]
+    convergence_criterion: "abs(r_ngv) < 1.0e-04 and abs(r_noz) < 1.0e-04"
+
+  - id: "L7_DFAM_INLET_NOZZLE"
+    from_subsystem: "07_dfam_mfg_qa"
+    to_subsystem: "06_inlet_nozzle_control"
+    variables: ["nozzle_discharge_coeff", "A9_geom_m2", "nozzle_exit_diameter_m", "fuel_line_length_m", "egt_probe_count"]
+    convergence_criterion: "abs(delta_A9_geom) / A9_geom_m2 < 0.01 and fuel_line_length_m <= 0.25"
+
+  - id: "L8_MDO_TRANSIENT_ENV"
+    from_subsystem: "06_inlet_nozzle_control"
+    to_subsystem: "08_software_arch_llm_mdo"
+    variables: ["t_ground_start_idle_s", "t_snap_accel_75_100_s", "t_slam_accel_50_100_s", "t_snap_decel_100_50_s", "sm_transient_min_pct", "phi_pz_decel_min_transient", "fadec_loop_dt_ms", "hil_verification_completed"]
+    convergence_criterion: "All 13 HARD_BLOCK gates GATE-06-01..13 PASS"
+
+pitfalls_and_exclusions:
+  - id: "032"
+    severity: "PROHIBITED_SOURCE"
+    detail: "COMPLETELY OUT-OF-DOMAIN MISLABELED FILE: 'METU Electronic Control Unit Design Miniature Jet Engine Thesis' is actually an English Language Teaching thesis (Oktay Aslan, METU 2009) on gender & language learning. Strictly banned from sources_reviewed, evidence, and LLM citations."
+  - id: "099"
+    severity: "PROHIBITED_SIZING_SOURCE"
+    detail: "Severe internal numerical contradictions in Zhou et al. (2026) evaporator tube GA study (claims 2.6 mm lies inside 8-12 mm, 7x area-ratio error, conflicting test/future-work claims). Strictly banned from sizing/gate evidence."
+  - id: "031"
+    severity: "VERIFIED_EQUATION_TYPO_AND_SCOPE"
+    detail: "TWO VISUAL PNG CATCHES ON #031: (1) p.4 PNG Eq.(5)-(6) multiply rotor speed n * sqrt(Tt2/288.15) instead of dividing Nc = n / sqrt(Tt2/288.15) — inverted square root; (2) p.7 PNG Eq.(25) writes (1 - pi_N^((k_N-1)/k_N)) omitting the minus sign in the exponent, yielding a negative radicand for pi_N > 1! Also note Eq.(1) p.1 PNG defines TPR = (Pt3/Pt2)*sqrt(Tt5/Tt2) (using cold Pt3, NOT Pt5), and #031 is purely quasi-steady (not a shaft inertia ODE paper; JE-180 cited #031 p.11 loosely for shaft ODE)."
+  - id: "102"
+    severity: "VERIFIED_FIGURE_VS_TEXT_DISCREPANCY"
+    detail: "VISUAL PNG CATCH ON #102 p.7 & p.9 PNG: text p.7 states kerosene windmill ignition Ma0 0.045-0.315, whereas Fig.16 p.7 PNG clearly shows kerosene ignition envelope closing at Ma0 ~ 0.16 (0.315 is the propane flameout stability limit on p.9); also Conclusion (5) p.9 writes 27 s while Section 6.4 & Fig.21 p.9 PNG confirm 35.6 s total (25.7 s windmill-to-idle + 9.9 s accel). Tested ONLY in ground sea-level wind tunnel with propane preheat — do NOT extrapolate directly to cold -35 C high-altitude air-launch."
+  - id: "036"
+    severity: "CFD_TURBULENCE_UNDERPREDICTION_AND_TYPO"
+    detail: "Wellborn (1993) #036 p.70 PNG (Fig.VI.25) proves PNS/RANS isotropic turbulence models severely underpredict upward convection of the low-Pt separation lobe past the S-duct centerline (and p.21 PNG has a text typo writing '10.21 cm / 12.57 cm diameter' instead of radius r1/r2 confirmed on p.22). Uncoupled wind-tunnel duct at Re=2.6e6 — do not extrapolate directly to micro S-ducts without 3D CFD/rig check."
+  - id: "104"
+    severity: "UNMITIGATED_PUMP_LAG_FAILURE_AND_CAPTION_TYPO"
+    detail: "Unmitigated iSTC-21v BLDC fuel-oil pump (tau=0.30 s, Td=0.60 s, #104 p.6 PNG) FAILS JE-180 SnapDecel < 4.0 s (remains at 60.14% N at t=5.3 s). Also note Table 5 caption p.16 misprints 'test bench with fuel nozzles' though Section 4.2 p.14 confirms working-engine hot-fire results. Tested only at ambient SLS."
+  - id: "105"
+    severity: "REALTIME_VS_OFFLINE_BOUNDARY"
+    detail: "Hu et al. (2023) LM2500+ Digital Twin runs at 0.2 s solve / >=1 s telemetry cadence (40-200x slower than 5 ms FADEC) on a large industrial turbine — strictly restricted to offline ground-station health monitoring & KDE fault warning, NEVER inside flight-critical FADEC."
+  - id: "103"
+    severity: "OFFLINE_AI_SURROGATE_BOUNDARY"
+    detail: "Xiong et al. (2021) LSTM RUL benchmark uses simulated civil turbofan NASA C-MAPSS data — strictly offline fleet prognostics, prohibited inside real-time FADEC."
+  - id: "030"
+    severity: "OUT_OF_REGIME_TBCC_BOUNDARY"
+    detail: "Haid & Gamble (2011) HiTECC models supersonic/hypersonic Mach 2.5-7 TBCC/scramjet mode transition — referenced ONLY for modular propulsion/fuel/control simulator software architecture, ZERO sizing transfer to subsonic micro-turbojets."
+  - id: "034"
+    severity: "OVEREXPANSION_CD_NOZZLE_TRAP"
+    detail: "Variable 2D convergent-divergent nozzle (J85-13, Ae/At=1.2-2.3) suffers overexpansion Cfg drop to 0.958 below NPR=4.0 (#034 p.32 PNG) and 2% Cd penalty from movable throat seals (Fig.18 p.17 PNG) — do NOT use C-D nozzles on subsonic micro-turbojets operating at NPR 1.5-3.2."
+  - id: "037"
+    severity: "EJECTOR_LOBE_SATURATION_AND_CRUISE_DRAG"
+    detail: "Increasing ejector mixer lobes from 10 to 12 degrades mixing beta_mix and cuts thrust 1% (#037 p.16, 18); ejector static +9% thrust gain degrades under cruise Mach > 0.30 ram drag."
+  - id: "089"
+    severity: "SINGLE_POINT_EGT_BIAS"
+    detail: "Single-point EGT probe exhibits >10% error vs plane average at low RPM (#089 p.16) — strictly prohibited; mandate >=3-4 circumferential averaged probes."
+  - id: "027"
+    severity: "SCALE_AND_CITATION_BOUNDARY"
+    detail: "GE J85-13 is an 8-stage axial turbojet with vastly larger inertia than 20-2000 N micro rotors; also corrects JE-180's loose p.44 citation (exact shaft ODE is on #027 p.30 PNG Eq.44-47)."
+  - id: "JE180_INTERNAL"
+    severity: "CODE_AUDIT_UPGRADE_REQUIRED"
+    detail: "Direct audit of JE-180 control/transient_sim.py identified 6 upgrade items for generalized 20-2000 N software: (1) metadata FAR_decel_LBO_floor=0.0098 unused vs solver 0.00895 (L318/L377/L435); (2) hardcoded JE-180 800 N ground-start polynomials (L607/L624); (3) hardcoded constant pi_inlet 0.99/0.98 ignoring S-duct KD2/DC60 & altitude/Mach theta_2 scaling; (4) unnormalized PI gains kp=0.0018/ki=0.0010; (5) quasi-steady algebraic match omitting combustor volume dynamics (#027 p.55) & heat soakage; (6) unverified 0D map / pending HIL & pump bench ID."
+
+data_gaps_p0:
+  - gap_id: "GAP-P0-SDUCT-MICRO-DISTORTION-MAP"
+    description: "NEW Pass 06 P0 GAP: Local 118-PDF library provides uncoupled large-scale Wellborn S-duct data (d1=204 mm, Re=2.6e6, #035/#036), J402 KD2 (#107), and 3.5 kN TR40 DC60 (#109), but ZERO experimental coupled S-duct + centrifugal-impeller distortion transfer curves (DC60/KD2 -> Delta_SM_pct, Delta_eta_c) at micro-turbojet scale (d1=35-120 mm, Re=2e5-8e5)."
+    affected_parameters: ["pi_inlet", "inlet_dc60_index", "inlet_kd2_index", "inlet_sm_loss_distortion_pct", "sm_effective_installed_pct"]
+    fallback_policy: "Apply conservative 1D distortion SM debit + require 3D anisotropic-turbulence/URANS S-duct CFD (s_duct_3d_cfd_verified == True) and intake screen rig test before hot-fire sign-off (GATE-06-13)."
+
+  - gap_id: "GAP-P0-BLDC-PUMP-COLD-ALT-LAG"
+    description: "NEW Pass 06 P0 GAP: Local 118-PDF library has ambient SLS BLDC pump identification (#104 iSTC-21v, T=0.3 s, Td=0.6 s) and TR40 270 VDC qualification summary (#109), but ZERO empirical transfer-function datasets tau(T_fuel, P_suction) & Td(T_fuel, L_line) for micro BLDC gear pumps under -35 C high-viscosity cold soak and sub-atmospheric altitude suction/cavitation."
+    affected_parameters: ["fuel_pump_tau_s", "fuel_pump_dead_time_s", "fuel_pump_max_dp_Pa", "t_snap_decel_100_50_s", "t_ground_start_idle_s"]
+    fallback_policy: "Lock close-coupled mounting (<=0.25 m), enforce GATE-06-06 (tau<=0.05 s, Td<=0.025 s), and block hot-fire release until bench dynamic step identification (pump_bench_id_completed == True) is passed at target cold viscosity."
+
+  - gap_id: "GAP-P0-ALT-COLD-LIGHT-OFF"
+    description: "Inherited Pass 03 P0 GAP refined for Pass 06: Local library lacks sub-atmospheric pressurized & cold-fuel (-35 C) altitude windmill relight envelopes for micro-turbojets (<1,000 N); #102 MTE-D tested only ground sea-level wind tunnel with propane preheat, while #109 TR40 is a 3,500 N axial missile engine with pyrotechnic igniters."
+    affected_parameters: ["windmill_M0_min", "windmill_M0_max", "windmill_lightoff_N_rpm", "windmill_preheat_T_comb_K", "windmill_altitude_max_m"]
+    fallback_policy: "Restrict unverified vaporizer windmill start to sea-level / low-altitude ground wind-tunnel verified envelope (<=1,500 m); require torch/pyrotechnic igniter + altitude chamber verification for high-altitude air-launch (GATE-06-12)."
+
+  - gap_id: "GAP-P0-RNI-MICRO-ALT"
+    description: "Inherited Pass 01/02 P0 GAP affecting Pass 06: No altitude-chamber hot-fire dataset in local library quantifies RNI < 0.50 compressor surge-line & efficiency degradation on micro centrifugal compressors for altitude transient FADEC schedule derating."
+    affected_parameters: ["rni_inlet", "sm_transient_min_pct", "t_snap_accel_75_100_s"]
+    fallback_policy: "Flag conservative altitude Wf/Pt3 schedule derating whenever rni_inlet < 0.50 (#040 p.17) until altitude-chamber or 3D CFD low-Re map is imported."
+
+  - gap_id: "GAP-P0-OEM12"
+    description: "Inherited Category 12 OEM datasheet gap: no official local PDF datasheets for Kratos TDI-J85, PBS TJ80/TJ100, or P&W TJ150 FADEC loop rates, pump lag specs, or start/accel qualification curves."
+    affected_parameters: ["fadec_loop_dt_ms", "t_ground_start_idle_s", "t_snap_accel_75_100_s", "t_snap_decel_100_50_s"]
+    fallback_policy: "Always tag external OEM benchmarks as [External OEM] / DATA_GAP_P0; never treat as verified local PDF evidence."
+
+ai_optimization_contract:
+  numerical_optimizer_vars:
+    - "fuel_pump_tau_s"
+    - "fuel_pump_dead_time_s"
+    - "inlet_lip_contraction_ratio"
+    - "s_duct_area_ratio_A2_A1"
+    - "s_duct_length_to_d1_ratio"
+    - "s_duct_offset_to_d1_ratio"
+    - "s_duct_turn_angle_half_deg"
+    - "nozzle_velocity_coeff_Cv"
+    - "nozzle_conv_half_angle_deg"
+    - "fuel_line_length_m"
+    - "fuel_pump_max_dp_Pa"
+    - "pmg_regen_brake_power_W"
+    - "N_idle_pct"
+    - "N_hard_fuel_cut_pct"
+    - "fail_op_rate_limit_onset_pct"
+    - "fail_op_ramp_96_to_100_s"
+    - "starter_bldc_peak_power_W"
+    - "starter_max_torque_Nm"
+    - "start_lightoff_N_pct"
+    - "start_starter_cutoff_N_pct"
+
+  llm_discrete_actions:
+    - trigger: "inlet_arch_type in ('s_duct_submerged', 'flush_naca_missile') and (inlet_dc60_index < -0.40 or inlet_kd2_index > 600.0 or sm_effective_installed_pct < 12.0)"
+      action: "Enable counter-rotating vortex generators (s_duct_vortex_generators_enabled = True), increase s_duct_length_to_d1_ratio >= 4.0, lower s_duct_offset_to_d1_ratio, or switch to pitot_axisymmetric if airframe allows, then run 3D URANS S-duct CFD (Loop L6_INLET_DISTORTION)."
+      evidence_ids: ["035", "036", "107", "109"]
+
+    - trigger: "t_snap_decel_100_50_s >= 4.0 or fuel_pump_tau_s > fuel_pump_tau_max_spec_s or fuel_pump_dead_time_s > fuel_pump_dead_time_max_spec_s"
+      action: "Switch fuel_pump_arch_type to bldc_gear_close_coupled (fuel_line_length_m <= 0.25 m), upgrade inner BLDC FPC/Fuzzy-PID controller, increase pmg_regen_brake_power_W, or add fast bypass dump valve while checking Loop L8_FUEL_CTRL_LBO."
+      evidence_ids: ["104", "109"]
+
+    - trigger: "phi_pz_decel_min_transient < max(0.42, 1.10 * phi_lbo_pred) or far_combustor_idle < 0.014"
+      action: "Raise deceleration Wf/Pt3 LBO floor schedule, apply coaxial PMG regenerative braking to meet <4.0 s decel without starving primary zone, or switch combustor fuel_injection_type / pilot rail via Loop L8_FUEL_CTRL_LBO."
+      evidence_ids: ["013", "104"]
+
+    - trigger: "nozzle_arch_type == 'lobed_ejector_static_ir' and (M0 > 0.30 or ejector_lobe_count > 10 or ejector_lobe_count < 6)"
+      action: "Clamp ejector_lobe_count to 8-10 loop-lobe geometry for static/low-speed IR missions, or switch nozzle_arch_type to fixed_convergent_conical for cruise M0 > 0.30 to eliminate secondary ram drag."
+      evidence_ids: ["033", "034", "037"]
+
+    - trigger: "egt_probe_count < 3 or rpm_emi_shielding_verified == False or (rpm_sensor_arch_type == 'optical_bench_only' and (alt_m > 0.0 or M0 > 0.0))"
+      action: "Upgrade instrumentation suite to >=4 circumferential Type-K/N EGT probes averaged by FADEC and switch RPM sensing to dual_hall_shielded_plus_pmg_emf with twisted-pair EMI shielding routed away from BLDC/ECU switching stage."
+      evidence_ids: ["089", "090", "109"]
+
+    - trigger: "(windmill_start_required == True or start_arch_type == 'windmill_air_launch_primary') and (windmill_altitude_max_m > 1500.0 or (fuel_injection_type == 'vaporizer_plain_bore' and windmill_preheat_T_comb_K < 465.0))"
+      action: "Select torch_starter_rail or propane_or_pyro_pilot ignition architecture (with dual cartridge redundancy for missile air-launch), verify >=465 K combustor preheat or switch fuel_injection_type to swirler_simplex / rotary_slinger, and flag GAP-P0-ALT-COLD-LIGHT-OFF for altitude chamber validation."
+      evidence_ids: ["102", "107", "109"]
+
+    - trigger: "comp_impeller_material in ('Al-2618-T61_CNC', 'Al-7075-T6_CNC') and (block1_al_cap_pct > 90.0 or N_hard_fuel_cut_pct > 94.5)"
+      action: "Lock Block 1 aluminum software speed envelope (85% first hot-fire / 90.0% max cap / 94.0% hard fuel cut) in FADEC firmware until forged Ti-6Al-4V_forged_CNC impeller is installed for Block 2 full 100%/108.5% unlock."
+      evidence_ids: ["040"]
+
+    - trigger: "fadec_hotfire_signoff_requested == True and (hil_verification_completed == False or hil_fault_injection_pass_rate_pct is None or hil_fault_injection_pass_rate_pct < 99.9 or pump_bench_id_completed == False or comp_map_3d_cfd_updated == False or (inlet_arch_type in ('s_duct_submerged', 'flush_naca_missile') and s_duct_3d_cfd_verified == False))"
+      action: "Hold hot-fire release; export ECU-in-the-Loop HIL bundle for 100% fault-injection verification (P3/N/EGT/dual-loss), execute BLDC fuel-pump step bench ID, regenerate Wf/Pt3 schedules from 3D CFD compressor map (Loop L1), and complete 3D URANS S-duct verification if submerged intake."
+      evidence_ids: ["029", "036", "090", "104"]
+
+    - trigger: "fadec_loop_dt_ms > min(10.0, 20.0 * rotor_mech_time_const_s)"
+      action: "Reduce fadec_loop_dt_ms (raise deterministic embedded MCU loop frequency from 200 Hz to 250-500 Hz, i.e., 2-4 ms) so Ts <= 0.02 * rotor_mech_time_const_s for ultra-low-inertia 20-100 N rotors while preserving ai_in_fadec_loop_allowed == False."
+      evidence_ids: ["027", "028"]
+
+  prohibited_llm_actions:
+    - "NEVER insert an LLM, VLM, or non-deterministic ML model inside the real-time 200 Hz (<=10 ms) flight FADEC control loop (ai_in_fadec_loop_allowed == False; #060 p.3, #105 p.21, #114 p.6, #118 p.13)."
+    - "NEVER self-approve Pass/Fail on any deterministic transient, distortion, LBO, or HIL sign-off gate (GATE-06-01..13; #060 p.3, #116 p.11)."
+    - "NEVER integrate nonlinear shaft ODEs, 2D Newton gas-path matching, or real-gas nozzle choking via LLM text arithmetic (#062 p.5-6)."
+    - "NEVER allow ground-station Digital Twin / KDE / LSTM diagnostics (>=0.2-1 s cycle; #103, #105) to overwrite real-time flight actuator commands."
+    - "NEVER cite prohibited source #032 (mislabeled METU English thesis) or sizing numbers from #099 (contradictory Zhou 2026 study), and NEVER use #031 Eq.(5)-(6) inverted corrected-speed formula."

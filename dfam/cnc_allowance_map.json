@@ -1,0 +1,72 @@
+{
+  "metadata": {
+    "engine_code": "JE-180",
+    "step": "Phase 3 - Step 3.2 (Hybrid LPBF + CNC Allowance Map)",
+    "policy": "Machine only functional aerodynamic/bearing/mating datums; leave non-critical casing walls as-printed to control cost (#038 p.6, #045 p.11)."
+  },
+  "machined_surfaces": [
+    {
+      "part_id": "JE180-M1",
+      "feature": "Impeller Shroud Contour",
+      "cnc_stock_mm": 1.0,
+      "target_gdt": "Profile +/-0.05 mm; concentricity <= 0.02 mm to front bearing bore (controls 0.28 mm hot tip clearance)",
+      "surface_finish_Ra_um": 1.6
+    },
+    {
+      "part_id": "JE180-M1",
+      "feature": "Front Bearing Housing Bore (D=42 mm)",
+      "cnc_stock_mm": 1.2,
+      "target_gdt": "ISO H6 (+0.016/-0 mm) + O-ring groove width +/-0.03 mm",
+      "surface_finish_Ra_um": 0.8
+    },
+    {
+      "part_id": "JE180-M1",
+      "feature": "M1-M2 Mating Flange, Spigot Pilot & >=2.0 mm Thermal Break Relief Groove (#087 p.6)",
+      "cnc_stock_mm": 1.0,
+      "target_gdt": "Flatness 0.02 mm, pilot H7/g6 coaxial to shaft axis; 2.5 mm circumferential air-gap slot breaks NGV-to-diffuser conduction (~60% cut, #087 p.6)",
+      "surface_finish_Ra_um": 1.6
+    },
+    {
+      "part_id": "JE180-M2",
+      "feature": "Rear Bearing Housing Bore (D=42 mm)",
+      "cnc_stock_mm": 1.2,
+      "target_gdt": "Coaxial <= 0.015 mm to M1-M2 pilot; accommodates 4-land spring collar",
+      "surface_finish_Ra_um": 0.8
+    },
+    {
+      "part_id": "JE180-M2",
+      "feature": "NGV Throat Passages (23 vanes, 29.59 cm2)",
+      "cnc_stock_mm": 0.6,
+      "target_gdt": "Throat area tolerance <= +/-1.5% (#018 p.3); verified via cold-flow bench test in Step 6.1",
+      "surface_finish_Ra_um": 3.2
+    },
+    {
+      "part_id": "JE180-M2",
+      "feature": "M2-M3 Rear Flange & Spigot Pilot",
+      "cnc_stock_mm": 1.0,
+      "target_gdt": "Flatness 0.02 mm, coaxial <= 0.02 mm",
+      "surface_finish_Ra_um": 1.6
+    },
+    {
+      "part_id": "JE180-M3",
+      "feature": "Turbine Tip Shroud Ring (D=145.2 mm)",
+      "cnc_stock_mm": 1.0,
+      "target_gdt": "Roundness <= 0.03 mm; concentricity <= 0.025 mm to rear bearing axis",
+      "surface_finish_Ra_um": 1.6
+    },
+    {
+      "part_id": "JE180-R2",
+      "feature": "Turbine Rotor Bore, Face & Blade Tip OD",
+      "cnc_stock_mm": 1.5,
+      "target_gdt": "Bore H6, tip OD +/-0.02 mm; post-HIP CNC finish + ISO 1940 G1.0 balance",
+      "surface_finish_Ra_um": 0.8
+    }
+  ],
+  "as_printed_surfaces": [
+    "Outer pressure barrel exterior (M1, M2, M3)",
+    "Annular combustor outer/inner liner walls & film cooling holes (deburred/flow-checked)",
+    "12 integral plain smooth-bore vaporizer J-sticks interior/exterior (NO internal lattice/honeycomb per #097/#098; #099 excluded; abrasive flow / powder-purge cleaned)",
+    "Crossover diffuser internal vane passages (abrasive flow polishing optional if CFD roughness loss > 2%)",
+    "Exhaust convergent nozzle inner/outer cone & tailcone"
+  ]
+}

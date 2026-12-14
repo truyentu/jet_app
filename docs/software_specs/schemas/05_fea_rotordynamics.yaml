@@ -1,0 +1,3741 @@
+schema_version: "1.0"
+pass_id: "05"
+subsystem_id: "05_fea_rotordynamics"
+title: "Structural FEA (1D Axisymmetric Disk FEM, Burst Speed, Goodman HCF, Campbell EO, Solid-Cob vs. Through-Bore), Cold-to-Hot Tip Clearance Stack-Up, Hollow-Shaft Timoshenko Rotordynamics & Soft Mounts (ISO 1940), Axial Thrust Balance, Hybrid Ceramic Bearings (dm*N, L10, Fuel-Oil vs. Closed Sump, Hard Grease Prohibition) & Stator CHT Thermal Isolation (20-2000 N)"
+updated_date: "2026-12-09"
+status: "VERIFIED_LOCAL_PDF"
+primary_categories: ["05"]
+secondary_categories: ["01", "02", "03", "04", "08", "09", "10"]
+
+sources_reviewed:
+  - id: "022"
+    pages_checked: [1, 3, 4, 5, 6, 7, 8, 9, 11, 13, 14]
+    png_rendered_pages: [6, 7, 8, 13, 14]
+    verification_level: "TỔNG QUAN + RIG TEST"
+    role: "Primary"
+    notes: "Zaretsky (1988) NASA TM-100288 (1988 scan verified via 5 PNGs p.6-8, 13-14): CRITICAL NUANCE CAUGHT ON PDF — Si3N4 elastic modulus (~310 GPa vs 207 GPa steel) raises Hertzian contact stress at low/moderate speed so Eq.(10)/(16)/(20) p.6 PNG yield L_HR = 0.24-0.29x steel life (confirmed on 57-mm hybrid cylindrical roller rig: 48 h vs 194.4 h M-50 steel, p.7 & Fig.3 p.13 PNG). Hybrid Si3N4 advantage emerges ONLY at high DN (>=2-3M DN) + light loads + reduced inner-race curvature fi=0.52 (Fig.5b p.14 PNG) via ~60% lower ball density cutting outer-race centrifugal force AND cutting anti-skid axial preload by 33% (35-mm bearing, p.8 PNG). Also documents catastrophic failure of unlubricated full-ceramic bearings on J402 in 11.5-30 min @ 644 K (p.8 PNG) and steel-shaft thermal-expansion hoop fracture risk for full-ceramic rings."
+  - id: "023"
+    pages_checked: [1, 5, 6, 7, 8, 10, 11, 12, 13]
+    png_rendered_pages: [6, 7, 8, 10, 11]
+    verification_level: "0D/1D / GIẢI TÍCH + TỔNG QUAN"
+    role: "Primary"
+    notes: "DellaCorte & Valco (2000) NASA TM-209782 (verified via 5 PNGs p.6-8, 10-11): foil air journal bearing Rule-of-Thumb W = D*(L*D)*(D*Omega) (p.7 PNG) with empirically calibrated load capacity coefficient D in lbf/(in^3*krpm) (Table I p.11 PNG: Gen I 0.07-0.43, Gen II 0.3-0.6, Gen III 0.8-1.4 up to 650 C with PS304 coating; SI conversion factor 2.7145e-4 N/(mm^3*krpm)). Explicitly notes nonlinear stick/slip foil compliance limits first-principles rotordynamic prediction (p.6 PNG)."
+  - id: "024"
+    pages_checked: [1, 11, 12, 14, 16, 19, 24, 55, 57]
+    png_rendered_pages: []
+    verification_level: "TỔNG QUAN"
+    role: "Primary"
+    notes: "DellaCorte & Pinkus (2002) NASA TM-2000-210059 (74 p. workshop report): Williams International expendable engine data (p.11, 24) proves recirculating oil systems account for 30-40% of total engine mass, 10-20 yr storage degrades elastomeric seals/dampers and 52100/M50 steel, and fuel-lubricated cageless hybrid ceramic bearings achieved 10 h cyclic rig life in boiling JP-10 boundary lubrication (~0.2 um wear) while explicitly warning 'design methods do not predict life or performance adequately' (p.24). Also warns TCP fuel additives damage nickel parts (p.12), gas foil bearing load capacity scales linearly with ambient pressure P_amb (degrading severely at altitude, p.12), REB heat generation escalates above 2M DN (p.16), and SFD/two-phase fuel-lube modeling remain open gaps (p.12, 55)."
+  - id: "025"
+    pages_checked: [1, 5, 6, 11, 12, 13, 14]
+    png_rendered_pages: [13]
+    verification_level: "RIG TEST"
+    role: "Primary"
+    notes: "Bruckner et al. (2008) NASA GT2008-50377 / TM-2008-215062 (verified via p.13 PNG): foil gas thrust bearing Rule-of-Thumb W = Dt*(pi*w*Dm)*(Dm*N) (p.13 PNG) with Dt = 0.024 lbf/(in^3*krpm) for 75%-populated prototype bare Inconel X-750 pads (Ra=0.36 um) vs 0.027-0.125 lbf/(in^3*krpm) for commercial/literature GFTBs (p.13-14); elevated-temp 425 C start-stop against PS304 runner (p.12). Proves low thrust load capacity and unverified launch/maneuver G-shock tolerance."
+  - id: "026"
+    pages_checked: [1, 2, 3, 4, 8]
+    png_rendered_pages: [2, 3]
+    verification_level: "TỔNG QUAN"
+    role: "Primary"
+    notes: "Panda & Behera (2025) Tribology Online 20(3):155-165 (verified via p.2-3 PNGs): Fig.1 p.2 PNG quantifies typical DN limits (mm*rpm): conventional ball ~0.3e6, steel angular-contact ~1.5e6, hybrid ceramic ~2.5e6, foil bearing ~3.0e6. Explicitly confirms GFTBs suffer low load-carrying capacity, high startup/shutdown friction, and 10-50 um thin-foil fabrication challenges (p.2 PNG), plus side-leakage capacity drop above 105 krpm (p.3 PNG)."
+  - id: "007"
+    pages_checked: [74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84]
+    png_rendered_pages: [76, 77, 78, 79, 80, 81]
+    verification_level: "CFD/FEA + RIG TEST"
+    role: "Secondary"
+    notes: "NASA/UTRC HECC (2017) CR-2014-218114/REV1 structural chapter (verified via 6 PNGs p.76-81): Burst Speed Ratio = sqrt(0.85 * UTS_-3sigma / sigma_avg_hoop) >= 1.20 checking both tangential (2.04) & radial (2.16) ratios (p.76-77 PNG; Ti64 rig 200% -> Ni engine 149%); LCF stress checked against 0.8*SY with ~15% transient thermal increment (p.77-78 PNG); Goodman HCF >= 10 ksi (68.95 MPa) at -3sigma, 3e7 cycles, Kt=1.35 fillet & Kt=3.0 LE FOD (Fig.74 p.79 PNG shows notch sensitivity Kf < Kt=3.0); Campbell diagrams Fig.75-77 p.80-81 PNG (20EO diffuser excites fundamental 5ND on 15-main-blade sector via ND_alias(20,15)=5 and 10ND relative to 30 total blades, 19.9% impeller margin, 51% diffuser margin above 30EO); mandatory ping-test/holography calibration (Fig.71 p.76 PNG), ultrasonic forging NDT & curvic coupling regrinding to <=0.001 in (25 um) tip runout (p.81, 84)."
+  - id: "038"
+    pages_checked: [9, 18, 21]
+    png_rendered_pages: [9, 18, 21]
+    verification_level: "RIG TEST + ENGINE HOT-FIRE"
+    role: "Secondary"
+    notes: "Dengler (1975) NASA TM-X-71782 (1975 scan verified via 3 PNGs p.9, 18, 21): integrally cast IN-100 solid turbine disk (57 blades, 6 bolt holes, integral rear stub shaft, U_tip=487 m/s @ 38k rpm, 157 h hot-fire up to 1256 K, p.9 PNG). CRITICAL HCF LESSON p.18 & p.21 PNG: integral blisk lacks blade-root friction damping -> 2nd harmonic (6EO) of 3 downstream exhaust struts (3.2 cm aft) excited 1st bending (3064 Hz @ 30,640 rpm) causing blade fracture at 35 h aligned with 6 bolt holes/3ND mode."
+  - id: "039"
+    pages_checked: [3, 12, 13, 15, 16, 20, 21, 22]
+    png_rendered_pages: [12, 13, 20, 21]
+    verification_level: "ENGINE HOT-FIRE"
+    role: "Secondary"
+    notes: "Dengler & Macioce (1976) NASA TM-X-3392 Part 1 (1976 scan verified via 4 PNGs p.12-13, 20-21 + text p.3, 15): 290-292 mm (11.5 in.) major diameter, 965 mm length, 59 kg expendable turbojet (p.3, 15); bearing specs (front 52100 dm=37.69 mm, fi=fo=0.52, silver-plated 4340 cage; rear M-50 20x47x14 cylindrical roller, p.12 PNG); oil-mist + 2nd-stage compressor bleed cooling kept bearing temps steady at 367 K front / 461 K (188 C < 200 C) rear (p.13, 21 PNG); target soft mount stiffness 70,000 N/cm (7.0e6 N/m, 40,000 lb/in) placed rigid cylindrical/conical modes at 7k/14k rpm below 23k-39k rpm operating band and 1st bending at 270% N (p.20 PNG); 8-land collar was too stiff -> redesigned to 4-land rear collar + front 0.24-cm Viton O-ring at 12% radial squeeze, cutting vibration to 2-7 g and shaft displacement to <=12.7 um p-p at 105% N (p.20-21 PNG)."
+  - id: "085"
+    pages_checked: [2, 12, 13, 14]
+    png_rendered_pages: [12, 13]
+    verification_level: "TỔNG QUAN + 0D/1D / GIẢI TÍCH + RIG TEST"
+    role: "Secondary"
+    notes: "Epstein (2004) MIT MEMS Gas Turbine Engines (verified via 2 PNGs p.12-13 catching Symbol-font um->mm OCR trap!): 4000 um turbine, 300 um x 15 um gas journal bearing (L/D=0.075), ~2 um rotor imbalance vs 12 um clearance (Fig.20 p.12 PNG demonstrates Jeffcott supercritical self-centering asymptote = mass eccentricity e and critical peak ~10 um at 40k rpm); warns hydrodynamic bearings generate destabilizing cross-stiffness requiring eccentricity 0.8-0.9 or hydrostatic pressure (p.12-13 PNG). Scale boundary: 4 mm Si MEMS (10-100 W) — rotordynamic physics principles only, zero hardware extrapolation to 20-2000 N metallic engines."
+  - id: "087"
+    pages_checked: [1, 4, 5, 6, 7]
+    png_rendered_pages: []
+    verification_level: "CFD/FEA"
+    role: "Secondary"
+    notes: "Verstraete, Alsalihi & Van den Braembussche (2007) VKI 3D CHT: quantifies shaft conduction (G_shaft = k*A/L = 0.079 W/K passing 25 W across 316 K on 20 mm MGT, p.4), disk-backface cavity recirculation (p.5), and proves a 2 mm wide stator thermal-break air/insulator gap cuts turbine-to-diffuser conduction by 60% (140->56 W), NGV heat loss 208->128 W, and impeller heating 76->65 W (p.6). Scale boundary: 10-40 mm MGT, radiation ~1 W neglected."
+  - id: "089"
+    pages_checked: [3, 14, 15, 16, 17]
+    png_rendered_pages: []
+    verification_level: "CFD/FEA + ENGINE HOT-FIRE"
+    role: "Secondary"
+    notes: "Lee et al. KARI (2024) JetCat P300-RX (300 N): 12 vaporizers + 13th line spraying Jet A-1 with 5% Mobil Jet Oil 2 into compressor-side bearing, flowing through shaft tunnel to rear bearing and discharging at turbine rim gap (p.3); CFD applied 3% fixed secondary air bleed (matching thrust/PR/air <5% ground & 0-3 km altitude, p.16) but omitting total-loss lubrication flow caused >5% fuel/TSFC error until corrected, and explicitly recommends RPM-varying bleed + CHT (p.16-17)."
+  - id: "107"
+    pages_checked: [2, 3, 8, 10, 11, 12]
+    png_rendered_pages: [3, 10, 11, 12]
+    verification_level: "ENGINE HOT-FIRE"
+    role: "Secondary"
+    notes: "Barbeau (1981) ASME 81-GT-205 J402 family (1981 scan verified via 4 PNGs p.3, 10-12): HARD PROHIBITION PROOF p.3 PNG — original grease-packed thrust bearing suffered intermittent cold-soak skidding/failure, forcing redesign to 65 cc closed oil sump with shaft-mounted slinger impeller (all-attitude operation); p.10-11 PNG — grease-packed rear bearing was life-limiting on J402-CA-400, replaced on 15 h TBO J402-CA-700 by fuel-lubricated rear bearing (~0.8% fuel flow) + compressor-discharge thermal buffer air carefully metered ABOVE rich blowout limit to prevent bearing-cavity ignition (Fig.22 p.11 PNG); p.8 — 17-4PH shaft steel for stress-corrosion resistance under high bolt preload; p.10-11 — alternator vibration isolation; p.12 Fig.26 PNG — elongated 373-5 rotor converted to 2 shaft assemblies on 3 bearings with spline drive."
+  - id: "021"
+    pages_checked: [3, 5, 6]
+    png_rendered_pages: []
+    verification_level: "CFD/FEA + RIG TEST"
+    role: "Secondary (Cross-ref)"
+    notes: "Fu et al. (2015) JZUS: 100 kW MGT radial turbine cold rig (50k rpm max) enforces ISO 1940 G1.0 dynamic balance, shaft vibration <=6.4 um radial/axial, 1500 N axial thrust balance, and 0.002 mm support alignment (p.5)."
+  - id: "086"
+    pages_checked: [1, 2, 4, 10, 11]
+    png_rendered_pages: []
+    verification_level: "0D/1D / GIẢI TÍCH + CFD/FEA + ENGINE HOT-FIRE"
+    role: "Secondary (Cross-ref)"
+    notes: "Benini & Giacometti (2007) 200 N turbojet (>500 h hot-fire): preloaded ball bearings on V145 steel shaft, total-loss orifice-metered oil-air lubrication avoiding heavy closed-loop seals (p.10-11), and 0.2 mm tip clearance control (p.4)."
+  - id: "091"
+    pages_checked: [4, 5, 7]
+    png_rendered_pages: []
+    verification_level: "CFD/FEA + AI / SURROGATE BENCHMARK"
+    role: "Secondary (Cross-ref)"
+    notes: "Verstraete et al. (2010) VKI MDO of 20 mm radial compressor impeller: aero-only baseline exceeded 750 MPa von Mises; coupled GA+ANN+RANS+FEA reduced von Mises to 367 MPa (<400 MPa allowable) primarily via increased blade-root thickness with minor -2.28 pt eta trade (p.4-5)."
+  - id: "101"
+    pages_checked: [5, 9, 10]
+    png_rendered_pages: []
+    verification_level: "CFD/FEA"
+    role: "Secondary (Cross-ref)"
+    notes: "Loir, Saracoglu & Verstraete (2025) VKI MDO: volume-weighted p-Norm stress objective reduced turbine peak von Mises 861.3->696.3 MPa (SF=1.2, Table 3 p.9) via hub fillet 2.8->2.97 mm & reduced lean; explicitly notes omitting center bore removes bore stress concentration (p.10)."
+  - id: "040"
+    pages_checked: [5, 20]
+    png_rendered_pages: []
+    verification_level: "ENGINE HOT-FIRE"
+    role: "Secondary (Cross-ref)"
+    notes: "NASA TM-X-3463 (1976): 107% overspeed hot-fire qualification benchmark (Table II p.20) setting overspeed structural, clearance, and dm*N verification envelope."
+  - id: "060"
+    pages_checked: [3]
+    png_rendered_pages: []
+    verification_level: "AI / SURROGATE BENCHMARK + CFD/FEA"
+    role: "Secondary (Cross-ref)"
+    notes: "CFD Forge (2026) p.3: unassisted LLM falsely approved 12/13 planted simulation faults -> all FEA/rotordynamics Pass/Fail gates strictly owned by deterministic solvers."
+  - id: "062"
+    pages_checked: [5, 6]
+    png_rendered_pages: []
+    verification_level: "AI / SURROGATE BENCHMARK"
+    role: "Secondary (Cross-ref)"
+    notes: "Song et al. (2024) p.5-6: forbids LLM text arithmetic for FEM matrix assembly, eigenmodes, burst speed, Goodman, or clearance stack-ups."
+  - id: "064"
+    pages_checked: [24, 42]
+    png_rendered_pages: []
+    verification_level: "AI / SURROGATE BENCHMARK + CFD/FEA"
+    role: "Secondary (Cross-ref)"
+    notes: "MDO Agent (2025) p.24, 42: 70% FEA automation benchmark on turbine blades; mandates human-in-the-loop engineering sign-off on structural/modal FEA."
+  - id: "110"
+    pages_checked: [4]
+    png_rendered_pages: []
+    verification_level: "TỔNG QUAN"
+    role: "Secondary (Cross-ref)"
+    notes: "Han (2017) p.4: metal AM hot-section rotating parts still lack formal constitutive equations and airworthiness certification criteria -> supports GAP-P0-LMP-CREEP-750-950C lock."
+
+parameters:
+  # =========================================================================
+  # GROUP A: 7 CANONICAL SHARED-BUS VARIABLES OWNED BY 05_fea_rotordynamics
+  # Exact 100% match on name, unit, valid_range & je180_golden_value with 00..04!
+  # =========================================================================
+  - name: "bearing_dmN_mm_rpm"
+    symbol: "d_m*N"
+    description: "Design-point bearing speed index (pitch diameter dm [mm] times N_des_rpm) constraining shaft speed alongside turbine AnN2 (Canonical Bus)"
+    kind: "output"
+    unit: "mm*rpm"
+    valid_range: [5.0e+05, 3.0e+06]
+    je180_golden_value: 1.9925e+06
+    owner_subsystem: "05_fea_rotordynamics"
+    upstream_from: ["02_compressor_diffuser"]
+    downstream_to: ["02_compressor_diffuser", "04_turbine_hot_section", "08_software_arch_llm_mdo"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "022"
+        pages: [7, 14]
+        level: "TỔNG QUAN + RIG TEST"
+        note: "High-speed hybrid Si3N4 angular-contact bearings required above ~1.5-2.0M DN to curb outer-race centrifugal ball load"
+      - id: "026"
+        pages: [2]
+        level: "TỔNG QUAN"
+        note: "Fig.1 p.2 PNG: steel angular-contact ~1.5e6 vs hybrid ceramic ~2.5e6 mm*rpm capability"
+      - id: "JE180_INTERNAL"
+        pages: []
+        level: "0D/1D"
+        note: "ISO 7004C/HQ1 (dm=31.0 mm) @ 64,274.4 rpm -> 1,992,506 mm*rpm (Bus canonical 1.9925e+06 <= 2.2e+06)"
+
+  - name: "secondary_air_bleed_frac"
+    symbol: "b_sec"
+    description: "Total compressor-discharge secondary air bleed fraction supplying rear-bearing cooling, turbine front-disk rim-seal purge, and compressor balance-piston seal leakage (Canonical Bus, Loop L4)"
+    kind: "design_var"
+    unit: "dimensionless"
+    valid_range: [0.0, 0.06]
+    je180_golden_value: 0.025
+    owner_subsystem: "05_fea_rotordynamics"
+    upstream_from: ["04_turbine_hot_section"]
+    downstream_to: ["01_cycle_thermo_cht", "03_combustor_injection", "04_turbine_hot_section", "06_inlet_nozzle_control", "08_software_arch_llm_mdo"]
+    optimization_role: "numerical_optimizer"
+    evidence:
+      - id: "089"
+        pages: [3, 16, 17]
+        level: "CFD/FEA + ENGINE HOT-FIRE"
+        note: "KARI JetCat P300-RX validated 3% nominal secondary air bleed; recommends RPM-varying bleed in high-fidelity CFD"
+      - id: "039"
+        pages: [13, 21]
+        level: "ENGINE HOT-FIRE"
+        note: "Compressor bleed cooling held rear bearing steady at 461 K (188 C < 200 C)"
+      - id: "JE180_INTERNAL"
+        pages: []
+        level: "0D/1D"
+        note: "JE-180 golden 0.025 = 0.008 rear bearing + 0.012 turbine rim seal + 0.005 compressor backface seal"
+
+  - name: "bearing_lube_fuel_frac"
+    symbol: "f_lube"
+    description: "Total-loss bearing fuel-oil lubrication tap expressed as fraction of combustor burned fuel mass flow, reconciled into tank-to-thrust TSFC via Loop L4 (Canonical Bus)"
+    kind: "design_var"
+    unit: "dimensionless"
+    valid_range: [0.0, 0.10]
+    je180_golden_value: 0.030
+    owner_subsystem: "05_fea_rotordynamics"
+    upstream_from: []
+    downstream_to: ["01_cycle_thermo_cht", "06_inlet_nozzle_control", "08_software_arch_llm_mdo"]
+    optimization_role: "numerical_optimizer"
+    evidence:
+      - id: "089"
+        pages: [3, 16]
+        level: "CFD/FEA + ENGINE HOT-FIRE"
+        note: "JetCat P300-RX taps 1/13 fuel lines (5% oil in Jet A-1); omitting lube flow caused >5% fuel/TSFC prediction error"
+      - id: "107"
+        pages: [11]
+        level: "ENGINE HOT-FIRE"
+        note: "p.11 PNG: J402-CA-700 fuel-lubricated rear bearing metered ~0.8% fuel flow above rich blowout limit"
+      - id: "024"
+        pages: [11]
+        level: "TỔNG QUAN"
+        note: "Eliminating recirculating oil system via fuel-lube saves 30-40% expendable engine mass"
+
+  - name: "eta_m"
+    symbol: "eta_m"
+    description: "Single-shaft mechanical transmission efficiency accounting for bearing viscous/spin drag and disk windage losses returned to 0D cycle via Loop L4 (Canonical Bus)"
+    kind: "output"
+    unit: "dimensionless"
+    valid_range: [0.94, 0.995]
+    je180_golden_value: 0.985
+    owner_subsystem: "05_fea_rotordynamics"
+    upstream_from: ["01_cycle_thermo_cht", "02_compressor_diffuser"]
+    downstream_to: ["01_cycle_thermo_cht", "06_inlet_nozzle_control", "08_software_arch_llm_mdo"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "022"
+        pages: [8, 14]
+        level: "TỔNG QUAN + RIG TEST"
+        note: "High-DN bearing torque/spin losses ~50-60% from ball spin; total bearing+windage parasitic power ~1.0-2.5% of shaft power"
+      - id: "JE180_INTERNAL"
+        pages: []
+        level: "0D/1D"
+        note: "JE-180 golden eta_m = 0.985 matching W_t*eta_m = W_c + P_elec (274,175.72 * 0.985 = 270,063.1 W)"
+
+  - name: "stator_thermal_break_m"
+    symbol: "w_break"
+    description: "Circumferential air-gap/insulator thermal break width at diffuser-to-combustor/NGV stator interface cutting turbine-to-compressor CHT heat soak (Canonical Bus, Loops L4, L4_CLEARANCE, L4_TURB_CHT)"
+    kind: "design_var"
+    unit: "m"
+    valid_range: [0.0, 0.010]
+    je180_golden_value: 0.0025
+    owner_subsystem: "05_fea_rotordynamics"
+    upstream_from: ["07_dfam_mfg_qa"]
+    downstream_to: ["01_cycle_thermo_cht", "02_compressor_diffuser", "04_turbine_hot_section", "07_dfam_mfg_qa", "08_software_arch_llm_mdo"]
+    optimization_role: "llm_discrete"
+    evidence:
+      - id: "087"
+        pages: [4, 6]
+        level: "CFD/FEA"
+        note: "VKI 3D CHT proved a >=2.0 mm stator thermal break slot cuts diffuser heat soak by 60% (140->56 W) and NGV heat loss 208->128 W"
+      - id: "JE180_INTERNAL"
+        pages: []
+        level: "0D/1D"
+        note: "JE-180 M1-M2 stator interface design slot = 2.5 mm (0.0025 m >= 0.0020 m)"
+
+  - name: "J_rotor_kg_m2"
+    symbol: "J_rotor"
+    description: "Total single-shaft rotating-group polar moment of inertia (PMG + impeller + hollow shaft + turbine blisk) governing transient spool acceleration in Pass 06 (Canonical Bus)"
+    kind: "output"
+    unit: "kg*m2"
+    valid_range: [2.0e-06, 0.10]
+    je180_golden_value: 0.005894
+    owner_subsystem: "05_fea_rotordynamics"
+    upstream_from: ["02_compressor_diffuser", "04_turbine_hot_section"]
+    downstream_to: ["06_inlet_nozzle_control", "08_software_arch_llm_mdo"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "021"
+        pages: [3]
+        level: "CFD/FEA + RIG TEST"
+        note: "Integrated structural-mass optimization reduces wheel inertia and improves dynamic response"
+      - id: "JE180_INTERNAL"
+        pages: []
+        level: "CFD/FEA"
+        note: "JE-180 3D-CAD rollup: Ip_PMG (2.9e-5) + Ip_imp (0.002856) + Ip_shaft (0.000499) + Ip_turb (0.002510) = 0.005894 kg*m2"
+
+  - name: "m_rotor_kg"
+    symbol: "m_rotor"
+    description: "Total single-shaft rotating-group mass (PMG rotor + impeller + shaft + turbine rotor) used for rotordynamics, ISO 1940 balance, and dry mass roll-up (Canonical Bus)"
+    kind: "output"
+    unit: "kg"
+    valid_range: [0.08, 25.0]
+    je180_golden_value: 4.352
+    owner_subsystem: "05_fea_rotordynamics"
+    upstream_from: ["02_compressor_diffuser", "04_turbine_hot_section"]
+    downstream_to: ["06_inlet_nozzle_control", "07_dfam_mfg_qa", "08_software_arch_llm_mdo"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "021"
+        pages: [3, 5]
+        level: "CFD/FEA + RIG TEST"
+        note: "Rotor mass directly controls ISO 1940 permissible unbalance U = m*e_per and rigid-body critical speeds"
+      - id: "JE180_INTERNAL"
+        pages: []
+        level: "CFD/FEA"
+        note: "JE-180 3D-CAD rotating group total = 4.352 kg (updated from 3.67 kg prelim estimate in mech/rotor_layout.py)"
+
+  # =========================================================================
+  # GROUP B: INHERITED INPUTS FROM PASS 01, PASS 02, PASS 03 & PASS 04 (59)
+  # 100% exact match on name, unit, owner_subsystem, valid_range & JE-180 Golden!
+  # =========================================================================
+  # --- From 01_cycle_thermo_cht (16) ---
+  - name: "F_sls_target_N"
+    symbol: "F_SLS,target"
+    description: "Required sea-level static nominal net thrust sizing rotor class, clearance floor, and minimum thrust preload (inherited from Pass 01)"
+    kind: "input"
+    unit: "N"
+    valid_range: [20.0, 2000.0]
+    je180_golden_value: 800.0
+    owner_subsystem: "01_cycle_thermo_cht"
+    upstream_from: ["01_cycle_thermo_cht"]
+    downstream_to: ["05_fea_rotordynamics"]
+    optimization_role: "fixed_requirement"
+    evidence:
+      - id: "086"
+        pages: [1, 4]
+        level: "ENGINE HOT-FIRE"
+        note: "200 N small turbojet scale benchmark"
+      - id: "107"
+        pages: [10]
+        level: "ENGINE HOT-FIRE"
+        note: "J402 family 400-1200 lbf (1780-5340 N) expendable turbojet benchmark"
+
+  - name: "OD_max_m"
+    symbol: "OD_max"
+    description: "Maximum outer engine diameter constraining casing wall stiffness and clearance scaling (inherited from Pass 01)"
+    kind: "input"
+    unit: "m"
+    valid_range: [0.055, 0.350]
+    je180_golden_value: 0.220
+    owner_subsystem: "01_cycle_thermo_cht"
+    upstream_from: ["01_cycle_thermo_cht"]
+    downstream_to: ["05_fea_rotordynamics"]
+    optimization_role: "fixed_requirement"
+    evidence:
+      - id: "039"
+        pages: [3, 15]
+        level: "ENGINE HOT-FIRE"
+        note: "290-292 mm (11.5 in.) major diameter NASA expendable engine structural envelope (p.3 & p.15)"
+
+  - name: "alt_m"
+    symbol: "h_alt"
+    description: "Operating altitude controlling ambient density/pressure for foil-bearing load capacity scaling and corner axial loads (inherited from Pass 01)"
+    kind: "input"
+    unit: "m"
+    valid_range: [-500.0, 15000.0]
+    je180_golden_value: 0.0
+    owner_subsystem: "01_cycle_thermo_cht"
+    upstream_from: ["01_cycle_thermo_cht"]
+    downstream_to: ["05_fea_rotordynamics"]
+    optimization_role: "fixed_requirement"
+    evidence:
+      - id: "024"
+        pages: [12]
+        level: "TỔNG QUAN"
+        note: "Gas foil bearing load capacity scales proportionally to ambient pressure, dropping sharply at UAV flight altitude"
+
+  - name: "PR_c"
+    symbol: "PR_c"
+    description: "Compressor total pressure ratio driving compressor axial thrust load and shroud pressure dilation (inherited from Pass 01)"
+    kind: "input"
+    unit: "dimensionless"
+    valid_range: [1.5, 6.0]
+    je180_golden_value: 4.50
+    owner_subsystem: "01_cycle_thermo_cht"
+    upstream_from: ["01_cycle_thermo_cht"]
+    downstream_to: ["05_fea_rotordynamics"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "024"
+        pages: [16]
+        level: "TỔNG QUAN"
+        note: "Higher compressor PR directly increases axial thrust loads on mainshaft thrust bearings"
+
+  - name: "Tt3_K"
+    symbol: "T_t3"
+    description: "Compressor exit total temperature setting impeller thermal expansion, bleed cooling supply temperature, and rear-bearing cooling floor (inherited from Pass 01)"
+    kind: "input"
+    unit: "K"
+    valid_range: [250.0, 750.0]
+    je180_golden_value: 484.593
+    owner_subsystem: "01_cycle_thermo_cht"
+    upstream_from: ["01_cycle_thermo_cht"]
+    downstream_to: ["05_fea_rotordynamics"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "039"
+        pages: [13, 21]
+        level: "ENGINE HOT-FIRE"
+        note: "Compressor discharge/mid-stage bleed air temperature bounds achievable rear bearing cooling temperature"
+
+  - name: "Pt3_Pa"
+    symbol: "P_t3"
+    description: "Compressor discharge total pressure governing impeller backface thrust balance and casing pressure dilation (inherited from Pass 01)"
+    kind: "input"
+    unit: "Pa"
+    valid_range: [20000.0, 1500000.0]
+    je180_golden_value: 451402.88
+    owner_subsystem: "01_cycle_thermo_cht"
+    upstream_from: ["01_cycle_thermo_cht"]
+    downstream_to: ["05_fea_rotordynamics"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "024"
+        pages: [16]
+        level: "TỔNG QUAN"
+        note: "Compressor discharge pressure governs backface cavity pressure distribution and net axial bearing thrust"
+
+  - name: "Tt4_K"
+    symbol: "T_t4"
+    description: "Turbine inlet total temperature driving hot-section thermal gradient, CHT conduction, and turbine shroud expansion (inherited from Pass 01)"
+    kind: "input"
+    unit: "K"
+    valid_range: [800.0, 1400.0]
+    je180_golden_value: 1200.0
+    owner_subsystem: "01_cycle_thermo_cht"
+    upstream_from: ["01_cycle_thermo_cht"]
+    downstream_to: ["05_fea_rotordynamics"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "039"
+        pages: [21]
+        level: "ENGINE HOT-FIRE"
+        note: "Hot-fired up to 1255 K while maintaining rear bearing at 461 K via bleed buffering"
+
+  - name: "W_c_W"
+    symbol: "W_c"
+    description: "Compressor absorbed shaft power verifying shaft torque and mechanical efficiency conservation (inherited from Pass 01)"
+    kind: "input"
+    unit: "W"
+    valid_range: [500.0, 1800000.0]
+    je180_golden_value: 268563.09
+    owner_subsystem: "01_cycle_thermo_cht"
+    upstream_from: ["01_cycle_thermo_cht"]
+    downstream_to: ["05_fea_rotordynamics"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "JE180_INTERNAL"
+        pages: []
+        level: "0D/1D"
+        note: "Shaft torque T = W_c / omega = 39.90 N*m at SLS (CP4 dash ~60 N*m)"
+
+  - name: "W_t_W"
+    symbol: "W_t"
+    description: "Turbine extracted shaft power checked in Loop L4 mechanical balance W_t * eta_m = W_c + P_elec (inherited from Pass 01)"
+    kind: "input"
+    unit: "W"
+    valid_range: [520.0, 1850000.0]
+    je180_golden_value: 274175.72
+    owner_subsystem: "01_cycle_thermo_cht"
+    upstream_from: ["01_cycle_thermo_cht"]
+    downstream_to: ["05_fea_rotordynamics"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "JE180_INTERNAL"
+        pages: []
+        level: "0D/1D"
+        note: "Exact single-shaft conservation with eta_m = 0.985 and P_elec = 1500 W"
+
+  - name: "P_elec_W"
+    symbol: "P_elec"
+    description: "Coaxial PMG electrical power load coupled with shaft torque and nose-rotor mass/inertia (inherited from Pass 01)"
+    kind: "input"
+    unit: "W"
+    valid_range: [0.0, 5000.0]
+    je180_golden_value: 1500.0
+    owner_subsystem: "01_cycle_thermo_cht"
+    upstream_from: ["01_cycle_thermo_cht"]
+    downstream_to: ["05_fea_rotordynamics"]
+    optimization_role: "fixed_requirement"
+    evidence:
+      - id: "107"
+        pages: [3, 10, 11]
+        level: "ENGINE HOT-FIRE"
+        note: "p.3, 10-11 PNG: nose-mounted alternator requires vibration isolation to avoid shaft-alternator dynamics interaction"
+
+  - name: "mdot_air_kg_s"
+    symbol: "mdot_a"
+    description: "Compressor inlet air mass flow rate used for compressor momentum axial thrust and secondary bleed mass budget (inherited from Pass 01)"
+    kind: "input"
+    unit: "kg/s"
+    valid_range: [0.008, 6.50]
+    je180_golden_value: 1.348827
+    owner_subsystem: "01_cycle_thermo_cht"
+    upstream_from: ["01_cycle_thermo_cht"]
+    downstream_to: ["05_fea_rotordynamics"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "089"
+        pages: [3, 16]
+        level: "CFD/FEA + ENGINE HOT-FIRE"
+        note: "Sets absolute secondary cooling air flow mdot_bleed = secondary_air_bleed_frac * mdot_air"
+
+  - name: "mdot_fuel_comb_kg_s"
+    symbol: "mdot_f,comb"
+    description: "Combustor fuel flow rate multiplying bearing_lube_fuel_frac to yield total-loss bearing lubrication flow rate (inherited from Pass 01)"
+    kind: "input"
+    unit: "kg/s"
+    valid_range: [0.0001, 0.160]
+    je180_golden_value: 0.027545
+    owner_subsystem: "01_cycle_thermo_cht"
+    upstream_from: ["01_cycle_thermo_cht"]
+    downstream_to: ["05_fea_rotordynamics"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "089"
+        pages: [3, 16]
+        level: "CFD/FEA + ENGINE HOT-FIRE"
+        note: "Bearing lubrication tap flow scales with combustor fuel flow"
+      - id: "107"
+        pages: [11]
+        level: "ENGINE HOT-FIRE"
+        note: "p.11 PNG: rear bearing fuel cooling ~0.8% of engine fuel flow"
+
+  - name: "Q_ht_comp_W"
+    symbol: "Q_ht,c"
+    description: "Internal CHT heat transfer entering compressor flow, reduced by stator_thermal_break_m in Loop L4 (inherited from Pass 01)"
+    kind: "input"
+    unit: "W"
+    valid_range: [0.0, 20000.0]
+    je180_golden_value: 0.0
+    owner_subsystem: "01_cycle_thermo_cht"
+    upstream_from: ["01_cycle_thermo_cht"]
+    downstream_to: ["05_fea_rotordynamics"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "087"
+        pages: [4, 6]
+        level: "CFD/FEA"
+        note: "2 mm stator break reduced diffuser heating 140->56 W and impeller heating 76->65 W on 20 mm MGT"
+
+  - name: "Q_ht_comb_W"
+    symbol: "Q_ht,comb"
+    description: "Combustor external wall heat loss driving thermal load onto shaft tunnel and outer casing in Loops L4 and L3_ROTOR_SPAN (inherited from Pass 01)"
+    kind: "input"
+    unit: "W"
+    valid_range: [0.0, 120000.0]
+    je180_golden_value: 34188.9
+    owner_subsystem: "01_cycle_thermo_cht"
+    upstream_from: ["01_cycle_thermo_cht", "03_combustor_injection"]
+    downstream_to: ["05_fea_rotordynamics"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "087"
+        pages: [6]
+        level: "CFD/FEA"
+        note: "Couples hot combustor casing into adjacent diffuser/bearing thermal network"
+
+  - name: "Q_ht_turb_W"
+    symbol: "Q_ht,t"
+    description: "Net internal CHT heat leaving turbine hot gas path into rotor/NGV/stator structure in Loops L4 and L4_TURB_CHT (inherited from Pass 01)"
+    kind: "input"
+    unit: "W"
+    valid_range: [-35000.0, 0.0]
+    je180_golden_value: 0.0
+    owner_subsystem: "01_cycle_thermo_cht"
+    upstream_from: ["01_cycle_thermo_cht"]
+    downstream_to: ["05_fea_rotordynamics", "04_turbine_hot_section"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "087"
+        pages: [4, 6]
+        level: "CFD/FEA"
+        note: "2 mm stator thermal break cut NGV heat extraction 208->128 W on 20 mm MGT"
+
+  - name: "cht_coupling_enabled"
+    symbol: "flag_CHT"
+    description: "Flag enabling non-adiabatic 1D/3D CHT thermal-structural coupling (inherited from Pass 01)"
+    kind: "input"
+    unit: "bool"
+    valid_range: null
+    je180_golden_value: false
+    owner_subsystem: "01_cycle_thermo_cht"
+    upstream_from: ["01_cycle_thermo_cht"]
+    downstream_to: ["05_fea_rotordynamics"]
+    optimization_role: "llm_discrete"
+    evidence:
+      - id: "087"
+        pages: [1, 6]
+        level: "CFD/FEA"
+        note: "Explicit CHT thermal boundary essential below 300 N and for 3D stator thermal-break sizing"
+
+  # --- From 02_compressor_diffuser (15) ---
+  - name: "N_des_rpm"
+    symbol: "N_des"
+    description: "Single-shaft design rotational speed governing centrifugal load, dm*N, Campbell EO lines, and critical speed margins (inherited from Pass 02)"
+    kind: "input"
+    unit: "rpm"
+    valid_range: [18000.0, 350000.0]
+    je180_golden_value: 64274.4
+    owner_subsystem: "02_compressor_diffuser"
+    upstream_from: ["02_compressor_diffuser"]
+    downstream_to: ["05_fea_rotordynamics"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "007"
+        pages: [76, 80]
+        level: "CFD/FEA + RIG TEST"
+        note: "Drives impeller burst margin, Campbell EO excitation frequencies, and overspeed 107% qualification"
+
+  - name: "omega_des_rad_s"
+    symbol: "omega_des"
+    description: "Single-shaft angular velocity (2*pi*N_des_rpm/60) entering centrifugal disk FEM, gyroscopic matrix, and ISO 1940 e_per (inherited from Pass 02)"
+    kind: "input"
+    unit: "rad/s"
+    valid_range: [1880.0, 36700.0]
+    je180_golden_value: 6730.8
+    owner_subsystem: "02_compressor_diffuser"
+    upstream_from: ["02_compressor_diffuser"]
+    downstream_to: ["05_fea_rotordynamics"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "007"
+        pages: [76]
+        level: "CFD/FEA + RIG TEST"
+        note: "Centrifugal disk hoop stress scales with rho * omega^2 * r^2"
+
+  - name: "D2_imp_m"
+    symbol: "D_2"
+    description: "Compressor impeller outer exit diameter governing rim centrifugal growth, backface thrust area, and polar inertia (inherited from Pass 02)"
+    kind: "input"
+    unit: "m"
+    valid_range: [0.030, 0.280]
+    je180_golden_value: 0.158
+    owner_subsystem: "02_compressor_diffuser"
+    upstream_from: ["02_compressor_diffuser"]
+    downstream_to: ["05_fea_rotordynamics"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "007"
+        pages: [76, 77]
+        level: "CFD/FEA + RIG TEST"
+        note: "Sets impeller outer rim radius r2 = D2/2 for 1D/3D disk FEM and clearance stack-up"
+
+  - name: "D1h_imp_m"
+    symbol: "D_1h"
+    description: "Compressor inducer hub diameter coupled with front bearing bore and impeller shaft shoulder in Loop L4_CLEARANCE (inherited from Pass 02)"
+    kind: "input"
+    unit: "m"
+    valid_range: [0.008, 0.090]
+    je180_golden_value: 0.040
+    owner_subsystem: "02_compressor_diffuser"
+    upstream_from: ["02_compressor_diffuser"]
+    downstream_to: ["05_fea_rotordynamics"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "JE180_INTERNAL"
+        pages: []
+        level: "0D/1D"
+        note: "D1h = 40 mm accommodates 20 mm shaft bore + thick forged Ti-6Al-4V hub collar without excessive bore hoop stress"
+
+  - name: "D1t_imp_m"
+    symbol: "D_1t"
+    description: "Compressor inducer tip diameter governing inducer radial centrifugal stretch and cold-to-hot inducer clearance (inherited from Pass 02)"
+    kind: "input"
+    unit: "m"
+    valid_range: [0.018, 0.220]
+    je180_golden_value: 0.10389
+    owner_subsystem: "02_compressor_diffuser"
+    upstream_from: ["02_compressor_diffuser"]
+    downstream_to: ["05_fea_rotordynamics"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "007"
+        pages: [79, 84]
+        level: "CFD/FEA + RIG TEST"
+        note: "Inducer leading-edge tip sets FOD Kt=3.0 Goodman zone and radial clearance runout sensitivity"
+
+  - name: "b2_imp_m"
+    symbol: "b_2"
+    description: "Compressor impeller exit blade width dividing hot exit tip clearance to compute tip_clearance_ratio_pct (inherited from Pass 02)"
+    kind: "input"
+    unit: "m"
+    valid_range: [0.0012, 0.040]
+    je180_golden_value: 0.011031
+    owner_subsystem: "02_compressor_diffuser"
+    upstream_from: ["02_compressor_diffuser"]
+    downstream_to: ["05_fea_rotordynamics"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "007"
+        pages: [84]
+        level: "CFD/FEA + RIG TEST"
+        note: "Normalizes exit tip clearance into TCR = c_hot / b2"
+
+  - name: "U2_tip_m_s"
+    symbol: "U_2"
+    description: "Compressor impeller exit tip speed governing baseline centrifugal stress scale rho * U2^2 (inherited from Pass 02)"
+    kind: "input"
+    unit: "m/s"
+    valid_range: [200.0, 680.0]
+    je180_golden_value: 531.73
+    owner_subsystem: "02_compressor_diffuser"
+    upstream_from: ["02_compressor_diffuser"]
+    downstream_to: ["05_fea_rotordynamics"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "091"
+        pages: [4, 5]
+        level: "CFD/FEA + AI / SURROGATE BENCHMARK"
+        note: "Centrifugal impeller stress scales directly with rho * U2^2 and blade lean/root thickness"
+
+  - name: "Z_imp_main"
+    symbol: "Z_imp,main"
+    description: "Number of compressor main blades defining cyclic symmetry sector count N = Z_imp_main and nodal diameter aliasing (inherited from Pass 02)"
+    kind: "input"
+    unit: "dimensionless"
+    valid_range: [5, 18]
+    je180_golden_value: 10
+    owner_subsystem: "02_compressor_diffuser"
+    upstream_from: ["02_compressor_diffuser"]
+    downstream_to: ["05_fea_rotordynamics"]
+    optimization_role: "llm_discrete"
+    evidence:
+      - id: "007"
+        pages: [80]
+        level: "CFD/FEA + RIG TEST"
+        note: "Fig.75 p.80 PNG: HECC Z_main=15 with Z_diff=20 excites fundamental 5ND via ND_alias(20,15)=min(20%15, 15-20%15)=5 (and 10ND relative to 30 total blades); JE-180 Z_main=10 with Z_diff=25 excites 5ND via ND_alias(25,10)=5"
+
+  - name: "Z_imp_splitter"
+    symbol: "Z_imp,split"
+    description: "Number of compressor splitter blades setting total impeller passing excitation (Z_imp_main + Z_imp_splitter) EO on diffuser vanes (inherited from Pass 02)"
+    kind: "input"
+    unit: "dimensionless"
+    valid_range: [0, 18]
+    je180_golden_value: 10
+    owner_subsystem: "02_compressor_diffuser"
+    upstream_from: ["02_compressor_diffuser"]
+    downstream_to: ["05_fea_rotordynamics"]
+    optimization_role: "llm_discrete"
+    evidence:
+      - id: "007"
+        pages: [80]
+        level: "CFD/FEA + RIG TEST"
+        note: "Fig.76 p.80 PNG: HECC 15+15=30 impeller blades excite 30EO and 60EO on diffuser & EGV vanes"
+
+  - name: "Z_diff_vanes"
+    symbol: "Z_diff"
+    description: "Number of compressor diffuser vanes acting as primary downstream EO excitation driver on impeller blades/backplate (inherited from Pass 02)"
+    kind: "input"
+    unit: "dimensionless"
+    valid_range: [0, 40]
+    je180_golden_value: 25
+    owner_subsystem: "02_compressor_diffuser"
+    upstream_from: ["02_compressor_diffuser"]
+    downstream_to: ["05_fea_rotordynamics"]
+    optimization_role: "llm_discrete"
+    evidence:
+      - id: "007"
+        pages: [80]
+        level: "CFD/FEA + RIG TEST"
+        note: "Fig.75 p.80 PNG: diffuser vane count (20EO on HECC; 25EO on JE-180) is the strongest HCF driver on the impeller"
+
+  - name: "impeller_le_lean_deg"
+    symbol: "theta_lean"
+    description: "Impeller blade lean angle adjusted in Loop L4_CLEARANCE to cancel centrifugal bending stress at blade root (inherited from Pass 02)"
+    kind: "input"
+    unit: "deg"
+    valid_range: [-40.0, 20.0]
+    je180_golden_value: 0.0
+    owner_subsystem: "02_compressor_diffuser"
+    upstream_from: ["02_compressor_diffuser"]
+    downstream_to: ["05_fea_rotordynamics"]
+    optimization_role: "numerical_optimizer"
+    evidence:
+      - id: "091"
+        pages: [4, 5]
+        level: "CFD/FEA + AI / SURROGATE BENCHMARK"
+        note: "Coupled aero-FEA reduces non-radial blade bending stress by balancing lean and root thickness"
+
+  - name: "axial_length_imp_m"
+    symbol: "L_imp"
+    description: "Impeller axial length setting front-bearing-to-impeller-exit axial expansion lever arm and rotor CG station (inherited from Pass 02)"
+    kind: "input"
+    unit: "m"
+    valid_range: [0.010, 0.120]
+    je180_golden_value: 0.05688
+    owner_subsystem: "02_compressor_diffuser"
+    upstream_from: ["02_compressor_diffuser"]
+    downstream_to: ["05_fea_rotordynamics"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "JE180_INTERNAL"
+        pages: []
+        level: "0D/1D"
+        note: "Defines impeller axial station (54->111 mm) and 69 mm axial thermal stack-up from front 7004 thrust bearing"
+
+  - name: "comp_impeller_material"
+    symbol: "mat_imp"
+    description: "Compressor impeller alloy governing density, modulus, CTE, -3sigma UTS/YS/Se, and cold-to-hot differential thermal expansion (inherited from Pass 02)"
+    kind: "input"
+    unit: "enum"
+    valid_range: null
+    je180_golden_value: "Ti-6Al-4V_forged_CNC"
+    owner_subsystem: "02_compressor_diffuser"
+    upstream_from: ["02_compressor_diffuser"]
+    downstream_to: ["05_fea_rotordynamics"]
+    optimization_role: "llm_discrete"
+    evidence:
+      - id: "007"
+        pages: [76, 79, 81]
+        level: "CFD/FEA + RIG TEST"
+        note: "Forged Ti-6Al-4V STA vs Al 2618-T61 (Block 1 capped <=90% N) vs Ni superalloy (engine scale)"
+
+  - name: "tip_clearance_hot_m"
+    symbol: "c_hot,comp"
+    description: "Compressor SLS steady hot exit tip clearance returned to Pass 02 via Loop L4_CLEARANCE (inherited from Pass 02)"
+    kind: "input"
+    unit: "m"
+    valid_range: [8.0e-05, 0.0010]
+    je180_golden_value: 0.00028
+    owner_subsystem: "02_compressor_diffuser"
+    upstream_from: ["02_compressor_diffuser", "05_fea_rotordynamics"]
+    downstream_to: ["02_compressor_diffuser", "05_fea_rotordynamics"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "007"
+        pages: [84]
+        level: "CFD/FEA + RIG TEST"
+        note: "HECC tip clearance 0.012 in (0.305 mm); JE-180 1D cold-to-hot stack-up hits 0.2816 mm (~0.00028 m)"
+      - id: "086"
+        pages: [4]
+        level: "ENGINE HOT-FIRE"
+        note: "200 N turbojet maintained ~0.20 mm tip clearance"
+
+  - name: "tip_clearance_ratio_pct"
+    symbol: "TCR_comp"
+    description: "Compressor hot exit tip clearance ratio 100 * tip_clearance_hot_m / b2_imp_m returned to Pass 02 via Loop L4_CLEARANCE (inherited from Pass 02)"
+    kind: "input"
+    unit: "pct"
+    valid_range: [1.0, 12.0]
+    je180_golden_value: 2.54
+    owner_subsystem: "02_compressor_diffuser"
+    upstream_from: ["02_compressor_diffuser", "05_fea_rotordynamics"]
+    downstream_to: ["02_compressor_diffuser", "05_fea_rotordynamics"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "JE180_INTERNAL"
+        pages: []
+        level: "0D/1D"
+        note: "JE-180 golden 0.28 / 11.031 = 2.54% (cold-to-hot calc 0.2816 / 11.031 = 2.55% <= 5%)"
+
+  # --- From 03_combustor_injection (4) ---
+  - name: "L_liner_total_m"
+    symbol: "L_L"
+    description: "Combustor flame-tube total axial length driving shaft bearing span L_brg in Loop L3_ROTOR_SPAN (inherited from Pass 03)"
+    kind: "input"
+    unit: "m"
+    valid_range: [0.025, 0.280]
+    je180_golden_value: 0.1200
+    owner_subsystem: "03_combustor_injection"
+    upstream_from: ["03_combustor_injection"]
+    downstream_to: ["05_fea_rotordynamics"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "JE180_INTERNAL"
+        pages: []
+        level: "0D/1D"
+        note: "120 mm compact annular combustor sets bearing span = 222 mm allowing 1st bending mode >96,957 rpm"
+
+  - name: "D_shaft_tunnel_m"
+    symbol: "D_tunnel"
+    description: "Inner shaft tunnel diameter inside annular combustor constraining hollow drum shaft OD in Loop L3_ROTOR_SPAN (inherited from Pass 03)"
+    kind: "input"
+    unit: "m"
+    valid_range: [0.016, 0.120]
+    je180_golden_value: 0.0660
+    owner_subsystem: "03_combustor_injection"
+    upstream_from: ["03_combustor_injection"]
+    downstream_to: ["05_fea_rotordynamics"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "JE180_INTERNAL"
+        pages: []
+        level: "0D/1D"
+        note: "66 mm tunnel provides 9 mm radial purge/cooling clearance around 48 mm OD hollow drum shaft"
+
+  - name: "liner_temp_max_K"
+    symbol: "T_w,L,max"
+    description: "Peak combustor liner metal temperature informing stator casing thermal soak boundary (inherited from Pass 03)"
+    kind: "input"
+    unit: "K"
+    valid_range: [600.0, 1300.0]
+    je180_golden_value: 1050.0
+    owner_subsystem: "03_combustor_injection"
+    upstream_from: ["03_combustor_injection"]
+    downstream_to: ["05_fea_rotordynamics"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "039"
+        pages: [20]
+        level: "ENGINE HOT-FIRE"
+        note: "Combustor liner thermal boundary drives radiative/conductive soak toward shaft tunnel and outer casing"
+
+  - name: "n_injectors"
+    symbol: "N_inj"
+    description: "Number of combustor fuel injectors/vaporizers creating circumferential thermal-streak excitation (n_injectors EO) checked on turbine Campbell diagram (inherited from Pass 03)"
+    kind: "input"
+    unit: "dimensionless"
+    valid_range: [6, 24]
+    je180_golden_value: 12
+    owner_subsystem: "03_combustor_injection"
+    upstream_from: ["03_combustor_injection"]
+    downstream_to: ["05_fea_rotordynamics"]
+    optimization_role: "llm_discrete"
+    evidence:
+      - id: "089"
+        pages: [3]
+        level: "CFD/FEA + ENGINE HOT-FIRE"
+        note: "12 vaporizer tubes generate 12EO circumferential temperature-streak excitation entering turbine"
+
+  # --- From 04_turbine_hot_section (24) ---
+  - name: "turbine_AnN2_in2_rpm2"
+    symbol: "An*N^2"
+    description: "Turbine exit annulus area times N^2 centrifugal stress metric received in Loop L5_TURB_STRUCT_CLEARANCE (inherited from Pass 04)"
+    kind: "input"
+    unit: "in2*rpm2"
+    valid_range: [1.0e+09, 6.0e+10]
+    je180_golden_value: 4.2785e+10
+    owner_subsystem: "04_turbine_hot_section"
+    upstream_from: ["04_turbine_hot_section"]
+    downstream_to: ["05_fea_rotordynamics"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "JE180_INTERNAL"
+        pages: []
+        level: "0D/1D"
+        note: "High AnN2 (>3.0e10) mandates solid_cob_bolted_stub turbine disk to avoid 2x bore hoop stress"
+
+  - name: "sigma_blade_root_MPa"
+    symbol: "sigma_root,100"
+    description: "Turbine blade root centrifugal stress at 100% N feeding Goodman HCF mean stress evaluation (inherited from Pass 04)"
+    kind: "input"
+    unit: "MPa"
+    valid_range: [15.0, 450.0]
+    je180_golden_value: 247.8
+    owner_subsystem: "04_turbine_hot_section"
+    upstream_from: ["04_turbine_hot_section"]
+    downstream_to: ["05_fea_rotordynamics"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "JE180_INTERNAL"
+        pages: []
+        level: "0D/1D"
+        note: "JE-180 IN713C blade root centrifugal stress = 247.8 MPa (+32 MPa steady gas bending -> 279.8 MPa Goodman mean)"
+
+  - name: "sigma_blade_root_107pct_MPa"
+    symbol: "sigma_root,107"
+    description: "Turbine blade root centrifugal stress at 107% qualification overspeed (inherited from Pass 04)"
+    kind: "input"
+    unit: "MPa"
+    valid_range: [17.0, 520.0]
+    je180_golden_value: 283.7
+    owner_subsystem: "04_turbine_hot_section"
+    upstream_from: ["04_turbine_hot_section"]
+    downstream_to: ["05_fea_rotordynamics"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "040"
+        pages: [20]
+        level: "ENGINE HOT-FIRE"
+        note: "107% overspeed qualification check"
+
+  - name: "T_rotor_metal_nom_K"
+    symbol: "T_m,rot,nom"
+    description: "Nominal uncooled turbine rotor blade metal temperature setting alloy modulus and -3sigma fatigue/UTS properties (inherited from Pass 04)"
+    kind: "input"
+    unit: "K"
+    valid_range: [750.0, 1300.0]
+    je180_golden_value: 1136.07
+    owner_subsystem: "04_turbine_hot_section"
+    upstream_from: ["04_turbine_hot_section"]
+    downstream_to: ["05_fea_rotordynamics"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "107"
+        pages: [12]
+        level: "ENGINE HOT-FIRE"
+        note: "862.9 C nominal uncooled IN713C blade metal temperature sets Goodman/blade stretch properties"
+
+  - name: "T_rotor_metal_max_K"
+    symbol: "T_m,rot,max"
+    description: "Peak spanwise uncooled turbine rotor metal temperature (with RTDF) triggering GAP-P0-LMP-CREEP-750-950C lock above 1023.15 K (inherited from Pass 04)"
+    kind: "input"
+    unit: "K"
+    valid_range: [780.0, 1450.0]
+    je180_golden_value: 1207.61
+    owner_subsystem: "04_turbine_hot_section"
+    upstream_from: ["04_turbine_hot_section"]
+    downstream_to: ["05_fea_rotordynamics"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "107"
+        pages: [12]
+        level: "ENGINE HOT-FIRE"
+        note: "934.5 C peak metal exposure requires verified 750-950 C LMP creep data before final 3D sign-off"
+
+  - name: "D5_turb_hub_m"
+    symbol: "D_5,hub"
+    description: "Turbine exit hub diameter defining outer rim radius of 1D axisymmetric turbine disk FEM and axial thrust disk area (inherited from Pass 04)"
+    kind: "input"
+    unit: "m"
+    valid_range: [0.014, 0.230]
+    je180_golden_value: 0.11138
+    owner_subsystem: "04_turbine_hot_section"
+    upstream_from: ["04_turbine_hot_section"]
+    downstream_to: ["05_fea_rotordynamics"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "JE180_INTERNAL"
+        pages: []
+        level: "0D/1D"
+        note: "r_thub = 55.69 mm defines turbine disk outer rim radius in 1D FEM & 3D CalculiX sector"
+
+  - name: "D5_turb_tip_m"
+    symbol: "D_5,tip"
+    description: "Turbine exit blade tip diameter governing turbine shroud radius and cold-to-hot radial clearance stack-up (inherited from Pass 04)"
+    kind: "input"
+    unit: "m"
+    valid_range: [0.032, 0.320]
+    je180_golden_value: 0.14462
+    owner_subsystem: "04_turbine_hot_section"
+    upstream_from: ["04_turbine_hot_section"]
+    downstream_to: ["05_fea_rotordynamics"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "038"
+        pages: [9]
+        level: "RIG TEST + ENGINE HOT-FIRE"
+        note: "Sets turbine tip shroud radius r_ttip = 72.31 mm for radial thermal expansion stack-up"
+
+  - name: "h5_rotor_m"
+    symbol: "h_5"
+    description: "Turbine exit rotor blade height entering blade elastic/thermal stretch and hot tip-clearance ratio (inherited from Pass 04)"
+    kind: "input"
+    unit: "m"
+    valid_range: [0.0035, 0.080]
+    je180_golden_value: 0.01662
+    owner_subsystem: "04_turbine_hot_section"
+    upstream_from: ["04_turbine_hot_section"]
+    downstream_to: ["05_fea_rotordynamics"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "JE180_INTERNAL"
+        pages: []
+        level: "0D/1D"
+        note: "h5 = 16.62 mm axial blade span"
+
+  - name: "turb_tip_clearance_hot_m"
+    symbol: "c_hot,turb"
+    description: "Turbine SLS steady hot radial tip clearance exchanged bidirectionally in Loop L5_TURB_STRUCT_CLEARANCE (inherited from Pass 04)"
+    kind: "input"
+    unit: "m"
+    valid_range: [0.00010, 0.00120]
+    je180_golden_value: 0.000297
+    owner_subsystem: "04_turbine_hot_section"
+    upstream_from: ["04_turbine_hot_section", "05_fea_rotordynamics"]
+    downstream_to: ["04_turbine_hot_section", "05_fea_rotordynamics"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "JE180_INTERNAL"
+        pages: []
+        level: "0D/1D"
+        note: "0.37 mm cold radial build -> 0.297 mm SLS hot radial clearance (inside [0.20, 0.35] mm)"
+
+  - name: "turb_tip_clearance_ratio_pct"
+    symbol: "TCR_turb"
+    description: "Turbine hot radial tip clearance ratio 100 * turb_tip_clearance_hot_m / h5_rotor_m (inherited from Pass 04)"
+    kind: "input"
+    unit: "pct"
+    valid_range: [0.50, 8.00]
+    je180_golden_value: 1.79
+    owner_subsystem: "04_turbine_hot_section"
+    upstream_from: ["04_turbine_hot_section", "05_fea_rotordynamics"]
+    downstream_to: ["04_turbine_hot_section", "05_fea_rotordynamics"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "JE180_INTERNAL"
+        pages: []
+        level: "0D/1D"
+        note: "0.297 / 16.62 = 1.79%"
+
+  - name: "turb_wheel_mass_kg"
+    symbol: "m_turb"
+    description: "Turbine rotor blisk mass driving overhung rotordynamic bending mode and ISO 1940 turbine-plane unbalance (inherited from Pass 04)"
+    kind: "input"
+    unit: "kg"
+    valid_range: [0.04, 5.00]
+    je180_golden_value: 1.450
+    owner_subsystem: "04_turbine_hot_section"
+    upstream_from: ["04_turbine_hot_section"]
+    downstream_to: ["05_fea_rotordynamics"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "021"
+        pages: [3]
+        level: "CFD/FEA + RIG TEST"
+        note: "Cutting overhung turbine wheel mass directly raises 1st rotor bending critical speed"
+
+  - name: "turb_wheel_Ip_kg_m2"
+    symbol: "I_p,turb"
+    description: "Turbine rotor polar moment of inertia driving forward/backward gyroscopic whirl split (inherited from Pass 04)"
+    kind: "input"
+    unit: "kg*m2"
+    valid_range: [5.0e-06, 0.020]
+    je180_golden_value: 0.002849
+    owner_subsystem: "04_turbine_hot_section"
+    upstream_from: ["04_turbine_hot_section"]
+    downstream_to: ["05_fea_rotordynamics"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "JE180_INTERNAL"
+        pages: []
+        level: "0D/1D"
+        note: "Enters Timoshenko gyroscopic matrix G and total rotor inertia J_rotor_kg_m2"
+
+  - name: "Z_ngv_vanes"
+    symbol: "Z_NGV"
+    description: "Number of upstream turbine NGV vanes generating Z_ngv EO excitation on turbine rotor blades (inherited from Pass 04)"
+    kind: "input"
+    unit: "dimensionless"
+    valid_range: [11, 47]
+    je180_golden_value: 23
+    owner_subsystem: "04_turbine_hot_section"
+    upstream_from: ["04_turbine_hot_section"]
+    downstream_to: ["05_fea_rotordynamics"]
+    optimization_role: "llm_discrete"
+    evidence:
+      - id: "038"
+        pages: [18]
+        level: "RIG TEST + ENGINE HOT-FIRE"
+        note: "p.18 PNG: 35 upstream stator vanes checked as primary 35EO excitation line on turbine interference diagram"
+
+  - name: "Z_rotor_blades"
+    symbol: "Z_rot"
+    description: "Number of turbine rotor blades setting cyclic-symmetry sector count N = Z_rotor_blades and EO aliasing (inherited from Pass 04)"
+    kind: "input"
+    unit: "dimensionless"
+    valid_range: [9, 67]
+    je180_golden_value: 31
+    owner_subsystem: "04_turbine_hot_section"
+    upstream_from: ["04_turbine_hot_section"]
+    downstream_to: ["05_fea_rotordynamics"]
+    optimization_role: "llm_discrete"
+    evidence:
+      - id: "038"
+        pages: [9, 18, 21]
+        level: "RIG TEST + ENGINE HOT-FIRE"
+        note: "Prime blade count (31 on JE-180) avoids common factors with 23 NGVs, 12 vaporizers, and 3/6 tailcone struts"
+
+  - name: "n_exhaust_struts"
+    symbol: "N_struts"
+    description: "Number of downstream tailcone/exhaust struts whose 1st AND 2nd harmonics (N_struts EO & 2*N_struts EO) must be cleared on turbine Campbell diagram (inherited from Pass 04)"
+    kind: "input"
+    unit: "dimensionless"
+    valid_range: [3, 7]
+    je180_golden_value: 3
+    owner_subsystem: "04_turbine_hot_section"
+    upstream_from: ["04_turbine_hot_section"]
+    downstream_to: ["05_fea_rotordynamics"]
+    optimization_role: "llm_discrete"
+    evidence:
+      - id: "038"
+        pages: [18, 21]
+        level: "RIG TEST + ENGINE HOT-FIRE"
+        note: "p.18 & 21 PNG: 2nd harmonic (6EO) of 3 downstream struts fractured an integral cast turbine blade after 35 h"
+
+  - name: "turb_rim_seal_purge_frac"
+    symbol: "b_rim"
+    description: "Turbine front-disk rim-seal purge bleed fraction sub-allocated out of secondary_air_bleed_frac (inherited from Pass 04)"
+    kind: "input"
+    unit: "dimensionless"
+    valid_range: [0.003, 0.030]
+    je180_golden_value: 0.012
+    owner_subsystem: "04_turbine_hot_section"
+    upstream_from: ["04_turbine_hot_section"]
+    downstream_to: ["05_fea_rotordynamics"]
+    optimization_role: "numerical_optimizer"
+    evidence:
+      - id: "107"
+        pages: [11]
+        level: "ENGINE HOT-FIRE"
+        note: "p.11 PNG: compressor discharge buffer air blocks hot turbine disk heat soak toward rear bearing"
+
+  - name: "turbine_rotor_material"
+    symbol: "mat_turb"
+    description: "Hot turbine rotor superalloy governing disk density, E(T), CTE(T), -3sigma UTS/YS/Se, and enforcing IN718 prohibition (inherited from Pass 04)"
+    kind: "input"
+    unit: "enum"
+    valid_range: null
+    je180_golden_value: "IN713C_cast_HIP"
+    owner_subsystem: "04_turbine_hot_section"
+    upstream_from: ["04_turbine_hot_section"]
+    downstream_to: ["05_fea_rotordynamics"]
+    optimization_role: "llm_discrete"
+    evidence:
+      - id: "038"
+        pages: [9]
+        level: "RIG TEST + ENGINE HOT-FIRE"
+        note: "Integral cast Ni-superalloy (IN-100 / IN713C / MAR-M247); IN718 strictly prohibited"
+
+  - name: "turbine_disk_hub_type"
+    symbol: "hub_turb"
+    description: "Turbine disk bore architecture switching between solid_cob_bolted_stub (zero bore SCF) and through_bore_low_speed (inherited from Pass 04)"
+    kind: "input"
+    unit: "enum"
+    valid_range: null
+    je180_golden_value: "solid_cob_bolted_stub"
+    owner_subsystem: "04_turbine_hot_section"
+    upstream_from: ["04_turbine_hot_section"]
+    downstream_to: ["05_fea_rotordynamics"]
+    optimization_role: "llm_discrete"
+    evidence:
+      - id: "038"
+        pages: [9]
+        level: "RIG TEST + ENGINE HOT-FIRE"
+        note: "p.9 PNG: solid disk with bolted stub-shaft avoids 2x center-bore hoop stress concentration"
+      - id: "101"
+        pages: [10]
+        level: "CFD/FEA"
+        note: "Explicitly notes center bore introduces major hoop stress concentration"
+
+  - name: "in718_rotor_allowed"
+    symbol: "flag_IN718_rot"
+    description: "Immutable hard safety lock prohibiting Inconel 718 on uncooled hot turbine rotors (inherited from Pass 04)"
+    kind: "input"
+    unit: "bool"
+    valid_range: null
+    je180_golden_value: false
+    owner_subsystem: "04_turbine_hot_section"
+    upstream_from: ["04_turbine_hot_section"]
+    downstream_to: ["05_fea_rotordynamics"]
+    optimization_role: "fixed_requirement"
+    evidence:
+      - id: "101"
+        pages: [5]
+        level: "CFD/FEA"
+        note: "IN718 gamma'' overages above 650-700 C; static-only yield checks without creep are invalid"
+
+  - name: "lmp_creep_data_verified"
+    symbol: "flag_LMP_ok"
+    description: "Verification flag for experimental 750-950 C Larson-Miller creep rupture curves locking final 3D hot-section structural sign-off (inherited from Pass 04)"
+    kind: "input"
+    unit: "bool"
+    valid_range: null
+    je180_golden_value: false
+    owner_subsystem: "04_turbine_hot_section"
+    upstream_from: ["04_turbine_hot_section"]
+    downstream_to: ["05_fea_rotordynamics"]
+    optimization_role: "fixed_requirement"
+    evidence:
+      - id: "DATA_GAP_P0"
+        pages: []
+        level: "DATA_GAP_P0"
+        note: "GAP-P0-LMP-CREEP-750-950C remains open until verified experimental creep curves are ingested"
+
+  - name: "turb_cht_Kh_ratio"
+    symbol: "K_h,turb"
+    description: "Non-adiabatic turbine heat-loss-to-work ratio updated via Loop L4_TURB_CHT (inherited from Pass 04)"
+    kind: "input"
+    unit: "dimensionless"
+    valid_range: [0.0, 0.15]
+    je180_golden_value: 0.0
+    owner_subsystem: "04_turbine_hot_section"
+    upstream_from: ["04_turbine_hot_section", "05_fea_rotordynamics"]
+    downstream_to: ["04_turbine_hot_section", "05_fea_rotordynamics"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "087"
+        pages: [4, 6]
+        level: "CFD/FEA"
+        note: "Reduced by >=2 mm stator thermal break slot"
+
+  - name: "turb_operating_speed_pct"
+    symbol: "N_pct"
+    description: "Operating speed percentage separating nominal steady (<=100%) from 107% overspeed qualification (inherited from Pass 04)"
+    kind: "input"
+    unit: "pct"
+    valid_range: [30.0, 110.0]
+    je180_golden_value: 100.0
+    owner_subsystem: "04_turbine_hot_section"
+    upstream_from: ["04_turbine_hot_section"]
+    downstream_to: ["05_fea_rotordynamics"]
+    optimization_role: "fixed_requirement"
+    evidence:
+      - id: "040"
+        pages: [20]
+        level: "ENGINE HOT-FIRE"
+        note: "107% overspeed structural and clearance qualification standard"
+
+  - name: "turb_mission_life_target_h"
+    symbol: "t_life,req"
+    description: "Target full-power mission life sizing conservative bearing L10 >= max(25 h, 5*t_life) and elastomer storage durability (inherited from Pass 04)"
+    kind: "input"
+    unit: "h"
+    valid_range: [0.5, 500.0]
+    je180_golden_value: 5.0
+    owner_subsystem: "04_turbine_hot_section"
+    upstream_from: ["04_turbine_hot_section"]
+    downstream_to: ["05_fea_rotordynamics"]
+    optimization_role: "fixed_requirement"
+    evidence:
+      - id: "107"
+        pages: [10, 11, 12]
+        level: "ENGINE HOT-FIRE"
+        note: "Separates 0.5-5 h expendable missiles from 15-50 h target drones and >500 h reusable microjets"
+
+  - name: "hot_section_signoff_requested"
+    symbol: "flag_hot_signoff"
+    description: "Boolean indicating whether final hot-section manufacturing release sign-off is requested (inherited from Pass 04)"
+    kind: "input"
+    unit: "bool"
+    valid_range: null
+    je180_golden_value: false
+    owner_subsystem: "04_turbine_hot_section"
+    upstream_from: ["04_turbine_hot_section"]
+    downstream_to: ["05_fea_rotordynamics"]
+    optimization_role: "fixed_requirement"
+    evidence:
+      - id: "DATA_GAP_P0"
+        pages: []
+        level: "DATA_GAP_P0"
+        note: "Coupled with structural_3d_signoff_requested to prevent premature approval without P0 creep data"
+
+  # =========================================================================
+  # GROUP C: DISCRETE ARCHITECTURE SWITCHES & SAFETY LOCKS OWNED BY 05 (8)
+  # =========================================================================
+  - name: "bearing_arch_type"
+    symbol: "arch_brg"
+    description: "Mainshaft bearing layout architecture across 20-2000 N (hybrid_ceramic_angular_contact_2brg | hybrid_ball_front_roller_rear_2brg | three_bearing_spline_coupled | all_steel_angular_contact_low_dn | gas_foil_oil_free_low_alt)"
+    kind: "design_var"
+    unit: "enum"
+    valid_range: null
+    je180_golden_value: "hybrid_ceramic_angular_contact_2brg"
+    owner_subsystem: "05_fea_rotordynamics"
+    upstream_from: []
+    downstream_to: ["07_dfam_mfg_qa", "08_software_arch_llm_mdo"]
+    optimization_role: "llm_discrete"
+    evidence:
+      - id: "022"
+        pages: [7, 8, 14]
+        level: "TỔNG QUAN + RIG TEST"
+        note: "Hybrid Si3N4 angular-contact ball bearings enable >1.5-2.2M DN with 33% lower anti-skid preload"
+      - id: "039"
+        pages: [12, 21]
+        level: "ENGINE HOT-FIRE"
+        note: "p.12 PNG: front ball thrust + rear cylindrical roller architecture proven 157 h"
+      - id: "107"
+        pages: [12]
+        level: "ENGINE HOT-FIRE"
+        note: "Fig.26 p.12 PNG: elongated multi-stage rotors require 3-bearing spline-coupled shaft assemblies"
+      - id: "023"
+        pages: [7, 11]
+        level: "0D/1D / GIẢI TÍCH + TỔNG QUAN"
+        note: "Foil air bearings restricted to low-altitude/low-thrust oil-free screening"
+
+  - name: "bearing_lube_system"
+    symbol: "lube_sys"
+    description: "Bearing lubrication architecture (fuel_oil_total_loss_mist | pure_fuel_total_loss_jet | closed_oil_sump_slinger_65cc | oil_mist_external_generator | air_foil_oil_free | grease_packed_PROHIBITED)"
+    kind: "design_var"
+    unit: "enum"
+    valid_range: null
+    je180_golden_value: "fuel_oil_total_loss_mist"
+    owner_subsystem: "05_fea_rotordynamics"
+    upstream_from: []
+    downstream_to: ["01_cycle_thermo_cht", "06_inlet_nozzle_control", "08_software_arch_llm_mdo"]
+    optimization_role: "llm_discrete"
+    evidence:
+      - id: "107"
+        pages: [3, 10, 11]
+        level: "ENGINE HOT-FIRE"
+        note: "p.3 PNG PROHIBITS grease-packed thrust bearings (cold-soak skidding failure); proves 65 cc closed oil sump with slinger & fuel-lubricated rear bearing"
+      - id: "089"
+        pages: [3, 16]
+        level: "CFD/FEA + ENGINE HOT-FIRE"
+        note: "Fuel-oil total-loss (5% synthetic oil in Jet A-1) standard on micro-turbojets"
+      - id: "024"
+        pages: [11, 24]
+        level: "TỔNG QUAN"
+        note: "Fuel lubrication saves 30-40% expendable engine mass vs recirculating oil sump/pump/cooler"
+
+  - name: "grease_packed_thrust_bearing_allowed"
+    symbol: "flag_grease_ok"
+    description: "Immutable hard safety lock strictly prohibiting high-speed grease-packed thrust bearings (must remain false per J402 cold-soak skidding failures)"
+    kind: "constant"
+    unit: "bool"
+    valid_range: null
+    je180_golden_value: false
+    owner_subsystem: "05_fea_rotordynamics"
+    upstream_from: []
+    downstream_to: ["07_dfam_mfg_qa", "08_software_arch_llm_mdo"]
+    optimization_role: "fixed_requirement"
+    evidence:
+      - id: "107"
+        pages: [3, 10, 11]
+        level: "ENGINE HOT-FIRE"
+        note: "p.3 PNG: J402-CA-400 grease-packed thrust bearing experienced intermittent cold-soak skidding/failure and was banned in favor of 65 cc oil sump; rear grease bearing also became life-limiting and replaced by fuel lube"
+
+  - name: "bearing_mount_front_type"
+    symbol: "mnt_front"
+    description: "Front bearing compliant mount architecture (viton_oring_soft_mount | metal_4land_spring_collar | squeeze_film_damper_sfd | rigid_mount_low_speed)"
+    kind: "design_var"
+    unit: "enum"
+    valid_range: null
+    je180_golden_value: "viton_oring_soft_mount"
+    owner_subsystem: "05_fea_rotordynamics"
+    upstream_from: []
+    downstream_to: ["07_dfam_mfg_qa", "08_software_arch_llm_mdo"]
+    optimization_role: "llm_discrete"
+    evidence:
+      - id: "039"
+        pages: [20, 21]
+        level: "ENGINE HOT-FIRE"
+        note: "p.21 PNG: 0.24-cm Viton O-ring at 12% radial squeeze cut vibration to 2-7 g and shaft orbit <=12.7 um p-p"
+      - id: "024"
+        pages: [11, 24]
+        level: "TỔNG QUAN"
+        note: "Warns elastomers deteriorate over 10-20 yr inert missile storage -> switch to all-metal spring collar/SFD for long storage"
+
+  - name: "bearing_mount_rear_type"
+    symbol: "mnt_rear"
+    description: "Rear high-temperature bearing compliant mount architecture (metal_4land_spring_collar | squeeze_film_damper_sfd | squirrel_cage_sfd | rigid_mount_low_speed | viton_oring_PROHIBITED_HOT)"
+    kind: "design_var"
+    unit: "enum"
+    valid_range: null
+    je180_golden_value: "metal_4land_spring_collar"
+    owner_subsystem: "05_fea_rotordynamics"
+    upstream_from: []
+    downstream_to: ["07_dfam_mfg_qa", "08_software_arch_llm_mdo"]
+    optimization_role: "llm_discrete"
+    evidence:
+      - id: "039"
+        pages: [12, 20, 21]
+        level: "ENGINE HOT-FIRE"
+        note: "p.20-21 PNG: 4-land all-metal spring collar survived 157 h at 461 K (188 C) rear bearing temperature after reducing from overly stiff 8-land collar"
+
+  - name: "shaft_architecture"
+    symbol: "arch_shaft"
+    description: "Mainshaft structural topology (hollow_drum_straddle_compressor | solid_shaft_small_micro | two_piece_spline_3brg)"
+    kind: "design_var"
+    unit: "enum"
+    valid_range: null
+    je180_golden_value: "hollow_drum_straddle_compressor"
+    owner_subsystem: "05_fea_rotordynamics"
+    upstream_from: ["03_combustor_injection"]
+    downstream_to: ["07_dfam_mfg_qa", "08_software_arch_llm_mdo"]
+    optimization_role: "llm_discrete"
+    evidence:
+      - id: "039"
+        pages: [20, 21]
+        level: "ENGINE HOT-FIRE"
+        note: "Straddled-compressor stiff shaft keeps 1st bending mode far above 107% operating speed"
+      - id: "107"
+        pages: [12]
+        level: "ENGINE HOT-FIRE"
+        note: "Fig.26 p.12 PNG: long multi-stage shafts split into two spline-coupled shafts on 3 bearings"
+      - id: "089"
+        pages: [3]
+        level: "CFD/FEA + ENGINE HOT-FIRE"
+        note: "Compact 300 N micro-turbojet uses simple solid shaft between close-coupled bearings"
+
+  - name: "shaft_material"
+    symbol: "mat_shaft"
+    description: "Mainshaft alloy selection (AISI_4340_or_A286_CNC_ground | IN718_shaft_high_temp | 17_4PH_stress_corr_resistant)"
+    kind: "design_var"
+    unit: "enum"
+    valid_range: null
+    je180_golden_value: "AISI_4340_or_A286_CNC_ground"
+    owner_subsystem: "05_fea_rotordynamics"
+    upstream_from: []
+    downstream_to: ["07_dfam_mfg_qa"]
+    optimization_role: "llm_discrete"
+    evidence:
+      - id: "107"
+        pages: [8]
+        level: "ENGINE HOT-FIRE"
+        note: "p.8: 17-4PH steel selected for high-preload bolted shaft sections to resist stress corrosion"
+      - id: "086"
+        pages: [10]
+        level: "ENGINE HOT-FIRE"
+        note: "V145 alloy steel shaft ground for tight tip-clearance alignment"
+
+  - name: "iso1940_balance_grade"
+    symbol: "G_ISO1940"
+    description: "Dynamic rotor balancing grade specification per ISO 1940-1 (G1_0 | G2_5_prod_G1_0_target | G2_5)"
+    kind: "design_var"
+    unit: "enum"
+    valid_range: null
+    je180_golden_value: "G2_5_prod_G1_0_target"
+    owner_subsystem: "05_fea_rotordynamics"
+    upstream_from: []
+    downstream_to: ["07_dfam_mfg_qa", "08_software_arch_llm_mdo"]
+    optimization_role: "llm_discrete"
+    evidence:
+      - id: "021"
+        pages: [5]
+        level: "CFD/FEA + RIG TEST"
+        note: "50k rpm micro-turbine shafting balanced to ISO 1940 G1.0 keeping vibration <6.4 um"
+      - id: "007"
+        pages: [81, 84]
+        level: "CFD/FEA + RIG TEST"
+        note: "Dedicated balance adapters + curvic coupling runout <=25 um required for high-speed impeller"
+
+  # =========================================================================
+  # GROUP D: 1D AXISYMMETRIC DISK FEM, BURST SPEED, YIELD & GOODMAN HCF (16)
+  # =========================================================================
+  - name: "imp_disk_burst_ratio_100pct"
+    symbol: "BR_imp,100"
+    description: "Minimum compressor impeller disk burst speed ratio across 100% N flight corners from 1D axisymmetric disk FEM"
+    kind: "output"
+    unit: "dimensionless"
+    valid_range: [0.80, 2.50]
+    je180_golden_value: 1.327
+    owner_subsystem: "05_fea_rotordynamics"
+    upstream_from: ["02_compressor_diffuser"]
+    downstream_to: ["08_software_arch_llm_mdo"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "007"
+        pages: [76, 77]
+        level: "CFD/FEA + RIG TEST"
+        note: "p.76-77 PNG: Burst Speed Ratio = sqrt(0.85 * UTS_-3sigma / sigma_avg_hoop) >= 1.20"
+      - id: "JE180_INTERNAL"
+        pages: []
+        level: "0D/1D"
+        note: "JE-180 Ti-6Al-4V impeller: CP1=1.375, CP4 SL M0.8=1.327 (governing), CP8 107%=1.261"
+
+  - name: "imp_disk_sigma_avg_hoop_MPa"
+    symbol: "sigma_hoop,avg,imp"
+    description: "Exact meridional area-weighted average hoop stress in compressor impeller disk at 100% N"
+    kind: "derived"
+    unit: "MPa"
+    valid_range: [40.0, 650.0]
+    je180_golden_value: 357.39
+    owner_subsystem: "05_fea_rotordynamics"
+    upstream_from: ["02_compressor_diffuser"]
+    downstream_to: []
+    optimization_role: "computed_state"
+    evidence:
+      - id: "007"
+        pages: [76]
+        level: "CFD/FEA + RIG TEST"
+        note: "Half-disk equilibrium integral governing Robinson burst margin"
+      - id: "JE180_INTERNAL"
+        pages: []
+        level: "0D/1D"
+        note: "1D FEM agrees within 0.02% with exact equilibrium (357.33 vs 357.39 MPa)"
+
+  - name: "imp_disk_sigma_vm_max_MPa"
+    symbol: "sigma_vM,max,imp"
+    description: "Peak thermo-mechanical von Mises stress in compressor impeller bore/hub at governing 100% N corner (CP4)"
+    kind: "derived"
+    unit: "MPa"
+    valid_range: [60.0, 950.0]
+    je180_golden_value: 553.07
+    owner_subsystem: "05_fea_rotordynamics"
+    upstream_from: ["02_compressor_diffuser"]
+    downstream_to: []
+    optimization_role: "computed_state"
+    evidence:
+      - id: "007"
+        pages: [77, 78]
+        level: "CFD/FEA + RIG TEST"
+        note: "p.77-78 PNG: peak von Mises checked against yield strength including transient thermal stress increment"
+      - id: "091"
+        pages: [4, 5]
+        level: "CFD/FEA + AI / SURROGATE BENCHMARK"
+        note: "MDO impeller peak von Mises reduced 749->367 MPa (<400 MPa allowable)"
+
+  - name: "imp_disk_yield_sf_min"
+    symbol: "SF_YS,imp"
+    description: "Minimum compressor impeller bore yield safety factor (YS_-3sigma / sigma_vm_max) at governing 100% N thermo-mechanical corner"
+    kind: "output"
+    unit: "dimensionless"
+    valid_range: [0.70, 3.00]
+    je180_golden_value: 1.16
+    owner_subsystem: "05_fea_rotordynamics"
+    upstream_from: ["02_compressor_diffuser"]
+    downstream_to: ["08_software_arch_llm_mdo"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "007"
+        pages: [77, 78]
+        level: "CFD/FEA + RIG TEST"
+        note: "p.78 PNG: yield margin evaluated from peak von Mises stress at local metal temperature"
+      - id: "JE180_INTERNAL"
+        pages: []
+        level: "0D/1D"
+        note: "JE-180 CP4 thermo-mech SF=1.16 (centrifugal SF=1.22); CP1 thermo-mech SF=1.29"
+
+  - name: "turb_disk_burst_ratio_100pct"
+    symbol: "BR_turb,100"
+    description: "Turbine rotor disk burst speed ratio at 100% N from 1D axisymmetric disk FEM"
+    kind: "output"
+    unit: "dimensionless"
+    valid_range: [0.80, 2.50]
+    je180_golden_value: 1.431
+    owner_subsystem: "05_fea_rotordynamics"
+    upstream_from: ["04_turbine_hot_section"]
+    downstream_to: ["08_software_arch_llm_mdo"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "007"
+        pages: [76]
+        level: "CFD/FEA + RIG TEST"
+        note: "Same Robinson burst formula sqrt(0.85 * UTS_-3sigma / sigma_avg_hoop) >= 1.20"
+      - id: "JE180_INTERNAL"
+        pages: []
+        level: "0D/1D"
+        note: "JE-180 IN713C solid_cob: 1.431 @ 100% N (1.337 @ 107% N); ABD-900AM 1.493; MAR-M247 1.507"
+
+  - name: "turb_disk_sigma_avg_hoop_MPa"
+    symbol: "sigma_hoop,avg,turb"
+    description: "Exact meridional area-weighted average hoop stress in turbine disk at 100% N"
+    kind: "derived"
+    unit: "MPa"
+    valid_range: [40.0, 650.0]
+    je180_golden_value: 305.04
+    owner_subsystem: "05_fea_rotordynamics"
+    upstream_from: ["04_turbine_hot_section"]
+    downstream_to: []
+    optimization_role: "computed_state"
+    evidence:
+      - id: "JE180_INTERNAL"
+        pages: []
+        level: "0D/1D"
+        note: "IN713C solid_cob exact 1D FEM average hoop = 305.04 MPa (349.24 MPa at 107% N)"
+
+  - name: "turb_disk_sigma_vm_max_MPa"
+    symbol: "sigma_vM,max,turb"
+    description: "Peak thermo-mechanical von Mises stress in turbine disk at 100% N (solid-cob center vs bore)"
+    kind: "derived"
+    unit: "MPa"
+    valid_range: [60.0, 950.0]
+    je180_golden_value: 505.33
+    owner_subsystem: "05_fea_rotordynamics"
+    upstream_from: ["04_turbine_hot_section"]
+    downstream_to: []
+    optimization_role: "computed_state"
+    evidence:
+      - id: "101"
+        pages: [5, 9, 10]
+        level: "CFD/FEA"
+        note: "Demonstrates peak stress reduction without center bore and with generous hub fillet"
+      - id: "JE180_INTERNAL"
+        pages: []
+        level: "0D/1D"
+        note: "IN713C solid_cob: 393.9 MPa centrifugal / 505.33 MPa thermo-mech (vs 651.21 MPa centrifugal FAIL with 20 mm through-bore!)"
+
+  - name: "turb_disk_yield_sf_cent"
+    symbol: "SF_YS,turb,cent"
+    description: "Turbine disk pure-centrifugal yield safety factor at 100% N proving bore-SCF elimination"
+    kind: "output"
+    unit: "dimensionless"
+    valid_range: [0.70, 3.00]
+    je180_golden_value: 1.57
+    owner_subsystem: "05_fea_rotordynamics"
+    upstream_from: ["04_turbine_hot_section"]
+    downstream_to: ["08_software_arch_llm_mdo"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "038"
+        pages: [9]
+        level: "RIG TEST + ENGINE HOT-FIRE"
+        note: "Solid-center bolted disk avoids 2x through-bore hoop stress"
+      - id: "JE180_INTERNAL"
+        pages: []
+        level: "0D/1D"
+        note: "IN713C solid_cob SF_cent = 1.57 PASS vs 20 mm through-bore SF_cent = 0.95 FAIL"
+
+  - name: "turb_disk_yield_sf_thermo"
+    symbol: "SF_YS,turb,th"
+    description: "Turbine disk coupled thermo-mechanical yield safety factor at 100% N including bore-to-rim thermal gradient"
+    kind: "output"
+    unit: "dimensionless"
+    valid_range: [0.70, 3.00]
+    je180_golden_value: 1.23
+    owner_subsystem: "05_fea_rotordynamics"
+    upstream_from: ["04_turbine_hot_section"]
+    downstream_to: ["08_software_arch_llm_mdo"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "007"
+        pages: [77, 78]
+        level: "CFD/FEA + RIG TEST"
+        note: "Thermal gradient increases total disk stress and must be checked against local hot yield strength"
+      - id: "JE180_INTERNAL"
+        pages: []
+        level: "0D/1D"
+        note: "IN713C solid_cob thermo-mech SF = 1.23 (100% N) / 1.09 (107% N)"
+
+  - name: "turb_disk_bore_radius_m"
+    symbol: "r_i,turb"
+    description: "Turbine disk inner center bore radius (0.0 m for solid_cob_bolted_stub; >0 triggers 2x bore hoop stress concentration)"
+    kind: "design_var"
+    unit: "m"
+    valid_range: [0.0, 0.035]
+    je180_golden_value: 0.0
+    owner_subsystem: "05_fea_rotordynamics"
+    upstream_from: ["04_turbine_hot_section"]
+    downstream_to: ["07_dfam_mfg_qa"]
+    optimization_role: "llm_discrete"
+    evidence:
+      - id: "038"
+        pages: [9]
+        level: "RIG TEST + ENGINE HOT-FIRE"
+        note: "Solid-center hub with stub-shaft flange eliminates center-bore SCF"
+      - id: "101"
+        pages: [10]
+        level: "CFD/FEA"
+        note: "Explicitly documents center-bore stress jump"
+
+  - name: "disk_burst_muf_factor"
+    symbol: "MUF"
+    description: "Material Utilization Factor (0.85) in Robinson/NASA HECC disk burst speed equation"
+    kind: "constant"
+    unit: "dimensionless"
+    valid_range: [0.80, 0.90]
+    je180_golden_value: 0.85
+    owner_subsystem: "05_fea_rotordynamics"
+    upstream_from: []
+    downstream_to: []
+    optimization_role: "fixed_requirement"
+    evidence:
+      - id: "007"
+        pages: [76, 77]
+        level: "CFD/FEA + RIG TEST"
+        note: "p.76-77 PNG: exact MUF = 0.85 multiplying -3sigma UTS"
+
+  - name: "imp_goodman_allow_vib_fillet_MPa"
+    symbol: "sigma_a,imp,fillet"
+    description: "Modified Goodman -3sigma allowable alternating stress at compressor impeller blade-to-backplate fillet (Kt=1.35, worst corner CP4)"
+    kind: "output"
+    unit: "MPa"
+    valid_range: [20.0, 350.0]
+    je180_golden_value: 171.5
+    owner_subsystem: "05_fea_rotordynamics"
+    upstream_from: ["02_compressor_diffuser"]
+    downstream_to: ["08_software_arch_llm_mdo"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "007"
+        pages: [74, 79]
+        level: "CFD/FEA + RIG TEST"
+        note: "Fig.74 p.79 PNG: Kt=1.35 blade-backplate fillet must exceed 10 ksi (68.95 MPa) at -3sigma"
+      - id: "JE180_INTERNAL"
+        pages: []
+        level: "0D/1D"
+        note: "JE-180 Ti-6Al-4V CP4 = 171.5 MPa (CP1 = 199.58 MPa) >> 68.95 MPa"
+
+  - name: "imp_goodman_allow_vib_fod_MPa"
+    symbol: "sigma_a,imp,FOD"
+    description: "Modified Goodman -3sigma allowable alternating stress at compressor inducer leading edge with FOD notch (Kt=3.0, worst corner CP4)"
+    kind: "output"
+    unit: "MPa"
+    valid_range: [20.0, 250.0]
+    je180_golden_value: 113.07
+    owner_subsystem: "05_fea_rotordynamics"
+    upstream_from: ["02_compressor_diffuser"]
+    downstream_to: ["08_software_arch_llm_mdo"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "007"
+        pages: [79]
+        level: "CFD/FEA + RIG TEST"
+        note: "Fig.74 p.79 PNG: Kt=3.0 foreign object damage at inducer LE >= 10 ksi (68.95 MPa); direct /Kt division is conservative vs notch-sensitivity Kf"
+      - id: "JE180_INTERNAL"
+        pages: []
+        level: "0D/1D"
+        note: "JE-180 Ti-6Al-4V CP4 = 113.07 MPa (CP1 = 125.03 MPa) >> 68.95 MPa"
+
+  - name: "turb_goodman_allow_vib_fillet_MPa"
+    symbol: "sigma_a,turb,fillet"
+    description: "Modified Goodman -3sigma allowable alternating stress at hot turbine blade root fillet (Kt=1.35, nominal metal temp)"
+    kind: "output"
+    unit: "MPa"
+    valid_range: [20.0, 250.0]
+    je180_golden_value: 83.88
+    owner_subsystem: "05_fea_rotordynamics"
+    upstream_from: ["04_turbine_hot_section"]
+    downstream_to: ["08_software_arch_llm_mdo"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "007"
+        pages: [74, 79]
+        level: "CFD/FEA + RIG TEST"
+        note: "10 ksi (68.95 MPa) minimum vibratory capability criterion"
+      - id: "JE180_INTERNAL"
+        pages: []
+        level: "0D/1D"
+        note: "JE-180 IN713C @ 862.9 C = 83.88 MPa (ABD-900AM 96.39 MPa; MAR-M247 113.22 MPa)"
+
+  - name: "goodman_kt_fillet"
+    symbol: "K_t,fillet"
+    description: "Geometric stress concentration factor at blade-to-disk root fillet for Goodman HCF check"
+    kind: "constant"
+    unit: "dimensionless"
+    valid_range: [1.10, 2.00]
+    je180_golden_value: 1.35
+    owner_subsystem: "05_fea_rotordynamics"
+    upstream_from: []
+    downstream_to: ["07_dfam_mfg_qa"]
+    optimization_role: "fixed_requirement"
+    evidence:
+      - id: "007"
+        pages: [79]
+        level: "CFD/FEA + RIG TEST"
+        note: "Fig.74 p.79 PNG: Kt = 1.35 standard fillet between blade and backplate"
+
+  - name: "goodman_kt_fod"
+    symbol: "K_t,FOD"
+    description: "Foreign Object Damage (FOD) notch factor at compressor inducer leading edge for Goodman HCF check"
+    kind: "constant"
+    unit: "dimensionless"
+    valid_range: [2.00, 4.00]
+    je180_golden_value: 3.0
+    owner_subsystem: "05_fea_rotordynamics"
+    upstream_from: []
+    downstream_to: []
+    optimization_role: "fixed_requirement"
+    evidence:
+      - id: "007"
+        pages: [79]
+        level: "CFD/FEA + RIG TEST"
+        note: "Fig.74 p.79 PNG: Kt = 3.0 foreign object damage on leading edge"
+
+  # =========================================================================
+  # GROUP E: CAMPBELL EO MARGIN, NODAL DIAMETER ALIASING & PING-TEST (8)
+  # =========================================================================
+  - name: "imp_diff_nodal_diameter_m"
+    symbol: "m_ND,imp"
+    description: "Fundamental excited nodal diameter on impeller from diffuser-vane passing interaction: 0 if Z_diff_vanes == 0 (vaneless), else ND_alias(Z_diff_vanes, Z_imp_main) = min(Z_diff_vanes mod Z_imp_main, Z_imp_main - (Z_diff_vanes mod Z_imp_main))"
+    kind: "derived"
+    unit: "dimensionless"
+    valid_range: [0, 20]
+    je180_golden_value: 5
+    owner_subsystem: "05_fea_rotordynamics"
+    upstream_from: ["02_compressor_diffuser"]
+    downstream_to: []
+    optimization_role: "computed_state"
+    evidence:
+      - id: "007"
+        pages: [80]
+        level: "CFD/FEA + RIG TEST"
+        note: "Fig.75 p.80 PNG: exact cyclic aliasing ND_alias(20,15)=5 on HECC and ND_alias(25,10)=5 on JE-180 (note: gcd(Z_imp_main, Z_diff_vanes) is only the multi-harmonic spatial lobe factor, NOT the fundamental 1*Z_diff nodal diameter for coprime pairs like 10/23 -> 3ND)"
+
+  - name: "turb_ngv_alias_nodal_diameter"
+    symbol: "m_ND,turb"
+    description: "Primary excited nodal diameter on turbine blisk from NGV passing excitation min(Z_ngv mod Z_rot, Z_rot - Z_ngv mod Z_rot)"
+    kind: "derived"
+    unit: "dimensionless"
+    valid_range: [0, 33]
+    je180_golden_value: 8
+    owner_subsystem: "05_fea_rotordynamics"
+    upstream_from: ["04_turbine_hot_section"]
+    downstream_to: []
+    optimization_role: "computed_state"
+    evidence:
+      - id: "038"
+        pages: [18, 21]
+        level: "RIG TEST + ENGINE HOT-FIRE"
+        note: "Integral blisk modal nodal diameters must be checked against NGV, injector, strut, and 2*strut EO lines"
+      - id: "JE180_INTERNAL"
+        pages: []
+        level: "CFD/FEA"
+        note: "JE-180 Z_ngv=23, Z_rot=31 -> alias ND = |31-23| = 8"
+
+  - name: "campbell_imp_eo_margin_pct"
+    symbol: "Margin_EO,imp"
+    description: "Minimum Campbell frequency separation margin for impeller modes vs Z_diff EO, 3EO/6EO across 70-107% N (from 3D CalculiX cyclic modal)"
+    kind: "output"
+    unit: "pct"
+    valid_range: [0.0, 80.0]
+    je180_golden_value: null
+    owner_subsystem: "05_fea_rotordynamics"
+    upstream_from: ["02_compressor_diffuser"]
+    downstream_to: ["08_software_arch_llm_mdo"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "007"
+        pages: [79, 80]
+        level: "CFD/FEA + RIG TEST"
+        note: "Fig.75 p.80 PNG: HECC impeller achieved 19.9% frequency margin; software requires >=15% across 70-107% N (null on JE-180 until remote 3D CalculiX solve)"
+
+  - name: "campbell_turb_eo_margin_pct"
+    symbol: "Margin_EO,turb"
+    description: "Minimum Campbell frequency separation margin for turbine blisk modes vs Z_ngv EO, n_injectors EO, n_exhaust_struts EO & 2*n_exhaust_struts EO across 70-107% N"
+    kind: "output"
+    unit: "pct"
+    valid_range: [0.0, 80.0]
+    je180_golden_value: null
+    owner_subsystem: "05_fea_rotordynamics"
+    upstream_from: ["04_turbine_hot_section", "03_combustor_injection"]
+    downstream_to: ["08_software_arch_llm_mdo"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "038"
+        pages: [18, 21]
+        level: "RIG TEST + ENGINE HOT-FIRE"
+        note: "p.18 & 21 PNG: 6EO (2*3 struts) crossing 1st bending fractured integral cast turbine blade at 35 h -> mandatory >=15% clearance"
+
+  - name: "campbell_diffuser_eo_margin_pct"
+    symbol: "Margin_EO,diff"
+    description: "Minimum Campbell frequency separation margin for stationary diffuser/NGV vanes vs impeller/turbine blade passing EO"
+    kind: "output"
+    unit: "pct"
+    valid_range: [0.0, 90.0]
+    je180_golden_value: null
+    owner_subsystem: "05_fea_rotordynamics"
+    upstream_from: ["02_compressor_diffuser"]
+    downstream_to: ["08_software_arch_llm_mdo"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "007"
+        pages: [79, 80]
+        level: "CFD/FEA + RIG TEST"
+        note: "Fig.76 p.80 PNG: HECC diffuser achieved 51% margin above 30EO impeller blade count"
+
+  - name: "campbell_2x_strut_checked"
+    symbol: "flag_2xStrut"
+    description: "Mandatory audit flag proving 2nd harmonic of downstream exhaust struts (2*n_exhaust_struts EO) is explicitly included in blisk Campbell analysis"
+    kind: "input"
+    unit: "bool"
+    valid_range: null
+    je180_golden_value: true
+    owner_subsystem: "05_fea_rotordynamics"
+    upstream_from: ["04_turbine_hot_section"]
+    downstream_to: []
+    optimization_role: "fixed_requirement"
+    evidence:
+      - id: "038"
+        pages: [18, 21]
+        level: "RIG TEST + ENGINE HOT-FIRE"
+        note: "Prevents repeat of NASA TM-X-71782 35 h integral-blisk blade fracture from 6EO of 3 tailcone struts"
+
+  - name: "ping_test_modal_cal_required"
+    symbol: "flag_ping_cal"
+    description: "Mandatory pre-engine experimental modal calibration flag (ping test / holography on fabricated blisks) before hot-fire"
+    kind: "constant"
+    unit: "bool"
+    valid_range: null
+    je180_golden_value: true
+    owner_subsystem: "05_fea_rotordynamics"
+    upstream_from: []
+    downstream_to: ["07_dfam_mfg_qa"]
+    optimization_role: "fixed_requirement"
+    evidence:
+      - id: "007"
+        pages: [76]
+        level: "CFD/FEA + RIG TEST"
+        note: "Fig.71 p.76 PNG: mandatory calibration of predicted modal frequencies via ping test/holography and no-dwell zone definition"
+
+  - name: "imp_tip_runout_max_m"
+    symbol: "TIR_imp,max"
+    description: "Maximum allowable assembled rotor/impeller blade-tip total indicator runout controlling circumferential clearance variation (coupled with Pass 07 GD&T)"
+    kind: "design_var"
+    unit: "m"
+    valid_range: [5.0e-06, 1.0e-04]
+    je180_golden_value: 1.0e-05
+    owner_subsystem: "05_fea_rotordynamics"
+    upstream_from: ["07_dfam_mfg_qa"]
+    downstream_to: ["07_dfam_mfg_qa"]
+    optimization_role: "fixed_requirement"
+    evidence:
+      - id: "007"
+        pages: [84]
+        level: "CFD/FEA + RIG TEST"
+        note: "p.84: 0.003 in runout caused 25% tip clearance variation -> curvic regrind tightened TIR to <=0.001 in (25 um); JE-180 ground shaft spec <=10 um"
+      - id: "021"
+        pages: [5]
+        level: "CFD/FEA + RIG TEST"
+        note: "Tight alignment tolerance (0.002-0.010 mm) required for high-speed micro-rotor"
+
+  # =========================================================================
+  # GROUP F: COLD-TO-HOT TIP CLEARANCE STACK-UP & TRANSIENT PINCH (11)
+  # =========================================================================
+  - name: "comp_cone_angle_deg"
+    symbol: "phi_cone"
+    description: "Impeller exit meridional cone angle (90 deg = pure radial centrifugal; 65-75 deg = mixed-flow) projecting radial and axial growth onto normal exit tip gap"
+    kind: "input"
+    unit: "deg"
+    valid_range: [45.0, 90.0]
+    je180_golden_value: 70.0
+    owner_subsystem: "05_fea_rotordynamics"
+    upstream_from: ["02_compressor_diffuser"]
+    downstream_to: []
+    optimization_role: "computed_state"
+    evidence:
+      - id: "JE180_INTERNAL"
+        pages: []
+        level: "0D/1D"
+        note: "70 deg mixed-flow exit cone couples dr_rel*cos(70) - dz_rel_aft*sin(70) into normal exit clearance"
+
+  - name: "comp_tip_cl_cold_exit_m"
+    symbol: "c_cold,comp,exit"
+    description: "Target cold-build (293.15 K) compressor exit normal tip clearance machined/shimmed at assembly"
+    kind: "design_var"
+    unit: "m"
+    valid_range: [0.00012, 0.00120]
+    je180_golden_value: 0.00038
+    owner_subsystem: "05_fea_rotordynamics"
+    upstream_from: ["07_dfam_mfg_qa"]
+    downstream_to: ["07_dfam_mfg_qa"]
+    optimization_role: "numerical_optimizer"
+    evidence:
+      - id: "JE180_INTERNAL"
+        pages: []
+        level: "0D/1D"
+        note: "0.38 mm cold build yields 0.2816 mm SLS hot (2.55% TCR) and 0.2683 mm at 107% overspeed"
+
+  - name: "comp_tip_cl_cold_inducer_m"
+    symbol: "c_cold,comp,ind"
+    description: "Target cold-build (293.15 K) compressor inducer radial tip clearance"
+    kind: "design_var"
+    unit: "m"
+    valid_range: [0.00012, 0.00120]
+    je180_golden_value: 0.00036
+    owner_subsystem: "05_fea_rotordynamics"
+    upstream_from: ["07_dfam_mfg_qa"]
+    downstream_to: ["07_dfam_mfg_qa"]
+    optimization_role: "numerical_optimizer"
+    evidence:
+      - id: "JE180_INTERNAL"
+        pages: []
+        level: "0D/1D"
+        note: "0.36 mm cold build yields 0.2784 mm SLS hot and 0.2313 mm worst 107% cold-casing transient pinch"
+
+  - name: "comp_tip_cl_hot_107pct_m"
+    symbol: "c_hot,comp,107"
+    description: "Compressor exit normal tip clearance at 107% qualification overspeed (CP8)"
+    kind: "output"
+    unit: "m"
+    valid_range: [0.0, 0.0010]
+    je180_golden_value: 0.0002683
+    owner_subsystem: "05_fea_rotordynamics"
+    upstream_from: ["02_compressor_diffuser"]
+    downstream_to: ["08_software_arch_llm_mdo"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "040"
+        pages: [20]
+        level: "ENGINE HOT-FIRE"
+        note: "Zero rub mandatory at 107% overspeed qualification"
+      - id: "JE180_INTERNAL"
+        pages: []
+        level: "0D/1D"
+        note: "0.2683 mm exit / 0.2642 mm inducer at CP8 107% N"
+
+  - name: "comp_tip_cl_pinch_min_m"
+    symbol: "c_pinch,comp"
+    description: "Minimum compressor tip clearance (min of exit & inducer) under worst-case 107% cold-casing snap-acceleration transient pinch"
+    kind: "output"
+    unit: "m"
+    valid_range: [0.0, 0.0010]
+    je180_golden_value: 0.0002313
+    owner_subsystem: "05_fea_rotordynamics"
+    upstream_from: ["02_compressor_diffuser"]
+    downstream_to: ["08_software_arch_llm_mdo"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "JE180_INTERNAL"
+        pages: []
+        level: "0D/1D"
+        note: "Worst-case 107% cold-casing pinch occurs at inducer (0.2313 mm vs 0.2960 mm exit), well above 0.12 mm floor"
+
+  - name: "turb_tip_cl_cold_radial_m"
+    symbol: "c_cold,turb"
+    description: "Target cold-build (293.15 K) turbine radial tip clearance machined at assembly"
+    kind: "design_var"
+    unit: "m"
+    valid_range: [0.00012, 0.00120]
+    je180_golden_value: 0.00037
+    owner_subsystem: "05_fea_rotordynamics"
+    upstream_from: ["07_dfam_mfg_qa"]
+    downstream_to: ["07_dfam_mfg_qa"]
+    optimization_role: "numerical_optimizer"
+    evidence:
+      - id: "JE180_INTERNAL"
+        pages: []
+        level: "0D/1D"
+        note: "0.37 mm cold radial build -> 0.2970 mm SLS hot -> 0.1923 mm hot-blade/cool-shroud transient pinch"
+
+  - name: "turb_tip_cl_hot_107pct_m"
+    symbol: "c_hot,turb,107"
+    description: "Turbine radial tip clearance at 107% qualification overspeed (CP8)"
+    kind: "output"
+    unit: "m"
+    valid_range: [0.0, 0.0010]
+    je180_golden_value: 0.000264
+    owner_subsystem: "05_fea_rotordynamics"
+    upstream_from: ["04_turbine_hot_section"]
+    downstream_to: ["08_software_arch_llm_mdo"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "040"
+        pages: [20]
+        level: "ENGINE HOT-FIRE"
+        note: "Zero rub required through 107% overspeed hot-fire"
+      - id: "JE180_INTERNAL"
+        pages: []
+        level: "0D/1D"
+        note: "JE-180 CP8 107% hot radial clearance = 0.2640 mm (1.59% of h5)"
+
+  - name: "turb_tip_cl_pinch_min_m"
+    symbol: "c_pinch,turb"
+    description: "Minimum turbine radial tip clearance during snap-acceleration thermal pinch (fast-heating thin blades vs lagging outer shroud)"
+    kind: "output"
+    unit: "m"
+    valid_range: [0.0, 0.0010]
+    je180_golden_value: 0.0001923
+    owner_subsystem: "05_fea_rotordynamics"
+    upstream_from: ["04_turbine_hot_section"]
+    downstream_to: ["08_software_arch_llm_mdo"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "JE180_INTERNAL"
+        pages: []
+        level: "0D/1D"
+        note: "Snap-accel hot-blade/cool-shroud pinch = 0.1923 mm (1.16% of h5) >= 0.12 mm zero-rub limit"
+
+  - name: "zero_rub_min_clearance_m"
+    symbol: "c_min,rub"
+    description: "Minimum allowable residual tip clearance across all overspeed and transient thermal pinch scenarios to prevent blade rub"
+    kind: "constant"
+    unit: "m"
+    valid_range: [5.0e-05, 0.00025]
+    je180_golden_value: 0.00012
+    owner_subsystem: "05_fea_rotordynamics"
+    upstream_from: ["01_cycle_thermo_cht"]
+    downstream_to: []
+    optimization_role: "fixed_requirement"
+    evidence:
+      - id: "007"
+        pages: [84]
+        level: "CFD/FEA + RIG TEST"
+        note: "Must absorb shaft orbit, tip runout, and transient shroud ovality without hard rub"
+      - id: "086"
+        pages: [4]
+        level: "ENGINE HOT-FIRE"
+        note: "200 N turbojet cold/hot baseline ~0.20 mm; scales to max(0.06 mm, 0.00055*OD_max) -> 0.12 mm at OD 220 mm"
+
+  - name: "imp_rim_centrifugal_dr_m"
+    symbol: "dr_cent,imp"
+    description: "Impeller exit rim elastic centrifugal radial growth at 100% N from 1D axisymmetric disk FEM"
+    kind: "derived"
+    unit: "m"
+    valid_range: [1.0e-05, 0.00060]
+    je180_golden_value: 0.0001757
+    owner_subsystem: "05_fea_rotordynamics"
+    upstream_from: ["02_compressor_diffuser"]
+    downstream_to: []
+    optimization_role: "computed_state"
+    evidence:
+      - id: "JE180_INTERNAL"
+        pages: []
+        level: "0D/1D"
+        note: "0.1757 mm pure centrifugal rim growth at 100% N (0.2012 mm at 107% N)"
+
+  - name: "turb_rotor_centrifugal_dr_m"
+    symbol: "dr_cent,turb"
+    description: "Combined turbine disk-rim plus blade-span elastic centrifugal radial growth at 100% N"
+    kind: "derived"
+    unit: "m"
+    valid_range: [1.0e-05, 0.00040]
+    je180_golden_value: 7.63e-05
+    owner_subsystem: "05_fea_rotordynamics"
+    upstream_from: ["04_turbine_hot_section"]
+    downstream_to: []
+    optimization_role: "computed_state"
+    evidence:
+      - id: "JE180_INTERNAL"
+        pages: []
+        level: "0D/1D"
+        note: "0.0641 mm disk rim + 0.0122 mm blade stretch = 0.0763 mm at 100% N (0.0873 mm at 107% N)"
+
+  # =========================================================================
+  # GROUP G: HOLLOW-SHAFT TIMOSHENKO ROTORDYNAMICS, SOFT MOUNTS & ISO 1940 (18)
+  # =========================================================================
+  - name: "shaft_bearing_span_m"
+    symbol: "L_brg"
+    description: "Axial center-to-center distance between front and rear mainshaft bearings coupled with L_liner_total_m in Loop L3_ROTOR_SPAN"
+    kind: "design_var"
+    unit: "m"
+    valid_range: [0.035, 0.450]
+    je180_golden_value: 0.222
+    owner_subsystem: "05_fea_rotordynamics"
+    upstream_from: ["03_combustor_injection"]
+    downstream_to: ["07_dfam_mfg_qa"]
+    optimization_role: "numerical_optimizer"
+    evidence:
+      - id: "039"
+        pages: [20]
+        level: "ENGINE HOT-FIRE"
+        note: "Bearing span and shaft stiffness jointly set 1st flexible bending critical speed"
+      - id: "JE180_INTERNAL"
+        pages: []
+        level: "0D/1D"
+        note: "JE-180 front brg z=42 mm to rear brg z=264 mm -> L_brg = 222 mm"
+
+  - name: "shaft_hollow_od_m"
+    symbol: "D_sh,od"
+    description: "Outer diameter of mainshaft central drum section inside combustor shaft tunnel"
+    kind: "design_var"
+    unit: "m"
+    valid_range: [0.010, 0.090]
+    je180_golden_value: 0.048
+    owner_subsystem: "05_fea_rotordynamics"
+    upstream_from: ["03_combustor_injection"]
+    downstream_to: ["07_dfam_mfg_qa"]
+    optimization_role: "numerical_optimizer"
+    evidence:
+      - id: "024"
+        pages: [16]
+        level: "TỔNG QUAN"
+        note: "Large-diameter stiff central drum raises subcritical bending speed without increasing bearing journal bore dm*N"
+      - id: "JE180_INTERNAL"
+        pages: []
+        level: "0D/1D"
+        note: "48 mm OD hollow drum steps down to 20 mm 7004 bearing journals"
+
+  - name: "shaft_hollow_id_m"
+    symbol: "D_sh,id"
+    description: "Inner bore diameter of hollow drum shaft (0.0 m for solid micro-turbojet shafts)"
+    kind: "design_var"
+    unit: "m"
+    valid_range: [0.0, 0.078]
+    je180_golden_value: 0.040
+    owner_subsystem: "05_fea_rotordynamics"
+    upstream_from: []
+    downstream_to: ["07_dfam_mfg_qa"]
+    optimization_role: "numerical_optimizer"
+    evidence:
+      - id: "JE180_INTERNAL"
+        pages: []
+        level: "0D/1D"
+        note: "48 mm OD / 40 mm ID hollow drum maximizes bending-stiffness-to-mass ratio I/m"
+
+  - name: "shaft_wall_thickness_m"
+    symbol: "t_sh"
+    description: "Radial wall thickness of hollow drum shaft (D_sh,od - D_sh,id)/2 guarding against torsional buckling and machining distortion"
+    kind: "derived"
+    unit: "m"
+    valid_range: [0.0015, 0.030]
+    je180_golden_value: 0.004
+    owner_subsystem: "05_fea_rotordynamics"
+    upstream_from: []
+    downstream_to: ["07_dfam_mfg_qa"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "JE180_INTERNAL"
+        pages: []
+        level: "0D/1D"
+        note: "4.0 mm wall thickness >= 2.0 mm floor for CNC grinding runout <= 0.010 mm"
+
+  - name: "shaft_tunnel_radial_gap_m"
+    symbol: "g_tunnel"
+    description: "Annular radial clearance between combustor inner shaft tunnel and central hollow shaft drum for bearing bleed airflow and thermal isolation"
+    kind: "derived"
+    unit: "m"
+    valid_range: [0.002, 0.025]
+    je180_golden_value: 0.009
+    owner_subsystem: "05_fea_rotordynamics"
+    upstream_from: ["03_combustor_injection"]
+    downstream_to: []
+    optimization_role: "computed_state"
+    evidence:
+      - id: "089"
+        pages: [3]
+        level: "CFD/FEA + ENGINE HOT-FIRE"
+        note: "Annular shaft-tunnel passage routes compressor bleed & fuel-oil mist between front and rear bearings"
+      - id: "JE180_INTERNAL"
+        pages: []
+        level: "0D/1D"
+        note: "(66 - 48)/2 = 9.0 mm radial gap >= 3.0 mm minimum"
+
+  - name: "turb_overhang_m"
+    symbol: "L_ovh,turb"
+    description: "Axial cantilever overhang distance from rear bearing center to turbine rotor CG"
+    kind: "design_var"
+    unit: "m"
+    valid_range: [0.008, 0.080]
+    je180_golden_value: 0.028
+    owner_subsystem: "05_fea_rotordynamics"
+    upstream_from: ["04_turbine_hot_section"]
+    downstream_to: ["07_dfam_mfg_qa"]
+    optimization_role: "numerical_optimizer"
+    evidence:
+      - id: "JE180_INTERNAL"
+        pages: []
+        level: "0D/1D"
+        note: "Compact 28 mm overhang (z_brg2=264 -> z_turb_CG=292 mm) prevents turbine whip lowering 1st bending mode"
+
+  - name: "mount_stiffness_radial_N_m"
+    symbol: "K_mount"
+    description: "Nominal radial stiffness of soft compliant bearing mounts (Viton O-ring / 4-land metal spring collar / SFD) swept over 0.5x..2.0x"
+    kind: "design_var"
+    unit: "N/m"
+    valid_range: [5.0e+05, 5.0e+07]
+    je180_golden_value: 8.0e+06
+    owner_subsystem: "05_fea_rotordynamics"
+    upstream_from: []
+    downstream_to: ["07_dfam_mfg_qa"]
+    optimization_role: "numerical_optimizer"
+    evidence:
+      - id: "039"
+        pages: [20, 21]
+        level: "ENGINE HOT-FIRE"
+        note: "p.20 PNG: NASA TM-X-3392 specified 70,000 N/cm (7.0e+6 N/m = 40,000 lb/in) soft mount stiffness to isolate rigid modes below operating idle"
+
+  - name: "mount_damping_radial_Ns_m"
+    symbol: "C_mount"
+    description: "Effective radial viscous/hysteretic damping coefficient of bearing mount (O-ring / SFD / friction land)"
+    kind: "design_var"
+    unit: "N*s/m"
+    valid_range: [20.0, 5000.0]
+    je180_golden_value: 450.0
+    owner_subsystem: "05_fea_rotordynamics"
+    upstream_from: []
+    downstream_to: []
+    optimization_role: "numerical_optimizer"
+    evidence:
+      - id: "039"
+        pages: [21]
+        level: "ENGINE HOT-FIRE"
+        note: "p.21 PNG: Viton O-ring damping controlled rigid-mode crossing and kept running vibration 2-7 g"
+      - id: "024"
+        pages: [55]
+        level: "TỔNG QUAN"
+        note: "Requires empirical bench validation (GAP-P0-SOFT-MOUNT-SFD-HT-DATA)"
+
+  - name: "oring_radial_squeeze_pct"
+    symbol: "sq_Oring"
+    description: "Radial compression preload percentage of elastomeric O-ring in front soft bearing mount groove"
+    kind: "design_var"
+    unit: "pct"
+    valid_range: [6.0, 20.0]
+    je180_golden_value: 12.0
+    owner_subsystem: "05_fea_rotordynamics"
+    upstream_from: []
+    downstream_to: ["07_dfam_mfg_qa"]
+    optimization_role: "numerical_optimizer"
+    evidence:
+      - id: "039"
+        pages: [21]
+        level: "ENGINE HOT-FIRE"
+        note: "p.21 PNG: 0.24-cm Viton O-ring installed at ~12% radial compression proved optimal stiffness & damping over 157 h"
+
+  - name: "rotor_mode1_bounce_rpm"
+    symbol: "N_crit,1"
+    description: "1st rigid-body cylindrical bounce critical speed of rotor on soft mounts (nominal K_mount)"
+    kind: "output"
+    unit: "rpm"
+    valid_range: [2000.0, 120000.0]
+    je180_golden_value: 17101.6
+    owner_subsystem: "05_fea_rotordynamics"
+    upstream_from: []
+    downstream_to: ["08_software_arch_llm_mdo"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "039"
+        pages: [20]
+        level: "ENGINE HOT-FIRE"
+        note: "Placed well below continuous operating speed band (7,000 rpm on NASA engine; 17,102 rpm on JE-180)"
+
+  - name: "rotor_mode2_conical_rpm"
+    symbol: "N_crit,2"
+    description: "2nd rigid-body conical pitch critical speed of rotor on soft mounts (nominal K_mount)"
+    kind: "output"
+    unit: "rpm"
+    valid_range: [3000.0, 150000.0]
+    je180_golden_value: 20150.4
+    owner_subsystem: "05_fea_rotordynamics"
+    upstream_from: []
+    downstream_to: ["08_software_arch_llm_mdo"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "039"
+        pages: [20]
+        level: "ENGINE HOT-FIRE"
+        note: "Placed cleanly below 70% N operating band (14,000 rpm on NASA engine; 20,150 rpm on JE-180)"
+
+  - name: "rotor_mode3_bending_cons_rpm"
+    symbol: "N_crit,3,bend"
+    description: "Conservative 1st flexible shaft bending critical speed (lower-bound non-gyroscopic / backward-whirl-checked) at nominal K_mount"
+    kind: "output"
+    unit: "rpm"
+    valid_range: [25000.0, 500000.0]
+    je180_golden_value: 96957.6
+    owner_subsystem: "05_fea_rotordynamics"
+    upstream_from: []
+    downstream_to: ["08_software_arch_llm_mdo"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "039"
+        pages: [20]
+        level: "ENGINE HOT-FIRE"
+        note: "Subcritical bent-shaft margin prevents destructive high-speed whip inside operating range"
+      - id: "JE180_INTERNAL"
+        pages: []
+        level: "0D/1D"
+        note: "3D-CAD-mass 1D FEM: 96,957.6 rpm conservative (+40.98% above 107% N); forward whirl = 133,960.2 rpm"
+
+  - name: "rotor_margin_rigid_below_idle_pct"
+    symbol: "Margin_rigid"
+    description: "Minimum separation margin of highest rigid-body critical mode below 70% N operating band across 0.5x..2.0x K_mount sensitivity sweep"
+    kind: "output"
+    unit: "pct"
+    valid_range: [0.0, 90.0]
+    je180_golden_value: 37.71
+    owner_subsystem: "05_fea_rotordynamics"
+    upstream_from: []
+    downstream_to: ["08_software_arch_llm_mdo"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "039"
+        pages: [20, 21]
+        level: "ENGINE HOT-FIRE"
+        note: "Must stay >=20% below operating band even if mount stiffness doubles (2.0x K_mount); JE-180 hits 37.71% at 2x K (55.21% nominal)"
+
+  - name: "rotor_margin_bending_above_107pct"
+    symbol: "Margin_bend"
+    description: "Minimum separation margin of 1st flexible shaft bending mode above 107% overspeed across 0.5x..2.0x K_mount sensitivity sweep"
+    kind: "output"
+    unit: "pct"
+    valid_range: [-50.0, 200.0]
+    je180_golden_value: 39.96
+    owner_subsystem: "05_fea_rotordynamics"
+    upstream_from: []
+    downstream_to: ["08_software_arch_llm_mdo"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "039"
+        pages: [20]
+        level: "ENGINE HOT-FIRE"
+        note: "Hard block >=20% (target >=30%) above 107% overspeed across 0.5x..2.0x K_mount; JE-180 achieves 39.96% at 0.5x K"
+
+  - name: "rotor_min_log_dec"
+    symbol: "delta_log,min"
+    description: "Minimum damped modal logarithmic decrement across rotor-bearing modes guarding against subsynchronous whirl instability"
+    kind: "output"
+    unit: "dimensionless"
+    valid_range: [-0.5, 3.0]
+    je180_golden_value: 0.363
+    owner_subsystem: "05_fea_rotordynamics"
+    upstream_from: []
+    downstream_to: ["08_software_arch_llm_mdo"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "085"
+        pages: [12, 13]
+        level: "TỔNG QUAN + 0D/1D / GIẢI TÍCH + RIG TEST"
+        note: "Positive damped stability margin mandatory to suppress high-speed whirl instability"
+      - id: "JE180_INTERNAL"
+        pages: []
+        level: "0D/1D"
+        note: "Preliminary log_dec = 0.363 > 0.10 (upgraded in general software to true complex damped eigenvalues)"
+
+  - name: "iso1940_e_per_G25_um"
+    symbol: "e_per,G2.5"
+    description: "ISO 1940-1 Grade G2.5 permissible residual specific unbalance eccentricity 2500 / omega_des_rad_s [um]"
+    kind: "derived"
+    unit: "um"
+    valid_range: [0.05, 5.0]
+    je180_golden_value: 0.371
+    owner_subsystem: "05_fea_rotordynamics"
+    upstream_from: ["02_compressor_diffuser"]
+    downstream_to: ["07_dfam_mfg_qa"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "021"
+        pages: [5]
+        level: "CFD/FEA + RIG TEST"
+        note: "High-speed micro-turbomachinery rotors balanced to ISO 1940 G1.0-G2.5"
+      - id: "085"
+        pages: [12]
+        level: "TỔNG QUAN + 0D/1D / GIẢI TÍCH + RIG TEST"
+        note: "Fig.20 p.12 PNG: supercritical shaft orbit asymptote directly equals mass eccentricity e"
+
+  - name: "rotor_op_disp_pp_G25_um"
+    symbol: "X_pp,op,G2.5"
+    description: "Maximum synchronous unbalance peak-to-peak radial orbit excursion across 70-107% N under worst-case in-phase/out-of-phase ISO 1940 G2.5"
+    kind: "output"
+    unit: "um"
+    valid_range: [0.05, 50.0]
+    je180_golden_value: 0.713
+    owner_subsystem: "05_fea_rotordynamics"
+    upstream_from: []
+    downstream_to: ["08_software_arch_llm_mdo"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "039"
+        pages: [21]
+        level: "ENGINE HOT-FIRE"
+        note: "p.21 PNG: proximity probe measured <=12.7 um (0.5 mil) p-p at 105% speed -> hard gate <=15.0 um"
+      - id: "021"
+        pages: [5]
+        level: "CFD/FEA + RIG TEST"
+        note: "50k rpm rig limited shaft vibration <6.4 um under G1.0 balance"
+
+  - name: "rotor_crit_disp_pp_G25_um"
+    symbol: "X_pp,crit,G2.5"
+    description: "Peak synchronous radial orbit excursion when traversing rigid-body critical speeds under ISO 1940 G2.5"
+    kind: "output"
+    unit: "um"
+    valid_range: [0.1, 150.0]
+    je180_golden_value: 6.618
+    owner_subsystem: "05_fea_rotordynamics"
+    upstream_from: []
+    downstream_to: ["08_software_arch_llm_mdo"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "085"
+        pages: [12]
+        level: "TỔNG QUAN + 0D/1D / GIẢI TÍCH + RIG TEST"
+        note: "Fig.20 p.12 PNG: peak excursion crossing critical speed must stay far below minimum radial clearance to prevent crash/rub"
+
+  # =========================================================================
+  # GROUP H: AXIAL THRUST BALANCE, HYBRID BEARINGS, FOIL SCREEN & LUBE (19)
+  # =========================================================================
+  - name: "bearing_bore_d_m"
+    symbol: "d_brg"
+    description: "Mainshaft bearing inner bore diameter"
+    kind: "design_var"
+    unit: "m"
+    valid_range: [0.005, 0.050]
+    je180_golden_value: 0.020
+    owner_subsystem: "05_fea_rotordynamics"
+    upstream_from: []
+    downstream_to: ["07_dfam_mfg_qa"]
+    optimization_role: "llm_discrete"
+    evidence:
+      - id: "039"
+        pages: [12]
+        level: "ENGINE HOT-FIRE"
+        note: "p.12 PNG: 20 mm rear bearing bore on NASA expendable engine; JE-180 uses ISO 7004 d=20 mm"
+
+  - name: "bearing_outer_D_m"
+    symbol: "D_brg"
+    description: "Mainshaft bearing outer ring diameter"
+    kind: "design_var"
+    unit: "m"
+    valid_range: [0.014, 0.095]
+    je180_golden_value: 0.042
+    owner_subsystem: "05_fea_rotordynamics"
+    upstream_from: []
+    downstream_to: ["07_dfam_mfg_qa"]
+    optimization_role: "llm_discrete"
+    evidence:
+      - id: "039"
+        pages: [12]
+        level: "ENGINE HOT-FIRE"
+        note: "ISO 7004 outer diameter D = 42 mm"
+
+  - name: "bearing_pitch_dm_m"
+    symbol: "d_m"
+    description: "Bearing pitch diameter (d + D)/2 governing true speed index dm*N (NOT bore d*N!)"
+    kind: "derived"
+    unit: "m"
+    valid_range: [0.0095, 0.0725]
+    je180_golden_value: 0.031
+    owner_subsystem: "05_fea_rotordynamics"
+    upstream_from: []
+    downstream_to: []
+    optimization_role: "computed_state"
+    evidence:
+      - id: "039"
+        pages: [12]
+        level: "ENGINE HOT-FIRE"
+        note: "p.12 PNG: explicitly tabulates pitch diameter dm = 37.691 mm for front thrust bearing"
+      - id: "JE180_INTERNAL"
+        pages: []
+        level: "0D/1D"
+        note: "ISO 7004 dm = (20+42)/2 = 31.0 mm"
+
+  - name: "bearing_dmN_107pct_mm_rpm"
+    symbol: "d_m*N_107"
+    description: "Bearing speed index evaluated at 107% overspeed qualification (1.07 * dm_mm * N_des_rpm <= 2.2e+6)"
+    kind: "output"
+    unit: "mm*rpm"
+    valid_range: [5.35e+05, 3.21e+06]
+    je180_golden_value: 2.131982e+06
+    owner_subsystem: "05_fea_rotordynamics"
+    upstream_from: ["02_compressor_diffuser"]
+    downstream_to: ["08_software_arch_llm_mdo"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "026"
+        pages: [2]
+        level: "TỔNG QUAN"
+        note: "Fig.1 p.2 PNG: hybrid ceramic bearings reach ~2.5e6 mm*rpm; software caps 107% overspeed <=2.2e6"
+      - id: "040"
+        pages: [20]
+        level: "ENGINE HOT-FIRE"
+        note: "107% overspeed qualification envelope"
+
+  - name: "bearing_dynamic_C_N"
+    symbol: "C_dyn"
+    description: "Basic dynamic load rating C of mainshaft angular-contact thrust bearing per ISO 281"
+    kind: "input"
+    unit: "N"
+    valid_range: [600.0, 45000.0]
+    je180_golden_value: 10400.0
+    owner_subsystem: "05_fea_rotordynamics"
+    upstream_from: []
+    downstream_to: []
+    optimization_role: "fixed_requirement"
+    evidence:
+      - id: "022"
+        pages: [5, 7]
+        level: "TỔNG QUAN + RIG TEST"
+        note: "Catalog dynamic capacity C enters baseline Lundberg-Palmgren / ISO 281 L10 calculation"
+
+  - name: "bearing_inner_race_curvature_fi"
+    symbol: "f_i"
+    description: "Inner raceway groove curvature ratio r_groove / D_ball (0.52 required at high DN to offset Si3N4 higher Hertzian modulus stress)"
+    kind: "design_var"
+    unit: "dimensionless"
+    valid_range: [0.515, 0.545]
+    je180_golden_value: 0.52
+    owner_subsystem: "05_fea_rotordynamics"
+    upstream_from: []
+    downstream_to: ["07_dfam_mfg_qa"]
+    optimization_role: "fixed_requirement"
+    evidence:
+      - id: "022"
+        pages: [7, 14]
+        level: "TỔNG QUAN + RIG TEST"
+        note: "Fig.5b p.14 PNG & p.7 PNG prove reducing inner-race curvature 0.54->0.52 is essential for hybrid Si3N4 bearings to beat steel life at high DN"
+      - id: "039"
+        pages: [12]
+        level: "ENGINE HOT-FIRE"
+        note: "p.12 PNG: NASA front thrust bearing specified fi = fo = 52% (0.52)"
+
+  - name: "bearing_preload_wave_spring_N"
+    symbol: "F_pre,wave"
+    description: "Static wave-spring axial preload preventing ball skidding at idle/startup (33% lower threshold with Si3N4 balls)"
+    kind: "design_var"
+    unit: "N"
+    valid_range: [10.0, 600.0]
+    je180_golden_value: 120.0
+    owner_subsystem: "05_fea_rotordynamics"
+    upstream_from: []
+    downstream_to: ["07_dfam_mfg_qa"]
+    optimization_role: "numerical_optimizer"
+    evidence:
+      - id: "022"
+        pages: [8]
+        level: "TỔNG QUAN + RIG TEST"
+        note: "p.8 PNG: substituting Si3N4 balls cut required anti-skidding axial preload by 33% on 35-mm angular-contact bearing"
+      - id: "086"
+        pages: [10]
+        level: "ENGINE HOT-FIRE"
+        note: "Preloaded angular-contact ball bearings required to lock rotor axial position and tip clearances"
+
+  - name: "comp_balance_seal_radius_m"
+    symbol: "r_seal,c"
+    description: "Compressor backface labyrinth balance-piston seal radius tuned to balance axial thrust unidirectional forward"
+    kind: "design_var"
+    unit: "m"
+    valid_range: [0.006, 0.090]
+    je180_golden_value: 0.036
+    owner_subsystem: "05_fea_rotordynamics"
+    upstream_from: ["02_compressor_diffuser"]
+    downstream_to: ["07_dfam_mfg_qa"]
+    optimization_role: "numerical_optimizer"
+    evidence:
+      - id: "JE180_INTERNAL"
+        pages: []
+        level: "0D/1D"
+        note: "r_seal_c = 36 mm pressurizes outer compressor backface to balance turbine aft load across all corners"
+
+  - name: "turb_rim_seal_radius_m"
+    symbol: "r_seal,t"
+    description: "Turbine front-disk rim-seal / rear-bearing buffer seal radius participating in axial thrust balance"
+    kind: "design_var"
+    unit: "m"
+    valid_range: [0.008, 0.110]
+    je180_golden_value: 0.040
+    owner_subsystem: "05_fea_rotordynamics"
+    upstream_from: ["04_turbine_hot_section"]
+    downstream_to: ["07_dfam_mfg_qa"]
+    optimization_role: "numerical_optimizer"
+    evidence:
+      - id: "JE180_INTERNAL"
+        pages: []
+        level: "0D/1D"
+        note: "r_seal_t = 40 mm separates pressurized turbine front cavity from rear bearing housing"
+
+  - name: "F_axial_net_sls_N"
+    symbol: "F_ax,SLS"
+    description: "Net rotor axial thrust force at SLS design point (+ = forward toward nose, unidirectional load on front thrust bearing)"
+    kind: "output"
+    unit: "N"
+    valid_range: [-1500.0, 3000.0]
+    je180_golden_value: 383.3
+    owner_subsystem: "05_fea_rotordynamics"
+    upstream_from: ["01_cycle_thermo_cht", "02_compressor_diffuser", "04_turbine_hot_section"]
+    downstream_to: ["08_software_arch_llm_mdo"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "021"
+        pages: [5]
+        level: "CFD/FEA + RIG TEST"
+        note: "100 kW radial turbine generated 1500 N axial load requiring explicit thrust balancing"
+      - id: "JE180_INTERNAL"
+        pages: []
+        level: "0D/1D"
+        note: "Comp forward 2106.9 N - Turb aft 1723.6 N = +383.3 N forward unidirectional"
+
+  - name: "F_axial_net_min_corner_N"
+    symbol: "F_ax,min"
+    description: "Minimum net axial thrust force across all flight envelope corners (must remain strictly positive to prevent thrust reversal & ball skidding)"
+    kind: "output"
+    unit: "N"
+    valid_range: [-1500.0, 2000.0]
+    je180_golden_value: 206.2
+    owner_subsystem: "05_fea_rotordynamics"
+    upstream_from: ["01_cycle_thermo_cht"]
+    downstream_to: ["08_software_arch_llm_mdo"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "022"
+        pages: [8]
+        level: "TỔNG QUAN + RIG TEST"
+        note: "Positive minimum axial load prevents high-speed angular-contact ball skidding"
+      - id: "JE180_INTERNAL"
+        pages: []
+        level: "0D/1D"
+        note: "Occurs at CP7 Idle (50% N): +206.2 N strictly forward"
+
+  - name: "F_axial_net_max_corner_N"
+    symbol: "F_ax,max"
+    description: "Maximum absolute net axial thrust force across all flight envelope corners (governing bearing L10 & foil-bearing rejection)"
+    kind: "output"
+    unit: "N"
+    valid_range: [5.0, 4000.0]
+    je180_golden_value: 530.5
+    owner_subsystem: "05_fea_rotordynamics"
+    upstream_from: ["01_cycle_thermo_cht"]
+    downstream_to: ["08_software_arch_llm_mdo"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "024"
+        pages: [16, 24]
+        level: "TỔNG QUAN"
+        note: "High-Mach/high-PR corners drive peak bearing axial thrust loads"
+      - id: "JE180_INTERNAL"
+        pages: []
+        level: "0D/1D"
+        note: "CP8 107% overspeed = 530.5 N; CP4 SL M0.8 dash = 439.5 N"
+
+  - name: "bearing_L10_base_iso281_h"
+    symbol: "L_10,base"
+    description: "Conservative baseline ISO 281 L10 fatigue life (a_ISO = 1.0, NO unverified 2.5x ceramic multiplier!) at worst continuous corner (CP4 dash)"
+    kind: "output"
+    unit: "h"
+    valid_range: [1.0, 50000.0]
+    je180_golden_value: 887.6
+    owner_subsystem: "05_fea_rotordynamics"
+    upstream_from: []
+    downstream_to: ["08_software_arch_llm_mdo"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "022"
+        pages: [6, 7, 13]
+        level: "TỔNG QUAN + RIG TEST"
+        note: "p.6-7 PNG disproves blanket ceramic life boost at high load; conservative software enforces a_ISO=1.0 baseline (>=max(25 h, 5*mission_life))"
+      - id: "024"
+        pages: [11, 24]
+        level: "TỔNG QUAN"
+        note: "Two-phase fuel lubrication boundary regime lacks validated life multipliers (GAP-P0-FUEL-LUBE-TWOPHASE-LIFE)"
+      - id: "JE180_INTERNAL"
+        pages: []
+        level: "0D/1D"
+        note: "JE-180 CP4 base L10 (a_ISO=1.0) = 2219.0/2.5 = 887.6 h (SLS base = 1294.0 h) >> 25 h"
+
+  - name: "bearing_temp_front_K"
+    symbol: "T_brg,front"
+    description: "Estimated steady-state outer-race/foil temperature of front compressor-side bearing (rolling-element cap <= 403.15 K / 130 C; PS304 gas foil cap <= 698.15 K / 425 C)"
+    kind: "output"
+    unit: "K"
+    valid_range: [290.0, 750.0]
+    je180_golden_value: 367.0
+    owner_subsystem: "05_fea_rotordynamics"
+    upstream_from: ["01_cycle_thermo_cht"]
+    downstream_to: ["08_software_arch_llm_mdo"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "039"
+        pages: [21]
+        level: "ENGINE HOT-FIRE"
+        note: "p.21 PNG: NASA TM-X-3392 measured steady front bearing temp = 367 K (94 C / 200 F) over 157 h"
+      - id: "025"
+        pages: [12]
+        level: "RIG TEST"
+        note: "p.12: PS304-coated gas foil bearing demonstrated 425 C (698.15 K) elevated-temperature start-stop cycling"
+
+  - name: "bearing_temp_rear_K"
+    symbol: "T_brg,rear"
+    description: "Estimated steady-state outer-race/foil temperature of rear turbine-side bearing (rolling-element hard cap <= 473.15 K / 200 C; PS304 gas foil cap <= 698.15 K / 425 C)"
+    kind: "output"
+    unit: "K"
+    valid_range: [300.0, 750.0]
+    je180_golden_value: 455.15
+    owner_subsystem: "05_fea_rotordynamics"
+    upstream_from: ["01_cycle_thermo_cht", "04_turbine_hot_section"]
+    downstream_to: ["06_inlet_nozzle_control", "08_software_arch_llm_mdo"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "039"
+        pages: [21]
+        level: "ENGINE HOT-FIRE"
+        note: "p.21 PNG: NASA TM-X-3392 measured steady rear bearing temp = 461 K (188 C / 370 F < 200 C)"
+      - id: "025"
+        pages: [12]
+        level: "RIG TEST"
+        note: "p.12: PS304-coated gas foil bearing demonstrated 425 C (698.15 K) start-stop cycling"
+      - id: "JE180_INTERNAL"
+        pages: []
+        level: "0D/1D"
+        note: "JE-180 estimated rear bearing temp = 182.0 C (455.15 K)"
+
+  - name: "bleed_rear_bearing_frac"
+    symbol: "b_brg,rear"
+    description: "Fraction of compressor air allocated specifically to rear-bearing cooling and thermal buffer purge"
+    kind: "design_var"
+    unit: "dimensionless"
+    valid_range: [0.002, 0.025]
+    je180_golden_value: 0.008
+    owner_subsystem: "05_fea_rotordynamics"
+    upstream_from: []
+    downstream_to: []
+    optimization_role: "numerical_optimizer"
+    evidence:
+      - id: "039"
+        pages: [13, 21]
+        level: "ENGINE HOT-FIRE"
+        note: "Dedicated compressor bleed air required for rear bearing cooling (<200 C)"
+      - id: "107"
+        pages: [11]
+        level: "ENGINE HOT-FIRE"
+        note: "p.11 PNG: compressor discharge air buffers heat flow from turbine disk to rear bearing"
+
+  - name: "bleed_comp_seal_leak_frac"
+    symbol: "b_seal,c"
+    description: "Fraction of compressor air lost across compressor backface balance-piston labyrinth seal"
+    kind: "design_var"
+    unit: "dimensionless"
+    valid_range: [0.001, 0.015]
+    je180_golden_value: 0.005
+    owner_subsystem: "05_fea_rotordynamics"
+    upstream_from: []
+    downstream_to: []
+    optimization_role: "computed_state"
+    evidence:
+      - id: "JE180_INTERNAL"
+        pages: []
+        level: "0D/1D"
+        note: "0.005 + 0.008 (rear bearing) + 0.012 (turbine rim seal) = 0.025 exact secondary_air_bleed_frac"
+
+  - name: "bearing_cavity_far_ratio"
+    symbol: "FAR_cav,rear"
+    description: "Fuel-to-air mass ratio inside vented rear bearing cavity checked against autoignition/coking flammability window per J402 safety rule"
+    kind: "derived"
+    unit: "dimensionless"
+    valid_range: [0.0, 2.0]
+    je180_golden_value: 0.0383
+    owner_subsystem: "05_fea_rotordynamics"
+    upstream_from: []
+    downstream_to: []
+    optimization_role: "computed_state"
+    evidence:
+      - id: "107"
+        pages: [11]
+        level: "ENGINE HOT-FIRE"
+        note: "p.11 PNG: J402-CA-700 explicitly meters rear-bearing fuel & air above rich blowout limit to prevent cavity ignition; JE-180 relies on T_brg_rear=455 K < Jet-A autoignition (~483 K)"
+
+  - name: "foil_thrust_load_cap_N"
+    symbol: "W_foil,thrust"
+    description: "Altitude-scaled gas foil thrust bearing load capacity W = Dt*(pi*w*Dm)*(Dm*N)*(P_amb/P_SL) computed only when screening oil-free foil architecture"
+    kind: "derived"
+    unit: "N"
+    valid_range: [5.0, 2000.0]
+    je180_golden_value: null
+    owner_subsystem: "05_fea_rotordynamics"
+    upstream_from: ["01_cycle_thermo_cht", "02_compressor_diffuser"]
+    downstream_to: []
+    optimization_role: "computed_state"
+    evidence:
+      - id: "025"
+        pages: [13, 14]
+        level: "RIG TEST"
+        note: "p.13 PNG: W = Dt*(pi*w*Dm)*(Dm*N), commercial Dt <= 0.125 lbf/(in^3*krpm)"
+      - id: "024"
+        pages: [12]
+        level: "TỔNG QUAN"
+        note: "Compressible gas bearing load capacity drops linearly with ambient pressure P_amb at altitude"
+
+  # =========================================================================
+  # GROUP I: REMOTE 3D CALCULIX & ROSS JOB BUNDLE VERIFICATION STATE (11)
+  # =========================================================================
+  - name: "remote_3d_fea_completed"
+    symbol: "flag_ccx_3d"
+    description: "True only after Remote/WSL2 3D CalculiX cyclic-symmetry thermo-mechanical & prestressed Campbell job bundle completes and returns parsed .frd/.dat results"
+    kind: "input"
+    unit: "bool"
+    valid_range: null
+    je180_golden_value: false
+    owner_subsystem: "05_fea_rotordynamics"
+    upstream_from: []
+    downstream_to: ["08_software_arch_llm_mdo"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "060"
+        pages: [3]
+        level: "AI / SURROGATE BENCHMARK + CFD/FEA"
+        note: "Strict honesty: 1D-FEM cannot falsely mark 3D CalculiX gates PASS"
+      - id: "064"
+        pages: [24, 42]
+        level: "AI / SURROGATE BENCHMARK + CFD/FEA"
+        note: "Mandates real FEA solver execution and human-in-the-loop sign-off"
+
+  - name: "remote_ross_completed"
+    symbol: "flag_ross_done"
+    description: "True only after Remote/Local full 4-DOF Timoshenko + gyroscopic ROSS verification completes across 0.5x..2.0x K_mount"
+    kind: "input"
+    unit: "bool"
+    valid_range: null
+    je180_golden_value: false
+    owner_subsystem: "05_fea_rotordynamics"
+    upstream_from: []
+    downstream_to: ["08_software_arch_llm_mdo"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "JE180_INTERNAL"
+        pages: []
+        level: "CFD/FEA"
+        note: "JE-180 fea/ross/run_je180_ross.py remains PENDING_3D_SOLVE until executed on Linux/Colab worker"
+
+  - name: "fea3d_min_burst_ratio"
+    symbol: "BR_3D,min"
+    description: "Minimum 3D CalculiX area-weighted burst speed ratio across impeller and turbine rotor"
+    kind: "output"
+    unit: "dimensionless"
+    valid_range: [0.80, 2.50]
+    je180_golden_value: null
+    owner_subsystem: "05_fea_rotordynamics"
+    upstream_from: []
+    downstream_to: ["08_software_arch_llm_mdo"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "007"
+        pages: [76, 77]
+        level: "CFD/FEA + RIG TEST"
+        note: "Must satisfy >=1.20 using true meridional area/volume-weighted hoop stress"
+
+  - name: "fea3d_min_goodman_MPa"
+    symbol: "sigma_a,3D,min"
+    description: "Minimum 3D CalculiX Goodman -3sigma allowable vibratory stress across impeller and turbine root fillets"
+    kind: "output"
+    unit: "MPa"
+    valid_range: [10.0, 300.0]
+    je180_golden_value: null
+    owner_subsystem: "05_fea_rotordynamics"
+    upstream_from: []
+    downstream_to: ["08_software_arch_llm_mdo"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "007"
+        pages: [79]
+        level: "CFD/FEA + RIG TEST"
+        note: "Must satisfy >=68.95 MPa (10 ksi)"
+
+  - name: "fea3d_c3d10_node_order_verified"
+    symbol: "flag_c3d10_ok"
+    description: "Mesh exporter audit flag confirming positive Jacobian and exact Gmsh->CalculiX C3D10 midside node 8/9 ordering"
+    kind: "input"
+    unit: "bool"
+    valid_range: null
+    je180_golden_value: true
+    owner_subsystem: "05_fea_rotordynamics"
+    upstream_from: []
+    downstream_to: []
+    optimization_role: "fixed_requirement"
+    evidence:
+      - id: "JE180_INTERNAL"
+        pages: []
+        level: "CFD/FEA"
+        note: "Verified in fea/calculix/run_3d_fea_pipeline.py _ensure_positive_vol_and_ccx_order"
+
+  - name: "fea3d_hoop_area_weighted"
+    symbol: "flag_hoop_wt"
+    description: "Post-processor audit flag confirming 3D Burst Speed uses volume/area-weighted meridional hoop integration (NOT unweighted tetrahedral node average!)"
+    kind: "input"
+    unit: "bool"
+    valid_range: null
+    je180_golden_value: false
+    owner_subsystem: "05_fea_rotordynamics"
+    upstream_from: []
+    downstream_to: []
+    optimization_role: "fixed_requirement"
+    evidence:
+      - id: "007"
+        pages: [76, 77]
+        level: "CFD/FEA + RIG TEST"
+        note: "Burst formula requires true meridional cross-section average hoop stress; catches JE-180 unweighted nodal average bug"
+
+  - name: "ross_min_rigid_margin_pct"
+    symbol: "Margin_rigid,ROSS"
+    description: "Minimum rigid-body critical-speed separation margin below 70% N operating band from full Timoshenko + gyroscopic ROSS run across 0.5x..2.0x K_mount"
+    kind: "output"
+    unit: "pct"
+    valid_range: [-50.0, 90.0]
+    je180_golden_value: null
+    owner_subsystem: "05_fea_rotordynamics"
+    upstream_from: []
+    downstream_to: ["08_software_arch_llm_mdo"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "039"
+        pages: [20, 21]
+        level: "ENGINE HOT-FIRE"
+        note: "p.20-21 PNG: highest rigid cylindrical/conical mode must stay >=20% below operating band even at 2.0x K_mount"
+      - id: "JE180_INTERNAL"
+        pages: []
+        level: "CFD/FEA"
+        note: "Populated from fea/rotor_campbell_ross.json (rigid_margin_ge_20pct in fea/ross/run_je180_ross.py)"
+
+  - name: "ross_min_bending_margin_pct"
+    symbol: "Margin_bend,ROSS"
+    description: "Minimum 1st flexible bending critical-speed margin above 107% N from full Timoshenko + gyroscopic ROSS run across 0.5x..2.0x K_mount"
+    kind: "output"
+    unit: "pct"
+    valid_range: [-50.0, 200.0]
+    je180_golden_value: null
+    owner_subsystem: "05_fea_rotordynamics"
+    upstream_from: []
+    downstream_to: ["08_software_arch_llm_mdo"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "JE180_INTERNAL"
+        pages: []
+        level: "CFD/FEA"
+        note: "Populated from fea/rotor_campbell_ross.json upon remote ROSS solve"
+
+  - name: "ross_min_log_dec_107pct"
+    symbol: "delta_ROSS,107"
+    description: "Minimum complex damped eigenvalue log-decrement at 107% overspeed from full ROSS model"
+    kind: "output"
+    unit: "dimensionless"
+    valid_range: [-0.5, 3.0]
+    je180_golden_value: null
+    owner_subsystem: "05_fea_rotordynamics"
+    upstream_from: []
+    downstream_to: ["08_software_arch_llm_mdo"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "JE180_INTERNAL"
+        pages: []
+        level: "CFD/FEA"
+        note: "Must satisfy >0.10 across all whirl modes at 107% overspeed"
+
+  - name: "ross_max_op_pp_G25_um"
+    symbol: "X_ROSS,G2.5"
+    description: "Maximum operating 70-107% N peak-to-peak excursion under ISO 1940 G2.5 from full ROSS model"
+    kind: "output"
+    unit: "um"
+    valid_range: [0.05, 50.0]
+    je180_golden_value: null
+    owner_subsystem: "05_fea_rotordynamics"
+    upstream_from: []
+    downstream_to: ["08_software_arch_llm_mdo"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "039"
+        pages: [21]
+        level: "ENGINE HOT-FIRE"
+        note: "Must satisfy <=15.0 um p-p (NASA TM-X-3392 measured <=12.7 um)"
+
+  - name: "structural_3d_signoff_requested"
+    symbol: "flag_3d_signoff"
+    description: "Boolean gate switch enforcing real 3D CalculiX/ROSS completion, area-weighted hoop check, and verified P0 LMP creep data before MRR structural release"
+    kind: "input"
+    unit: "bool"
+    valid_range: null
+    je180_golden_value: false
+    owner_subsystem: "05_fea_rotordynamics"
+    upstream_from: ["04_turbine_hot_section"]
+    downstream_to: ["08_software_arch_llm_mdo"]
+    optimization_role: "fixed_requirement"
+    evidence:
+      - id: "DATA_GAP_P0"
+        pages: []
+        level: "DATA_GAP_P0"
+        note: "Blocks MRR structural sign-off until GAP-P0-LMP-CREEP-750-950C and real 3D solves are completed"
+
+equations:
+  - id: "EQ-05-01"
+    name: "1D Axisymmetric Variable-Thickness Rotating Disk Weak-Form FEM (Solid-Cob & Through-Bore)"
+    formula: "int_{r_i}^{r_o} [B^T D_ps B u_r * h(r) * r] dr = int_{r_i}^{r_o} [N^T * rho * omega^2 * r^2 * h(r) + (dN/dr + N/r) * (E/(1-nu)) * alpha_th * dT(r) * h(r) * r] dr + (m_blades * omega^2 * r_cg) / (2*pi) * N(r_o); BC: u_r(0)=0 if solid_cob (r_i=0) else sigma_r(r_i)=0"
+    variables: ["omega_des_rad_s", "turb_disk_bore_radius_m", "imp_disk_sigma_avg_hoop_MPa", "imp_disk_sigma_vm_max_MPa", "turb_disk_sigma_avg_hoop_MPa", "turb_disk_sigma_vm_max_MPa", "imp_rim_centrifugal_dr_m"]
+    validity_bounds: "Plane-stress axisymmetric disk with arbitrary profile h(r), radial thermal rise dT(r), and lumped rim blade pull; verified <0.5% against exact Timoshenko hollow & solid analytical solutions"
+    evidence:
+      - id: "007"
+        pages: [76, 77]
+        level: "CFD/FEA + RIG TEST"
+      - id: "038"
+        pages: [9]
+        level: "RIG TEST + ENGINE HOT-FIRE"
+      - id: "JE180_INTERNAL"
+        pages: []
+        level: "0D/1D"
+
+  - id: "EQ-05-02"
+    name: "Robinson / NASA HECC Disk Burst Speed Ratio & 0.8*SY LCF Margin"
+    formula: "BR = sqrt((disk_burst_muf_factor * UTS_minus3sigma_MPa) / sigma_avg_hoop_area_MPa), where sigma_avg_hoop_area = [int_{r_i}^{r_o} sigma_theta(r) * h(r) dr] / [int_{r_i}^{r_o} h(r) dr]; LCF_sm = (0.80 * YS_T - sigma_vM_max) / (0.80 * YS_T)"
+    variables: ["disk_burst_muf_factor", "imp_disk_burst_ratio_100pct", "imp_disk_sigma_avg_hoop_MPa", "turb_disk_burst_ratio_100pct", "turb_disk_sigma_avg_hoop_MPa", "imp_disk_yield_sf_min", "turb_disk_yield_sf_cent", "turb_disk_yield_sf_thermo"]
+    validity_bounds: "MUF = 0.85, -3sigma UTS at disk average temperature; evaluates both tangential & radial burst ratios (p.77 PNG); transient thermal stresses add ~15% to peak stress (p.77 PNG)"
+    evidence:
+      - id: "007"
+        pages: [76, 77, 78]
+        level: "CFD/FEA + RIG TEST"
+
+  - id: "EQ-05-03"
+    name: "Modified Goodman HCF -3sigma Allowable Vibratory Stress"
+    formula: "sigma_a_allow = (Se_minus3sigma / K_f) * (1 - sigma_mean / UTS_minus3sigma), with conservative full-notch bound K_f = K_t (K_t = 1.35 blade-disk root fillet, K_t = 3.0 inducer LE FOD; Fig.74 Ti-6Al-4V shows actual K_f < K_t = 3.0)"
+    variables: ["imp_goodman_allow_vib_fillet_MPa", "imp_goodman_allow_vib_fod_MPa", "turb_goodman_allow_vib_fillet_MPa", "goodman_kt_fillet", "goodman_kt_fod", "sigma_blade_root_MPa"]
+    validity_bounds: "3e7 cycles endurance at local metal temp; criterion >= 10 ksi (68.95 MPa); high-temp superalloy endurance curves remain subject to GAP-P0-LPBF-SUPERALLOY-ROTOR-FATIGUE"
+    evidence:
+      - id: "007"
+        pages: [74, 79]
+        level: "CFD/FEA + RIG TEST"
+
+  - id: "EQ-05-04"
+    name: "Cyclic-Symmetry Nodal Diameter Aliasing & Integral-Blisk Campbell EO Margin"
+    formula: "ND_alias(EO, Z) = min(EO mod Z, Z - (EO mod Z)); imp_diff_nodal_diameter_m = 0 if Z_diff_vanes == 0 else ND_alias(Z_diff_vanes, Z_imp_main) [multi-harmonic lobe gcd(Z_imp_main, Z_diff_vanes) checked for k*Z_diff]; Margin_EO_pct = 100 * min_{f in [0.70, 1.07]*N_des/60} |f_nat(ND_alias) - EO * f| / (EO * f); Mandatory turbine blisk drivers = {1, 2, Z_ngv_vanes, n_injectors, n_exhaust_struts, 2*n_exhaust_struts}"
+    variables: ["Z_imp_main", "Z_imp_splitter", "Z_diff_vanes", "Z_ngv_vanes", "Z_rotor_blades", "n_injectors", "n_exhaust_struts", "imp_diff_nodal_diameter_m", "turb_ngv_alias_nodal_diameter", "campbell_imp_eo_margin_pct", "campbell_turb_eo_margin_pct", "campbell_diffuser_eo_margin_pct"]
+    validity_bounds: "Integral blisks lack blade-root friction damping -> 2nd harmonic of downstream struts (2*n_exhaust_struts EO) MUST be cleared by >=15% and calibrated by ping test/holography"
+    evidence:
+      - id: "007"
+        pages: [76, 79, 80]
+        level: "CFD/FEA + RIG TEST"
+      - id: "038"
+        pages: [18, 21]
+        level: "RIG TEST + ENGINE HOT-FIRE"
+
+  - id: "EQ-05-05"
+    name: "Mixed-Flow / Centrifugal Compressor Cold-to-Hot Normal & Inducer Tip Clearance Stack-Up"
+    formula: "dr_rel_ex = (dr_imp_cent_ex*(N/N_des)^2 + r2*alpha_imp*(T_imp_ex - T_ref)) - (r2*alpha_shr*(T_shr - T_ref) + k_p*(P_shr - P_amb)*r2^2/(E_shr*t_shr)); dz_rel_aft = L_brg_to_ex*(alpha_rot_avg*(T_shf - T_ref) - alpha_shr*(T_shr - T_ref)) - F_ax_fwd/k_brg_ax; c_hot_exit = c_cold_exit - (dr_rel_ex*cos(phi_cone) - dz_rel_aft*sin(phi_cone)); c_hot_ind = c_cold_ind - (dr_imp_cent_in + r1t*alpha_imp*(T_imp_in - T_ref) - r1t*alpha_shr*(T_shr_in - T_ref))"
+    variables: ["D2_imp_m", "D1t_imp_m", "b2_imp_m", "comp_cone_angle_deg", "comp_tip_cl_cold_exit_m", "comp_tip_cl_cold_inducer_m", "tip_clearance_hot_m", "tip_clearance_ratio_pct", "comp_tip_cl_hot_107pct_m", "comp_tip_cl_pinch_min_m", "imp_rim_centrifugal_dr_m", "F_axial_net_sls_N"]
+    validity_bounds: "Evaluated at CP1 SLS, CP4 SL M0.8, CP8 107% overspeed, and 107% cold-casing transient pinch; all lengths consistent in SI meters"
+    evidence:
+      - id: "007"
+        pages: [84]
+        level: "CFD/FEA + RIG TEST"
+      - id: "086"
+        pages: [4]
+        level: "ENGINE HOT-FIRE"
+      - id: "JE180_INTERNAL"
+        pages: []
+        level: "0D/1D"
+
+  - id: "EQ-05-06"
+    name: "Axial / Radial Turbine Cold-to-Hot Radial Tip Clearance & Snap-Accel Thermal Pinch"
+    formula: "dr_turb_cent = (u_disk_rim_100 + h5 * (0.45 * sigma_blade_root / E_blade)) * (N/N_des)^2; dr_turb_th = r_thub*alpha_rot*(T_disk - T_ref) + h5*alpha_rot*(T_blade - T_ref); dr_shr = r_ttip*alpha_shr*(T_shr - T_ref) + (P_shr - P_amb)*r_ttip^2/(E_shr*t_shr); c_hot_turb = c_cold_turb - (dr_turb_cent + dr_turb_th - dr_shr)"
+    variables: ["D5_turb_hub_m", "D5_turb_tip_m", "h5_rotor_m", "sigma_blade_root_MPa", "turb_tip_cl_cold_radial_m", "turb_tip_clearance_hot_m", "turb_tip_clearance_ratio_pct", "turb_tip_cl_hot_107pct_m", "turb_tip_cl_pinch_min_m", "turb_rotor_centrifugal_dr_m"]
+    validity_bounds: "Evaluates steady CP1/CP4, CP8 107% overspeed, and snap-acceleration hot-blade / cool-shroud pinch; accounts for rotor TIR runout margin"
+    evidence:
+      - id: "040"
+        pages: [20]
+        level: "ENGINE HOT-FIRE"
+      - id: "JE180_INTERNAL"
+        pages: []
+        level: "0D/1D"
+
+  - id: "EQ-05-07"
+    name: "1D Timoshenko Beam-Rotor + Gyroscopic State-Space Critical Speed & Damped Stability Solver"
+    formula: "M_T * q_ddot + (C_brg + Omega * G_gyr) * q_dot + (K_T + K_brg) * q = f_unbal(t), with 4 DOFs/node [u_x, u_y, theta_x, theta_y], Timoshenko shear parameter Phi_s = 12*E*I / (kappa_s*G_s*A*L^2), exact complex eigenvalues lambda_k = sigma_k +/- j*omega_dk, and log_dec_k = -2*pi*sigma_k / |omega_dk|"
+    variables: ["shaft_bearing_span_m", "shaft_hollow_od_m", "shaft_hollow_id_m", "turb_overhang_m", "mount_stiffness_radial_N_m", "mount_damping_radial_Ns_m", "rotor_mode1_bounce_rpm", "rotor_mode2_conical_rpm", "rotor_mode3_bending_cons_rpm", "rotor_min_log_dec", "turb_wheel_mass_kg", "turb_wheel_Ip_kg_m2"]
+    validity_bounds: "Upgrades JE-180 Euler-Bernoulli 1D beam to full Timoshenko + skew-symmetric gyroscopic forward/backward whirl; cross-verified against remote ROSS model across 0.5x..2.0x K_mount"
+    evidence:
+      - id: "039"
+        pages: [20, 21]
+        level: "ENGINE HOT-FIRE"
+      - id: "085"
+        pages: [12, 13]
+        level: "TỔNG QUAN + 0D/1D / GIẢI TÍCH + RIG TEST"
+      - id: "JE180_INTERNAL"
+        pages: []
+        level: "0D/1D"
+
+  - id: "EQ-05-08"
+    name: "Hollow Drum Shaft Bending Stiffness-to-Mass Scaling & Soft-Mount Mode Isolation"
+    formula: "I_shaft = (pi/64)*(D_sh_od^4 - D_sh_id^4); A_shaft = (pi/4)*(D_sh_od^2 - D_sh_id^2); I_shaft / m_per_L = (D_sh_od^2 + D_sh_id^2) / (16 * rho_shaft); t_sh = 0.5*(D_sh_od - D_sh_id); g_tunnel = 0.5*(D_shaft_tunnel_m - D_sh_od); Margin_rigid = 100*(0.70*N_des - N_crit_2)/(0.70*N_des); Margin_bend = 100*(N_crit_3_cons - 1.07*N_des)/(1.07*N_des)"
+    variables: ["shaft_hollow_od_m", "shaft_hollow_id_m", "shaft_wall_thickness_m", "D_shaft_tunnel_m", "shaft_tunnel_radial_gap_m", "N_des_rpm", "rotor_mode2_conical_rpm", "rotor_mode3_bending_cons_rpm", "rotor_margin_rigid_below_idle_pct", "rotor_margin_bending_above_107pct"]
+    validity_bounds: "Soft compliant mounts (4-16 MN/m) push rigid cylindrical/conical modes <=80% of operating idle while stiff hollow drum pushes 1st bending >=120% of 107% overspeed"
+    evidence:
+      - id: "039"
+        pages: [20, 21]
+        level: "ENGINE HOT-FIRE"
+      - id: "024"
+        pages: [16]
+        level: "TỔNG QUAN"
+
+  - id: "EQ-05-09"
+    name: "ISO 1940-1 Permissible Residual Unbalance & Worst-Case Complex Harmonic Forced Response"
+    formula: "e_per_m = (G_grade * 1.0e-3) / omega_des_rad_s; U_k = m_k * e_per_m; [K_tot - omega^2*M_T + j*omega*(C_brg + omega*G_gyr)] * Q(omega) = omega^2 * U_vec(phase in {0, pi}); X_pp_um = max_{phase, plane} 2 * |Q_k| * 1.0e6"
+    variables: ["omega_des_rad_s", "iso1940_e_per_G25_um", "rotor_op_disp_pp_G25_um", "rotor_crit_disp_pp_G25_um", "m_rotor_kg", "turb_wheel_mass_kg"]
+    validity_bounds: "Evaluates both in-phase (excites bounce/bending) and out-of-phase (excites conical) unbalance across 5,000 rpm to 1.15*N_des; supercritical orbit asymptote approaches 2*e_per (#085 p.12 PNG)"
+    evidence:
+      - id: "021"
+        pages: [5]
+        level: "CFD/FEA + RIG TEST"
+      - id: "039"
+        pages: [21]
+        level: "ENGINE HOT-FIRE"
+      - id: "085"
+        pages: [12]
+        level: "TỔNG QUAN + 0D/1D / GIẢI TÍCH + RIG TEST"
+
+  - id: "EQ-05-10"
+    name: "Coupled Cavity Pressure & Momentum Axial Thrust Balance Across Flight Corners"
+    formula: "F_comp_fwd = (P_back_out*pi*(r2^2 - r_seal_c^2) + P_back_in*pi*(r_seal_c^2 - r_sh^2)) - P_shroud_avg*pi*(r2^2 - r1h^2) - mdot_air*(V_ax_in - V_ax_ex); F_turb_aft = (P4s - P5s)*pi*(r_ttip^2 - r_thub^2) + (0.82*P4s - P5s)*pi*(r_thub^2 - r_seal_t^2); F_net_fwd = F_comp_fwd - F_turb_aft"
+    variables: ["Pt3_Pa", "PR_c", "mdot_air_kg_s", "D2_imp_m", "D1h_imp_m", "D5_turb_hub_m", "D5_turb_tip_m", "comp_balance_seal_radius_m", "turb_rim_seal_radius_m", "F_axial_net_sls_N", "F_axial_net_min_corner_N", "F_axial_net_max_corner_N"]
+    validity_bounds: "Evaluated across SLS, SL M0.8 dash, Idle 50% N, and 107% overspeed; r_seal_c & r_seal_t tuned to prevent axial thrust reversal and ball skidding"
+    evidence:
+      - id: "021"
+        pages: [5]
+        level: "CFD/FEA + RIG TEST"
+      - id: "024"
+        pages: [16]
+        level: "TỔNG QUAN"
+      - id: "JE180_INTERNAL"
+        pages: []
+        level: "0D/1D"
+
+  - id: "EQ-05-11"
+    name: "Hybrid Ceramic Bearing dm*N, Zaretsky Hertzian Modulus Factor & Conservative ISO 281 L10"
+    formula: "d_m = 0.5*(bearing_bore_d_m + bearing_outer_D_m); dmN = (1000*d_m) * N_des_rpm; dmN_107 = 1.07 * dmN; L_HR_low_speed = [0.5 + Y_s*(1 - nu_c^2)/(2*Y_c*(1 - nu_s^2))]^6.3 (~0.28 for Si3N4/steel); P_eq = X*F_rad + Y*F_ax; L10_base_h = (1.0e6 / (60 * N_des_rpm)) * (bearing_dynamic_C_N / P_eq)^3 (a_ISO = 1.0 conservative)"
+    variables: ["bearing_bore_d_m", "bearing_outer_D_m", "bearing_pitch_dm_m", "N_des_rpm", "bearing_dmN_mm_rpm", "bearing_dmN_107pct_mm_rpm", "bearing_dynamic_C_N", "bearing_inner_race_curvature_fi", "bearing_L10_base_iso281_h", "F_axial_net_max_corner_N"]
+    validity_bounds: "Replaces JE-180 unverified a_ceramic=2.5 shortcut: Zaretsky (#022 p.6-8, 14 PNG) proves Si3N4 wins at high DN + light load + fi=0.52 (with -33% anti-skid preload), NOT via blanket low-speed multiplier; conservative software locks a_ISO=1.0 until GAP-P0-FUEL-LUBE-TWOPHASE-LIFE is closed"
+    evidence:
+      - id: "022"
+        pages: [6, 7, 8, 13, 14]
+        level: "TỔNG QUAN + RIG TEST"
+      - id: "026"
+        pages: [2]
+        level: "TỔNG QUAN"
+
+  - id: "EQ-05-12"
+    name: "Altitude-Scaled Gas Foil Journal & Thrust Bearing Load Capacity Rule-of-Thumb Screening"
+    formula: "W_journal_N = (2.7145e-4 * D_imp_j) * (L_mm * D_mm) * (D_mm * N_krpm) * (P_amb / P_SL); W_thrust_N = (2.7145e-4 * Dt_imp) * (pi * w_mm * Dm_mm) * (Dm_mm * N_krpm) * (P_amb / P_SL), where w_mm = D_o_mm - D_i_mm (outer minus inner top-foil diameter, NOT radial pad width, per #025 p.13 PNG)"
+    variables: ["foil_thrust_load_cap_N", "alt_m", "N_des_rpm", "F_axial_net_max_corner_N"]
+    validity_bounds: "D_imp_j = 0.3-0.6 (Gen II), 0.8-1.4 (Gen III) lbf/(in^3*krpm) (#023 p.11 PNG); Dt_imp = 0.024-0.125 lbf/(in^3*krpm) (#025 p.13-14 PNG); foil DN <= 3.0e6 (#026 Fig.1 p.2 PNG) and T <= 698.15 K (425 C) on PS304 runner (#025 p.12); P_amb/P_SL altitude penalty (#024 p.12) proves foil thrust bearings cannot carry high-altitude/high-G turbojet loads"
+    evidence:
+      - id: "023"
+        pages: [7, 8, 11]
+        level: "0D/1D / GIẢI TÍCH + TỔNG QUAN"
+      - id: "025"
+        pages: [12, 13, 14]
+        level: "RIG TEST"
+      - id: "026"
+        pages: [2]
+        level: "TỔNG QUAN"
+      - id: "024"
+        pages: [12]
+        level: "TỔNG QUAN"
+
+  - id: "EQ-05-13"
+    name: "Secondary Air Bleed Mass Budget Conservation & Off-Design RPM Scaling"
+    formula: "secondary_air_bleed_frac = bleed_rear_bearing_frac + turb_rim_seal_purge_frac + bleed_comp_seal_leak_frac; mdot_bleed = secondary_air_bleed_frac * mdot_air_kg_s; b_sec(N) = b_sec_des * (Cd_A_eff / mdot_air(N)) * sqrt(2 * rho_3 * DeltaP_cav(N))"
+    variables: ["secondary_air_bleed_frac", "bleed_rear_bearing_frac", "turb_rim_seal_purge_frac", "bleed_comp_seal_leak_frac", "mdot_air_kg_s"]
+    validity_bounds: "Exact SLS bleed reconciliation with Pass 01 Loop L4; off-design RPM-varying bleed recommended by KARI #089 p.16-17 for 3D CHT/CFD"
+    evidence:
+      - id: "089"
+        pages: [3, 16, 17]
+        level: "CFD/FEA + ENGINE HOT-FIRE"
+      - id: "039"
+        pages: [13, 21]
+        level: "ENGINE HOT-FIRE"
+
+  - id: "EQ-05-14"
+    name: "Total-Loss Fuel-Oil Lubrication Flow, Cavity Autoignition Ratio & Shaft Mechanical Efficiency"
+    formula: "mdot_lube = bearing_lube_fuel_frac * mdot_fuel_comb_kg_s; bearing_cavity_far_ratio = (alpha_rear_split * mdot_lube) / (bleed_rear_bearing_frac * mdot_air_kg_s); eta_m = 1.0 - (P_brg_drag + P_disk_windage) / W_t_W; W_t_W * eta_m = W_c_W + P_elec_W"
+    variables: ["bearing_lube_fuel_frac", "mdot_fuel_comb_kg_s", "bleed_rear_bearing_frac", "mdot_air_kg_s", "bearing_cavity_far_ratio", "eta_m", "W_t_W", "W_c_W", "P_elec_W"]
+    validity_bounds: "Accounted explicitly in tank-to-thrust TSFC (Pass 01); avoids bearing-cavity fire by keeping T_brg_rear < autoignition (~483 K) or metering FAR_cav above rich blowout limit (#107 p.11 PNG)"
+    evidence:
+      - id: "089"
+        pages: [3, 16]
+        level: "CFD/FEA + ENGINE HOT-FIRE"
+      - id: "107"
+        pages: [11]
+        level: "ENGINE HOT-FIRE"
+      - id: "022"
+        pages: [8]
+        level: "TỔNG QUAN + RIG TEST"
+
+  - id: "EQ-05-15"
+    name: "Stator CHT Thermal-Break Conduction Resistance & Hollow Shaft Conductance"
+    formula: "G_shaft = k_shaft * (pi/4) * (shaft_hollow_od_m^2 - shaft_hollow_id_m^2) / shaft_bearing_span_m; Q_stator_cond = (T_ngv_case - T_diff_case) / (L_path/(k_stator*A_bridge) + stator_thermal_break_m/(k_air*A_gap)); w_break >= 0.002 m cuts diffuser heat soak ~60% (#087 p.6)"
+    variables: ["stator_thermal_break_m", "shaft_hollow_od_m", "shaft_hollow_id_m", "shaft_bearing_span_m", "Q_ht_comp_W", "Q_ht_turb_W", "Q_ht_comb_W", "turb_cht_Kh_ratio"]
+    validity_bounds: "1D thermal network calibrated against VKI 3D CHT (#087 p.4, 6 on 10-40 mm MGTs); scale to 20-2000 N must be verified via 3D OpenFOAM chtMultiRegionFoam"
+    evidence:
+      - id: "087"
+        pages: [4, 6]
+        level: "CFD/FEA"
+
+  - id: "EQ-05-16"
+    name: "Rotating Group Mass & Polar Moment of Inertia Roll-Up for Pass 06 Transient ODE"
+    formula: "m_rotor_kg = m_pmg + m_imp + m_shaft + turb_wheel_mass_kg; J_rotor_kg_m2 = Ip_pmg + Ip_imp + Ip_shaft + turb_wheel_Ip_kg_m2, where Ip_shaft = sum_e 0.5 * m_e * (r_o,e^2 + r_i,e^2)"
+    variables: ["m_rotor_kg", "J_rotor_kg_m2", "turb_wheel_mass_kg", "turb_wheel_Ip_kg_m2", "shaft_hollow_od_m", "shaft_hollow_id_m"]
+    validity_bounds: "Exact 3D-CAD solid inertia preferred over 1D cylinder approximation; feeds Pass 06 J_rotor * d(omega)/dt = (W_t*eta_m - W_c - P_elec)/omega"
+    evidence:
+      - id: "021"
+        pages: [3]
+        level: "CFD/FEA + RIG TEST"
+      - id: "JE180_INTERNAL"
+        pages: []
+        level: "CFD/FEA"
+
+  - id: "EQ-05-17"
+    name: "3D CalculiX Volume/Area-Weighted Meridional Hoop Integration & C3D10 Edge-Node Verification"
+    formula: "sigma_theta_cyl = (y^2*s_xx + x^2*s_yy - 2*x*y*s_xy)/(x^2 + y^2); sigma_avg_hoop_3D = [sum_{e in disk} (sigma_theta_e * V_e / (2*pi*r_e))] / [sum_{e in disk} (V_e / (2*pi*r_e))]; BR_3D = sqrt(0.85 * UTS_-3s / sigma_avg_hoop_3D)"
+    variables: ["fea3d_min_burst_ratio", "fea3d_c3d10_node_order_verified", "fea3d_hoop_area_weighted"]
+    validity_bounds: "Eliminates unweighted tetrahedral nodal bias in JE-180 run_3d_fea_pipeline.py by weighting each C3D10 element by its meridional cross-sectional area dA_m = dV / (2*pi*r)"
+    evidence:
+      - id: "007"
+        pages: [76, 77]
+        level: "CFD/FEA + RIG TEST"
+      - id: "JE180_INTERNAL"
+        pages: []
+        level: "CFD/FEA"
+
+  - id: "EQ-05-18"
+    name: "Larson-Miller Parameter (LMP) Creep-Rupture Life Coupling (Locked by GAP-P0-LMP-CREEP-750-950C)"
+    formula: "P_LM(sigma_eff) = T_metal_K * (C_LM + log10(t_rupture_h)) * 1.0e-3 => t_rupture_h = 10^((1000 * P_LM(sigma_eff) / T_metal_K) - C_LM) >= 3.0 * turb_mission_life_target_h"
+    variables: ["T_rotor_metal_max_K", "sigma_blade_root_MPa", "turb_mission_life_target_h", "lmp_creep_data_verified", "structural_3d_signoff_requested"]
+    validity_bounds: "BLOCKED for final MRR sign-off whenever T_rotor_metal_max_K >= 1023.15 K (750 C) and lmp_creep_data_verified == false (GAP-P0-LMP-CREEP-750-950C)"
+    evidence:
+      - id: "DATA_GAP_P0"
+        pages: []
+        level: "DATA_GAP_P0"
+      - id: "110"
+        pages: [4]
+        level: "TỔNG QUAN"
+
+gates:
+  - id: "GATE-05-01"
+    name: "Compressor & Turbine Disk Burst Speed Ratio (>= 1.20 at 100% N)"
+    expression: "imp_disk_burst_ratio_100pct >= 1.20 and turb_disk_burst_ratio_100pct >= 1.20 and (fea3d_min_burst_ratio == null or fea3d_min_burst_ratio >= 1.20)"
+    severity: "HARD_BLOCK"
+    evidence:
+      - id: "007"
+        pages: [76, 77]
+        level: "CFD/FEA + RIG TEST"
+        note: "NASA HECC mandatory Burst Speed Ratio >= 1.20 using MUF=0.85 and -3sigma UTS"
+
+  - id: "GATE-05-02"
+    name: "Disk Bore Yield Safety & High-AnN2 Solid-Cob Structural Lock"
+    expression: "imp_disk_yield_sf_min >= 1.10 and turb_disk_yield_sf_cent >= 1.25 and turb_disk_yield_sf_thermo >= 1.10 and (turbine_disk_hub_type != 'solid_cob_bolted_stub' or turb_disk_bore_radius_m <= 0.002) and (turbine_AnN2_in2_rpm2 <= 3.0e+10 or turbine_disk_hub_type != 'through_bore_low_speed')"
+    severity: "HARD_BLOCK"
+    evidence:
+      - id: "007"
+        pages: [77, 78]
+        level: "CFD/FEA + RIG TEST"
+        note: "Peak von Mises bore/hub stress must retain positive yield margin under combined centrifugal + thermal gradient"
+      - id: "038"
+        pages: [9]
+        level: "RIG TEST + ENGINE HOT-FIRE"
+        note: "Solid-center cob eliminates 2x through-bore hoop SCF at high AnN2 (JE-180 20 mm bore dropped SF_cent to 0.95 FAIL vs 1.57 PASS solid_cob)"
+      - id: "101"
+        pages: [10]
+        level: "CFD/FEA"
+        note: "Center bore introduces major stress concentration on high-speed turbine disk"
+
+  - id: "GATE-05-03"
+    name: "Modified Goodman HCF -3sigma Allowable Vibratory Stress (>= 68.95 MPa / 10 ksi)"
+    expression: "imp_goodman_allow_vib_fillet_MPa >= 68.95 and imp_goodman_allow_vib_fod_MPa >= 68.95 and turb_goodman_allow_vib_fillet_MPa >= 68.95 and (fea3d_min_goodman_MPa == null or fea3d_min_goodman_MPa >= 68.95)"
+    severity: "HARD_BLOCK"
+    evidence:
+      - id: "007"
+        pages: [74, 79]
+        level: "CFD/FEA + RIG TEST"
+        note: "Fig.74 p.79 PNG: -3sigma vibratory capability >= 10 ksi (68.95 MPa) at Kt=1.35 fillet & Kt=3.0 inducer FOD"
+
+  - id: "GATE-05-04"
+    name: "Campbell EO Resonance Margin (>= 15%), Mandatory 2x-Strut Harmonic, Non-Coincident Blade Counts & Ping-Test Calibration"
+    expression: "campbell_2x_strut_checked == true and ping_test_modal_cal_required == true and (Z_rotor_blades % n_exhaust_struts != 0) and (Z_ngv_vanes % Z_rotor_blades != 0) and (Z_rotor_blades % Z_ngv_vanes != 0) and (campbell_imp_eo_margin_pct == null or campbell_imp_eo_margin_pct >= 15.0) and (campbell_turb_eo_margin_pct == null or campbell_turb_eo_margin_pct >= 15.0) and (campbell_diffuser_eo_margin_pct == null or campbell_diffuser_eo_margin_pct >= 15.0)"
+    severity: "HARD_BLOCK"
+    evidence:
+      - id: "038"
+        pages: [18, 21]
+        level: "RIG TEST + ENGINE HOT-FIRE"
+        note: "p.18 & 21 PNG: integral blisk lacks root damping; 6EO (2*3 struts) fractured rotor blade at 35 h -> Z_rotor_blades % n_exhaust_struts != 0 automatically blocks all multiples of n_exhaust_struts and 2*n_exhaust_struts without tautology, plus explicit 2x-strut Campbell audit and 0ND NGV umbrella-mode exclusion"
+      - id: "007"
+        pages: [76, 79, 80]
+        level: "CFD/FEA + RIG TEST"
+        note: "p.76, 79-80 PNG: Campbell margin (HECC 19.9% impeller / 51% diffuser) + mandatory ping-test modal calibration"
+
+  - id: "GATE-05-05"
+    name: "Cold-to-Hot Zero-Rub Tip Clearance (107% Overspeed & Transient Pinch) + Rotor Tip Runout"
+    expression: "comp_tip_cl_hot_107pct_m >= zero_rub_min_clearance_m and comp_tip_cl_pinch_min_m >= zero_rub_min_clearance_m and turb_tip_cl_hot_107pct_m >= zero_rub_min_clearance_m and turb_tip_cl_pinch_min_m >= zero_rub_min_clearance_m and imp_tip_runout_max_m <= min(0.000025, 0.10 * tip_clearance_hot_m, 0.10 * turb_tip_clearance_hot_m)"
+    severity: "HARD_BLOCK"
+    evidence:
+      - id: "007"
+        pages: [84]
+        level: "CFD/FEA + RIG TEST"
+        note: "p.84: blade tip runout must be <=0.001 in (25 um) / <=10% of clearance to prevent rub and 25% gap scatter"
+      - id: "040"
+        pages: [20]
+        level: "ENGINE HOT-FIRE"
+        note: "Zero-rub required through 107% overspeed and snap-accel thermal pinch"
+
+  - id: "GATE-05-06"
+    name: "Rotor Critical-Speed Separation (>= 20% Below Idle & >= 20% Above 107% Across 0.5x-2x K_mount & ROSS) & Shaft Geometry"
+    expression: "rotor_margin_rigid_below_idle_pct >= 20.0 and rotor_margin_bending_above_107pct >= 20.0 and shaft_hollow_od_m > shaft_hollow_id_m and (shaft_architecture != 'solid_shaft_small_micro' or shaft_hollow_id_m == 0.0) and shaft_wall_thickness_m >= 0.0020 and shaft_tunnel_radial_gap_m >= 0.0030 and (ross_min_rigid_margin_pct == null or ross_min_rigid_margin_pct >= 20.0) and (ross_min_bending_margin_pct == null or ross_min_bending_margin_pct >= 20.0)"
+    severity: "HARD_BLOCK"
+    evidence:
+      - id: "039"
+        pages: [20, 21]
+        level: "ENGINE HOT-FIRE"
+        note: "p.20-21 PNG: soft mounts must keep rigid cylindrical/conical modes well below operating range and stiff shaft keeps 1st bending well above 107% N despite mount stiffness uncertainty"
+
+  - id: "GATE-05-07"
+    name: "Rotor Damped Stability (log_dec > 0.10) & ISO 1940 G2.5 Orbit Excursion Limits"
+    expression: "rotor_min_log_dec > 0.10 and rotor_op_disp_pp_G25_um <= 15.0 and rotor_crit_disp_pp_G25_um <= 0.30 * (zero_rub_min_clearance_m * 1.0e+06) and (ross_min_log_dec_107pct == null or ross_min_log_dec_107pct > 0.10) and (ross_max_op_pp_G25_um == null or ross_max_op_pp_G25_um <= 15.0)"
+    severity: "HARD_BLOCK"
+    evidence:
+      - id: "039"
+        pages: [21]
+        level: "ENGINE HOT-FIRE"
+        note: "p.21 PNG: measured <=12.7 um p-p at 105% N -> hard ceiling <=15.0 um operating"
+      - id: "085"
+        pages: [12, 13]
+        level: "TỔNG QUAN + 0D/1D / GIẢI TÍCH + RIG TEST"
+        note: "Critical crossing excursion must remain well below radial clearance and damping must prevent whirl instability"
+
+  - id: "GATE-05-08"
+    name: "Unidirectional Axial Thrust Balance (20-2000 N Scaled) & Null-Safe Rolling-Element Wave-Spring Anti-Skidding Preload"
+    expression: "F_axial_net_min_corner_N >= max(2.0, 0.05 * F_sls_target_N) and F_axial_net_sls_N > 0.0 and (bearing_arch_type == 'gas_foil_oil_free_low_alt' or (bearing_dynamic_C_N != null and F_axial_net_max_corner_N <= 0.25 * bearing_dynamic_C_N and bearing_preload_wave_spring_N != null and bearing_preload_wave_spring_N >= max(10.0, 0.005 * bearing_dynamic_C_N) and bearing_preload_wave_spring_N <= 0.05 * bearing_dynamic_C_N and (bearing_arch_type != 'all_steel_angular_contact_low_dn' or bearing_preload_wave_spring_N >= max(15.0, 0.0075 * bearing_dynamic_C_N))))"
+    severity: "HARD_BLOCK"
+    evidence:
+      - id: "022"
+        pages: [8]
+        level: "TỔNG QUAN + RIG TEST"
+        note: "p.8 PNG: positive unidirectional load + wave-spring axial preload prevents high-speed angular-contact ball skidding; Si3N4 hybrid balls allow 33% lower preload (0.5% C_dyn) than all-steel (0.75% C_dyn)"
+      - id: "086"
+        pages: [10]
+        level: "ENGINE HOT-FIRE"
+        note: "Preloaded angular-contact ball bearings maintain rotor axial lock across idle-to-full-thrust corners"
+      - id: "021"
+        pages: [5]
+        level: "CFD/FEA + RIG TEST"
+        note: "Excessive unbalanced axial thrust (e.g. 1500 N radial turbine) must be balanced via cavity seals"
+
+  - id: "GATE-05-09"
+    name: "Architecture-Specific Bearing Speed Index (Steel <=1.5M / Hybrid <=2.2M / Foil <=3.0M DN), Conservative ISO 281 L10 & Thermal Ceiling"
+    expression: "(bearing_arch_type == 'gas_foil_oil_free_low_alt' and bearing_dmN_mm_rpm <= 3.0e+06 and bearing_dmN_107pct_mm_rpm <= 3.0e+06 and bearing_temp_front_K <= 698.15 and bearing_temp_rear_K <= 698.15) or (bearing_arch_type != 'gas_foil_oil_free_low_alt' and bearing_dmN_mm_rpm <= 2.2e+06 and bearing_dmN_107pct_mm_rpm <= 2.2e+06 and (bearing_arch_type != 'all_steel_angular_contact_low_dn' or (bearing_dmN_mm_rpm <= 1.5e+06 and bearing_dmN_107pct_mm_rpm <= 1.5e+06)) and bearing_L10_base_iso281_h != null and bearing_L10_base_iso281_h >= max(25.0, 5.0 * turb_mission_life_target_h) and bearing_temp_front_K <= 403.15 and bearing_temp_rear_K <= 473.15)"
+    severity: "HARD_BLOCK"
+    evidence:
+      - id: "026"
+        pages: [2]
+        level: "TỔNG QUAN"
+        note: "Fig.1 p.2 PNG: steel angular-contact capped <=1.5e6, hybrid Si3N4 <=2.2e6 (inside 2.5e6 capability), gas foil bearing <=3.0e6 mm*rpm"
+      - id: "022"
+        pages: [6, 7, 13]
+        level: "TỔNG QUAN + RIG TEST"
+        note: "Conservative a_ISO=1.0 baseline L10 required for rolling-element bearings without unverified ceramic multiplier"
+      - id: "039"
+        pages: [21]
+        level: "ENGINE HOT-FIRE"
+        note: "p.21 PNG: rolling-element bearings capped front <=403.15 K (130 C; measured 367 K), rear <=473.15 K (200 C; measured 461 K)"
+      - id: "025"
+        pages: [12]
+        level: "RIG TEST"
+        note: "p.12: PS304-coated gas foil thrust bearing validated for 425 C (698.15 K) start-stop cycling (ISO 281 L10 inapplicable to non-contact air film)"
+
+  - id: "GATE-05-10"
+    name: "HARD PROHIBITION on Grease-Packed Thrust Bearings, Unlubricated REBs, Hot-Zone Viton & Incompatible/Unqualified Foil Bearings"
+    expression: "grease_packed_thrust_bearing_allowed == false and bearing_lube_system != 'grease_packed_PROHIBITED' and bearing_mount_rear_type != 'viton_oring_PROHIBITED_HOT' and ((bearing_arch_type == 'gas_foil_oil_free_low_alt') == (bearing_lube_system == 'air_foil_oil_free')) and (bearing_arch_type != 'gas_foil_oil_free_low_alt' or (foil_thrust_load_cap_N != null and foil_thrust_load_cap_N >= 1.5 * F_axial_net_max_corner_N and alt_m <= 3000.0 and bearing_mount_front_type not in ('viton_oring_soft_mount', 'squeeze_film_damper_sfd') and bearing_mount_rear_type not in ('squeeze_film_damper_sfd', 'squirrel_cage_sfd')))"
+    severity: "HARD_BLOCK"
+    evidence:
+      - id: "107"
+        pages: [3, 10, 11]
+        level: "ENGINE HOT-FIRE"
+        note: "p.3 PNG: grease-packed thrust bearings skidded/failed on J402 cold start -> HARD BLOCKED"
+      - id: "022"
+        pages: [8]
+        level: "TỔNG QUAN + RIG TEST"
+        note: "p.8 PNG: unlubricated ceramic rolling-element bearings failed catastrophically in 11.5-30 min on J402 -> blocks air_foil_oil_free on REB"
+      - id: "039"
+        pages: [21]
+        level: "ENGINE HOT-FIRE"
+        note: "Rear hot zone requires all-metal spring collar or SFD, NOT elastomer O-ring; oil-free high-temp foil bearings also forbid Viton O-ring and oil-fed SFD"
+      - id: "024"
+        pages: [12]
+        level: "TỔNG QUAN"
+        note: "Gas foil bearing load capacity drops linearly with altitude ambient pressure"
+      - id: "025"
+        pages: [13, 14]
+        level: "RIG TEST"
+        note: "Foil thrust bearing low load capacity must satisfy >=1.5x max thrust with altitude scaling"
+
+  - id: "GATE-05-11"
+    name: "Secondary Air Conservation, Total-Loss / Oil-Free Lube Accounting & Stator Thermal Break (>= 2.0 mm)"
+    expression: "abs(secondary_air_bleed_frac - (bleed_rear_bearing_frac + turb_rim_seal_purge_frac + bleed_comp_seal_leak_frac)) <= 0.001 and (bearing_lube_system not in ('fuel_oil_total_loss_mist', 'pure_fuel_total_loss_jet') or bearing_lube_fuel_frac >= 0.005) and (bearing_lube_system != 'air_foil_oil_free' or bearing_lube_fuel_frac <= 0.0001) and stator_thermal_break_m >= 0.0020"
+    severity: "HARD_BLOCK"
+    evidence:
+      - id: "087"
+        pages: [6]
+        level: "CFD/FEA"
+        note: ">=2.0 mm stator air-gap thermal break cuts turbine-to-diffuser heat flux by ~60%"
+      - id: "089"
+        pages: [3, 16]
+        level: "CFD/FEA + ENGINE HOT-FIRE"
+        note: "Explicit bleed & lube mass accounting eliminates >5% TSFC reconciliation error (oil-free air foil must carry zero fuel-lube tap)"
+
+  - id: "GATE-05-12"
+    name: "Inherited IN718 Hot-Rotor Prohibition & Honest 3D FEA / ROSS Non-Null Numeric Output (9 Outputs) / P0 LMP Creep Sign-Off Lock"
+    expression: "in718_rotor_allowed == false and turbine_rotor_material != 'IN718_PROHIBITED_HOT_ROTOR' and (remote_3d_fea_completed == false or (fea3d_c3d10_node_order_verified == true and fea3d_hoop_area_weighted == true and fea3d_min_burst_ratio != null and fea3d_min_goodman_MPa != null and campbell_imp_eo_margin_pct != null and campbell_turb_eo_margin_pct != null and campbell_diffuser_eo_margin_pct != null)) and (remote_ross_completed == false or (ross_min_rigid_margin_pct != null and ross_min_bending_margin_pct != null and ross_min_log_dec_107pct != null and ross_max_op_pp_G25_um != null)) and (hot_section_signoff_requested == false or T_rotor_metal_max_K < 1023.15 or lmp_creep_data_verified == true) and (structural_3d_signoff_requested == false or (remote_3d_fea_completed == true and remote_ross_completed == true and (T_rotor_metal_max_K < 1023.15 or lmp_creep_data_verified == true)))"
+    severity: "HARD_BLOCK"
+    evidence:
+      - id: "DATA_GAP_P0"
+        pages: []
+        level: "DATA_GAP_P0"
+        note: "GAP-P0-LMP-CREEP-750-950C strictly blocks MRR structural/hot-section sign-off until all 9 real 3D CalculiX & ROSS numeric outputs + verified 750-950 C creep data exist"
+      - id: "060"
+        pages: [3]
+        level: "AI / SURROGATE BENCHMARK + CFD/FEA"
+        note: "Prevents false PASS sign-off when remote completion booleans are true while any of the 9 3D/ROSS numeric outputs remain null or hoop stress is unweighted"
+      - id: "110"
+        pages: [4]
+        level: "TỔNG QUAN"
+        note: "AM/cast hot rotating components require verified creep rupture & certification data"
+
+  - id: "GATE-05-13"
+    name: "Single-Shaft Mechanical Efficiency & Power Conservation (Loop L4)"
+    expression: "0.94 <= eta_m <= 0.995 and abs(W_t_W * eta_m - (W_c_W + P_elec_W)) / max(1.0, W_c_W) <= 0.005"
+    severity: "HARD_BLOCK"
+    evidence:
+      - id: "089"
+        pages: [16]
+        level: "CFD/FEA + ENGINE HOT-FIRE"
+        note: "Ensures consistent shaft mechanical efficiency feedback into 0D cycle matching"
+
+  - id: "GATE-05-14"
+    name: "Target SLS Hot Tip Clearance Band ([0.20, 0.35] mm for >=400 N) & Preferred >=30% Bending Margin"
+    expression: "(F_sls_target_N < 400.0 or (0.00020 <= tip_clearance_hot_m <= 0.00035 and 0.00020 <= turb_tip_clearance_hot_m <= 0.00035)) and rotor_margin_bending_above_107pct >= 30.0"
+    severity: "WARNING"
+    evidence:
+      - id: "007"
+        pages: [84]
+        level: "CFD/FEA + RIG TEST"
+        note: "HECC target 0.305 mm; JE-180 golden SLS hot clearances 0.2816 mm (comp) & 0.2970 mm (turb) + 39.96% bending margin"
+
+  - id: "GATE-05-15"
+    name: "Rear Bearing Cavity Fuel-Air Autoignition Window & High-DN Inner-Race Curvature (fi <= 0.525)"
+    expression: "(bearing_lube_system not in ('fuel_oil_total_loss_mist', 'pure_fuel_total_loss_jet') or bearing_temp_rear_K <= 463.15 or bearing_cavity_far_ratio < 0.030 or bearing_cavity_far_ratio > 0.20) and (bearing_arch_type == 'gas_foil_oil_free_low_alt' or bearing_dmN_107pct_mm_rpm <= 1.8e+06 or (bearing_inner_race_curvature_fi != null and bearing_inner_race_curvature_fi <= 0.525))"
+    severity: "WARNING"
+    evidence:
+      - id: "107"
+        pages: [11]
+        level: "ENGINE HOT-FIRE"
+        note: "p.11 PNG: J402-CA-700 keeps fuel-lubricated rear bearing cavity outside flammable autoignition envelope (above rich blowout limit or well below Jet-A autoignition ~483 K)"
+      - id: "022"
+        pages: [7, 14]
+        level: "TỔNG QUAN + RIG TEST"
+        note: "Fig.5b p.14 PNG: fi <= 0.52 required for high-DN hybrid ceramic life benefit"
+
+  - id: "GATE-05-16"
+    name: "Viton O-Ring Radial Squeeze Window (10-15%) & Long-Life Elastomer Storage Advisory"
+    expression: "bearing_mount_front_type != 'viton_oring_soft_mount' or (oring_radial_squeeze_pct != null and 10.0 <= oring_radial_squeeze_pct <= 15.0 and turb_mission_life_target_h <= 100.0)"
+    severity: "WARNING"
+    evidence:
+      - id: "039"
+        pages: [21]
+        level: "ENGINE HOT-FIRE"
+        note: "p.21 PNG: 12% radial squeeze proved stable over 157 h hot-fire"
+      - id: "024"
+        pages: [11, 24]
+        level: "TỔNG QUAN"
+        note: "Long-life (>100 h) or 10-20 yr fueled storage favors all-metal spring collar / SFD over elastomeric O-rings"
+
+coupling_loops:
+  - id: "L4"
+    from_subsystem: "05_fea_rotordynamics"
+    to_subsystem: "01_cycle_thermo_cht"
+    variables: ["secondary_air_bleed_frac", "bearing_lube_fuel_frac", "eta_m", "stator_thermal_break_m", "Q_ht_comp_W", "Q_ht_turb_W", "Q_ht_comb_W"]
+    convergence_criterion: "abs(delta_b_sec) < 0.0005 and abs(delta_eta_m) < 0.001 and abs(delta_Q_ht_W)/max(100.0, abs(W_c_W)) < 0.002"
+
+  - id: "L4_CLEARANCE"
+    from_subsystem: "05_fea_rotordynamics"
+    to_subsystem: "02_compressor_diffuser"
+    variables: ["tip_clearance_hot_m", "tip_clearance_ratio_pct", "bearing_dmN_mm_rpm", "D1h_imp_m", "stator_thermal_break_m", "impeller_le_lean_deg"]
+    convergence_criterion: "abs(delta_tip_clearance_hot_m) < 1.0e-5 and abs(delta_bearing_dmN)/2.2e6 < 0.005"
+
+  - id: "L3_ROTOR_SPAN"
+    from_subsystem: "03_combustor_injection"
+    to_subsystem: "05_fea_rotordynamics"
+    variables: ["L_liner_total_m", "D_shaft_tunnel_m", "secondary_air_bleed_frac", "Q_ht_comb_W"]
+    convergence_criterion: "abs(delta_L_liner_total_m) < 0.001 and rotor_margin_bending_above_107pct >= 20.0"
+
+  - id: "L5_TURB_STRUCT_CLEARANCE"
+    from_subsystem: "04_turbine_hot_section"
+    to_subsystem: "05_fea_rotordynamics"
+    variables: ["turbine_AnN2_in2_rpm2", "sigma_blade_root_MPa", "T_rotor_metal_max_K", "turb_tip_clearance_hot_m", "turb_wheel_mass_kg", "turb_wheel_Ip_kg_m2", "Z_ngv_vanes", "Z_rotor_blades", "n_exhaust_struts", "turb_rim_seal_purge_frac"]
+    convergence_criterion: "abs(delta_turb_tip_clearance_hot_m) < 1.0e-5 and abs(delta_turb_wheel_mass_kg) < 0.02 and turb_disk_burst_ratio_100pct >= 1.20"
+
+  - id: "L4_TURB_CHT"
+    from_subsystem: "05_fea_rotordynamics"
+    to_subsystem: "04_turbine_hot_section"
+    variables: ["Q_ht_turb_W", "stator_thermal_break_m", "secondary_air_bleed_frac", "turb_cht_Kh_ratio"]
+    convergence_criterion: "abs(delta_Q_ht_turb_W)/max(100.0, W_t_W) < 0.002 and abs(delta_turb_cht_Kh_ratio) < 0.002"
+
+  - id: "L5_INERTIA_CONTROL"
+    from_subsystem: "05_fea_rotordynamics"
+    to_subsystem: "06_inlet_nozzle_control"
+    variables: ["J_rotor_kg_m2", "m_rotor_kg", "eta_m", "bearing_lube_fuel_frac", "secondary_air_bleed_frac"]
+    convergence_criterion: "abs(delta_J_rotor_kg_m2)/max(1.0e-5, J_rotor_kg_m2) < 0.01 and abs(delta_eta_m) < 0.001"
+
+  - id: "L7_DFAM_STRUCT"
+    from_subsystem: "07_dfam_mfg_qa"
+    to_subsystem: "05_fea_rotordynamics"
+    variables: ["stator_thermal_break_m", "imp_tip_runout_max_m", "comp_tip_cl_cold_exit_m", "turb_tip_cl_cold_radial_m", "m_rotor_kg"]
+    convergence_criterion: "imp_tip_runout_max_m <= min(2.5e-5, 0.10*tip_clearance_hot_m) and stator_thermal_break_m >= 0.002"
+
+pitfalls_and_exclusions:
+  - id: "032"
+    severity: "PROHIBITED_SOURCE"
+    detail: "METU English Language Teaching thesis misfiled under ECU name; 100% excluded from all technical evidence and parameters."
+  - id: "099"
+    severity: "PROHIBITED_SIZING"
+    detail: "Zhou (2026) vaporizer GA paper contains severe internal math/dimension contradictions; strictly excluded from all sizing evidence."
+  - id: "107"
+    severity: "PROHIBITED_BEARING_LUBE"
+    detail: "p.3 PNG PROVES grease-packed thrust bearings suffered intermittent cold-soak skidding/failure on J402-CA-400 (forcing redesign to 65 cc closed oil sump with slinger), and p.10-11 PNG proves rear grease bearing limited life -> grease_packed_thrust_bearing_allowed == false is a HARD_BLOCK."
+  - id: "022"
+    severity: "MISUSED_HYBRID_CERAMIC_MULTIPLIER"
+    detail: "p.6-8 & 13-14 PNGs prove Si3N4 higher modulus (310 vs 207 GPa) INCREASES Hertzian contact stress at low speed/high load, giving L_HR = 0.24-0.29x steel life (confirmed on 57-mm rig: 48 h vs 194.4 h)! DO NOT cite #022 p.13 to justify an arbitrary 2.5x ceramic life multiplier (bug caught in JE-180 mech/rotor_layout.py!). Hybrid Si3N4 wins at high DN + light load + fi=0.52 curvature + 33% lower anti-skid preload. Also p.8 PNG: unlubricated full-ceramic bearings failed catastrophically on J402 in 11.5-30 min."
+  - id: "085"
+    severity: "SYMBOL_FONT_1000X_TRAP_AND_SCALE_BOUNDARY"
+    detail: "p.12-13 PNGs verified Symbol-font OCR corruption ('um' extracted as 'mm', 1000x error: 4000 um turbine, 12 um clearance, 2 um unbalance). Furthermore, 4 mm silicon MEMS gas bearings (10-100 W) CANNOT be extrapolated as hardware to 20-2000 N metallic turbojets."
+  - id: "038"
+    severity: "BLISK_ZERO_ROOT_DAMPING_2X_STRUT_HCF"
+    detail: "p.18 & 21 PNGs prove integrally cast/LPBF blisks lack blade-root friction damping: the 2nd harmonic (6EO) of 3 downstream exhaust struts fractured a turbine blade at 35 h! Any Campbell analysis omitting 2*n_exhaust_struts is structurally unsafe."
+  - id: "024"
+    severity: "FOIL_ALTITUDE_COLLAPSE_ELASTOMER_AGING_AND_TCP"
+    detail: "p.11-12 & 24 warn: (1) gas foil bearing load capacity scales linearly with ambient pressure (unsuitable for high-altitude cruise / missile shock); (2) elastomers degrade in 10-20 yr fueled missile storage (favor all-metal spring mounts); (3) TCP fuel additives damage nickel alloys; (4) two-phase boiling fuel-lube life cannot yet be predicted analytically."
+  - id: "025"
+    severity: "FOIL_THRUST_LOW_LOAD_CAPACITY"
+    detail: "p.13-14 PNG: foil gas thrust bearing Dt = 0.024-0.125 lbf/(in^3*krpm) yields insufficient thrust margin for 200-2000 N cruise turbojets at altitude and unverified launch G-load tolerance."
+  - id: "007"
+    severity: "RIG_VS_ENGINE_ALLOY_AND_GOODMAN_KF"
+    detail: "p.76, 79 PNGs: HECC 2x cold rig impeller is Ti-6Al-4V (200% burst) whereas engine uses Udimet 720 (149% burst); Fig.74 Goodman Kt=3.0 curve uses notch-sensitivity Kf < 3.0 (~1.74), so software's direct Se/Kt division is intentionally conservative."
+  - id: "089"
+    severity: "OMITTED_LUBE_FLOW_AND_FIXED_BLEED_TRAP"
+    detail: "p.3, 16-17: omitting total-loss fuel-oil bearing lubrication causes >5% TSFC error; fixed SLS bleed fraction must be upgraded to RPM-varying bleed in high-fidelity 3D CFD/CHT."
+  - id: "100"
+    severity: "IN718_PROHIBITION_AND_SEBM_BOUNDARY"
+    detail: "p.1, 3, 10, 13: SEBM IN718 RT as-built only (SEBM != LPBF, zero hot creep/fatigue data); IN718 remains strictly prohibited on hot turbine rotors."
+  - id: "JE180_INTERNAL"
+    severity: "JE180_1D_AND_3D_SOLVER_LIMITATIONS"
+    detail: "Audit of JE-180 code uncovered 4 bugs/shortcuts to fix in general 20-2000 N software: (1) mech/rotor_layout.py used Euler-Bernoulli without Timoshenko shear & approximated gyroscopic term as Id-0.5*Ip; (2) mech/rotor_layout.py applied unverified a_ceramic=2.5 citing #022 p.13; (3) fea/calculix/run_3d_fea_pipeline.py averaged hoop stress unweighted across tet nodes instead of meridional area-weighted integral; (4) run_3d_fea_pipeline.py omitted 3EO/6EO turbine & 25EO/5ND impeller Campbell margin checks."
+
+data_gaps_p0:
+  - gap_id: "GAP-P0-LMP-CREEP-750-950C"
+    description: "Inherited CRITICAL P0 GAP from Pass 04: local 118-PDF library contains ZERO experimental Larson-Miller Parameter (LMP) creep-rupture curves or 0.2% creep-strain limits for IN713C, MAR-M247, IN-100, IN738LC, or ABD-900AM across 750-950 C (1-50 h)."
+    affected_parameters: ["T_rotor_metal_max_K", "sigma_blade_root_MPa", "lmp_creep_data_verified", "structural_3d_signoff_requested"]
+    fallback_policy: "HARD_BLOCK MRR structural 3D sign-off via GATE-05-12 whenever structural_3d_signoff_requested == true and T_rotor_metal_max_K >= 1023.15 K while lmp_creep_data_verified == false; permit 1D/3D screening only."
+
+  - gap_id: "GAP-P0-LPBF-SUPERALLOY-ROTOR-FATIGUE"
+    description: "Inherited P0 GAP from Pass 04: missing elevated-temperature (750-900 C) -3sigma HCF Goodman endurance & LCF S-N curves for cast and LPBF+HIP Ni superalloys (IN713C, IN738LC, ABD-900AM, MAR-M247) including build-orientation anisotropy."
+    affected_parameters: ["turb_goodman_allow_vib_fillet_MPa", "fea3d_min_goodman_MPa"]
+    fallback_policy: "Apply conservative Kt=1.35 direct division (q=1.0) on handbook -3sigma baselines, flag LPBF rotors as PRELIMINARY_UNVERIFIED_FATIGUE, and mandate coupon hot-fatigue QA in Pass 07."
+
+  - gap_id: "GAP-P0-SOFT-MOUNT-SFD-HT-DATA"
+    description: "NEW Pass 05 P0 GAP: local 118-PDF library contains NO experimental temperature- and frequency-dependent stiffness/damping lookup tables K(T,omega), C(T,omega) for Viton/FKM O-ring mounts (10-15% squeeze), 4-land metal spring collars, or micro-scale Squeeze-Film Dampers (SFD) at 100-200 C (#039 p.20-21 reports only final empirical 7.0 MN/m & 12% squeeze; #024 p.55 flags SFD modeling as open gap)."
+    affected_parameters: ["mount_stiffness_radial_N_m", "mount_damping_radial_Ns_m", "rotor_min_log_dec", "rotor_crit_disp_pp_G25_um"]
+    fallback_policy: "Mandate deterministic 0.5x..2.0x K_mount sensitivity sweep (GATE-05-06) + bench impulse/shaker mount stiffness characterization prior to first engine run."
+
+  - gap_id: "GAP-P0-FUEL-LUBE-TWOPHASE-LIFE"
+    description: "NEW Pass 05 P0 GAP: local 118-PDF library lacks validated ISO 281 EHL/boundary-lubrication life adjustment factors (a_ISO) and skidding thresholds for modern HIPped Grade-5 Si3N4 hybrid ceramic angular-contact bearings lubricated by two-phase Jet-A/JP-8 + 2-5% synthetic oil mist or boiling JP-10 (#024 p.11-12, 24 explicitly states design methods cannot yet predict two-phase fuel-lube life; #022 covers 1970s-80s oil-lubed bearings only)."
+    affected_parameters: ["bearing_L10_base_iso281_h", "bearing_lube_fuel_frac", "bearing_preload_wave_spring_N"]
+    fallback_policy: "Prohibit unverified ceramic life multipliers (enforce conservative a_ISO = 1.0 baseline in GATE-05-09: L10_base >= max(25 h, 5*mission_life)) and require cold-soak start + endurance rig testing."
+
+  - gap_id: "GAP-P0-OEM12"
+    description: "Inherited Category 12 OEM datasheet gap: no official local PDF datasheets for Kratos TDI-J85, PBS TJ80/TJ100, or P&W TJ150 bearing specs, rotor inertia, or certified TBO."
+    affected_parameters: ["m_rotor_kg", "J_rotor_kg_m2", "bearing_dmN_mm_rpm"]
+    fallback_policy: "Tag external OEM benchmark references [External OEM] / DATA_GAP_P0; never treat as verified local PDF evidence."
+
+ai_optimization_contract:
+  numerical_optimizer_vars:
+    - "secondary_air_bleed_frac"
+    - "bearing_lube_fuel_frac"
+    - "comp_tip_cl_cold_exit_m"
+    - "comp_tip_cl_cold_inducer_m"
+    - "turb_tip_cl_cold_radial_m"
+    - "shaft_bearing_span_m"
+    - "shaft_hollow_od_m"
+    - "shaft_hollow_id_m"
+    - "turb_overhang_m"
+    - "mount_stiffness_radial_N_m"
+    - "mount_damping_radial_Ns_m"
+    - "oring_radial_squeeze_pct"
+    - "bearing_preload_wave_spring_N"
+    - "comp_balance_seal_radius_m"
+    - "turb_rim_seal_radius_m"
+    - "bleed_rear_bearing_frac"
+  llm_discrete_actions:
+    - trigger: "turbine_disk_hub_type != 'solid_cob_bolted_stub' and (turb_disk_yield_sf_cent < 1.25 or turbine_AnN2_in2_rpm2 > 3.0e+10)"
+      action: "Switch turbine_disk_hub_type from through_bore_low_speed to solid_cob_bolted_stub (turb_disk_bore_radius_m = 0.0) with Hirth/bolted stub-shaft flange to eliminate 2x center-bore hoop SCF"
+      evidence_ids: ["038", "101"]
+    - trigger: "(bearing_dmN_107pct_mm_rpm > 1.5e+06 and bearing_arch_type == 'all_steel_angular_contact_low_dn') or (bearing_dmN_107pct_mm_rpm > 2.2e+06 and bearing_arch_type != 'gas_foil_oil_free_low_alt') or (bearing_arch_type == 'gas_foil_oil_free_low_alt' and (alt_m > 3000.0 or bearing_dmN_107pct_mm_rpm > 3.0e+06 or foil_thrust_load_cap_N == null or foil_thrust_load_cap_N < 1.5 * F_axial_net_max_corner_N))"
+      action: "Upgrade all-steel bearings to hybrid_ceramic_angular_contact_2brg (Si3N4 balls, fi=0.52 curvature), revert unqualified gas_foil_oil_free_low_alt (altitude >3 km, thrust <1.5x, or DN >3.0M) to hybrid_ceramic_angular_contact_2brg + fuel_oil_total_loss_mist, step down bearing bore size, or lower N_des_rpm via Loop L4_CLEARANCE"
+      evidence_ids: ["022", "024", "025", "026", "039"]
+    - trigger: "rotor_margin_rigid_below_idle_pct < 20.0 or (ross_min_rigid_margin_pct != null and ross_min_rigid_margin_pct < 20.0) or rotor_margin_bending_above_107pct < 25.0 or (ross_min_bending_margin_pct != null and ross_min_bending_margin_pct < 25.0)"
+      action: "When rigid-body margin < 20% below idle, soften mount_stiffness_radial_N_m (or switch rigid_mount_low_speed to soft Viton/4-land spring collar); when 1st bending margin < 25% above 107% N on compact rotors (shaft_bearing_span_m <= 0.26 m), switch solid_shaft_small_micro to hollow_drum_straddle_compressor, increase shaft_hollow_od_m inside D_shaft_tunnel_m (g_tunnel >= 3 mm), and shorten turb_overhang_m / L_liner_total_m via Loop L3_ROTOR_SPAN; for elongated spans (> 0.26 m), split into two_piece_spline_3brg (three_bearing_spline_coupled)"
+      evidence_ids: ["039", "107"]
+    - trigger: "(bearing_arch_type != 'gas_foil_oil_free_low_alt' and (bearing_temp_rear_K > 463.15 or bearing_temp_front_K > 403.15)) or (bearing_arch_type == 'gas_foil_oil_free_low_alt' and (bearing_temp_rear_K > 673.15 or bearing_temp_front_K > 673.15)) or bearing_mount_rear_type == 'viton_oring_PROHIBITED_HOT' or stator_thermal_break_m < 0.002"
+      action: "Enforce stator_thermal_break_m >= 0.0025 m at diffuser-to-NGV interface, increase bleed_rear_bearing_frac, and ensure bearing_mount_rear_type == metal_4land_spring_collar or SFD (never Viton O-ring in hot zone or on high-temp gas foil bearings)"
+      evidence_ids: ["087", "039", "107", "025"]
+    - trigger: "turb_mission_life_target_h > 50.0 or bearing_lube_system == 'grease_packed_PROHIBITED' or grease_packed_thrust_bearing_allowed == true"
+      action: "Replace any prohibited grease bearing immediately with fuel_oil_total_loss_mist (expendable/attritable) or closed_oil_sump_slinger_65cc (all-attitude missile cold-soak reliability), and replace front Viton O-ring with metal_4land_spring_collar/SFD for 10+ yr storage"
+      evidence_ids: ["107", "024", "039", "089"]
+    - trigger: "(Z_rotor_blades % n_exhaust_struts == 0) or (Z_ngv_vanes % Z_rotor_blades == 0) or (Z_rotor_blades % Z_ngv_vanes == 0) or (campbell_turb_eo_margin_pct != null and campbell_turb_eo_margin_pct < 15.0) or (campbell_imp_eo_margin_pct != null and campbell_imp_eo_margin_pct < 15.0) or (campbell_diffuser_eo_margin_pct != null and campbell_diffuser_eo_margin_pct < 15.0)"
+      action: "Resolve Campbell EO crossing (< 15% margin) or coincident blade counts: on turbine blisk, retune Z_rotor_blades (coprime to Z_ngv_vanes, n_injectors, n_exhaust_struts & 2*n_exhaust_struts), blade taper, or axial strut gap (#038); on impeller, retune Z_diff_vanes/Z_imp_main fundamental nodal-diameter aliasing ND_alias(Z_diff_vanes, Z_imp_main) and harmonic gcd or backplate stiffness (#007); on diffuser/NGV vanes, adjust vane chord/thickness vs Z_imp blade passing EO, then re-run CalculiX cyclic modal + ping-test calibration"
+      evidence_ids: ["038", "007"]
+    - trigger: "comp_tip_cl_pinch_min_m < zero_rub_min_clearance_m or turb_tip_cl_pinch_min_m < zero_rub_min_clearance_m or comp_tip_cl_hot_107pct_m < zero_rub_min_clearance_m or turb_tip_cl_hot_107pct_m < zero_rub_min_clearance_m"
+      action: "Increase cold-build clearance (comp_tip_cl_cold_exit_m / turb_tip_cl_cold_radial_m), tighten rotor TIR runout <= 10-25 um, or switch low-CTE/matched shroud alloy, then propagate hot clearance back to Pass 02/04 via Loops L4_CLEARANCE & L5_TURB_STRUCT_CLEARANCE"
+      evidence_ids: ["007", "040", "086"]
+  prohibited_llm_actions:
+    - "Never self-approve Pass/Fail on any structural, clearance, Campbell, or rotordynamics deterministic gate (#060 p.3; #064 p.42)"
+    - "Never compute 1D/3D disk FEM stresses, Burst Speed Ratio, Goodman allowables, cold-to-hot thermal clearances, Timoshenko critical speeds, or ISO 1940 orbit responses via LLM text arithmetic (#062 p.5-6)"
+    - "Never set grease_packed_thrust_bearing_allowed = true or select grease_packed_PROHIBITED (#107 p.3 PNG HARD_BLOCK)"
+    - "Never set in718_rotor_allowed = true or waive GAP-P0-LMP-CREEP-750-950C / remote 3D CalculiX & ROSS completion when structural_3d_signoff_requested == true (#100, #110)"
+    - "Never apply an unverified 2.5x ceramic bearing life multiplier citing #022 p.13, nor extrapolate 4 mm MEMS silicon bearings (#085) or sea-level foil thrust bearings (#025) to high-altitude cruise turbojets"
+    - "Never cite #032 (out-of-domain METU ELT thesis) or #099 (internally contradictory vaporizer paper) as engineering evidence"

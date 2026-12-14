@@ -1,0 +1,132 @@
+{
+  "metadata": {
+    "engine_code": "JE-180",
+    "step": "Phase 2 - Step 2.3 (Decision D3 Trade: Axial vs. Radial-Inflow Turbine & AnN2 Check)",
+    "verification_level": "0D/1D / GIẢI TÍCH (requires SU2 + OpenFOAM CHT + CalculiX FEA in Steps 4.3-4.4)",
+    "decision_D3_verdict": "SELECT_AXIAL_1STAGE",
+    "rationale": "1-stage uncooled axial turbine matches JE-180's 126 mm mean annular combustor straight-through (D_m=128 mm), passes Gate G2.3 via Loop L2 (D2=158 mm, N=64,274 rpm) with clean margins (psi_t=1.10 <= 1.60, R_hub > 0.15, AnN2 <= 4.5e10, sigma_root_713C < 255 MPa), and cuts overhung mass vs radial-inflow."
+  },
+  "selected_axial_turbine": {
+    "type": "1-Stage Uncooled Axial Turbine (Glassman SP-290 #019)",
+    "geometry": {
+      "D_mean_mm": 128.0,
+      "D4_hub_mm": 117.34,
+      "D4_tip_mm": 138.66,
+      "D5_hub_mm": 111.38,
+      "D5_tip_mm": 144.62,
+      "blade_height_h4_mm": 10.66,
+      "blade_height_h5_mm": 16.62,
+      "hub_tip_ratio_exit": 0.7702,
+      "exit_annulus_An_cm2": 66.82,
+      "ngv_throat_area_cm2": 29.59,
+      "ngv_throat_tolerance_pct": 1.5,
+      "Z_ngv_vanes": 23,
+      "Z_rotor_blades": 31,
+      "cx_ngv_mm": 20.55,
+      "cx_rotor_mm": 13.53,
+      "stage_axial_length_mm": 40.07,
+      "outer_shroud_OD_mm": 168.62
+    },
+    "aerodynamics": {
+      "N_rpm": 64274.4,
+      "U_mean_m_s": 430.77,
+      "U_tip_m_s": 486.69,
+      "work_coeff_psi_t": 1.1005,
+      "flow_coeff_phi_t": 0.8726,
+      "R_mean": 0.6352,
+      "R_hub_free_vortex": 0.5183,
+      "R_tip_free_vortex": 0.7142,
+      "alpha4_ngv_exit_deg": 46.36,
+      "alpha5_exit_swirl_deg": -12.0,
+      "beta4_rotor_inlet_deg": -5.56,
+      "beta5_rotor_exit_deg": -53.64,
+      "M4_ngv_exit": 0.8538,
+      "M4_rel_rotor_inlet": 0.5921,
+      "M5_abs_exit": 0.6339,
+      "M5_rel_rotor_exit": 1.0459,
+      "eta_t_hot_assumed": 0.84,
+      "eta_t_cold_rig_equiv": 0.875
+    },
+    "mechanics_and_stress": {
+      "AnN2_in2_rpm2": 42785000000.0,
+      "taper_factor_K": 0.65,
+      "centrifugal_root_stress_MPa": {
+        "IN713C_cast": 247.8,
+        "IN738LC_ABD900AM_LPBF": 254.0,
+        "MAR_M247_cast": 267.4
+      },
+      "est_uncooled_rotor_metal_temp_C": 862.9,
+      "in718_rotor_allowed": false,
+      "approved_rotor_alloys": [
+        "IN713C (cast)",
+        "MAR-M247 (cast)",
+        "ABD-900AM / IN738LC (LPBF+HIP)"
+      ],
+      "est_wheel_mass_kg": 1.45,
+      "est_wheel_Ip_kg_m2": 0.002849,
+      "est_wheel_Id_kg_m2": 0.001424
+    }
+  },
+  "comparison_radial_turbine": {
+    "type": "1-Stage Uncooled Radial-Inflow Turbine (Glassman RTD #020)",
+    "geometry": {
+      "D4_tip_mm": 145.03,
+      "b4_inlet_width_mm": 25.53,
+      "D5_exducer_tip_mm": 101.52,
+      "D5_exducer_hub_mm": 38.58,
+      "exducer_area_cm2": 69.26,
+      "Z_rotor_blades": 13,
+      "axial_length_rotor_mm": 52.21,
+      "OD_annular_nozzle_mm": 195.8,
+      "OD_scroll_volute_mm": 229.15,
+      "fits_220mm_with_annular_nozzle": true,
+      "fits_220mm_with_scroll_volute": false
+    },
+    "aerodynamics": {
+      "N_rpm": 64274.4,
+      "C0_spouting_m_s": 697.28,
+      "U4_tip_m_s": 488.1,
+      "U4_over_C0": 0.7,
+      "alpha4_deg": 73.0,
+      "M4_nozzle_exit": 0.6729,
+      "wiesner_slip_opt": 0.8339
+    },
+    "mechanics_and_stress": {
+      "est_wheel_mass_kg": 2.063,
+      "est_wheel_Ip_kg_m2": 0.004556,
+      "in718_rotor_allowed": false
+    }
+  },
+  "trade_matrix": [
+    {
+      "criterion": "Outer Diameter Fit (<= 220 mm)",
+      "axial_1stage": "168.62 mm (PASS, straight-through from 126 mm combustor)",
+      "radial_1stage": "195.8 mm annular / 229.15 mm volute (tight!)",
+      "winner": "Axial"
+    },
+    {
+      "criterion": "Tip Speed & Stress",
+      "axial_1stage": "U_tip=486.69 m/s, AnN2=4.28e+10 (<=4.5e10), sigma_root_713C=247.8 MPa",
+      "radial_1stage": "U4=488.1 m/s, D4=145.03 mm (high hub thermal/centrifugal mass)",
+      "winner": "Axial"
+    },
+    {
+      "criterion": "Overhung Wheel Mass & Rotor Inertia (Rotordynamics)",
+      "axial_1stage": "Mass ~1.45 kg, Ip=0.00285 kg*m2 (light overhung load)",
+      "radial_1stage": "Mass ~2.063 kg, Ip=0.00456 kg*m2 (~2.5-3.5x heavier overhang!)",
+      "winner": "Axial"
+    },
+    {
+      "criterion": "Combustor-to-Turbine Integration & LPBF Part Count",
+      "axial_1stage": "Direct annular transition from 78-174 mm liner into integral LPBF IN718 NGV ring",
+      "radial_1stage": "Requires reverse-flow bend or radial nozzle ring turning 90 deg -> complex powder escape",
+      "winner": "Axial"
+    },
+    {
+      "criterion": "Local Evidence Depth (84-PDF Repo)",
+      "axial_1stage": "Strong RIG + HOT-FIRE (#018 TN D-7625, #019 SP-290, #038/#039 integral cast)",
+      "radial_1stage": "1D RTD (#020) & micro-GT MDO (#021), smaller 10-kW class rig data",
+      "winner": "Axial"
+    }
+  ]
+}

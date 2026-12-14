@@ -1,0 +1,77 @@
+{
+  "metadata": {
+    "engine_code": "JE-180",
+    "validator": "Deterministic Solver Contract Gatekeeper (CFD Forge #060 p.3)",
+    "honesty_policy": "NEVER mark 3D CFD/FEA gates PASS from templates or 1D models; keep PENDING_3D_SOLVE until WSL2 solver outputs pass."
+  },
+  "template_integrity_audit": {
+    "all_templates_ready": true,
+    "details": {
+      "SU2_Step4_1_Compressor": {
+        "exists": true,
+        "omega_match": 6730.8,
+        "Pt2_match_Pa": 100311.75,
+        "status": "TEMPLATE_READY"
+      },
+      "SU2_Step4_3_Turbine": {
+        "exists": true,
+        "Pt4_match_Pa": 428832.73,
+        "Tt4_match_K": 1200.0,
+        "status": "TEMPLATE_READY"
+      },
+      "OpenFOAM_Step4_2_Combustor": {
+        "exists": true,
+        "status": "TEMPLATE_READY"
+      },
+      "OpenFOAM_Step5_1_Nozzle_SDuct": {
+        "exists": true,
+        "status": "TEMPLATE_READY"
+      },
+      "CalculiX_Step4_4_Cyclic_FEA": {
+        "exists": true,
+        "in718_prohibition_verified": true,
+        "status": "TEMPLATE_READY"
+      },
+      "ROSS_Step4_5_Script": {
+        "exists": true,
+        "status": "TEMPLATE_READY"
+      },
+      "WSL2_Setup_Script": {
+        "exists": true,
+        "status": "TEMPLATE_READY"
+      }
+    }
+  },
+  "live_3d_solver_gates": {
+    "G3_1_step_brep_check": {
+      "status": "PENDING_3D_SOLVE",
+      "expected_artifact": "cad/step/step_brep_check.json (CadQuery OpenCascade STEP BRepCheck on Colab/Cloud)"
+    },
+    "G4_1_compressor_3d_cfd": {
+      "status": "PENDING_3D_SOLVE",
+      "expected_artifact": "cfd/compressor_map.csv (SU2 RANS+URANS on WSL2)"
+    },
+    "G4_2_combustor_3d_reacting_cfd": {
+      "status": "PENDING_3D_SOLVE",
+      "expected_artifact": "cfd/combustor_report.json (OpenFOAM reactingFoam + P1 on Cloud VM)"
+    },
+    "G4_3_turbine_3d_cfd_cht": {
+      "status": "PENDING_3D_SOLVE",
+      "expected_artifact": "cfd/turbine_cht_report.json (SU2 + OpenFOAM chtMultiRegionFoam on Cloud VM)"
+    },
+    "G4_4_3d_fea_campbell_creep": {
+      "status": "PENDING_3D_SOLVE",
+      "expected_artifact": "fea/structural_signoff.json (CalculiX 3D cyclic FEA + P0 LMP creep on Colab/Cloud)"
+    },
+    "G4_5_ross_timoshenko": {
+      "status": "PENDING_3D_SOLVE",
+      "expected_artifact": "fea/rotor_campbell_ross.json (Python ROSS Timoshenko on Colab/Cloud)"
+    },
+    "G5_1_inlet_nozzle_3d_cfd": {
+      "status": "PENDING_3D_SOLVE",
+      "expected_artifact": "cfd/inlet_nozzle_report.json (OpenFOAM Wellborn S-duct + Convergent Nozzle on Cloud VM)"
+    }
+  },
+  "pending_3d_gate_count": 7,
+  "passed_3d_gate_count": 0
+}

@@ -1,0 +1,123 @@
+{
+  "metadata": {
+    "engine_code": "JE-180",
+    "step": "Phase 6 - Step 6.1 (Hybrid LPBF + CNC Process Plan & QA Protocol)",
+    "cost_strategy": "Machine only 8 locked functional datums (from dfam/cnc_allowance_map.json); keep casing barrels, combustor liners, vaporizers, and exhaust nozzle as-printed/deburred (#038 p.6, #045 p.11)."
+  },
+  "monoliths_lpbf_in718": {
+    "parts": [
+      "JE180-M1 (Front Shroud + 25 Crossover Vanes)",
+      "JE180-M2 (Casing + Combustor + 12 Vaporizers + 23 NGV)",
+      "JE180-M3 (Turbine Shroud + Convergent Nozzle)"
+    ],
+    "operations": [
+      {
+        "op": "OP10",
+        "process": "Pre-Print Build File Audit (LLM-ADAM 3-tier deterministic diff, #079 p.6)",
+        "spec": "Verify +Z vertical orientation, 0.6-1.5 mm CNC stock on 8 datums, 0 internal supports, IN718 laser parameter set from qualified coupon window."
+      },
+      {
+        "op": "OP20",
+        "process": "LPBF Metal Printing (IN718, 30-40 um layer, Ar/N2 inert O2 < 100 ppm)",
+        "spec": "VED = 60-120 J/mm^3 (#045 p.11), preheated plate 80-150 C, rotated 67 deg stripe scan, witness density & tensile coupons co-built on same plate."
+      },
+      {
+        "op": "OP30",
+        "process": "Depowdering & Stress Relief (ON BUILD PLATE)",
+        "spec": "Vibration + dry-air purge of 12 vaporizers and diffuser passages; vacuum stress relief 1065 C +/- 15 C for 1.5 h prior to cutoff to prevent springback."
+      },
+      {
+        "op": "OP40",
+        "process": "Wire-EDM Base Cutoff & HIP + AMS 5664 Heat Treatment",
+        "spec": "Wire-EDM separation from plate; HIP 1160 C / 100 MPa / 4 h (close internal pores & dissolve Laves phase); solution 1065 C + double age 718 C / 8 h -> 621 C / 8 h."
+      },
+      {
+        "op": "OP50",
+        "process": "Non-Destructive Inspection (CT / X-Ray + Borescope) & Mandatory Witness Metallography/Hot-Tensile (#100, #117)",
+        "spec": "Confirm witness density > 99.5% (#045 p.11) PLUS SEM/OM metallography proving 0 continuous Laves/delta chains & 0 LoF clusters (density alone is insufficient per #100 p.10, 13), room-temp ASTM E8 + 650 C ASTM E21 hot tensile (YS>=780 MPa, El>=10%), 0 thermal cracks, 0 trapped powder."
+      },
+      {
+        "op": "OP60",
+        "process": "5-Axis CNC Finish Machining (8 Functional Datums + M1-M2 Thermal Break)",
+        "spec": "Probe best-fit datum; finish turn/mill bearing bores (H6, Ra 0.8 um), M1-M2/M2-M3 spigot pilots (H7/g6) including >=2.0 mm circumferential thermal break relief groove (#087 p.6), impeller shroud contour (+/-0.03 mm), turbine shroud ring (+/-0.022 mm)."
+      },
+      {
+        "op": "OP70",
+        "process": "NGV Throat Calibration & Cold-Flow Acceptance Test (JE180-M2)",
+        "spec": "Abrasive Flow Machining (AFM) / local touch-up to Ra <= 3.2 um; verify effective geometric throat A4 = 29.59 cm^2 +/- 1.5% on calibrated cold-air flow bench (#018 p.3)."
+      },
+      {
+        "op": "OP80",
+        "process": "Open-Atmosphere Jet-A Combustor Light-Off & Pattern-Factor Rig Check (JE180-M2, #108 p.12)",
+        "spec": "Standalone atmospheric Jet-A ignition & steady burn check of the 12 plain smooth-bore vaporizers before full-engine hot-fire assembly (#108 p.12, #086 p.7)."
+      }
+    ]
+  },
+  "compressor_impeller_ti64": {
+    "part": "JE180-R1 (Ti-6Al-4V Forged Mixed-Flow Impeller, 10+10 Splitter Blades)",
+    "operations": [
+      {
+        "op": "OP10",
+        "process": "Forged Billet Ultrasonic NDT (AMS 4928 STA)",
+        "spec": "100% ultrasonic inspection of Ti-6Al-4V billet per #007 p.81 before cutting chips (zero subsurface alpha-case/voids)."
+      },
+      {
+        "op": "OP20",
+        "process": "5-Axis CNC Roughing + Intermediate Stress Relief",
+        "spec": "Leave 0.8 mm semi-finish stock on blades; stress-relieve 540 C / 2 h vacuum to eliminate machining distortion."
+      },
+      {
+        "op": "OP30",
+        "process": "5-Axis CNC Finish Milling & Precision Bore/Face Grind",
+        "spec": "Blade tip profile +/-0.025 mm, TE >= 0.70 mm, root fillet R = 1.5 mm (Kt <= 1.35, #007 p.79), bore H6 coaxial <= 0.008 mm, Ra <= 0.8 um."
+      },
+      {
+        "op": "OP40",
+        "process": "FPI + CMM + Blade Ping-Test Modal Calibration (#007 p.75)",
+        "spec": "Fluorescent penetrant inspection (0 indications); tap-test / laser vibrometer ping-test all 10 main & 10 splitter blades to verify Campbell EO margin >= 15%."
+      },
+      {
+        "op": "OP50",
+        "process": "Component Dynamic Balance",
+        "spec": "Two-plane balance to ISO 1940 G1.0 (e_per <= 0.149 um, U_imp <= 0.252 g*mm)."
+      }
+    ]
+  },
+  "turbine_blisk_superalloy": {
+    "part": "JE180-R2 (1-Stage Axial Solid-Cob Blisk, Z=31 — IN718 STRICTLY PROHIBITED)",
+    "approved_routes": [
+      "Primary: Vacuum Investment Casting (IN713C or MAR-M247) + HIP (#038 p.6)",
+      "Additive Alternative: LPBF (ABD-900AM or IN738LC) + HIP + Solution/Age (#045 p.9)"
+    ],
+    "operations": [
+      {
+        "op": "OP10",
+        "process": "Casting or LPBF Fabrication + HIP + Heat Treatment",
+        "spec": "Mandatory HIP cycle; zero-porosity witness bar verification."
+      },
+      {
+        "op": "OP20",
+        "process": "100% X-Ray / Micro-CT + FPI NDT",
+        "spec": "Inspect solid center cob, blade roots (R=1.5 mm fillet), and thin TE (>= 0.65 mm)."
+      },
+      {
+        "op": "OP30",
+        "process": "CNC Finish Stub-Shaft Hirth/Pilot Interface & Blade Tip OD Grind",
+        "spec": "Coaxial runout <= 0.010 mm, tip OD +/-0.036 mm (+/-0.018 mm radial), face flatness 0.010 mm."
+      },
+      {
+        "op": "OP40",
+        "process": "Blade Ping-Test Modal Verification (#007 p.75) + Dynamic Balance",
+        "spec": "Verify 1F/1T/2F natural frequencies vs 23EO (NGV) & 12EO (vaporizer) excitation; balance to ISO 1940 G1.0 (U_turb <= 0.173 g*mm)."
+      }
+    ]
+  },
+  "final_rotor_assembly_qa": {
+    "steps": [
+      "Assemble hollow drum shaft (runout <= 0.01 mm) + Ti-6Al-4V impeller + 7004C/HQ1 Si3N4 bearings + solid-cob turbine blisk with M12x1.25 IN718 tie-bolt torqued to 43.1 kN preload (stretch verified via ultrasonic bolt gauge or micrometer: 0.607 +/- 0.020 mm).",
+      "Full rotating group two-plane trim balance to ISO 1940 G1.0 (acceptance ceiling G2.5: operating orbit <= 0.71 um p-p << 15 um limit).",
+      "Cold dry-build feeler/wax/optical tip clearance verification: Compressor exit = 0.38 +/- 0.05 mm, Inducer = 0.36 +/- 0.05 mm, Turbine radial = 0.37 +/- 0.05 mm.",
+      "Cold spin motoring test (0 -> 20,000 rpm on BLDC starter) verifying smooth passage of rigid bounce/conical modes (~17k/20k rpm, peak < 7 um p-p) before first hot-fire."
+    ]
+  }
+}

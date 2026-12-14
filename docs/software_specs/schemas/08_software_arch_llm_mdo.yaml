@@ -1,0 +1,5595 @@
+schema_version: '1.0'
+pass_id: "08"
+subsystem_id: 08_software_arch_llm_mdo
+title: Native Windows PySide6 Desktop Architecture & 3D Viewport, Hybrid Local (<2 s) / Remote Compute Worker Job Bundle (v1.0/v1.1), Numerical
+  MDO & Multi-Fidelity Surrogate/PINN/Diffusion with OOD/UQ Guards, Cloud LLM Advisor + 100% Local SQLite RAG & Anti-Hallucination Deterministic
+  Veto, and Master System Integration Contract (01<->08) for 20-2000 N Single-Shaft Turbojets
+updated_date: '2026-12-09'
+status: VERIFIED_LOCAL_PDF
+primary_categories:
+- "09"
+- '10'
+secondary_categories:
+- "01"
+- "02"
+- "03"
+- "04"
+- "05"
+- "06"
+- "07"
+- "08"
+- '11'
+sources_reviewed:
+- id: "046"
+  pages_checked:
+  - 1
+  - 3
+  - 5
+  - 13
+  - 18
+  - 20
+  png_rendered_pages:
+  - 3
+  - 13
+  verification_level: AI / SURROGATE BENCHMARK + CFD/FEA
+  role: Primary
+  notes: 'Geng et al. (2026) Imperial College Generative Diffusion 3D Centrifugal Compressor Inverse Design (Fig.1 p.3 & Fig.7 p.13 PNG): direct
+    3x16x512 blade coordinate encoding conditioned on (mdot, RPM, PR, eta) trained on ~2000 geometries (0.07-0.12 kg/s, 70k-90k rpm); achieves
+    <=1% infeasible rate and CFD check within 2% PR / 0.2% eta (p.20). BOUNDARY p.5 & 20: training labels came from 1D meanline model ONLY (no
+    splitter blades, diffuser or volute); must be treated strictly as candidate generator filtered by deterministic 1D/CFD/DfAM gates.'
+- id: "047"
+  pages_checked:
+  - 1
+  - 2
+  - 5
+  - 6
+  - 8
+  - 10
+  png_rendered_pages: []
+  verification_level: AI / SURROGATE BENCHMARK + CFD/FEA
+  role: Primary
+  notes: 'Zhang et al. (2022) JGPPS ML-Based Centrifugal Impeller Optimization: couples 1D design -> Bezier meridional/beta/thickness parameterization
+    -> LHS + NUMECA CFD -> 4-layer BP-ANN (R=0.95, MSE<1e-2, <1 s/eval vs hours CFD, p.6, 10) + MOGA. BOUNDARY p.2: closed industrial impellers
+    (flow coeff 0.18-0.22), excludes open-impeller tip-clearance loss of micro-turbojets.'
+- id: "048"
+  pages_checked:
+  - 1
+  - 2
+  - 3
+  - 4
+  png_rendered_pages:
+  - 3
+  verification_level: AI / SURROGATE BENCHMARK
+  role: Primary
+  notes: 'ActiveCompDesign (2023) arXiv:2309.02818 (Algorithm 1 & Table 1 p.3 PNG): Matern GP (length=0.75, nu=0.5) online active learning switches
+    to physics oracle whenever GP predictive uncertainty >= Ub; cuts baseline 4000 runs (109,080 s) to 160-200 runs (5,040-7,180 s = 15-21x speedup,
+    reaching full-dataset accuracy at ~30% labels, p.3-4). PNG AUDIT TRAP p.3 Table 1: row N_PT=150 prints Pre-training=7020 s > Total=6280 s
+    and runs=120 < 150 (table typo). Boundary: proprietary industrial compressor model without low-Re micro-turbojet clearance losses.'
+- id: "049"
+  pages_checked:
+  - 1
+  - 5
+  - 8
+  - 11
+  - 15
+  png_rendered_pages:
+  - 8
+  verification_level: AI / SURROGATE BENCHMARK + CFD/FEA
+  role: Primary
+  notes: 'Huang & di Mare (2026) Pressure-Driven PINN Turbine Blade Optimization (Table 1 & Eq.13-14 p.8 PNG): pressure-homotopy continuation
+    + 3-stage cycle (flow 1000 / geometry 300 / re-anchor 500 steps) achieves 1.13% PS / 2.21% SS fitting on LS89 in 13.7 min CPU (p.1, 15). CRITICAL
+    BOUNDARY p.8 & 15: solves 2D inviscid steady Euler only, uses frozen-field partial derivative J_q omitting total adjoint J_theta*dtheta*/dq
+    (Eq.13), and explicitly concludes independent viscous forward CFD (SharC) remains mandatory.'
+- id: "050"
+  pages_checked:
+  - 1
+  - 3
+  - 4
+  - 7
+  - 8
+  png_rendered_pages:
+  - 3
+  - 7
+  verification_level: AI / SURROGATE BENCHMARK + CFD/FEA
+  role: Primary
+  notes: 'Wang et al. (2023/2026) ASME GT2023-104237 MSFO Multi-Single-Fidelity Surrogate (Fig.2 p.3 & Fig.7 p.7 PNG): proves sequential Co-Kriging
+    (y_H = rho*y_L + Z_d) degrades in dense local optima due to LF ineffectiveness; introduces DBSCAN clustering + Reciprocal-of-Variance ensemble
+    y_EMFS = p_G*y_ck_G + p_L*y_krg_L + Max EI, outperforming both pure CKO and EGO on GE-E3 blade & endwall cooling (corr=0.79-0.90, 40-70 HF
+    samples). Boundary: CFD benchmark only, no rig test.'
+- id: "051"
+  pages_checked:
+  - 1
+  - 2
+  - 7
+  - 15
+  - 19
+  png_rendered_pages:
+  - 15
+  verification_level: AI / SURROGATE BENCHMARK + CFD/FEA
+  role: Primary
+  notes: 'GE Research Pro-ML IDeas / PMI (2021) arXiv:2108.10163 (Fig.12 p.15 PNG): couples Multi-Fidelity GP with adaptive sampling (MF-IDACE:
+    ~35% HF cost saving using 231 fine + 249 coarse 3D CFD runs in 85D, >90% accuracy) to train a conditional Invertible Neural Network (cINN,
+    60k MFGP samples, >98% vs MFGP) generating probabilistic inverse blade families with UQ. Boundary: industrial GE last-stage blade CFD, no
+    manufacturing/rig validation.'
+- id: "052"
+  pages_checked:
+  - 1
+  - 3
+  - 6
+  - 11
+  - 12
+  png_rendered_pages: []
+  verification_level: AI / SURROGATE BENCHMARK + CFD/FEA
+  role: Primary
+  notes: 'John et al. (2026) RL-Augmented Liquid-Fueled Combustor CRN for LBO: actor-critic RL merges micro-clusters into 7-reactor Jet-A CRN
+    (119 species, 841 reactions) for R=0.03 m, L=0.20 m swirl can combustor; predicts phi_LBO within 0.14-0.46% vs LES across 350-500 K (vs 41-65%
+    k-means error, p.11). Boundary: validated against LES/FGM CFD at 2 atm, not physical pressurized micro-turbojet rig.'
+- id: "053"
+  pages_checked:
+  - 1
+  - 5
+  - 8
+  - 12
+  - 15
+  png_rendered_pages: []
+  verification_level: AI / SURROGATE BENCHMARK
+  role: Primary
+  notes: 'Ashraf et al. (2025) Domain-Informed ML for Gas Turbine Operation: shallow ANN achieves R2=0.96-1.0 on industrial 185-395 MW combined-cycle
+    power plant data (Table 1 p.8), coupled with SHAP interpretability (CDP, CDT, fuel flow top drivers, p.8), Inductive Conformal Prediction
+    95% UQ intervals (p.8, 15), and MAD-OPT Mahalanobis distance extrapolation constraints (p.5, 12, 15). Boundary: large stationary power turbine
+    operational dataset, not micro-turbojet.'
+- id: "054"
+  pages_checked:
+  - 1
+  - 9
+  - 13
+  - 21
+  - 29
+  - 30
+  png_rendered_pages:
+  - 30
+  verification_level: AI / SURROGATE BENCHMARK + CFD/FEA
+  role: Primary
+  notes: 'AIAA (2024) Denoising Diffusion Probabilistic Models (DDPM) Surrogate for Low-Re Airfoil Flow (Table 3 p.30 PNG): DDPM outperforms BNNs
+    and heteroscedastic models in assumption-free UQ and physical sample fidelity, BUT Sec.V.B p.29-30 explicitly documents two major drawbacks:
+    very high inference latency (hundreds of denoising steps per sample) and NO superiority in OOD extrapolation outside training (Re, alpha)
+    range.'
+- id: '112'
+  pages_checked:
+  - 1
+  - 2
+  - 4
+  - 6
+  - 8
+  png_rendered_pages: []
+  verification_level: TỔNG QUAN
+  role: Primary
+  notes: 'Samad & Kim (2009) IJFMS Surrogate-Based Optimization for Turbomachinery: foundational synthesis of RSA, Kriging, RBNN, DAKOTA, multi-objective
+    Pareto GA, and PRESS-based weighted multi-surrogate average (PBA, Eq.7-8 p.4); explicitly warns p.6 never to accept optima at unsampled high-uncertainty
+    regions.'
+- id: '113'
+  pages_checked:
+  - 1
+  - 8
+  - 14
+  - 15
+  - 18
+  png_rendered_pages:
+  - 15
+  verification_level: TỔNG QUAN
+  role: Primary
+  notes: 'Hammond, Pepper, Montomoli & Michelassi (2022) IJTPP ML in CFD for Turbomachinery Review (Fig.9 p.15 PNG): synthesizes URANS turbulence
+    closure ML, Co-Kriging/KBaNN multi-fidelity, mixed aleatoric+epistemic UQ via p-box and Mahalanobis distance extrapolation contours (Fig.9a),
+    and explicitly states p.18 that PINNs are NOT a viable replacement for first-principle CFD solvers.'
+- id: '114'
+  pages_checked:
+  - 1
+  - 6
+  - 15
+  - 22
+  - 26
+  png_rendered_pages:
+  - 6
+  verification_level: TỔNG QUAN
+  role: Primary
+  notes: 'Fang et al. (2026) Energies 19:5486 AI in Gas Turbine Combustor Design Review (Table 1 p.6 PNG): 34-page taxonomy across 6 AI directions;
+    Table 1 explicitly establishes that for LLMs/Agents successful code execution does not establish physical accuracy; combustor validation and
+    human supervision remain necessary and physical fidelity lags execution metrics.'
+- id: '115'
+  pages_checked:
+  - 1
+  - 4
+  - 10
+  - 14
+  - 24
+  - 29
+  png_rendered_pages:
+  - 14
+  - 24
+  verification_level: AI / SURROGATE BENCHMARK + CFD/FEA + RIG TEST
+  role: Primary
+  notes: 'Hu et al. (2026) Aerospace 13:331 PINN + 2-Stage Active Learning for 3 mm Micro-Turbine Blade (Fig.9 p.14 & Fig.18 p.24 PNG): 22D fabrication-aware
+    micro-EDM parameterization + 2-stage AL (KD-tree top-50 spatial diversity + top-10 physics residual loss: 10->500 samples, test loss <1e-3)
+    + NSGA-II cuts single-eval time from 272.3 s CFD to 3.2 s PINN (85x) and yields +38.6% RPM at 75.1% thrust on 0.2 MPa cold air rig (p.29).
+    BOUNDARY: 3 mm unheated cold-air micro-EDM turbine, methodological precedent only.'
+- id: "055"
+  pages_checked:
+  - 1
+  - 4
+  - 10
+  - 19
+  png_rendered_pages:
+  - 4
+  - 10
+  verification_level: AI / SURROGATE BENCHMARK + CFD/FEA
+  role: Primary
+  notes: 'Fan et al. (2025) ChatCFD arXiv:2506.02019 (Fig.2 p.4 & Fig.5 p.10 PNG): structured OpenFOAM JSON DBs (db1-db4) + ReferenceRetriever/ContextRetriever
+    + DeepSeek-R1/V3 achieve 82.1% execution success on 315 benchmark cases BUT ONLY 68.12% physical fidelity (vs 97.4% narration fidelity, p.1),
+    proving fluent LLM summaries mask physics errors; across 205 tutorial cases (Fig.5 p.10 PNG), averages 192.1k tokens, $0.208/case, and 7.8
+    reflections with steep diminishing returns past reflection saturation (Fig.5f).'
+- id: "056"
+  pages_checked:
+  - 1
+  - 5
+  - 6
+  - 7
+  - 11
+  - 17
+  png_rendered_pages:
+  - 6
+  verification_level: AI / SURROGATE BENCHMARK + CFD/FEA
+  role: Primary
+  notes: 'Yue et al. (2025) Foam-Agent 2.0 arXiv:2509.18178 (Table 1 p.6 PNG): exposes meshing (Gmsh), OpenFOAM config, HPC submission and ParaView
+    as composable MCP tools with Hierarchical Multi-Index RAG; attains 88.2% execution success on 110 classic tasks with Claude 3.5 Sonnet (vs
+    55.5% MetaOpenFOAM). Boundary: Table 1 covers canonical laminar/turbulent/shock/combustion tasks, not 3D rotating turbomachinery MRF/sliding
+    mesh.'
+- id: "057"
+  pages_checked:
+  - 1
+  - 5
+  - 14
+  - 20
+  png_rendered_pages:
+  - 5
+  verification_level: AI / SURROGATE BENCHMARK + CFD/FEA
+  role: Primary
+  notes: "MetaOpenFOAM (2024) Tsinghua Inst. for Aero Engine arXiv:2407.21320 (Fig.1 p.5 PNG): seminal 4-role multi-agent architecture (Architect\
+    \ / InputWriter / Runner / Reviewer) over case/tutorial/command DBs; first-generation baseline with higher reflection count (19.0/case in\
+    \ #055 Fig.5) and lower success on complex setups."
+- id: "058"
+  pages_checked:
+  - 1
+  - 2
+  - 7
+  - 11
+  png_rendered_pages: []
+  verification_level: AI / SURROGATE BENCHMARK + CFD/FEA
+  role: Primary
+  notes: 'OptMetaOpenFOAM (2025) arXiv:2503.01273: couples CoT LLM orchestration with external Active Subspace sensitivity analysis and L-BFGS-B
+    numerical optimization over OpenFOAM; validated on canonical low-dimensional flow/heat/combustion problems, not full 3D engine MDO.'
+- id: "059"
+  pages_checked:
+  - 1
+  - 4
+  - 6
+  - 7
+  png_rendered_pages: []
+  verification_level: AI / SURROGATE BENCHMARK
+  role: Primary
+  notes: 'Dong et al. (2025) NL2FOAM arXiv:2504.09602: LoRA fine-tuned Qwen2.5-7B on 28,716 CoT OpenFOAM pairs achieves 88.7% accuracy / 82.6%
+    first-attempt on 21 canonical cases (Table 1 p.7). CRITICAL NOTE p.4: mesh files are required as LLMs cannot reliably generate them — reinforcing
+    deterministic parametric mesh/CAD generation.'
+- id: "060"
+  pages_checked:
+  - 1
+  - 3
+  - 6
+  - 15
+  - 21
+  - 22
+  png_rendered_pages:
+  - 3
+  - 6
+  verification_level: AI / SURROGATE BENCHMARK + CFD/FEA
+  role: Primary
+  notes: 'CFD Forge (2026) arXiv:2610.14104 (Table 1 p.3 & Fig.1 p.6 PNG): architectural cornerstone for deterministic gate governance. Proves
+    an LLM without deterministic check verdicts falsely proposed acceptance for 12 of 13 detectable planted CFD faults (92.3%, p.3). Enforces
+    Google Gemini API reasoning + exclusive deterministic contract veto (ACCEPT/REJECT/INCONCLUSIVE), bounded recovery action vocabulary, and
+    session ledger. Limitations p.21-22: 3 canonical families only, non-deterministic LLM diagnoses across repeats (5/18 faults varied action),
+    contract checks narrower than physical validation.'
+- id: "061"
+  pages_checked:
+  - 1
+  - 2
+  - 6
+  - 16
+  png_rendered_pages: []
+  verification_level: AI / SURROGATE BENCHMARK + CFD/FEA
+  role: Primary
+  notes: 'LLM-Driven Turbulence Model Development (2025) arXiv:2505.01681: iterative DeepSeek-R1 + human engineer + LES/DNS a priori & a posteriori
+    verification loop derives interpretable wall models for APG, system rotation and roughness (Table 4 p.16: cuts roughness delta_U+ error from
+    +21..41% down to 0.1..12.7%). Requires continuous human + high-fidelity solver verification.'
+- id: "062"
+  pages_checked:
+  - 1
+  - 3
+  - 5
+  - 6
+  png_rendered_pages:
+  - 3
+  verification_level: AI / SURROGATE BENCHMARK
+  role: Primary
+  notes: 'ReAct Gas Path Analysis (2024) arXiv:2406.07572 (Fig.1 & Table 1 p.3 PNG): proves text-only local LLMs fail single-component Brayton
+    math (p.5); adding deterministic component tools enables calculation, yet agents still mis-select unmeasured turbine inlet stations on chained
+    multi-component gas-path tasks without explicit workflow ordering (p.6). TRAP Fig.1 p.3 PNG: uses station numbering 1-2-3-4-5 instead of SAE
+    AS755 0-2-3-4-5-9.'
+- id: "063"
+  pages_checked:
+  - 1
+  - 6
+  - 7
+  - 13
+  - 19
+  png_rendered_pages:
+  - 7
+  verification_level: AI / SURROGATE BENCHMARK + CFD/FEA
+  role: Primary
+  notes: 'Pandey et al. (2025) OpenFOAMGPT PoF arXiv:2501.06327 (Fig.1 p.7 PNG): multi-layer Builder+RAG(1536-d)+Executor+Interpreter/Runner using
+    OpenAI GPT-4o ($0.03-$0.36/case) vs o1 ($1.60/case, p.13). Limitations p.19: struggles with complex 3D geometries/mesh sensitivity and requires
+    expert BC review. PNG AUDIT CATCH p.7: Fig.1 Error diamond has inverted Yes/No arrows.'
+- id: "064"
+  pages_checked:
+  - 1
+  - 7
+  - 8
+  - 24
+  - 27
+  - 42
+  png_rendered_pages:
+  - 8
+  verification_level: AI / SURROGATE BENCHMARK + CFD/FEA
+  role: Primary
+  notes: 'MDO Agent for Gas-Turbine Blades (2025) arXiv:2511.17511 (Fig.1 p.8 PNG): 4 synergistic agents (Designer, Modeler via CadQuery+VLM,
+    Verifier via PyMechanical/Ansys, Optimizer via PyTorch) + RAG + HITL demonstrated on gas-turbine blade (p.24-27). CRITICAL SAFETY BOUNDARY
+    p.27 Table 3: accepts IN718 for an industrially cooled + TBC blade (>40 bar) — our uncooled micro-turbojet rotor MUST override this with HARD_BLOCK
+    in718_rotor_allowed==false.'
+- id: "065"
+  pages_checked:
+  - 1
+  - 5
+  - 6
+  - 11
+  - 18
+  png_rendered_pages:
+  - 6
+  verification_level: AI / SURROGATE BENCHMARK
+  role: Primary
+  notes: 'LLM-Aided DFM Multi-Agent CAD Redesign (2026) arXiv:2609.05559 (Fig.2 p.6 PNG): DFM Reviewer + 3-role CAD Modifier (CadQuery + 8-view
+    VTK renders + Visual Review + Re-Instructor) using Gemini; Table 7 p.18 proves orchestrated pipeline crushes tail failures (std 9.2-10.0 vs
+    194-208 for un-orchestrated single agent that skips compile/render checks). Boundary p.18: single machined parts only, not multi-part assemblies.'
+- id: "066"
+  pages_checked:
+  - 1
+  - 15
+  - 22
+  - 37
+  png_rendered_pages:
+  - 15
+  verification_level: AI / SURROGATE BENCHMARK
+  role: Primary
+  notes: 'Design-to-Plan (2026) arXiv:2608.24039 (p.15 PNG): hybrid deterministic-agentic 3-tier architecture fusing 3D CAD + 2D GD&T drawings
+    + 6-modality local KB + confidence-gated HITL review + template-based auditable Report Generation (p.22, 37). Boundary: SIMTech conventional
+    machining benchmark, not superalloy LPBF turbomachinery.'
+- id: "067"
+  pages_checked:
+  - 1
+  - 2
+  - 4
+  - 5
+  png_rendered_pages: []
+  verification_level: AI / SURROGATE BENCHMARK
+  role: Primary
+  notes: 'Yong et al. (2026) Univ. Southampton Aerospace Visual Code Completion arXiv:2606.16806: ReAct visual-programming CAD copilot (Wingbuilder/Grasshopper
+    + GPT 5.4) tested with 2 Airbus engineers on 18 tasks; confirms aerospace OEMs prioritize safety/explainability and slow ReAct latency degrades
+    interactive workflows (p.1, 5).'
+- id: "068"
+  pages_checked:
+  - 1
+  - 2
+  - 16
+  - 28
+  png_rendered_pages: []
+  verification_level: TỔNG QUAN
+  role: Primary
+  notes: 'LLMs for CAD Survey (2025) arXiv:2505.08137: comprehensive taxonomy of text-to-CAD, B-Rep/CSG/parametric code generation, datasets and
+    limitations (freeform 3D surfaces, assembly constraints, geometric validity) up to 2025.'
+- id: "069"
+  pages_checked:
+  - 1
+  - 9
+  - 15
+  - 20
+  png_rendered_pages: []
+  verification_level: TỔNG QUAN
+  role: Primary
+  notes: 'LLMs for Manufacturing Survey (2024) arXiv:2410.21418: catalogs Manager-Engineer-Executor multi-agent teams, RAG manufacturing knowledge
+    integration (Fig.5 p.9), and industrial deployment barriers (hallucination, data privacy, latency).'
+- id: "070"
+  pages_checked:
+  - 1
+  - 2
+  - 5
+  - 8
+  png_rendered_pages: []
+  verification_level: AI / SURROGATE BENCHMARK
+  role: Primary
+  notes: 'Li et al. (2025) CVPR CAD-Llama: Structured Parametric CAD Code (SPCC) pretraining boosts CAD completion/edit accuracy (Table 5 p.8:
+    63.58% avg vs 47.88% GPT-4). BOUNDARY: limited to sketch-extrude primitives, cannot synthesize 3D freeform turbomachinery impellers/airfoils
+    — reinforces deterministic ParaBlade/NURBS/CadQuery core.'
+- id: "071"
+  pages_checked:
+  - 1
+  - 3
+  - 6
+  png_rendered_pages: []
+  verification_level: AI / SURROGATE BENCHMARK
+  role: Primary
+  notes: 'Kernan Freire et al. (2024) Frontiers AI Knowledge Sharing in Manufacturing: user study + benchmarking showing zero-shot LLMs fail critical
+    analysis without RAG context injection (p.3) and identifying operator trust/adoption barriers on factory floor (p.6).'
+- id: "072"
+  pages_checked:
+  - 1
+  - 3
+  - 7
+  - 10
+  png_rendered_pages: []
+  verification_level: AI / SURROGATE BENCHMARK
+  role: Primary (10/REF Ideation Governance Only)
+  notes: 'Klingenberger, Rask et al. (2026) NASA Ames / ASME IDETC 20260002291 AI-Assisted Ideation Pilot (10/REF): 8 engineers / 66 concepts
+    for landing a fixed-wing aircraft on Mars. AI-assisted concepts scored higher in Viability/Feasibility (training-data anchoring), BUT manual
+    group produced broader diversity (48.5% AI ideas clustered in top-2 conventional categories vs 36.4% manual, Table 6 p.7) and shifted time
+    from ideating to reviewing (p.10). STRICT BOUNDARY: ZERO turbojet aero/structural/material specs; cited solely for HITL workflow & diversity
+    governance.'
+- id: '116'
+  pages_checked:
+  - 1
+  - 11
+  - 12
+  - 63
+  - 78
+  png_rendered_pages:
+  - 11
+  - 12
+  verification_level: AI / SURROGATE BENCHMARK
+  role: Primary
+  notes: 'Makatura et al. (2024) MIT Harvard Data Science Review Part 1 (129 pp., Table 1 p.11-12 PNG): definitive taxonomy of LLM CDaM properties
+    — 3 Capabilities (C.1 knowledge, C.2 iteration, C.3 modularity), 4 Core Limitations (L.1 spatial/analytical/math reasoning, L.2 correctness
+    & verification, L.3 multi-constraint scalability, L.4 iterative editing forgetting), 2 Dualisms (D.1 context, D.2 unprompted assumptions).
+    Directly governs separation of Deterministic Solvers vs Numerical MDO vs Cloud LLM Advisor.'
+- id: "004"
+  pages_checked:
+  - 2
+  - 4
+  - 14
+  png_rendered_pages: []
+  verification_level: ENGINE HOT-FIRE + MÔ PHỎNG
+  role: Secondary
+  notes: Kilic (2026) JetCat P80 hot-fire benchmark + multi-objective MOGA/MOGWO/MOPSO Pareto optimization (foundation for evolutionary multi-objective
+    engine optimizer).
+- id: "021"
+  pages_checked:
+  - 1
+  - 3
+  - 7
+  png_rendered_pages: []
+  verification_level: CFD/FEA + RIG TEST
+  role: Secondary
+  notes: Fu et al. (2015) JZUS integrated multidisciplinary aero-mass radial turbine optimization (-47.2% wheel mass, 84.3% efficiency validated
+    on cold rig).
+- id: "073"
+  pages_checked:
+  - 1
+  - 5
+  - 26
+  png_rendered_pages: []
+  verification_level: AI / SURROGATE BENCHMARK + CFD/FEA
+  role: Secondary
+  notes: 'AgentAM (2026): proves 80% LLM value fabrication without MCP local deterministic tools vs 98.5% parsing & 100% constraint compliance
+    with MCP (p.1, 5); surrogate alloy/thickness boundary (p.26).'
+- id: "076"
+  pages_checked:
+  - 1
+  - 10
+  - 30
+  png_rendered_pages: []
+  verification_level: AI / SURROGATE BENCHMARK
+  role: Secondary
+  notes: 'AMGPT (2024): domain RAG dual-encoder architecture grounded strictly in verified local source documents.'
+- id: "078"
+  pages_checked:
+  - 1
+  - 5
+  - 24
+  - 25
+  png_rendered_pages:
+  - 24
+  verification_level: AI / SURROGATE BENCHMARK
+  role: Secondary
+  notes: 'Explainable LPBF Defect LLM (2026) Fig.15 p.24 PNG: quantitatively proves unconstrained open-web RAG collapses Cohen kappa 0.454 ->
+    0.109 while Ontology-constrained RAG boosts kappa to 0.660 (>0.60 substantial agreement).'
+- id: "079"
+  pages_checked:
+  - 1
+  - 6
+  png_rendered_pages: []
+  verification_level: AI / SURROGATE BENCHMARK + RIG TEST
+  role: Secondary
+  notes: 'LLM-ADAM (2026): 3-tier deterministic verification pattern (Extractor -> Deterministic Diff -> Judge) preventing silent configuration
+    anomalies.'
+- id: '117'
+  pages_checked:
+  - 1
+  - 23
+  - 24
+  png_rendered_pages: []
+  verification_level: TỔNG QUAN
+  role: Secondary
+  notes: 'Liu et al. (2023) 89-study LPBF ML review: small-sample overfitting warning and strict ban on cross-machine ML/surrogate transfer without
+    recalibration.'
+- id: '118'
+  pages_checked:
+  - 1
+  - 5
+  - 13
+  png_rendered_pages: []
+  verification_level: AI / SURROGATE BENCHMARK + RIG TEST
+  role: Secondary
+  notes: 'Jadhav CMU (2025) Sec.5.4 p.13: read-only G-code lock & Edge-Cloud security partitioning keeping proprietary CAD/toolpaths strictly
+    local while sending only abstracted metrics to Cloud LLM.'
+parameters:
+- name: F_sls_target_N
+  symbol: F_SLS,target
+  description: Required sea-level static (SLS) nominal net thrust across supported platform range (20-2000 N)
+  kind: input
+  unit: N
+  valid_range:
+  - 20.0
+  - 2000.0
+  je180_golden_value: 800.0
+  owner_subsystem: 01_cycle_thermo_cht
+  upstream_from:
+  - 01_cycle_thermo_cht
+  downstream_to:
+  - 08_software_arch_llm_mdo
+  optimization_role: fixed_requirement
+  evidence:
+  - id: "001"
+    pages:
+    - 1
+    - 7
+    level: TỔNG QUAN
+    note: Micro (<=445 N) and Small (445-4450 N) single-shaft turbojet thrust regimes
+  - id: "004"
+    pages:
+    - 4
+    level: ENGINE HOT-FIRE + MÔ PHỎNG
+    note: JetCat P80 measured 92 N SLS
+  - id: "086"
+    pages:
+    - 1
+    - 4
+    level: ENGINE HOT-FIRE
+    note: Benini & Giacometti 200 N SLS
+  - id: "089"
+    pages:
+    - 4
+    level: ENGINE HOT-FIRE
+    note: JetCat P300-RX 300 N SLS
+  - id: "040"
+    pages:
+    - 19
+    - 20
+    level: ENGINE HOT-FIRE
+    note: NASA expendable turbojet 2230-3120 N SLS reference upper bound
+- name: OD_max_m
+  symbol: OD_max
+  description: Maximum allowable outer casing diameter
+  kind: input
+  unit: m
+  valid_range:
+  - 0.055
+  - 0.35
+  je180_golden_value: 0.22
+  owner_subsystem: 01_cycle_thermo_cht
+  upstream_from:
+  - 01_cycle_thermo_cht
+  downstream_to:
+  - 08_software_arch_llm_mdo
+  optimization_role: fixed_requirement
+  evidence:
+  - id: "001"
+    pages:
+    - 5
+    - 6
+    level: TỔNG QUAN
+    note: <90 mm for 44-54 mm class micro-turbojets; 107-120 mm for Gen-1 KJ66 class
+  - id: "089"
+    pages:
+    - 4
+    level: ENGINE HOT-FIRE
+    note: JetCat P300-RX OD = 132 mm (300 N)
+  - id: "039"
+    pages:
+    - 3
+    level: ENGINE HOT-FIRE
+    note: NASA 2669 N expendable turbojet OD = 290 mm
+- name: alt_m
+  symbol: h
+  description: Operating geometric/geopotential flight altitude (ISA 1975)
+  kind: input
+  unit: m
+  valid_range:
+  - -500.0
+  - 15000.0
+  je180_golden_value: 0.0
+  owner_subsystem: 01_cycle_thermo_cht
+  upstream_from:
+  - 01_cycle_thermo_cht
+  downstream_to:
+  - 08_software_arch_llm_mdo
+  optimization_role: fixed_requirement
+  evidence:
+  - id: "040"
+    pages:
+    - 5
+    - 20
+    level: ENGINE HOT-FIRE
+    note: NASA simulated flight tests up to 9144 m (30,000 ft); Table III p.20
+  - id: "089"
+    pages:
+    - 12
+    - 15
+    level: ENGINE HOT-FIRE
+    note: KARI AETF altitude validation 0-3000 m on JetCat P300-RX
+- name: M0
+  symbol: M_0
+  description: Free-stream flight Mach number
+  kind: input
+  unit: dimensionless
+  valid_range:
+  - 0.0
+  - 1.2
+  je180_golden_value: 0.0
+  owner_subsystem: 01_cycle_thermo_cht
+  upstream_from:
+  - 01_cycle_thermo_cht
+  downstream_to:
+  - 08_software_arch_llm_mdo
+  optimization_role: fixed_requirement
+  evidence:
+  - id: "040"
+    pages:
+    - 5
+    - 13
+    - 20
+    level: ENGINE HOT-FIRE
+    note: NASA simulated flight envelope M0 = 0.0 to 1.24, design cruise M0 = 0.8
+- name: mdot_air_kg_s
+  symbol: mdot_a
+  description: Compressor inlet air mass flow rate (Station 2) across full 20-2000 N and off-design envelope
+  kind: design_var
+  unit: kg/s
+  valid_range:
+  - 0.008
+  - 6.5
+  je180_golden_value: 1.348827
+  owner_subsystem: 01_cycle_thermo_cht
+  upstream_from:
+  - 01_cycle_thermo_cht
+  downstream_to:
+  - 08_software_arch_llm_mdo
+  optimization_role: numerical_optimizer
+  evidence:
+  - id: "001"
+    pages:
+    - 7
+    level: TỔNG QUAN
+    note: Micro class <= 1 kg/s, Small class 1-10 kg/s
+  - id: "086"
+    pages:
+    - 3
+    level: ENGINE HOT-FIRE
+    note: 0.53 kg/s for 200 N turbojet
+  - id: "089"
+    pages:
+    - 4
+    level: ENGINE HOT-FIRE
+    note: 0.50 kg/s for 300 N JetCat P300-RX
+  - id: "040"
+    pages:
+    - 19
+    level: ENGINE HOT-FIRE
+    note: 4.387 kg/s for 2543 N NASA expendable turbojet
+- name: PR_c
+  symbol: PR_c
+  description: Single-stage compressor total-to-total pressure ratio Pt3 / Pt2
+  kind: design_var
+  unit: dimensionless
+  valid_range:
+  - 1.5
+  - 6.0
+  je180_golden_value: 4.5
+  owner_subsystem: 01_cycle_thermo_cht
+  upstream_from:
+  - 01_cycle_thermo_cht
+  downstream_to:
+  - 08_software_arch_llm_mdo
+  optimization_role: numerical_optimizer
+  evidence:
+  - id: "001"
+    pages:
+    - 5
+    level: TỔNG QUAN
+    note: Conventional 1R-1 micro-jets typically PR < 4
+  - id: "007"
+    pages:
+    - 21
+    - 104
+    level: CFD/FEA + RIG TEST
+    note: NASA HECC single-stage achieved PR_TT = 4.68 on cold rig (Table 5 p.104)
+  - id: "086"
+    pages:
+    - 1
+    - 4
+    level: ENGINE HOT-FIRE
+    note: PR = 2.66 at 200 N
+  - id: "089"
+    pages:
+    - 4
+    level: ENGINE HOT-FIRE
+    note: PR = 3.55 at 300 N JetCat P300-RX
+- name: eta_c_is
+  symbol: eta_c,is
+  description: Adiabatic (aerodynamic) compressor stage total-to-total isentropic efficiency returned to 0D cycle via Loop L1 (Canonical Bus)
+  kind: output
+  unit: dimensionless
+  valid_range:
+  - 0.55
+  - 0.86
+  je180_golden_value: 0.78
+  owner_subsystem: 02_compressor_diffuser
+  upstream_from:
+  - 02_compressor_diffuser
+  downstream_to:
+  - 08_software_arch_llm_mdo
+  optimization_role: computed_state
+  evidence:
+  - id: "005"
+    pages:
+    - 5
+    - 13
+    level: 0D/1D / GIẢI TÍCH
+    note: 'Galvas Fig.3 p.13 PNG: 1D maximum total efficiency 0.497-0.868 across Ns=0.257-1.346'
+  - id: "007"
+    pages:
+    - 104
+    - 114
+    level: CFD/FEA + RIG TEST
+    note: HECC cold rig measured eta_poly,TT=0.855 (vs 0.879 pre-test CFD, -2.4 pts)
+  - id: "010"
+    pages:
+    - 5
+    level: CFD/FEA
+    note: 'Table 4 p.5 PNG: mixed-flow + crossover diffuser eta_TT = 0.722-0.839 across 0.1-0.6 mm tip gaps'
+- name: Tt3_K
+  symbol: T_t3
+  description: Compressor/diffuser exit total temperature (Station 3) across full 20-2000 N and CP-1..CP-10 envelope
+  kind: derived
+  unit: K
+  valid_range:
+  - 250.0
+  - 750.0
+  je180_golden_value: 484.593
+  owner_subsystem: 01_cycle_thermo_cht
+  upstream_from:
+  - 01_cycle_thermo_cht
+  downstream_to:
+  - 08_software_arch_llm_mdo
+  optimization_role: computed_state
+  evidence:
+  - id: "086"
+    pages:
+    - 4
+    level: 0D/1D / GIẢI TÍCH
+    note: 'Table 1 p.4 PNG: Tt3 = 407 K at PR=2.66'
+  - id: "040"
+    pages:
+    - 19
+    level: ENGINE HOT-FIRE
+    note: 'Table I p.19 PNG: Tt3 = 455 K (SLS PR=4.0), 439 K (Cruise)'
+- name: Pt3_Pa
+  symbol: P_t3
+  description: Compressor/diffuser exit total pressure (Station 3) across full 20-2000 N and 0-15 km / M=0-1.2 envelope
+  kind: derived
+  unit: Pa
+  valid_range:
+  - 20000.0
+  - 1500000.0
+  je180_golden_value: 451402.88
+  owner_subsystem: 01_cycle_thermo_cht
+  upstream_from:
+  - 01_cycle_thermo_cht
+  downstream_to:
+  - 08_software_arch_llm_mdo
+  optimization_role: computed_state
+  evidence:
+  - id: "086"
+    pages:
+    - 4
+    level: 0D/1D / GIẢI TÍCH
+    note: 'Table 1 p.4 PNG: Pt3 = 262 kPa'
+  - id: "040"
+    pages:
+    - 19
+    level: ENGINE HOT-FIRE
+    note: 'Table I p.19 PNG: Pt3 = 384,740 Pa (SLS), 281,320 Pa (Cruise)'
+- name: combustor_dp_frac
+  symbol: Delta_Pt34_frac
+  description: Fractional total pressure drop across combustor (Pt3 - Pt4) / Pt3 returned to 0D cycle via Loop L2 (Canonical Bus)
+  kind: output
+  unit: dimensionless
+  valid_range:
+  - 0.02
+  - 0.12
+  je180_golden_value: 0.05
+  owner_subsystem: 03_combustor_injection
+  upstream_from:
+  - 03_combustor_injection
+  downstream_to:
+  - 08_software_arch_llm_mdo
+  optimization_role: computed_state
+  evidence:
+  - id: "013"
+    pages:
+    - 4
+    - 18
+    - 19
+    - 37
+    level: RIG TEST
+    note: NASA TM-X-2857 measured 8.8-9.8% at high M_diff=0.335-0.355 (wasted ~4% in dump); lowering M4<=0.20 yields 4.5-6.0%
+  - id: "093"
+    pages:
+    - 6
+    level: RIG TEST
+    note: 'Fig.14 p.6 PNG: KARI slinger rig measured 4.3% hot (3.6% cold) at M_in=0.16 (84% aero + 16% Rayleigh loss)'
+  - id: "095"
+    pages:
+    - 6
+    level: CFD/FEA + RIG TEST
+    note: Table 2 p.6 Lefebvre annular combustor benchmark dP3-4/P3 = 0.06
+- name: combustor_heat_loss_frac
+  symbol: q_loss,comb
+  description: 'Fraction of released combustion heat lost through combustor walls before Station 4: Q_ht_comb_W / (eta_b * mdot_fuel_comb_kg_s
+    * fuel_lhv_J_kg)'
+  kind: input
+  unit: dimensionless
+  valid_range:
+  - 0.0
+  - 0.2
+  je180_golden_value: 0.03
+  owner_subsystem: 01_cycle_thermo_cht
+  upstream_from:
+  - 01_cycle_thermo_cht
+  downstream_to:
+  - 08_software_arch_llm_mdo
+  optimization_role: computed_state
+  evidence:
+  - id: "088"
+    pages:
+    - 3
+    - 4
+    level: 0D/1D / GIẢI TÍCH + MÔ PHỎNG
+    note: 'Eq.(2) p.3 PNG: eta_CC_eff = eta_CC - Q_CC/(mdot_f*LHV) = eta_CC*(1 - q_loss,comb); 302 W combustor loss drops eta_CC 98%->96.3% on
+      1.1 kW MGT'
+  - id: "090"
+    pages:
+    - 5
+    level: TỔNG QUAN
+    note: Relative casing heat loss grows with surface-area-to-volume ratio as engine shrinks
+- name: secondary_air_bleed_frac
+  symbol: b_sec
+  description: Total compressor-discharge secondary air bleed fraction supplying rear-bearing cooling, turbine front-disk rim-seal purge, and
+    compressor balance-piston seal leakage (Canonical Bus, Loop L4)
+  kind: design_var
+  unit: dimensionless
+  valid_range:
+  - 0.0
+  - 0.06
+  je180_golden_value: 0.025
+  owner_subsystem: 05_fea_rotordynamics
+  upstream_from:
+  - 05_fea_rotordynamics
+  downstream_to:
+  - 08_software_arch_llm_mdo
+  optimization_role: numerical_optimizer
+  evidence:
+  - id: "089"
+    pages:
+    - 3
+    - 16
+    - 17
+    level: CFD/FEA + ENGINE HOT-FIRE
+    note: KARI JetCat P300-RX validated 3% nominal secondary air bleed; recommends RPM-varying bleed in high-fidelity CFD
+  - id: "039"
+    pages:
+    - 13
+    - 21
+    level: ENGINE HOT-FIRE
+    note: Compressor bleed cooling held rear bearing steady at 461 K (188 C < 200 C)
+  - id: JE180_INTERNAL
+    pages: []
+    level: 0D/1D
+    note: JE-180 golden 0.025 = 0.008 rear bearing + 0.012 turbine rim seal + 0.005 compressor backface seal
+- name: bearing_lube_fuel_frac
+  symbol: f_lube
+  description: Total-loss bearing fuel-oil lubrication tap expressed as fraction of combustor burned fuel mass flow, reconciled into tank-to-thrust
+    TSFC via Loop L4 (Canonical Bus)
+  kind: design_var
+  unit: dimensionless
+  valid_range:
+  - 0.0
+  - 0.1
+  je180_golden_value: 0.03
+  owner_subsystem: 05_fea_rotordynamics
+  upstream_from:
+  - 05_fea_rotordynamics
+  downstream_to:
+  - 08_software_arch_llm_mdo
+  optimization_role: numerical_optimizer
+  evidence:
+  - id: "089"
+    pages:
+    - 3
+    - 16
+    level: CFD/FEA + ENGINE HOT-FIRE
+    note: JetCat P300-RX taps 1/13 fuel lines (5% oil in Jet A-1); omitting lube flow caused >5% fuel/TSFC prediction error
+  - id: '107'
+    pages:
+    - 11
+    level: ENGINE HOT-FIRE
+    note: 'p.11 PNG: J402-CA-700 fuel-lubricated rear bearing metered ~0.8% fuel flow above rich blowout limit'
+  - id: "024"
+    pages:
+    - 11
+    level: TỔNG QUAN
+    note: Eliminating recirculating oil system via fuel-lube saves 30-40% expendable engine mass
+- name: Tt4_K
+  symbol: T_t4
+  description: Turbine inlet total temperature / combustor exit mass-averaged total temperature (Station 4, TIT)
+  kind: design_var
+  unit: K
+  valid_range:
+  - 800.0
+  - 1400.0
+  je180_golden_value: 1200.0
+  owner_subsystem: 01_cycle_thermo_cht
+  upstream_from:
+  - 01_cycle_thermo_cht
+  downstream_to:
+  - 08_software_arch_llm_mdo
+  optimization_role: numerical_optimizer
+  evidence:
+  - id: "086"
+    pages:
+    - 1
+    - 4
+    - 14
+    level: ENGINE HOT-FIRE
+    note: TIT = 950 K for low-cost steel turbine; notes Ni superalloys required above
+  - id: "039"
+    pages:
+    - 2
+    - 21
+    level: ENGINE HOT-FIRE
+    note: NASA cast IN-100 uncooled turbine tested up to 1255 K (157 h campaign)
+  - id: "040"
+    pages:
+    - 5
+    level: ENGINE HOT-FIRE
+    note: NASA peak test TIT up to 1272 K
+  - id: "088"
+    pages:
+    - 3
+    level: 0D/1D / GIẢI TÍCH + MÔ PHỎNG
+    note: TIT = 1175 K cited as near metallic uncooled turbine material limit
+- name: Pt4_Pa
+  symbol: P_t4
+  description: Turbine inlet total pressure (Station 4) across full 20-2000 N and 0-15 km / M=0-1.2 envelope
+  kind: derived
+  unit: Pa
+  valid_range:
+  - 18000.0
+  - 1450000.0
+  je180_golden_value: 428832.73
+  owner_subsystem: 01_cycle_thermo_cht
+  upstream_from:
+  - 01_cycle_thermo_cht
+  downstream_to:
+  - 08_software_arch_llm_mdo
+  optimization_role: computed_state
+  evidence:
+  - id: "040"
+    pages:
+    - 19
+    level: ENGINE HOT-FIRE
+    note: 'Table I p.19 PNG: Pt4 = 360,610 Pa (SLS), 263,390 Pa (Cruise)'
+  - id: "086"
+    pages:
+    - 4
+    level: 0D/1D / GIẢI TÍCH
+    note: 'Table 1 p.4 PNG: Pt4 = 246 kPa'
+- name: mdot_fuel_comb_kg_s
+  symbol: mdot_f,comb
+  description: Fuel mass flow rate burned in the combustor (excludes total-loss bearing lubrication tap)
+  kind: output
+  unit: kg/s
+  valid_range:
+  - 0.0001
+  - 0.16
+  je180_golden_value: 0.027545
+  owner_subsystem: 01_cycle_thermo_cht
+  upstream_from:
+  - 01_cycle_thermo_cht
+  downstream_to:
+  - 08_software_arch_llm_mdo
+  optimization_role: computed_state
+  evidence:
+  - id: "004"
+    pages:
+    - 4
+    level: ENGINE HOT-FIRE + MÔ PHỎNG
+    note: JetCat P80 measured 0.000969-0.00479 kg/s (9-92 N)
+  - id: "089"
+    pages:
+    - 14
+    - 15
+    - 16
+    level: CFD/FEA + ENGINE HOT-FIRE
+    note: Separates ~92% combustor fuel from total measured fuel flow on JetCat P300-RX
+- name: eta_t_is
+  symbol: eta_t,is
+  description: Hot-section single-stage turbine adiabatic total-to-total isentropic efficiency returned to 0D cycle via Loop L3 (Canonical Bus)
+  kind: output
+  unit: dimensionless
+  valid_range:
+  - 0.65
+  - 0.9
+  je180_golden_value: 0.84
+  owner_subsystem: 04_turbine_hot_section
+  upstream_from:
+  - 04_turbine_hot_section
+  downstream_to:
+  - 08_software_arch_llm_mdo
+  optimization_role: computed_state
+  evidence:
+  - id: "018"
+    pages:
+    - 3
+    - 6
+    - 12
+    - 13
+    level: RIG TEST
+    note: NASA TN D-7625 cold rig eta_tt=0.91 minus 3.5 pt hot-engine delta -> 0.875-0.88 on 24.7 cm stage (conservatively 0.84 at JE-180 14.5
+      cm scale)
+  - id: '106'
+    pages:
+    - 3
+    level: TỔNG QUAN + 0D/1D / GIẢI TÍCH
+    note: J402-CA-400 integrally cast IN-100 turbine stage adiabatic efficiency = 0.86 (p.3 PNG)
+  - id: '108'
+    pages:
+    - 8
+    level: ENGINE HOT-FIRE + RIG TEST
+    note: 'Table 3 p.8 PNG: GEMJET 6-in radial monorotor design eta_tt = 0.85'
+- name: Tt5_K
+  symbol: T_t5
+  description: Turbine exit mass-averaged total temperature (canonical EGT station; strictly NOT static T9)
+  kind: output
+  unit: K
+  valid_range:
+  - 500.0
+  - 1260.0
+  je180_golden_value: 1029.91
+  owner_subsystem: 01_cycle_thermo_cht
+  upstream_from:
+  - 01_cycle_thermo_cht
+  downstream_to:
+  - 08_software_arch_llm_mdo
+  optimization_role: computed_state
+  evidence:
+  - id: "001"
+    pages:
+    - 5
+    level: TỔNG QUAN
+    note: 850 C (1123.15 K) structural EGT ceiling for 1R-1 single-spool micro gas turbines
+  - id: "040"
+    pages:
+    - 19
+    - 20
+    level: ENGINE HOT-FIRE
+    note: Table I Tt5 = 979 K (SLS); Table II 107% overspeed 1123-1173 K
+  - id: "089"
+    pages:
+    - 13
+    - 14
+    level: CFD/FEA + ENGINE HOT-FIRE
+    note: Distinguishes mass-averaged Tt5 from single-point near-wall thermocouple (>10% / 200 K low-RPM bias)
+- name: Pt5_Pa
+  symbol: P_t5
+  description: Turbine exit total pressure / nozzle inlet total pressure (Station 5) across full 20-2000 N and 0-15 km / M=0-1.2 envelope
+  kind: derived
+  unit: Pa
+  valid_range:
+  - 12000.0
+  - 700000.0
+  je180_golden_value: 197985.25
+  owner_subsystem: 01_cycle_thermo_cht
+  upstream_from:
+  - 01_cycle_thermo_cht
+  downstream_to:
+  - 08_software_arch_llm_mdo
+  optimization_role: computed_state
+  evidence:
+  - id: "040"
+    pages:
+    - 19
+    level: ENGINE HOT-FIRE
+    note: 'Table I p.19 PNG: Pt5 = 191,680 Pa (SLS), 142,040 Pa (Cruise)'
+  - id: "086"
+    pages:
+    - 4
+    level: 0D/1D / GIẢI TÍCH
+    note: 'Table 1 p.4 PNG: Pt5 = 137 kPa'
+- name: tsfc_comb_kg_N_h
+  symbol: TSFC_comb
+  description: Combustor-only thrust-specific fuel consumption (3600 * mdot_fuel_comb / F_net)
+  kind: output
+  unit: kg/(N*h)
+  valid_range:
+  - 0.09
+  - 0.8
+  je180_golden_value: 0.123953
+  owner_subsystem: 01_cycle_thermo_cht
+  upstream_from:
+  - 01_cycle_thermo_cht
+  downstream_to:
+  - 08_software_arch_llm_mdo
+  optimization_role: computed_state
+  evidence:
+  - id: "004"
+    pages:
+    - 1
+    - 12
+    level: ENGINE HOT-FIRE + MÔ PHỎNG
+    note: JetCat P80 measured 0.178-0.466 kg/(N*h) (idle to max)
+  - id: "040"
+    pages:
+    - 19
+    - 20
+    level: ENGINE HOT-FIRE
+    note: NASA Table I 1.114 lbm/(lbf*h) = 0.1136 kg/(N*h); Table II hot-fire 0.1314 kg/(N*h)
+  - id: "089"
+    pages:
+    - 14
+    - 15
+    level: CFD/FEA + ENGINE HOT-FIRE
+    note: Combustor-only CFD TSFC matches corrected test TSFC within 2.8%
+- name: tsfc_total_tank_kg_N_h
+  symbol: TSFC_tank
+  description: Total tank thrust-specific fuel consumption including total-loss bearing lubrication flow
+  kind: output
+  unit: kg/(N*h)
+  valid_range:
+  - 0.09
+  - 0.88
+  je180_golden_value: 0.127672
+  owner_subsystem: 01_cycle_thermo_cht
+  upstream_from:
+  - 01_cycle_thermo_cht
+  downstream_to:
+  - 08_software_arch_llm_mdo
+  optimization_role: computed_state
+  evidence:
+  - id: "089"
+    pages:
+    - 3
+    - 14
+    - 15
+    - 16
+    level: CFD/FEA + ENGINE HOT-FIRE
+    note: Measured tank TSFC exceeds combustor-only TSFC by ~8.3% on JetCat P300-RX due to 1/13 lube line
+  - id: DATA_GAP_P0
+    pages: []
+    level: DATA_GAP_P0
+    note: 'GAP-P0-OEM12: Kratos TDI-J85 & PBS TJ100 official PDF datasheets absent from local library'
+- name: N_des_rpm
+  symbol: N_des
+  description: Nominal single-shaft design rotational speed governed jointly by compressor tip speed U2/D2, turbine AnN2, and bearing dmN (Canonical
+    Bus)
+  kind: output
+  unit: rpm
+  valid_range:
+  - 18000.0
+  - 350000.0
+  je180_golden_value: 64274.4
+  owner_subsystem: 02_compressor_diffuser
+  upstream_from:
+  - 02_compressor_diffuser
+  downstream_to:
+  - 08_software_arch_llm_mdo
+  optimization_role: computed_state
+  evidence:
+  - id: "010"
+    pages:
+    - 3
+    level: CFD/FEA
+    note: 'Table 1 p.3: Stellenbosch MGT mixed-flow speeds 45,000 / 75,000 / 105,000 rpm across 0.8-0.2 kg/s'
+  - id: "092"
+    pages:
+    - 2
+    level: CFD/FEA
+    note: KJ-66 75 N rated speed 117,000 rpm
+  - id: "008"
+    pages:
+    - 4
+    level: CFD/FEA
+    note: 'Table 1 p.4: 75,000 rpm (0.74 kg/s) scaled to 47,450 rpm (1.85 kg/s)'
+- name: D2_imp_m
+  symbol: D_2
+  description: Compressor impeller exit outer diameter (Canonical Bus; primary continuous sizing variable in Loop L1 and L2_SPEED)
+  kind: design_var
+  unit: m
+  valid_range:
+  - 0.03
+  - 0.28
+  je180_golden_value: 0.158
+  owner_subsystem: 02_compressor_diffuser
+  upstream_from:
+  - 02_compressor_diffuser
+  downstream_to:
+  - 08_software_arch_llm_mdo
+  optimization_role: numerical_optimizer
+  evidence:
+  - id: "092"
+    pages:
+    - 3
+    level: CFD/FEA
+    note: KJ-66 75 N impeller D2 = 0.066 m (Rtip=33 mm)
+  - id: "011"
+    pages:
+    - 3
+    level: CFD/FEA
+    note: 100 kW MGT centrifugal impeller D2 = 0.145 m (70k rpm)
+  - id: "008"
+    pages:
+    - 4
+    level: CFD/FEA
+    note: 'Table 1 p.4: 100 kWe D2=0.128 m (R=64 mm) scaled to 250 kWe D2=0.202 m (R=101 mm)'
+  - id: "007"
+    pages:
+    - 59
+    - 63
+    level: CFD/FEA + RIG TEST
+    note: HECC 2x rig D2=0.4317 m (16.998 in) -> engine scale ~0.223 m (0.516 scale factor)
+- name: A4_ngv_throat_m2
+  symbol: A_4,NGV
+  description: Turbine nozzle guide vane (NGV) geometric throat flow area controlling off-design compressor-turbine matching via Loop L3 (Canonical
+    Bus)
+  kind: output
+  unit: m2
+  valid_range:
+  - 0.0001
+  - 0.015
+  je180_golden_value: 0.002959
+  owner_subsystem: 04_turbine_hot_section
+  upstream_from:
+  - 04_turbine_hot_section
+  downstream_to:
+  - 08_software_arch_llm_mdo
+  optimization_role: computed_state
+  evidence:
+  - id: "018"
+    pages:
+    - 3
+    - 6
+    - 11
+    - 13
+    level: RIG TEST
+    note: Stator throat -9.4% directly dropped mass flow -9.5%; hot thermal expansion adds +2.5% area vs cold build
+  - id: "038"
+    pages:
+    - 17
+    level: RIG TEST + ENGINE HOT-FIRE
+    note: As-cast Stellite 31 stator throat -5% under design caused engine matching error requiring 10% throat opening
+- name: A9_geom_m2
+  symbol: A_9,geom
+  description: Fixed convergent exhaust nozzle geometric exit area
+  kind: design_var
+  unit: m2
+  valid_range:
+  - 0.0002
+  - 0.025
+  je180_golden_value: 0.005716
+  owner_subsystem: 01_cycle_thermo_cht
+  upstream_from:
+  - 01_cycle_thermo_cht
+  downstream_to:
+  - 08_software_arch_llm_mdo
+  optimization_role: numerical_optimizer
+  evidence:
+  - id: "040"
+    pages:
+    - 19
+    level: ENGINE HOT-FIRE
+    note: 'Table I p.19 PNG: A9 = 0.0179 m2 (0.193 ft2) for 2543 N SLS'
+  - id: "039"
+    pages:
+    - 3
+    level: ENGINE HOT-FIRE
+    note: Tested three fixed exhaust nozzle areas to tune operating line
+- name: turbine_AnN2_in2_rpm2
+  symbol: An*N^2
+  description: Turbine exit annulus area times speed squared centrifugal stress index (in2*rpm2) constraining N_des_rpm in Loop L2_SPEED (Canonical
+    Bus)
+  kind: output
+  unit: in2*rpm2
+  valid_range:
+  - 1000000000.0
+  - 60000000000.0
+  je180_golden_value: 42785000000.0
+  owner_subsystem: 04_turbine_hot_section
+  upstream_from:
+  - 04_turbine_hot_section
+  downstream_to:
+  - 08_software_arch_llm_mdo
+  optimization_role: computed_state
+  evidence:
+  - id: "019"
+    pages:
+    - 83
+    - 113
+    level: 0D/1D / GIẢI TÍCH + TỔNG QUAN
+    note: Centrifugal blade root stress scales linearly with An * N^2 and blade taper factor K_taper
+  - id: JE180_INTERNAL
+    pages: []
+    level: 0D/1D
+    note: JE-180 golden An=66.82 cm2 (10.357 in2), N=64,274.4 rpm -> AnN2 = 4.2785e+10 <= 4.5e+10 in2*rpm2 (Gate G2.3 PASS)
+- name: bearing_dmN_mm_rpm
+  symbol: d_m*N
+  description: Design-point bearing speed index (pitch diameter dm [mm] times N_des_rpm) constraining shaft speed alongside turbine AnN2 (Canonical
+    Bus)
+  kind: output
+  unit: mm*rpm
+  valid_range:
+  - 500000.0
+  - 3000000.0
+  je180_golden_value: 1992500.0
+  owner_subsystem: 05_fea_rotordynamics
+  upstream_from:
+  - 05_fea_rotordynamics
+  downstream_to:
+  - 08_software_arch_llm_mdo
+  optimization_role: computed_state
+  evidence:
+  - id: "022"
+    pages:
+    - 7
+    - 14
+    level: TỔNG QUAN + RIG TEST
+    note: High-speed hybrid Si3N4 angular-contact bearings required above ~1.5-2.0M DN to curb outer-race centrifugal ball load
+  - id: "026"
+    pages:
+    - 2
+    level: TỔNG QUAN
+    note: 'Fig.1 p.2 PNG: steel angular-contact ~1.5e6 vs hybrid ceramic ~2.5e6 mm*rpm capability'
+  - id: JE180_INTERNAL
+    pages: []
+    level: 0D/1D
+    note: ISO 7004C/HQ1 (dm=31.0 mm) @ 64,274.4 rpm -> 1,992,506 mm*rpm (Bus canonical 1.9925e+06 <= 2.2e+06)
+- name: J_rotor_kg_m2
+  symbol: J_rotor
+  description: Total single-shaft rotating-group polar moment of inertia (PMG + impeller + hollow shaft + turbine blisk) governing transient spool
+    acceleration in Pass 06 (Canonical Bus)
+  kind: output
+  unit: kg*m2
+  valid_range:
+  - 2.0e-06
+  - 0.1
+  je180_golden_value: 0.005894
+  owner_subsystem: 05_fea_rotordynamics
+  upstream_from:
+  - 05_fea_rotordynamics
+  downstream_to:
+  - 08_software_arch_llm_mdo
+  optimization_role: computed_state
+  evidence:
+  - id: "021"
+    pages:
+    - 3
+    level: CFD/FEA + RIG TEST
+    note: Integrated structural-mass optimization reduces wheel inertia and improves dynamic response
+  - id: JE180_INTERNAL
+    pages: []
+    level: CFD/FEA
+    note: 'JE-180 3D-CAD rollup: Ip_PMG (2.9e-5) + Ip_imp (0.002856) + Ip_shaft (0.000499) + Ip_turb (0.002510) = 0.005894 kg*m2'
+- name: m_rotor_kg
+  symbol: m_rotor
+  description: Total single-shaft rotating-group mass (PMG rotor + impeller + shaft + turbine rotor) used for rotordynamics, ISO 1940 balance,
+    and dry mass roll-up (Canonical Bus)
+  kind: output
+  unit: kg
+  valid_range:
+  - 0.08
+  - 25.0
+  je180_golden_value: 4.352
+  owner_subsystem: 05_fea_rotordynamics
+  upstream_from:
+  - 05_fea_rotordynamics
+  downstream_to:
+  - 08_software_arch_llm_mdo
+  optimization_role: computed_state
+  evidence:
+  - id: "021"
+    pages:
+    - 3
+    - 5
+    level: CFD/FEA + RIG TEST
+    note: Rotor mass directly controls ISO 1940 permissible unbalance U = m*e_per and rigid-body critical speeds
+  - id: JE180_INTERNAL
+    pages: []
+    level: CFD/FEA
+    note: JE-180 3D-CAD rotating group total = 4.352 kg (updated from 3.67 kg prelim estimate in mech/rotor_layout.py)
+- name: stator_thermal_break_m
+  symbol: w_break
+  description: Circumferential air-gap/insulator thermal break width at diffuser-to-combustor/NGV stator interface cutting turbine-to-compressor
+    CHT heat soak (Canonical Bus, Loops L4, L4_CLEARANCE, L4_TURB_CHT)
+  kind: design_var
+  unit: m
+  valid_range:
+  - 0.0
+  - 0.01
+  je180_golden_value: 0.0025
+  owner_subsystem: 05_fea_rotordynamics
+  upstream_from:
+  - 05_fea_rotordynamics
+  downstream_to:
+  - 08_software_arch_llm_mdo
+  optimization_role: llm_discrete
+  evidence:
+  - id: "087"
+    pages:
+    - 4
+    - 6
+    level: CFD/FEA
+    note: VKI 3D CHT proved a >=2.0 mm stator thermal break slot cuts diffuser heat soak by 60% (140->56 W) and NGV heat loss 208->128 W
+  - id: JE180_INTERNAL
+    pages: []
+    level: 0D/1D
+    note: JE-180 M1-M2 stator interface design slot = 2.5 mm (0.0025 m >= 0.0020 m)
+- name: fuel_pump_tau_s
+  symbol: tau_f
+  description: First-order dynamic lag time constant of BLDC fuel metering pump & ESC inner loop
+  kind: design_var
+  unit: s
+  valid_range:
+  - 0.005
+  - 0.5
+  je180_golden_value: 0.035
+  owner_subsystem: 06_inlet_nozzle_control
+  upstream_from:
+  - 06_inlet_nozzle_control
+  downstream_to:
+  - 08_software_arch_llm_mdo
+  optimization_role: numerical_optimizer
+  evidence:
+  - id: '104'
+    pages:
+    - 5
+    - 6
+    level: RIG TEST + ENGINE HOT-FIRE
+    note: iSTC-21v unoptimized BLDC fuel-oil pump identified T = 0.30 s (Eq.3 p.6 PNG); JE-180 close-coupled spec <= 0.050 s (nominal 0.035 s)
+- name: fuel_pump_dead_time_s
+  symbol: T_d
+  description: Pure hydraulic/transport dead-time delay between BLDC fuel pump command and combustor manifold delivery
+  kind: design_var
+  unit: s
+  valid_range:
+  - 0.0
+  - 0.8
+  je180_golden_value: 0.0
+  owner_subsystem: 06_inlet_nozzle_control
+  upstream_from:
+  - 06_inlet_nozzle_control
+  downstream_to:
+  - 08_software_arch_llm_mdo
+  optimization_role: numerical_optimizer
+  evidence:
+  - id: '104'
+    pages:
+    - 5
+    - 6
+    level: RIG TEST + ENGINE HOT-FIRE
+    note: iSTC-21v identified pure transport delay Td = 0.60 s (Eq.3 & Fig.4 p.6 PNG), failing SnapDecel < 4 s on JE-180 -> max spec <= 0.025
+      s
+- name: t_ground_start_idle_s
+  symbol: t_start,idle
+  description: Total elapsed ground start time from 0 rpm to self-sustaining 50% N idle
+  kind: output
+  unit: s
+  valid_range:
+  - 1.0
+  - 45.0
+  je180_golden_value: 5.28
+  owner_subsystem: 06_inlet_nozzle_control
+  upstream_from:
+  - 06_inlet_nozzle_control
+  downstream_to:
+  - 08_software_arch_llm_mdo
+  optimization_role: computed_state
+  evidence:
+  - id: "024"
+    pages:
+    - 11
+    level: TỔNG QUAN
+    note: Expendable UAV/missile rapid start target <= 6-7 s (JE-180 = 5.28 s)
+  - id: '107'
+    pages:
+    - 4
+    level: ENGINE HOT-FIRE
+    note: Harpoon J402 start requirement ~6 s from 0 to full power
+- name: t_snap_accel_75_100_s
+  symbol: t_95,acc75
+  description: 95% speed settling time for snap acceleration throttle step from 75% to 100% N at SLS
+  kind: output
+  unit: s
+  valid_range:
+  - 0.3
+  - 12.0
+  je180_golden_value: 1.765
+  owner_subsystem: 06_inlet_nozzle_control
+  upstream_from:
+  - 06_inlet_nozzle_control
+  downstream_to:
+  - 08_software_arch_llm_mdo
+  optimization_role: computed_state
+  evidence:
+  - id: "040"
+    pages:
+    - 12
+    - 17
+    level: ENGINE HOT-FIRE
+    note: Single-shaft 75%->105% snap acceleration benchmark without surge or flameout (JE-180 = 1.765 s < 5.0 s)
+- name: t_slam_accel_50_100_s
+  symbol: t_95,acc50
+  description: 95% speed settling time for full idle-to-max slam acceleration from 50% to 100% N at SLS
+  kind: output
+  unit: s
+  valid_range:
+  - 0.5
+  - 15.0
+  je180_golden_value: 3.12
+  owner_subsystem: 06_inlet_nozzle_control
+  upstream_from:
+  - 06_inlet_nozzle_control
+  downstream_to:
+  - 08_software_arch_llm_mdo
+  optimization_role: computed_state
+  evidence:
+  - id: "028"
+    pages:
+    - 23
+    level: ENGINE HOT-FIRE
+    note: Idle-to-military slam acceleration trajectory along Wf/P3 accel limiter (JE-180 = 3.120 s)
+- name: t_snap_decel_100_50_s
+  symbol: t_95,dec
+  description: 95% speed settling time for snap deceleration from 100% to 50% N idle (binding constraint on BLDC pump lag/dead-time)
+  kind: output
+  unit: s
+  valid_range:
+  - 0.5
+  - 12.0
+  je180_golden_value: 3.88
+  owner_subsystem: 06_inlet_nozzle_control
+  upstream_from:
+  - 06_inlet_nozzle_control
+  downstream_to:
+  - 08_software_arch_llm_mdo
+  optimization_role: computed_state
+  evidence:
+  - id: '104'
+    pages:
+    - 6
+    level: MÔ PHỎNG + RIG TEST
+    note: JE-180 ODE audit proves SnapDecel < 4.0 s is tighter than SnapAccel, locking BLDC pump tau<=0.05 s, Td<=0.025 s
+- name: sm_transient_min_pct
+  symbol: SM_trans,min
+  description: Global minimum instantaneous compressor surge margin encountered across all snap/slam acceleration maneuvers
+  kind: output
+  unit: pct
+  valid_range:
+  - 0.0
+  - 40.0
+  je180_golden_value: 10.97
+  owner_subsystem: 06_inlet_nozzle_control
+  upstream_from:
+  - 06_inlet_nozzle_control
+  downstream_to:
+  - 08_software_arch_llm_mdo
+  optimization_role: computed_state
+  evidence:
+  - id: "028"
+    pages:
+    - 12
+    - 23
+    level: ENGINE HOT-FIRE
+    note: Wf/P3 accel limiter must maintain SM_trans >= 5.0% hard gate (8.5% design schedule; JE-180 global min = 10.97% on SlamAccel 50->100%,
+      11.41% on SnapAccel 75->100%)
+- name: phi_pz_decel_min_transient
+  symbol: phi_PZ,dec
+  description: Minimum primary-zone equivalence ratio during 100% -> 50% snap deceleration
+  kind: output
+  unit: dimensionless
+  valid_range:
+  - 0.15
+  - 1.0
+  je180_golden_value: 0.426
+  owner_subsystem: 06_inlet_nozzle_control
+  upstream_from:
+  - 06_inlet_nozzle_control
+  downstream_to:
+  - 08_software_arch_llm_mdo
+  optimization_role: computed_state
+  evidence:
+  - id: "013"
+    pages:
+    - 18
+    level: RIG TEST
+    note: Must remain >= max(0.42, 1.10 * phi_lbo_pred) during snap deceleration (JE-180 = 0.426)
+- name: fadec_loop_dt_ms
+  symbol: T_s
+  description: Real-time deterministic FADEC closed-loop control sampling period
+  kind: design_var
+  unit: ms
+  valid_range:
+  - 1.0
+  - 25.0
+  je180_golden_value: 5.0
+  owner_subsystem: 06_inlet_nozzle_control
+  upstream_from:
+  - 06_inlet_nozzle_control
+  downstream_to:
+  - 08_software_arch_llm_mdo
+  optimization_role: fixed_requirement
+  evidence:
+  - id: "028"
+    pages:
+    - 3
+    - 23
+    - 24
+    level: ENGINE HOT-FIRE
+    note: J85-13 matched continuous response up to 25 ms (p.24); micro-turbojet low inertia tightens Ts to <=5 ms (200 Hz, max 10 ms)
+- name: hil_verification_completed
+  symbol: HIL_done
+  description: Boolean flag confirming closed-loop ECU-in-the-Loop HIL verification passed prior to engine hot-fire
+  kind: input
+  unit: bool
+  valid_range: null
+  je180_golden_value: false
+  owner_subsystem: 06_inlet_nozzle_control
+  upstream_from:
+  - 06_inlet_nozzle_control
+  downstream_to:
+  - 08_software_arch_llm_mdo
+  optimization_role: fixed_requirement
+  evidence:
+  - id: "090"
+    pages:
+    - 14
+    - 15
+    level: TỔNG QUAN
+    note: ECU-in-the-Loop HIL mandatory to test fault injection & control logic safely before hot-fire (Fig.10 p.15 PNG)
+- name: total_major_part_count
+  symbol: N_parts
+  description: Total consolidated BOM major part count (<= 60 target for low-cost expendable AM architecture vs 250-850 conventional)
+  kind: output
+  unit: dimensionless
+  valid_range:
+  - 10
+  - 180
+  je180_golden_value: 40
+  owner_subsystem: 07_dfam_mfg_qa
+  upstream_from:
+  - 07_dfam_mfg_qa
+  downstream_to:
+  - 08_software_arch_llm_mdo
+  optimization_role: computed_state
+  evidence:
+  - id: "045"
+    pages:
+    - 11
+    level: TỔNG QUAN
+    note: 'Table 3 benchmarks: 61->1 combustor, 855->12 GE Catalyst (98%), Argive A300 4x reduction'
+  - id: '106'
+    pages:
+    - 6
+    level: TỔNG QUAN + 0D/1D / GIẢI TÍCH
+    note: J402 15 major parts represent 91% of engine cost
+- name: lpbf_monolith_count
+  symbol: N_mono
+  description: 'Number of consolidated LPBF static casing/flowpath monoliths (JE-180: 3 monoliths M1/M2/M3; 0 if conventional cast/machined)'
+  kind: design_var
+  unit: dimensionless
+  valid_range:
+  - 0
+  - 6
+  je180_golden_value: 3
+  owner_subsystem: 07_dfam_mfg_qa
+  upstream_from:
+  - 07_dfam_mfg_qa
+  downstream_to:
+  - 08_software_arch_llm_mdo
+  optimization_role: llm_discrete
+  evidence:
+  - id: '111'
+    pages:
+    - 6
+    - 7
+    level: TỔNG QUAN
+    note: AM-PCR Principle I (minimum part count) constrained by R3 assembly access & R5 build volume
+  - id: "045"
+    pages:
+    - 4
+    - 11
+    level: TỔNG QUAN
+    note: Extreme static casing consolidation in micro/UAV turbojets
+- name: engine_dry_mass_total_kg
+  symbol: m_eng_dry
+  description: Total consolidated BOM engine dry mass (rotating group + LPBF static monoliths + bearings/dampers + fuel/PMG/FADEC/clamps; JE-180
+    BOM = 13.33 kg)
+  kind: output
+  unit: kg
+  valid_range:
+  - 0.25
+  - 65.0
+  je180_golden_value: 13.33
+  owner_subsystem: 07_dfam_mfg_qa
+  upstream_from:
+  - 07_dfam_mfg_qa
+  downstream_to:
+  - 08_software_arch_llm_mdo
+  optimization_role: computed_state
+  evidence:
+  - id: JE180_INTERNAL
+    pages:
+    - 1
+    level: CFD/FEA
+    note: Consolidated BOM sum in cad/consolidated_bom.csv & dfam/dfam_audit.json (13.33 kg)
+  - id: '108'
+    pages:
+    - 12
+    level: ENGINE HOT-FIRE
+    note: Table 4 p.12 PNG dry weight roll-up benchmark (GEMJET 13.5 lb = 6.12 kg @ 44 lbf)
+- name: buy_to_fly_ratio_am
+  symbol: BTF_am
+  description: Metal AM raw feedstock mass to finished part mass ratio (target <= 2.0 vs 5-10:1 billet CNC; cast benchmark 1.67:1 at 60% yield)
+  kind: output
+  unit: dimensionless
+  valid_range:
+  - 1.05
+  - 4.0
+  je180_golden_value: 1.45
+  owner_subsystem: 07_dfam_mfg_qa
+  upstream_from:
+  - 07_dfam_mfg_qa
+  downstream_to:
+  - 08_software_arch_llm_mdo
+  optimization_role: computed_state
+  evidence:
+  - id: "045"
+    pages:
+    - 11
+    - 12
+    level: TỔNG QUAN
+    note: 'Table 3 p.11: buy-to-fly reduced from 10:1 to <2:1 (90-98% material utilization)'
+  - id: '106'
+    pages:
+    - 6
+    level: TỔNG QUAN + 0D/1D / GIẢI TÍCH
+    note: J402 investment casting 60% yield (1.67:1) vs 15-20% forging machining
+- name: dfam_overhang_lt45_area_pct
+  symbol: A_ovh_lt45_pct
+  description: 'Maximum fraction of elevated downward-facing triangle area violating alpha_elev < 45 deg across all LPBF monolith STLs (JE-180:
+    M1=0%, M2=0.06% NGV LE, M3=0%)'
+  kind: output
+  unit: pct
+  valid_range:
+  - 0.0
+  - 25.0
+  je180_golden_value: 0.06
+  owner_subsystem: 07_dfam_mfg_qa
+  upstream_from:
+  - 07_dfam_mfg_qa
+  downstream_to:
+  - 08_software_arch_llm_mdo
+  optimization_role: computed_state
+  evidence:
+  - id: "080"
+    pages:
+    - 4
+    level: CFD/FEA
+    note: Overhang < 45 deg causes dross collapse / irremovable internal supports
+  - id: JE180_INTERNAL
+    pages:
+    - 1
+    level: CFD/FEA
+    note: Exact triangle-normal audit in dfam/dfam_audit.json (max 0.06% on M2)
+- name: distortion_max_pct_of_cnc_stock
+  symbol: dist_pct_stock
+  description: 'Maximum ratio of predicted thermal distortion to local CNC finish stock allowance across all monolith datums (JE-180: 34.2% on
+    NGV 0.205/0.60 mm; Gate < 50% else pre-distortion required)'
+  kind: output
+  unit: pct
+  valid_range:
+  - 0.0
+  - 150.0
+  je180_golden_value: 34.2
+  owner_subsystem: 07_dfam_mfg_qa
+  upstream_from:
+  - 07_dfam_mfg_qa
+  downstream_to:
+  - 08_software_arch_llm_mdo
+  optimization_role: computed_state
+  evidence:
+  - id: "080"
+    pages:
+    - 5
+    level: CFD/FEA
+    note: Distortion vs machining allowance determines need for inverse compensation
+  - id: JE180_INTERNAL
+    pages:
+    - 1
+    level: 0D/1D / GIẢI TÍCH
+    note: Gate G6.2 max_distortion_pct_of_stock = 34.2% (< 50%) in mfg/distortion_report.json
+- name: lpbf_ved_J_mm3
+  symbol: VED_J_mm3
+  description: Volumetric Energy Density P / (v_mm_s * h_mm * t_mm) for IN718 LPBF (HARD_BLOCK 60-120 J/mm^3; JE-180 C-04 = 74.2 J/mm^3)
+  kind: derived
+  unit: J/mm3
+  valid_range:
+  - 40.0
+  - 150.0
+  je180_golden_value: 74.2
+  owner_subsystem: 07_dfam_mfg_qa
+  upstream_from:
+  - 07_dfam_mfg_qa
+  downstream_to:
+  - 08_software_arch_llm_mdo
+  optimization_role: computed_state
+  evidence:
+  - id: "045"
+    pages:
+    - 11
+    level: TỔNG QUAN
+    note: IN718 60-120 J/mm^3 minimizes Laves phase & achieves >99.5% density
+  - id: "082"
+    pages:
+    - 26
+    level: RIG TEST
+    note: 'Fig.16 p.26 PNG: porosity vs VED curve on Ni superalloy (warning: Table 5 p.27 has arithmetic typo 101.56 vs 93.75)'
+- name: qa_build_plate_zero_qualified
+  symbol: BP0_qual_ok
+  description: "Physical qualification sign-off flag confirming Build Plate #0 (9-cube VED DOE + ASTM E8/E21 bars + thin-wall/overhang + vaporizer/NGV\
+    \ sector + cantilevers) passed on target LPBF machine"
+  kind: input
+  unit: bool
+  valid_range: null
+  je180_golden_value: false
+  owner_subsystem: 07_dfam_mfg_qa
+  upstream_from:
+  - 07_dfam_mfg_qa
+  downstream_to:
+  - 08_software_arch_llm_mdo
+  optimization_role: fixed_requirement
+  evidence:
+  - id: '117'
+    pages:
+    - 23
+    - 24
+    level: TỔNG QUAN
+    note: Machine-specific physical coupon qualification mandatory before production
+  - id: "045"
+    pages:
+    - 12
+    level: TỔNG QUAN
+    note: 'NASA AM lifecycle framework: Design -> Build -> Post-Process -> Test'
+- name: SM_0D_pct
+  symbol: SM_0D
+  description: 0D off-design compressor surge margin at constant corrected speed ((PR_surge/mdot_surge)/(PR/mdot) - 1)*100
+  kind: output
+  unit: pct
+  valid_range:
+  - 5.0
+  - 50.0
+  je180_golden_value: 21.34
+  owner_subsystem: 01_cycle_thermo_cht
+  upstream_from:
+  - 01_cycle_thermo_cht
+  downstream_to:
+  - 08_software_arch_llm_mdo
+  optimization_role: computed_state
+  evidence:
+  - id: "007"
+    pages:
+    - 21
+    - 104
+    level: CFD/FEA + RIG TEST
+    note: HECC target SM=13%, steady CFD 12%, rig measured 7.5% -> 0D/CFD requires >=15-18% buffer
+- name: eta_b
+  symbol: eta_b
+  description: Adiabatic combustion completeness efficiency (strictly in numerator of cycle energy balance, returned to Pass 01 via Loop L2; Canonical
+    Bus)
+  kind: output
+  unit: dimensionless
+  valid_range:
+  - 0.85
+  - 0.995
+  je180_golden_value: 0.96
+  owner_subsystem: 03_combustor_injection
+  upstream_from:
+  - 03_combustor_injection
+  downstream_to:
+  - 08_software_arch_llm_mdo
+  optimization_role: computed_state
+  evidence:
+  - id: "013"
+    pages:
+    - 4
+    - 28
+    - 37
+    - 38
+    level: RIG TEST
+    note: NASA TM-X-2857 measured 0.94 (alt cruise) to 0.96 (SL cruise) on low-cost annular combustor
+  - id: "093"
+    pages:
+    - 5
+    - 6
+    level: RIG TEST
+    note: KARI slinger rig measured 0.991-0.9962 via emission index method at 3.5 bar
+  - id: "089"
+    pages:
+    - 16
+    level: CFD/FEA + ENGINE HOT-FIRE
+    note: JetCat P300-RX 12-vaporizer micro-combustor modeled at 0.90 EDM combustion efficiency
+- name: pattern_factor_otdf
+  symbol: OTDF
+  description: Overall exit temperature pattern factor (T4_max_local - Tt4_K) / (Tt4_K - Tt3_K) handed off to Pass 04 turbine hot section
+  kind: output
+  unit: dimensionless
+  valid_range:
+  - 0.08
+  - 0.45
+  je180_golden_value: 0.183
+  owner_subsystem: 03_combustor_injection
+  upstream_from:
+  - 03_combustor_injection
+  downstream_to:
+  - 08_software_arch_llm_mdo
+  optimization_role: computed_state
+  evidence:
+  - id: "013"
+    pages:
+    - 12
+    - 22
+    - 28
+    - 37
+    level: RIG TEST
+    note: Exact definition p.12; NASA low-cost annular achieved 0.264-0.274 (< 0.30 design ceiling)
+  - id: "014"
+    pages:
+    - 12
+    - 21
+    - 46
+    level: RIG TEST
+    note: Design ceiling PF < 0.30 (UTRC burner achieved 0.12-0.14)
+  - id: "093"
+    pages:
+    - 5
+    - 6
+    level: RIG TEST
+    note: Slinger rig achieved PF = 0.15 (15%) due to circumferentially uniform rotating spray
+- name: in718_rotor_allowed
+  symbol: flag_IN718_rot
+  description: Hard material safety lock strictly prohibiting Inconel 718 (gamma''->delta overaging >650-700 C) on hot rotating turbine wheels
+    (HARD_BLOCK == false by GATE-04-09)
+  kind: constant
+  unit: bool
+  valid_range: null
+  je180_golden_value: false
+  owner_subsystem: 04_turbine_hot_section
+  upstream_from:
+  - 04_turbine_hot_section
+  downstream_to:
+  - 08_software_arch_llm_mdo
+  optimization_role: fixed_requirement
+  evidence:
+  - id: '100'
+    pages:
+    - 10
+    - 13
+    level: RIG TEST + AI / SURROGATE BENCHMARK
+    note: SEBM IN718 tested ONLY at room temp as-built; documents Laves/delta embrittlement inhibiting gamma'/gamma''
+  - id: "045"
+    pages:
+    - 9
+    level: TỔNG QUAN
+    note: Documents IN718 brittle Laves phase limitation vs ABD-900AM for 900 C hot rotors
+  - id: JE180_INTERNAL
+    pages: []
+    level: 0D/1D
+    note: 'JE-180 Gate G2.3 hard material safety lock: in718_rotor_allowed == False'
+- name: T_rotor_metal_max_K
+  symbol: T_m,rot,max
+  description: 'Peak spanwise uncooled rotor blade metal temperature under combustor RTDF: T_rotor_metal_nom_K + RTDF*(Tt4 - Tt3) (monotonically
+    >= T_rotor_metal_nom_K, conservative r_rec=1.0)'
+  kind: output
+  unit: K
+  valid_range:
+  - 780.0
+  - 1450.0
+  je180_golden_value: 1207.61
+  owner_subsystem: 04_turbine_hot_section
+  upstream_from:
+  - 04_turbine_hot_section
+  downstream_to:
+  - 08_software_arch_llm_mdo
+  optimization_role: computed_state
+  evidence:
+  - id: '107'
+    pages:
+    - 12
+    level: ENGINE HOT-FIRE
+    note: 'p.12 PNG: cast IN-100 uncooled rotor limit 1054 C rotor-inlet gas / ~950 C metal for 50 h life'
+  - id: "045"
+    pages:
+    - 9
+    level: TỔNG QUAN
+    note: ABD-900AM creep envelope cited up to 900 C (1173 K); triggers GAP-P0-LMP-CREEP-750-950C verification
+  - id: DATA_GAP_P0
+    pages: []
+    level: DATA_GAP_P0
+    note: JE-180 peak 934.5 C (1207.61 K) falls directly inside unverified 750-950 C LMP creep gap
+- name: sigma_blade_root_MPa
+  symbol: sigma_root,100
+  description: Nominal 100%-speed centrifugal blade root tensile stress rho_alloy * K_taper * (omega^2 / (2*pi)) * An_turb_exit_m2
+  kind: output
+  unit: MPa
+  valid_range:
+  - 15.0
+  - 450.0
+  je180_golden_value: 247.8
+  owner_subsystem: 04_turbine_hot_section
+  upstream_from:
+  - 04_turbine_hot_section
+  downstream_to:
+  - 08_software_arch_llm_mdo
+  optimization_role: computed_state
+  evidence:
+  - id: "019"
+    pages:
+    - 83
+    - 113
+    level: 0D/1D / GIẢI TÍCH + TỔNG QUAN
+    note: Classical tapered-blade centrifugal root pull formula
+  - id: JE180_INTERNAL
+    pages: []
+    level: 0D/1D
+    note: 'JE-180 IN713C (7913 kg/m3): 247.8 MPa; IN738LC/ABD-900AM (8110): 254.0 MPa; MAR-M247 (8540): 267.4 MPa'
+- name: tip_clearance_hot_m
+  symbol: s_CL
+  description: Running hot impeller-shroud blade tip clearance gap (coupled with Pass 05 cold-to-hot thermal/centrifugal stack-up)
+  kind: design_var
+  unit: m
+  valid_range:
+  - 8.0e-05
+  - 0.001
+  je180_golden_value: 0.00028
+  owner_subsystem: 02_compressor_diffuser
+  upstream_from:
+  - 02_compressor_diffuser
+  downstream_to:
+  - 08_software_arch_llm_mdo
+  optimization_role: computed_state
+  evidence:
+  - id: "007"
+    pages:
+    - 21
+    - 104
+    - 176
+    level: CFD/FEA + RIG TEST
+    note: 'HECC Table 1/5/10 PNG: 6.6 mil (0.168 mm) engine / 12-18 mil (0.305-0.457 mm) 2x rig'
+  - id: "010"
+    pages:
+    - 5
+    - 12
+    level: CFD/FEA
+    note: 'Table 4 p.5 PNG: 0.1 / 0.3 / 0.6 mm tip gap sweep across MGT mixed-flow stages'
+  - id: "008"
+    pages:
+    - 1
+    - 7
+    level: CFD/FEA
+    note: 0.2 mm CNC manufacturing floor; 0->1.0 mm gap sweep causes 10 pt efficiency drop
+- name: turb_tip_clearance_hot_m
+  symbol: c_tip,hot,t
+  description: Hot running radial blade-tip clearance at SLS design point reconciled with Pass 05 cold-to-hot stack-up (Loop L5_TURB_STRUCT_CLEARANCE)
+  kind: input
+  unit: m
+  valid_range:
+  - 0.0001
+  - 0.0012
+  je180_golden_value: 0.000297
+  owner_subsystem: 04_turbine_hot_section
+  upstream_from:
+  - 04_turbine_hot_section
+  downstream_to:
+  - 08_software_arch_llm_mdo
+  optimization_role: computed_state
+  evidence:
+  - id: "018"
+    pages:
+    - 6
+    level: RIG TEST
+    note: 0.28 mm (cold rig) vs 0.79 mm (hot engine) on 24.7 cm axial stage cost -3.0 pts efficiency
+  - id: '108'
+    pages:
+    - 6
+    - 12
+    level: ENGINE HOT-FIRE + RIG TEST
+    note: 'Table 2 p.6 PNG: +0.254 mm (+0.010 in) turbine gap cost -1.7 pt eta, -1.6% thrust, +1.5% SFC'
+  - id: '101'
+    pages:
+    - 15
+    level: CFD/FEA
+    note: 0.60 mm AM manufacturing clearance modeled in 3D CFD
+- name: imp_disk_burst_ratio_100pct
+  symbol: BR_imp,100
+  description: Minimum compressor impeller disk burst speed ratio across 100% N flight corners from 1D axisymmetric disk FEM
+  kind: output
+  unit: dimensionless
+  valid_range:
+  - 0.8
+  - 2.5
+  je180_golden_value: 1.327
+  owner_subsystem: 05_fea_rotordynamics
+  upstream_from:
+  - 05_fea_rotordynamics
+  downstream_to:
+  - 08_software_arch_llm_mdo
+  optimization_role: computed_state
+  evidence:
+  - id: "007"
+    pages:
+    - 76
+    - 77
+    level: CFD/FEA + RIG TEST
+    note: 'p.76-77 PNG: Burst Speed Ratio = sqrt(0.85 * UTS_-3sigma / sigma_avg_hoop) >= 1.20'
+  - id: JE180_INTERNAL
+    pages: []
+    level: 0D/1D
+    note: 'JE-180 Ti-6Al-4V impeller: CP1=1.375, CP4 SL M0.8=1.327 (governing), CP8 107%=1.261'
+- name: turb_disk_burst_ratio_100pct
+  symbol: BR_turb,100
+  description: Turbine rotor disk burst speed ratio at 100% N from 1D axisymmetric disk FEM
+  kind: output
+  unit: dimensionless
+  valid_range:
+  - 0.8
+  - 2.5
+  je180_golden_value: 1.431
+  owner_subsystem: 05_fea_rotordynamics
+  upstream_from:
+  - 05_fea_rotordynamics
+  downstream_to:
+  - 08_software_arch_llm_mdo
+  optimization_role: computed_state
+  evidence:
+  - id: "007"
+    pages:
+    - 76
+    level: CFD/FEA + RIG TEST
+    note: Same Robinson burst formula sqrt(0.85 * UTS_-3sigma / sigma_avg_hoop) >= 1.20
+  - id: JE180_INTERNAL
+    pages: []
+    level: 0D/1D
+    note: 'JE-180 IN713C solid_cob: 1.431 @ 100% N (1.337 @ 107% N); ABD-900AM 1.493; MAR-M247 1.507'
+- name: rotor_margin_bending_above_107pct
+  symbol: Margin_bend
+  description: Minimum separation margin of 1st flexible shaft bending mode above 107% overspeed across 0.5x..2.0x K_mount sensitivity sweep
+  kind: output
+  unit: pct
+  valid_range:
+  - -50.0
+  - 200.0
+  je180_golden_value: 39.96
+  owner_subsystem: 05_fea_rotordynamics
+  upstream_from:
+  - 05_fea_rotordynamics
+  downstream_to:
+  - 08_software_arch_llm_mdo
+  optimization_role: computed_state
+  evidence:
+  - id: "039"
+    pages:
+    - 20
+    level: ENGINE HOT-FIRE
+    note: Hard block >=20% (target >=30%) above 107% overspeed across 0.5x..2.0x K_mount; JE-180 achieves 39.96% at 0.5x K
+- name: remote_ross_completed
+  symbol: flag_ross_done
+  description: True only after Remote/Local full 4-DOF Timoshenko + gyroscopic ROSS verification completes across 0.5x..2.0x K_mount
+  kind: input
+  unit: bool
+  valid_range: null
+  je180_golden_value: false
+  owner_subsystem: 05_fea_rotordynamics
+  upstream_from:
+  - 05_fea_rotordynamics
+  downstream_to:
+  - 08_software_arch_llm_mdo
+  optimization_role: computed_state
+  evidence:
+  - id: JE180_INTERNAL
+    pages: []
+    level: CFD/FEA
+    note: JE-180 fea/ross/run_je180_ross.py remains PENDING_3D_SOLVE until executed on Linux/Colab worker
+- name: structural_3d_signoff_requested
+  symbol: flag_3d_signoff
+  description: Boolean gate switch enforcing real 3D CalculiX/ROSS completion, area-weighted hoop check, and verified P0 LMP creep data before
+    MRR structural release
+  kind: input
+  unit: bool
+  valid_range: null
+  je180_golden_value: false
+  owner_subsystem: 05_fea_rotordynamics
+  upstream_from:
+  - 05_fea_rotordynamics
+  downstream_to:
+  - 08_software_arch_llm_mdo
+  optimization_role: fixed_requirement
+  evidence:
+  - id: DATA_GAP_P0
+    pages: []
+    level: DATA_GAP_P0
+    note: Blocks MRR structural sign-off until GAP-P0-LMP-CREEP-750-950C and real 3D solves are completed
+- name: ai_in_fadec_loop_allowed
+  symbol: AI_in_FADEC
+  description: 'HARD SAFETY LOCK: strictly false — prohibits LLM or non-deterministic ML inference inside real-time flight FADEC control loop'
+  kind: constant
+  unit: bool
+  valid_range: null
+  je180_golden_value: false
+  owner_subsystem: 06_inlet_nozzle_control
+  upstream_from:
+  - 06_inlet_nozzle_control
+  downstream_to:
+  - 08_software_arch_llm_mdo
+  optimization_role: fixed_requirement
+  evidence:
+  - id: "060"
+    pages:
+    - 3
+    level: AI / SURROGATE BENCHMARK
+    note: Unassisted LLM fails safety verification (12/13 false approvals)
+  - id: '105'
+    pages:
+    - 12
+    - 21
+    level: MÔ PHỎNG + ENGINE HOT-FIRE
+    note: Digital twin/ML operates strictly offline/ground monitoring (>=0.2-1 s cycle), never in 200 Hz flight loop
+  - id: '114'
+    pages:
+    - 6
+    level: TỔNG QUAN
+    note: LLM/Agent execution does not guarantee physical accuracy
+  - id: '118'
+    pages:
+    - 13
+    level: AI / SURROGATE BENCHMARK
+    note: Edge-cloud separation prohibits external LLM from overwriting safety-critical real-time control
+- name: digital_twin_enabled_ground_only
+  symbol: DT_ground
+  description: Architectural lock confirming Digital Twin / KDE / LSTM diagnostics run strictly on ground station (never on flight ECU)
+  kind: constant
+  unit: bool
+  valid_range: null
+  je180_golden_value: true
+  owner_subsystem: 06_inlet_nozzle_control
+  upstream_from:
+  - 06_inlet_nozzle_control
+  downstream_to:
+  - 08_software_arch_llm_mdo
+  optimization_role: fixed_requirement
+  evidence:
+  - id: '105'
+    pages:
+    - 12
+    - 18
+    - 21
+    level: MÔ PHỎNG + ENGINE HOT-FIRE
+    note: LM2500+ ground health monitoring & KDE fault warning
+  - id: '103'
+    pages:
+    - 1
+    - 9
+    - 10
+    level: AI / SURROGATE BENCHMARK
+    note: LSTM RUL predictive maintenance runs strictly offline on recorded flight telemetry
+- name: lpbf_gcode_runtime_write_locked
+  symbol: GCode_RO_lock
+  description: Immutable cybersecurity & safety lock prohibiting any LLM/AI agent from overwriting slicer/build files or executing printer emergency
+    shutdowns
+  kind: constant
+  unit: bool
+  valid_range: null
+  je180_golden_value: true
+  owner_subsystem: 07_dfam_mfg_qa
+  upstream_from:
+  - 07_dfam_mfg_qa
+  downstream_to:
+  - 08_software_arch_llm_mdo
+  optimization_role: fixed_requirement
+  evidence:
+  - id: '118'
+    pages:
+    - 13
+    level: AI / SURROGATE BENCHMARK + RIG TEST
+    note: 'Section 5.4 p.13: strict separation preventing LLM G-code overwrite & protecting proprietary geometry on-prem'
+- name: lpbf_machine_recal_required
+  symbol: Mach_recal_req
+  description: "Immutable QA lock prohibiting zero-shot transfer of LPBF process windows or ML surrogates across different printer machines/alloys\
+    \ without Build Plate #0 re-qualification"
+  kind: constant
+  unit: bool
+  valid_range: null
+  je180_golden_value: true
+  owner_subsystem: 07_dfam_mfg_qa
+  upstream_from:
+  - 07_dfam_mfg_qa
+  downstream_to:
+  - 08_software_arch_llm_mdo
+  optimization_role: fixed_requirement
+  evidence:
+  - id: '117'
+    pages:
+    - 23
+    - 24
+    level: TỔNG QUAN
+    note: 89-paper LPBF ML review warns small-sample overfitting & non-transferability across machines
+  - id: "073"
+    pages:
+    - 26
+    level: AI / SURROGATE BENCHMARK
+    note: AgentAM surrogate valid only for 1 alloy (SS316L) & 1 machine
+  - id: "082"
+    pages:
+    - 32
+    level: RIG TEST
+    note: Stochastic calibration required per alloy/machine
+- name: qa_density_alone_sufficient
+  symbol: Dens_only_ok
+  description: Immutable metallurgical QA lock asserting relative density >99.5% alone is NEVER sufficient for part acceptance (HARD_BLOCK ==
+    false; mandates SEM + ASTM E21)
+  kind: constant
+  unit: bool
+  valid_range: null
+  je180_golden_value: false
+  owner_subsystem: 07_dfam_mfg_qa
+  upstream_from:
+  - 07_dfam_mfg_qa
+  downstream_to:
+  - 08_software_arch_llm_mdo
+  optimization_role: fixed_requirement
+  evidence:
+  - id: '100'
+    pages:
+    - 1
+    - 10
+    - 13
+    level: RIG TEST
+    note: Table 5 p.10 PNG directly disproves density/VED-only qualification (same VED P1 vs P2 elongation 7.6% vs 34.0%)
+- name: dfam_hot_hollow_lattice_prohibited
+  symbol: No_hot_lattice
+  description: Immutable safety policy strictly prohibiting closed hollow, honeycomb, or internal lattice structures inside pressurized/hot-section
+    combustor, vaporizers, and turbine rotors
+  kind: constant
+  unit: bool
+  valid_range: null
+  je180_golden_value: true
+  owner_subsystem: 07_dfam_mfg_qa
+  upstream_from:
+  - 07_dfam_mfg_qa
+  downstream_to:
+  - 08_software_arch_llm_mdo
+  optimization_role: fixed_requirement
+  evidence:
+  - id: "097"
+    pages:
+    - 11
+    - 12
+    level: RIG TEST
+    note: Internal AM swirler lattices degraded NOx, THC & pressure drop experimentally
+  - id: "098"
+    pages:
+    - 5
+    level: CFD/FEA
+    note: Honeycomb inserts cause 32% flow blockage & powder trapping
+  - id: '110'
+    pages:
+    - 4
+    level: TỔNG QUAN
+    note: p.4 explicitly warns no validated constitutive laws or airworthiness rules exist for subsurface AM lattices/hollow hot parts
+- name: mrr_freeze_requested
+  symbol: MRR_freeze
+  description: "Manufacturing Readiness Review (MRR) freeze release flag (HARD_BLOCKED until Build Plate #0, cantilever calibration, 3D CalculiX\
+    \ inherent-strain FEA, NGV cold-flow, and open combustor rig all PASS)"
+  kind: input
+  unit: bool
+  valid_range: null
+  je180_golden_value: false
+  owner_subsystem: 07_dfam_mfg_qa
+  upstream_from:
+  - 07_dfam_mfg_qa
+  downstream_to:
+  - 08_software_arch_llm_mdo
+  optimization_role: fixed_requirement
+  evidence:
+  - id: "045"
+    pages:
+    - 12
+    level: TỔNG QUAN
+    note: NASA AM flight-critical qualification lifecycle gate
+  - id: "080"
+    pages:
+    - 5
+    level: CFD/FEA + RIG TEST
+    note: Physical cantilever calibration + 3D inherent-strain FEA prior to build
+  - id: '108'
+    pages:
+    - 12
+    level: RIG TEST
+    note: Open-atmosphere combustor light-off rig prior to engine hot-fire
+- name: calculix_3d_inherent_strain_verified
+  symbol: CCX_inh_ok
+  description: Remote/WSL2 3D CalculiX layer-by-layer inherent-strain FEA verification flag required prior to MRR Freeze
+  kind: input
+  unit: bool
+  valid_range: null
+  je180_golden_value: false
+  owner_subsystem: 07_dfam_mfg_qa
+  upstream_from:
+  - 07_dfam_mfg_qa
+  downstream_to:
+  - 08_software_arch_llm_mdo
+  optimization_role: fixed_requirement
+  evidence:
+  - id: "080"
+    pages:
+    - 5
+    level: CFD/FEA
+    note: 3D inherent-strain FEA required to verify thin-shell warpage & MSSI before printing flight monoliths
+- name: ngv_throat_tol_pct
+  symbol: tol_A4,pct
+  description: Allowable bilateral +/- percentage manufacturing tolerance on NGV geometric throat area (HARD_BLOCK <= 1.5%)
+  kind: design_var
+  unit: pct
+  valid_range:
+  - 0.5
+  - 5.0
+  je180_golden_value: 1.5
+  owner_subsystem: 04_turbine_hot_section
+  upstream_from:
+  - 04_turbine_hot_section
+  downstream_to:
+  - 08_software_arch_llm_mdo
+  optimization_role: fixed_requirement
+  evidence:
+  - id: "018"
+    pages:
+    - 3
+    - 11
+    level: RIG TEST
+    note: -9.4% throat area caused -9.5% flow loss; +/-1.5% cap keeps matching shift <= +/-1.5%
+  - id: "038"
+    pages:
+    - 17
+    level: RIG TEST + ENGINE HOT-FIRE
+    note: As-cast -5% throat error forced destructive mechanical vane opening
+- name: app_ui_framework
+  symbol: UI_fw
+  description: 'Native Windows desktop GUI framework (enum: PySide6_Qt6_native_Windows)'
+  kind: design_var
+  unit: enum
+  valid_range: null
+  je180_golden_value: PySide6_Qt6_native_Windows
+  owner_subsystem: 08_software_arch_llm_mdo
+  upstream_from: []
+  downstream_to: []
+  optimization_role: llm_discrete
+  evidence:
+  - id: "067"
+    pages:
+    - 1
+    - 2
+    level: AI / SURROGATE BENCHMARK
+    note: Native desktop CAD copilot integration requiring explainability and non-blocking aerospace UX
+  - id: JE180_INTERNAL
+    pages:
+    - 1
+    level: 0D/1D
+    note: "Locked Decision #2 in 00_SCHEMA_CONTRACT.md: native Windows PySide6/Qt desktop app"
+- name: viewport_3d_backend
+  symbol: VP_3D
+  description: 'Embedded 3D geometry viewer backend (enum: pyvista_vtk_embedded_qt | qt3d_lightweight_fallback | offscreen_multiview_png)'
+  kind: design_var
+  unit: enum
+  valid_range: null
+  je180_golden_value: pyvista_vtk_embedded_qt
+  owner_subsystem: 08_software_arch_llm_mdo
+  upstream_from: []
+  downstream_to: []
+  optimization_role: llm_discrete
+  evidence:
+  - id: "065"
+    pages:
+    - 5
+    - 6
+    level: AI / SURROGATE BENCHMARK
+    note: VTK-backed multi-view CAD rendering (8 perspectives) enabling interactive & visual inspection
+- name: mvc_solver_ui_decoupled
+  symbol: MVC_decoup
+  description: Strict MVC/MVVM separation running solvers off the Qt UI thread via QThreadPool/QRunnable
+  kind: constant
+  unit: bool
+  valid_range: null
+  je180_golden_value: true
+  owner_subsystem: 08_software_arch_llm_mdo
+  upstream_from: []
+  downstream_to: []
+  optimization_role: fixed_requirement
+  evidence:
+  - id: "066"
+    pages:
+    - 15
+    - 37
+    level: AI / SURROGATE BENCHMARK
+    note: Three-tier hybrid deterministic-agentic separation ensuring UI responsiveness and reproducibility
+- name: design_state_immutable_ssot
+  symbol: SSOT_state
+  description: Single immutable DesignState snapshot populated solely from master_parameter_graph.yaml
+  kind: constant
+  unit: bool
+  valid_range: null
+  je180_golden_value: true
+  owner_subsystem: 08_software_arch_llm_mdo
+  upstream_from: []
+  downstream_to: []
+  optimization_role: fixed_requirement
+  evidence:
+  - id: "060"
+    pages:
+    - 3
+    - 6
+    level: AI / SURROGATE BENCHMARK + CFD/FEA
+    note: Registered deterministic contract state preventing drift across solver runs
+  - id: "066"
+    pages:
+    - 15
+    - 37
+    level: AI / SURROGATE BENCHMARK
+    note: Canonical feature-specification normalization and single source of truth
+- name: local_fast_pipeline_time_s
+  symbol: t_fast_loc
+  description: Measured wall-clock runtime of full local 01->07 fast deterministic pipeline (0D/1D/1D-FEM/STL/ODE/DfAM/GD&T)
+  kind: output
+  unit: s
+  valid_range:
+  - 0.05
+  - 10.0
+  je180_golden_value: 1.45
+  owner_subsystem: 08_software_arch_llm_mdo
+  upstream_from: []
+  downstream_to: []
+  optimization_role: computed_state
+  evidence:
+  - id: "047"
+    pages:
+    - 10
+    level: AI / SURROGATE BENCHMARK + CFD/FEA
+    note: Sub-second rapid evaluation needed for interactive multi-objective exploration
+  - id: '115'
+    pages:
+    - 24
+    level: AI / SURROGATE BENCHMARK + CFD/FEA + RIG TEST
+    note: Fast evaluation (<=3.2 s) vs heavy 3D CFD (272.3 s/sample)
+- name: local_fast_pipeline_target_max_s
+  symbol: t_fast_max
+  description: Maximum permitted local fast deterministic pipeline latency for interactive desktop feedback (<2 s SLA)
+  kind: input
+  unit: s
+  valid_range:
+  - 0.5
+  - 5.0
+  je180_golden_value: 2.0
+  owner_subsystem: 08_software_arch_llm_mdo
+  upstream_from: []
+  downstream_to: []
+  optimization_role: fixed_requirement
+  evidence:
+  - id: "067"
+    pages:
+    - 1
+    - 5
+    level: AI / SURROGATE BENCHMARK
+    note: Slow copilot/compute latency directly degrades aerospace engineer workflow usability
+- name: local_app_ram_usage_pct
+  symbol: RAM_pct
+  description: Peak host RAM utilization of Desktop App during fast solve + 3D STL preview (critical on 4 GB Windows hosts)
+  kind: output
+  unit: pct
+  valid_range:
+  - 5.0
+  - 95.0
+  je180_golden_value: 32.0
+  owner_subsystem: 08_software_arch_llm_mdo
+  upstream_from: []
+  downstream_to: []
+  optimization_role: computed_state
+  evidence:
+  - id: JE180_INTERNAL
+    pages:
+    - 1
+    level: 0D/1D
+    note: 'Host hardware constraint logged in PROJECT_STATUS.md: Pentium G4400 / 3.94 GB RAM / VT-x=False'
+- name: local_app_ram_limit_pct
+  symbol: RAM_lim
+  description: Maximum host RAM utilization threshold before triggering lazy 3D mesh decimation and fallback viewer
+  kind: input
+  unit: pct
+  valid_range:
+  - 30.0
+  - 85.0
+  je180_golden_value: 65.0
+  owner_subsystem: 08_software_arch_llm_mdo
+  upstream_from: []
+  downstream_to: []
+  optimization_role: fixed_requirement
+  evidence:
+  - id: JE180_INTERNAL
+    pages:
+    - 1
+    level: 0D/1D
+    note: Prevents OOM crashes on lightweight Windows engineering workstations
+- name: coupled_mda_max_iters
+  symbol: N_mda_max
+  description: Maximum outer Multidisciplinary Analysis (MDA) fixed-point coupling iterations across subsystems 01..07
+  kind: design_var
+  unit: dimensionless
+  valid_range:
+  - 3
+  - 50
+  je180_golden_value: 20
+  owner_subsystem: 08_software_arch_llm_mdo
+  upstream_from: []
+  downstream_to:
+  - 01_cycle_thermo_cht
+  - 02_compressor_diffuser
+  - 03_combustor_injection
+  - 04_turbine_hot_section
+  - 05_fea_rotordynamics
+  - 06_inlet_nozzle_control
+  - 07_dfam_mfg_qa
+  optimization_role: fixed_requirement
+  evidence:
+  - id: "064"
+    pages:
+    - 7
+    - 8
+    level: AI / SURROGATE BENCHMARK + CFD/FEA
+    note: Closed-loop multidisciplinary coupling iteration budget
+- name: coupled_mda_relaxation_omega
+  symbol: omega_mda
+  description: Under-relaxation factor (Gauss-Seidel / Aitken) stabilizing cross-subsystem L1..L8 fixed-point iteration
+  kind: design_var
+  unit: dimensionless
+  valid_range:
+  - 0.2
+  - 1.0
+  je180_golden_value: 0.7
+  owner_subsystem: 08_software_arch_llm_mdo
+  upstream_from: []
+  downstream_to:
+  - 01_cycle_thermo_cht
+  - 02_compressor_diffuser
+  - 03_combustor_injection
+  - 04_turbine_hot_section
+  - 05_fea_rotordynamics
+  - 06_inlet_nozzle_control
+  - 07_dfam_mfg_qa
+  optimization_role: numerical_optimizer
+  evidence:
+  - id: '112'
+    pages:
+    - 6
+    level: TỔNG QUAN
+    note: Stable convergence control for coupled turbomachinery multidisciplinary analysis
+- name: coupled_mda_residual_rel
+  symbol: r_mda_max
+  description: Maximum normalized relative residual across all coupled L1..L8 bus variables after outer MDA loop
+  kind: output
+  unit: dimensionless
+  valid_range:
+  - 1.0e-07
+  - 0.1
+  je180_golden_value: 0.00018
+  owner_subsystem: 08_software_arch_llm_mdo
+  upstream_from:
+  - 01_cycle_thermo_cht
+  - 02_compressor_diffuser
+  - 03_combustor_injection
+  - 04_turbine_hot_section
+  - 05_fea_rotordynamics
+  - 06_inlet_nozzle_control
+  - 07_dfam_mfg_qa
+  downstream_to: []
+  optimization_role: computed_state
+  evidence:
+  - id: '112'
+    pages:
+    - 6
+    level: TỔNG QUAN
+    note: Explicit residual and imbalance convergence verification
+- name: coupled_mda_tol_max
+  symbol: tol_mda
+  description: Maximum permitted outer MDA coupling residual tolerance matching L1..L7 convergence bounds
+  kind: input
+  unit: dimensionless
+  valid_range:
+  - 1.0e-05
+  - 0.01
+  je180_golden_value: 0.002
+  owner_subsystem: 08_software_arch_llm_mdo
+  upstream_from: []
+  downstream_to: []
+  optimization_role: fixed_requirement
+  evidence:
+  - id: "060"
+    pages:
+    - 3
+    level: AI / SURROGATE BENCHMARK + CFD/FEA
+    note: Registered numerical convergence acceptance criterion
+- name: coupled_mda_converged
+  symbol: MDA_conv
+  description: Boolean indicating outer 01..07 MDA fixed-point convergence achieved within coupled_mda_max_iters
+  kind: output
+  unit: bool
+  valid_range: null
+  je180_golden_value: true
+  owner_subsystem: 08_software_arch_llm_mdo
+  upstream_from:
+  - 01_cycle_thermo_cht
+  - 02_compressor_diffuser
+  - 03_combustor_injection
+  - 04_turbine_hot_section
+  - 05_fea_rotordynamics
+  - 06_inlet_nozzle_control
+  - 07_dfam_mfg_qa
+  downstream_to: []
+  optimization_role: computed_state
+  evidence:
+  - id: "060"
+    pages:
+    - 3
+    level: AI / SURROGATE BENCHMARK + CFD/FEA
+    note: Explicit deterministic convergence verification flag
+- name: total_hard_gates_count
+  symbol: N_gates_HB
+  description: Total count of registered deterministic HARD_BLOCK gates across all 8 subsystems (88 in 01..07 + 14 in 08 = 102)
+  kind: output
+  unit: dimensionless
+  valid_range:
+  - 1
+  - 200
+  je180_golden_value: 102
+  owner_subsystem: 08_software_arch_llm_mdo
+  upstream_from:
+  - 01_cycle_thermo_cht
+  - 02_compressor_diffuser
+  - 03_combustor_injection
+  - 04_turbine_hot_section
+  - 05_fea_rotordynamics
+  - 06_inlet_nozzle_control
+  - 07_dfam_mfg_qa
+  downstream_to: []
+  optimization_role: computed_state
+  evidence:
+  - id: "060"
+    pages:
+    - 3
+    - 6
+    level: AI / SURROGATE BENCHMARK + CFD/FEA
+    note: Complete registered deterministic gate family
+- name: total_hard_gates_failed_count
+  symbol: N_gates_fail
+  description: Total count of failing deterministic HARD_BLOCK gates across subsystems 01..08
+  kind: output
+  unit: dimensionless
+  valid_range:
+  - 0
+  - 200
+  je180_golden_value: 0
+  owner_subsystem: 08_software_arch_llm_mdo
+  upstream_from:
+  - 01_cycle_thermo_cht
+  - 02_compressor_diffuser
+  - 03_combustor_injection
+  - 04_turbine_hot_section
+  - 05_fea_rotordynamics
+  - 06_inlet_nozzle_control
+  - 07_dfam_mfg_qa
+  downstream_to: []
+  optimization_role: computed_state
+  evidence:
+  - id: "060"
+    pages:
+    - 3
+    - 15
+    level: AI / SURROGATE BENCHMARK + CFD/FEA
+    note: Zero failed HARD_BLOCK gates required for feasible candidate acceptance
+- name: ui_data_gap_p0_badges_visible
+  symbol: UI_GAP_P0
+  description: Mandatory explicit UI warning badges displaying all inherited + Pass 08 DATA_GAP_P0 items without hiding uncertainty
+  kind: constant
+  unit: bool
+  valid_range: null
+  je180_golden_value: true
+  owner_subsystem: 08_software_arch_llm_mdo
+  upstream_from: []
+  downstream_to: []
+  optimization_role: fixed_requirement
+  evidence:
+  - id: '113'
+    pages:
+    - 14
+    - 15
+    level: TỔNG QUAN
+    note: Visualizing epistemic uncertainty and evidence gaps for aerospace engineering decisions
+  - id: '114'
+    pages:
+    - 6
+    - 26
+    level: TỔNG QUAN
+    note: Explicit disclosure of missing experimental validation data
+- name: compute_dispatch_mode
+  symbol: Comp_mode
+  description: 'Hybrid compute dispatch protocol (enum: local_fast_only | hybrid_local_plus_bundle_v1_0 | hybrid_local_plus_ssh_api_v1_1 | local_wsl2_direct)'
+  kind: design_var
+  unit: enum
+  valid_range: null
+  je180_golden_value: hybrid_local_plus_bundle_v1_0
+  owner_subsystem: 08_software_arch_llm_mdo
+  upstream_from: []
+  downstream_to: []
+  optimization_role: llm_discrete
+  evidence:
+  - id: "056"
+    pages:
+    - 1
+    - 5
+    level: AI / SURROGATE BENCHMARK + CFD/FEA
+    note: Modular HPC/remote solver dispatch via composable protocol
+  - id: JE180_INTERNAL
+    pages:
+    - 1
+    level: 0D/1D
+    note: "Locked Decision #3 & #10: v1.0 Job Bundle export/import; v1.1 SSH/API remote dispatch"
+- name: remote_worker_target
+  symbol: Rem_target
+  description: 'Target Linux compute environment for 3D CalculiX/ROSS/SU2/OpenFOAM (enum: google_colab_or_ubuntu_vm | wsl2_ubuntu_local | on_prem_hpc_slurm
+    | none_local_only)'
+  kind: design_var
+  unit: enum
+  valid_range: null
+  je180_golden_value: google_colab_or_ubuntu_vm
+  owner_subsystem: 08_software_arch_llm_mdo
+  upstream_from: []
+  downstream_to: []
+  optimization_role: llm_discrete
+  evidence:
+  - id: "056"
+    pages:
+    - 1
+    - 5
+    level: AI / SURROGATE BENCHMARK + CFD/FEA
+    note: Automated HPC job submission and remote solver execution
+  - id: JE180_INTERNAL
+    pages:
+    - 1
+    level: 0D/1D
+    note: JE-180 Method 2A turnkey Colab + Cloud Ubuntu VM stack
+- name: job_bundle_schema_version
+  symbol: Bundle_ver
+  description: Standardized Hybrid Compute Job Bundle manifest schema version string
+  kind: constant
+  unit: string
+  valid_range: null
+  je180_golden_value: '1.0'
+  owner_subsystem: 08_software_arch_llm_mdo
+  upstream_from: []
+  downstream_to: []
+  optimization_role: fixed_requirement
+  evidence:
+  - id: JE180_INTERNAL
+    pages:
+    - 1
+    level: 0D/1D
+    note: Versioned manifest.json contract for portable Windows->Linux 3D job dispatch
+- name: job_bundle_manifest_sha256_verified
+  symbol: Bundle_SHA
+  description: Mandatory SHA-256 verification of all files listed in job bundle manifest.json on both export and import
+  kind: constant
+  unit: bool
+  valid_range: null
+  je180_golden_value: true
+  owner_subsystem: 08_software_arch_llm_mdo
+  upstream_from: []
+  downstream_to: []
+  optimization_role: fixed_requirement
+  evidence:
+  - id: "060"
+    pages:
+    - 6
+    - 15
+    level: AI / SURROGATE BENCHMARK + CFD/FEA
+    note: Tamper-evident archived session ledger and deterministic evidence auditability
+- name: job_bundle_size_max_pct_limit
+  symbol: Bundle_sz_pct
+  description: Upload Job Bundle size expressed as percentage of 1 MiB (1024 KiB) lightweight bundle limit (JE-180 = 252,586 B = 246.7 KiB = 24.1%;
+    valid_range up to 500% allows GATE-08-10 to catch >100% bloat)
+  kind: output
+  unit: pct
+  valid_range:
+  - 0.0
+  - 500.0
+  je180_golden_value: 24.1
+  owner_subsystem: 08_software_arch_llm_mdo
+  upstream_from: []
+  downstream_to: []
+  optimization_role: computed_state
+  evidence:
+  - id: JE180_INTERNAL
+    pages:
+    - 1
+    level: 0D/1D
+    note: cloud/package_cloud_bundle.py keeps bundle < 1 MB by excluding papers/ and heavy STL/mesh binaries
+- name: job_bundle_import_allowlist_enforced
+  symbol: Import_allow
+  description: Strict allowlist ZIP importer blocking '..' path traversal and non-result source overwrites
+  kind: constant
+  unit: bool
+  valid_range: null
+  je180_golden_value: true
+  owner_subsystem: 08_software_arch_llm_mdo
+  upstream_from: []
+  downstream_to: []
+  optimization_role: fixed_requirement
+  evidence:
+  - id: '118'
+    pages:
+    - 13
+    level: AI / SURROGATE BENCHMARK + RIG TEST
+    note: Strict edge-cloud security separation preventing unauthorized local file/toolpath modification
+  - id: JE180_INTERNAL
+    pages:
+    - 1
+    level: 0D/1D
+    note: cloud/import_cloud_results.py allows only cad/step/*.step, fea/*.json|csv, cfd/*.json|csv
+- name: job_bundle_template_drift_max_pct
+  symbol: Tpl_drift_pct
+  description: Maximum relative drift between locked 0D/1D DesignState BCs and generated SU2/OpenFOAM/CalculiX input templates
+  kind: output
+  unit: pct
+  valid_range:
+  - 0.0
+  - 10.0
+  je180_golden_value: 0.0
+  owner_subsystem: 08_software_arch_llm_mdo
+  upstream_from: []
+  downstream_to: []
+  optimization_role: computed_state
+  evidence:
+  - id: "055"
+    pages:
+    - 4
+    level: AI / SURROGATE BENCHMARK + CFD/FEA
+    note: Structured BC/dimension DB validation preventing configuration drift
+  - id: "060"
+    pages:
+    - 3
+    - 6
+    level: AI / SURROGATE BENCHMARK + CFD/FEA
+    note: Template integrity audit against registered case specification
+- name: remote_3d_job_queue_count
+  symbol: N_3D_jobs
+  description: 'Total number of registered 3D remote solver verification gates (JE-180: G3.1, G4.1..G4.5, G5.1 = 7)'
+  kind: output
+  unit: dimensionless
+  valid_range:
+  - 0
+  - 50
+  je180_golden_value: 7
+  owner_subsystem: 08_software_arch_llm_mdo
+  upstream_from: []
+  downstream_to: []
+  optimization_role: computed_state
+  evidence:
+  - id: "060"
+    pages:
+    - 3
+    - 6
+    level: AI / SURROGATE BENCHMARK + CFD/FEA
+    note: Registered multi-family 3D solver verification ledger
+- name: remote_3d_gates_passed_count
+  symbol: N_3D_pass
+  description: Count of 3D remote solver gates genuinely PASSED from imported live solver outputs (strictly 0 on JE-180 until Colab/VM run)
+  kind: output
+  unit: dimensionless
+  valid_range:
+  - 0
+  - 50
+  je180_golden_value: 0
+  owner_subsystem: 08_software_arch_llm_mdo
+  upstream_from: []
+  downstream_to: []
+  optimization_role: computed_state
+  evidence:
+  - id: "060"
+    pages:
+    - 3
+    - 21
+    level: AI / SURROGATE BENCHMARK + CFD/FEA
+    note: Acceptance granted only after live solver outputs satisfy registered scientific checks
+- name: remote_3d_gates_pending_count
+  symbol: N_3D_pend
+  description: Count of 3D remote solver gates honestly reported as PENDING_3D_SOLVE (7 on JE-180 before Colab/VM execution)
+  kind: output
+  unit: dimensionless
+  valid_range:
+  - 0
+  - 50
+  je180_golden_value: 7
+  owner_subsystem: 08_software_arch_llm_mdo
+  upstream_from: []
+  downstream_to: []
+  optimization_role: computed_state
+  evidence:
+  - id: "060"
+    pages:
+    - 3
+    - 6
+    level: AI / SURROGATE BENCHMARK + CFD/FEA
+    note: 'Strict honesty policy: pending 3D runs never marked PASS from templates or 1D models'
+- name: remote_3d_honest_pending_enforced
+  symbol: Honest_3D
+  description: Invariant preventing templates, 1D models, or surrogates from marking 3D CFD/FEA/ROSS gates as PASS
+  kind: constant
+  unit: bool
+  valid_range: null
+  je180_golden_value: true
+  owner_subsystem: 08_software_arch_llm_mdo
+  upstream_from: []
+  downstream_to: []
+  optimization_role: fixed_requirement
+  evidence:
+  - id: "060"
+    pages:
+    - 3
+    - 21
+    level: AI / SURROGATE BENCHMARK + CFD/FEA
+    note: Separation between execution completion and verified physical acceptance
+  - id: '114'
+    pages:
+    - 6
+    level: TỔNG QUAN
+    note: Code execution or surrogate output does not establish 3D physical accuracy
+- name: remote_cfd_mass_balance_err_max_pct
+  symbol: CFD_mbal_err
+  description: Maximum mass conservation imbalance across imported 3D CFD domain (null until live 3D CFD imported; hard gate <=0.5%)
+  kind: output
+  unit: pct
+  valid_range:
+  - 0.0
+  - 10.0
+  je180_golden_value: null
+  owner_subsystem: 08_software_arch_llm_mdo
+  upstream_from: []
+  downstream_to: []
+  optimization_role: computed_state
+  evidence:
+  - id: "060"
+    pages:
+    - 3
+    - 6
+    level: AI / SURROGATE BENCHMARK + CFD/FEA
+    note: Mandatory deterministic mass-balance contract check
+  - id: "055"
+    pages:
+    - 1
+    - 19
+    level: AI / SURROGATE BENCHMARK + CFD/FEA
+    note: Physical fidelity check beyond mere solver execution
+- name: remote_cfd_yplus_max
+  symbol: CFD_yplus
+  description: Maximum wall y+ on imported 3D SST RANS turbomachinery meshes (null until live 3D CFD imported; hard gate <=5.0)
+  kind: output
+  unit: dimensionless
+  valid_range:
+  - 0.1
+  - 300.0
+  je180_golden_value: null
+  owner_subsystem: 08_software_arch_llm_mdo
+  upstream_from: []
+  downstream_to: []
+  optimization_role: computed_state
+  evidence:
+  - id: "060"
+    pages:
+    - 21
+    - 22
+    level: AI / SURROGATE BENCHMARK + CFD/FEA
+    note: Explicit wall-resolution y+ audit exposing unresolved wall layers (e.g. cube y+=2.8-96.5)
+  - id: "061"
+    pages:
+    - 2
+    - 16
+    level: AI / SURROGATE BENCHMARK + CFD/FEA
+    note: Near-wall modeling sensitivity under APG, rotation and roughness
+- name: remote_job_timeout_s
+  symbol: t_rem_max
+  description: Wall-clock timeout per remote 3D solver job preventing orphaned cloud VM billing
+  kind: design_var
+  unit: s
+  valid_range:
+  - 60.0
+  - 172800.0
+  je180_golden_value: 14400.0
+  owner_subsystem: 08_software_arch_llm_mdo
+  upstream_from: []
+  downstream_to: []
+  optimization_role: fixed_requirement
+  evidence:
+  - id: "060"
+    pages:
+    - 15
+    level: AI / SURROGATE BENCHMARK + CFD/FEA
+    note: Bounded solver budget and safe termination protocol
+- name: remote_ssh_api_tls_mfa_enforced
+  symbol: SSH_TLS_ok
+  description: Encrypted SSH key / TLS 1.3 authentication enforcement for v1.1 automated remote compute worker
+  kind: constant
+  unit: bool
+  valid_range: null
+  je180_golden_value: true
+  owner_subsystem: 08_software_arch_llm_mdo
+  upstream_from: []
+  downstream_to: []
+  optimization_role: fixed_requirement
+  evidence:
+  - id: '118'
+    pages:
+    - 13
+    level: AI / SURROGATE BENCHMARK + RIG TEST
+    note: Secure edge-cloud communication and access partitioning
+- name: remote_dispatch_hitl_approved
+  symbol: HITL_rem
+  description: Explicit engineer Human-in-the-Loop sign-off flag required before dispatching heavy 3D jobs to Remote Worker
+  kind: input
+  unit: bool
+  valid_range: null
+  je180_golden_value: false
+  owner_subsystem: 08_software_arch_llm_mdo
+  upstream_from: []
+  downstream_to: []
+  optimization_role: fixed_requirement
+  evidence:
+  - id: "064"
+    pages:
+    - 8
+    - 42
+    level: AI / SURROGATE BENCHMARK + CFD/FEA
+    note: Human-in-the-loop supervisory gate for expensive MDO/FEA/CFD campaigns
+  - id: "060"
+    pages:
+    - 3
+    - 21
+    level: AI / SURROGATE BENCHMARK + CFD/FEA
+    note: Controlled resource and acceptance authority
+- name: mdo_optimizer_family
+  symbol: MDO_algo
+  description: 'Active numerical optimization algorithm family (enum: NSGA2_SLSQP_direct_physics | NSGA2_plus_MSFO_CoKriging | SLSQP_local_continuous
+    | MOGWO_MOPSO_pareto | EGO_single_fidelity_GP)'
+  kind: design_var
+  unit: enum
+  valid_range: null
+  je180_golden_value: NSGA2_SLSQP_direct_physics
+  owner_subsystem: 08_software_arch_llm_mdo
+  upstream_from: []
+  downstream_to: []
+  optimization_role: llm_discrete
+  evidence:
+  - id: "004"
+    pages:
+    - 4
+    - 14
+    level: ENGINE HOT-FIRE + MÔ PHỎNG
+    note: Multi-objective evolutionary Pareto search (MOGA/MOGWO/MOPSO) validated on JetCat P80
+  - id: "050"
+    pages:
+    - 1
+    - 3
+    - 7
+    level: AI / SURROGATE BENCHMARK + CFD/FEA
+    note: MSFO ensemble Co-Kriging + local HF Kriging outperforming pure CKO and EGO on GE-E3
+  - id: '115'
+    pages:
+    - 29
+    level: AI / SURROGATE BENCHMARK + CFD/FEA + RIG TEST
+    note: NSGA-II multi-objective Pareto front over physics-informed surrogate
+- name: mdo_objective_weight_tsfc
+  symbol: w_tsfc
+  description: Normalized scalarization weight on total tank TSFC (tsfc_total_tank_kg_N_h) in MDO composite utility
+  kind: design_var
+  unit: dimensionless
+  valid_range:
+  - 0.0
+  - 1.0
+  je180_golden_value: 0.35
+  owner_subsystem: 08_software_arch_llm_mdo
+  upstream_from: []
+  downstream_to: []
+  optimization_role: numerical_optimizer
+  evidence:
+  - id: "004"
+    pages:
+    - 4
+    - 14
+    level: ENGINE HOT-FIRE + MÔ PHỎNG
+    note: Multi-objective thrust-SFC-EGT optimization weighting
+- name: mdo_objective_weight_mass
+  symbol: w_mass
+  description: Normalized scalarization weight on dry engine mass (engine_dry_mass_total_kg) in MDO composite utility
+  kind: design_var
+  unit: dimensionless
+  valid_range:
+  - 0.0
+  - 1.0
+  je180_golden_value: 0.25
+  owner_subsystem: 08_software_arch_llm_mdo
+  upstream_from: []
+  downstream_to: []
+  optimization_role: numerical_optimizer
+  evidence:
+  - id: "021"
+    pages:
+    - 3
+    - 7
+    level: CFD/FEA + RIG TEST
+    note: Integrated aero-mass turbine optimization reducing wheel mass 47.2% while retaining 84.3% efficiency
+- name: mdo_objective_weight_part_count
+  symbol: w_part
+  description: Normalized scalarization weight on AM-PCR part consolidation count (total_major_part_count) in MDO utility
+  kind: design_var
+  unit: dimensionless
+  valid_range:
+  - 0.0
+  - 1.0
+  je180_golden_value: 0.2
+  owner_subsystem: 08_software_arch_llm_mdo
+  upstream_from: []
+  downstream_to: []
+  optimization_role: numerical_optimizer
+  evidence:
+  - id: '114'
+    pages:
+    - 6
+    - 26
+    level: TỔNG QUAN
+    note: Multi-objective design balancing aerodynamic performance with manufacturability
+- name: mdo_objective_weight_margin
+  symbol: w_marg
+  description: Normalized scalarization weight on surge/structural/thermal safety margins in MDO composite utility
+  kind: design_var
+  unit: dimensionless
+  valid_range:
+  - 0.0
+  - 1.0
+  je180_golden_value: 0.2
+  owner_subsystem: 08_software_arch_llm_mdo
+  upstream_from: []
+  downstream_to: []
+  optimization_role: numerical_optimizer
+  evidence:
+  - id: "073"
+    pages:
+    - 1
+    - 5
+    level: AI / SURROGATE BENCHMARK + CFD/FEA
+    note: Margin-aware optimization preserving robust buffer from failure boundaries
+- name: mdo_composite_utility_score
+  symbol: U_mdo
+  description: Evaluated weighted composite MDO utility score in [0,1] across feasible Pareto candidates
+  kind: output
+  unit: dimensionless
+  valid_range:
+  - 0.0
+  - 1.0
+  je180_golden_value: 0.812
+  owner_subsystem: 08_software_arch_llm_mdo
+  upstream_from: []
+  downstream_to: []
+  optimization_role: computed_state
+  evidence:
+  - id: "004"
+    pages:
+    - 4
+    - 14
+    level: ENGINE HOT-FIRE + MÔ PHỎNG
+    note: Pareto knee selection metric
+  - id: '112'
+    pages:
+    - 6
+    level: TỔNG QUAN
+    note: Multi-objective Pareto trade-off evaluation
+- name: mdo_pareto_population_size
+  symbol: N_pop
+  description: Population size for evolutionary multi-objective optimization (NSGA-II / MOGWO / MOPSO)
+  kind: design_var
+  unit: dimensionless
+  valid_range:
+  - 20
+  - 400
+  je180_golden_value: 80
+  owner_subsystem: 08_software_arch_llm_mdo
+  upstream_from: []
+  downstream_to: []
+  optimization_role: numerical_optimizer
+  evidence:
+  - id: "004"
+    pages:
+    - 4
+    level: ENGINE HOT-FIRE + MÔ PHỎNG
+    note: Evolutionary population sizing for micro-turbojet Pareto search
+  - id: '115'
+    pages:
+    - 29
+    level: AI / SURROGATE BENCHMARK + CFD/FEA + RIG TEST
+    note: NSGA-II multi-objective blade optimization
+- name: mdo_pareto_generations_max
+  symbol: N_gen
+  description: Maximum evolutionary generations for fast local 0D/1D MDO sweep
+  kind: design_var
+  unit: dimensionless
+  valid_range:
+  - 10
+  - 500
+  je180_golden_value: 60
+  owner_subsystem: 08_software_arch_llm_mdo
+  upstream_from: []
+  downstream_to: []
+  optimization_role: numerical_optimizer
+  evidence:
+  - id: "004"
+    pages:
+    - 4
+    level: ENGINE HOT-FIRE + MÔ PHỎNG
+    note: Bounded generation cap for micro-turbojet optimization
+- name: mdo_local_autonomous_iters_max
+  symbol: N_auto_max
+  description: Hard upper bound on closed-loop semi-autonomous local improvement cycles before mandatory engineer checkpoint (<=15)
+  kind: design_var
+  unit: dimensionless
+  valid_range:
+  - 1
+  - 20
+  je180_golden_value: 10
+  owner_subsystem: 08_software_arch_llm_mdo
+  upstream_from: []
+  downstream_to: []
+  optimization_role: fixed_requirement
+  evidence:
+  - id: "055"
+    pages:
+    - 10
+    level: AI / SURROGATE BENCHMARK + CFD/FEA
+    note: Fig.5f proves steep diminishing returns past ~50-75% reflection cap; tight iteration bound prevents runaway loops
+  - id: '116'
+    pages:
+    - 12
+    - 63
+    level: AI / SURROGATE BENCHMARK
+    note: Limitation L.4 iterative editing drift requires bounded autonomous loops + human checkpoints
+- name: mdo_local_autonomous_iters_used
+  symbol: N_auto_used
+  description: Number of local semi-autonomous optimization/refinement cycles executed in current session
+  kind: output
+  unit: dimensionless
+  valid_range:
+  - 0
+  - 20
+  je180_golden_value: 4
+  owner_subsystem: 08_software_arch_llm_mdo
+  upstream_from: []
+  downstream_to: []
+  optimization_role: computed_state
+  evidence:
+  - id: "055"
+    pages:
+    - 10
+    level: AI / SURROGATE BENCHMARK + CFD/FEA
+    note: Tracks iteration budget usage against diminishing-returns ceiling
+- name: surrogate_model_type
+  symbol: Surr_type
+  description: 'Active surrogate / generative acceleration engine (enum: MSFO_CoKriging_DBSCAN_GP | GPR_Matern_ActiveLearning | PBA_MultiSurrogate_Ensemble
+    | PINN_2Stage_ActiveLearning | Inverse_Diffusion_3D_CandidateGen | none_direct_physics_only)'
+  kind: design_var
+  unit: enum
+  valid_range: null
+  je180_golden_value: none_direct_physics_only
+  owner_subsystem: 08_software_arch_llm_mdo
+  upstream_from: []
+  downstream_to: []
+  optimization_role: llm_discrete
+  evidence:
+  - id: "050"
+    pages:
+    - 3
+    - 4
+    - 7
+    level: AI / SURROGATE BENCHMARK + CFD/FEA
+    note: MSFO DBSCAN-weighted Co-Kriging + local HF Kriging
+  - id: "048"
+    pages:
+    - 3
+    - 4
+    level: AI / SURROGATE BENCHMARK
+    note: Matern GP ActiveCompDesign
+  - id: '112'
+    pages:
+    - 4
+    - 6
+    level: TỔNG QUAN
+    note: PRESS-based average (PBA) multi-surrogate ensemble
+  - id: "046"
+    pages:
+    - 3
+    - 13
+    level: AI / SURROGATE BENCHMARK + CFD/FEA
+    note: 3D inverse diffusion candidate generation
+  - id: '115'
+    pages:
+    - 14
+    - 24
+    level: AI / SURROGATE BENCHMARK + CFD/FEA + RIG TEST
+    note: 2-stage KD-tree + residual active learning PINN
+- name: surrogate_hf_lf_correlation_r
+  symbol: r_HFLF
+  description: Pearson correlation between low-fidelity (1D/coarse) and high-fidelity (3D CFD) samples (null until 3D dataset exists; MSFO blends
+    LF when >=0.70)
+  kind: output
+  unit: dimensionless
+  valid_range:
+  - -1.0
+  - 1.0
+  je180_golden_value: null
+  owner_subsystem: 08_software_arch_llm_mdo
+  upstream_from: []
+  downstream_to: []
+  optimization_role: computed_state
+  evidence:
+  - id: "050"
+    pages:
+    - 7
+    - 8
+    level: AI / SURROGATE BENCHMARK + CFD/FEA
+    note: Tested at corr=0.79, 0.87, 0.90; DBSCAN disables misleading LF in dense HF local regions
+- name: surrogate_dbscan_lf_ineffective_weight
+  symbol: p_L_HF
+  description: Local single-fidelity HF Kriging weight p_L(x) in MSFO ensemble surrogate Eq.(6) inside DBSCAN high-density regions
+  kind: output
+  unit: dimensionless
+  valid_range:
+  - 0.0
+  - 1.0
+  je180_golden_value: 0.0
+  owner_subsystem: 08_software_arch_llm_mdo
+  upstream_from: []
+  downstream_to: []
+  optimization_role: computed_state
+  evidence:
+  - id: "050"
+    pages:
+    - 3
+    - 4
+    level: AI / SURROGATE BENCHMARK + CFD/FEA
+    note: 'Eq.(6) p.4: y_EMFS = p_G*y_ck_G + p_L*y_krg_L preventing LF bias during late local search'
+- name: surrogate_active_learning_pretrain_n
+  symbol: N_PT_AL
+  description: Initial physics/LHS pre-training sample count before activating GP/PINN active learning loop
+  kind: design_var
+  unit: dimensionless
+  valid_range:
+  - 10
+  - 500
+  je180_golden_value: 50
+  owner_subsystem: 08_software_arch_llm_mdo
+  upstream_from: []
+  downstream_to: []
+  optimization_role: numerical_optimizer
+  evidence:
+  - id: "048"
+    pages:
+    - 3
+    level: AI / SURROGATE BENCHMARK
+    note: 'Table 1 p.3 PNG: N_PT=50-100 cuts total compute 109,080 s -> 5,040-7,180 s (15-21x speedup)'
+  - id: '115'
+    pages:
+    - 14
+    - 29
+    level: AI / SURROGATE BENCHMARK + CFD/FEA + RIG TEST
+    note: Starts from 10 initial samples expanding via 2-stage AL to 500 samples
+- name: surrogate_active_learning_max_hf_budget
+  symbol: N_HF_max
+  description: Maximum high-fidelity 3D CFD/FEA evaluations permitted in multi-fidelity active-learning campaign
+  kind: design_var
+  unit: dimensionless
+  valid_range:
+  - 20
+  - 1000
+  je180_golden_value: 200
+  owner_subsystem: 08_software_arch_llm_mdo
+  upstream_from: []
+  downstream_to: []
+  optimization_role: fixed_requirement
+  evidence:
+  - id: "051"
+    pages:
+    - 15
+    - 19
+    level: AI / SURROGATE BENCHMARK + CFD/FEA
+    note: 'Fig.12 p.15 PNG: MF-IDACE achieves ~35% HF cost saving using 231 HF + 249 LF 3D blade runs'
+  - id: '115'
+    pages:
+    - 24
+    level: AI / SURROGATE BENCHMARK + CFD/FEA + RIG TEST
+    note: Converged test loss <1e-3 at 500 samples in 22D space
+- name: surrogate_gp_uq_rel_std_pct
+  symbol: sigma_GP_pct
+  description: GP/ensemble posterior predictive relative standard deviation (%) on candidate query (null when direct physics used)
+  kind: output
+  unit: pct
+  valid_range:
+  - 0.0
+  - 100.0
+  je180_golden_value: null
+  owner_subsystem: 08_software_arch_llm_mdo
+  upstream_from: []
+  downstream_to: []
+  optimization_role: computed_state
+  evidence:
+  - id: "048"
+    pages:
+    - 3
+    - 4
+    level: AI / SURROGATE BENCHMARK
+    note: 'Alg.1 p.3 PNG: predictive variance compared against Ub to decide GP vs physics oracle'
+  - id: '113'
+    pages:
+    - 14
+    - 15
+    level: TỔNG QUAN
+    note: Kriging variance and p-box UQ for turbomachinery certification readiness
+- name: surrogate_gp_uq_threshold_pct
+  symbol: U_b_pct
+  description: Maximum permitted surrogate predictive relative standard deviation (%) before mandatory fallback to deterministic physics oracle
+  kind: input
+  unit: pct
+  valid_range:
+  - 0.5
+  - 20.0
+  je180_golden_value: 5.0
+  owner_subsystem: 08_software_arch_llm_mdo
+  upstream_from: []
+  downstream_to: []
+  optimization_role: fixed_requirement
+  evidence:
+  - id: "048"
+    pages:
+    - 3
+    level: AI / SURROGATE BENCHMARK
+    note: Alg.1 p.3 PNG adaptive uncertainty threshold Ub
+- name: surrogate_ood_mahalanobis_dist
+  symbol: d_M_OOD
+  description: Mahalanobis distance from training data distribution detecting out-of-distribution (OOD) extrapolation (null when direct physics
+    used)
+  kind: output
+  unit: dimensionless
+  valid_range:
+  - 0.0
+  - 50.0
+  je180_golden_value: null
+  owner_subsystem: 08_software_arch_llm_mdo
+  upstream_from: []
+  downstream_to: []
+  optimization_role: computed_state
+  evidence:
+  - id: '113'
+    pages:
+    - 14
+    - 15
+    level: TỔNG QUAN
+    note: 'Fig.9a p.15 PNG: Mahalanobis distance iso-contour defines explicit RANS/ML extrapolation boundary'
+  - id: "054"
+    pages:
+    - 29
+    - 30
+    level: AI / SURROGATE BENCHMARK + CFD/FEA
+    note: DDPM loses superiority in OOD extrapolation outside training (Re, alpha) range
+  - id: "053"
+    pages:
+    - 5
+    - 12
+    level: AI / SURROGATE BENCHMARK
+    note: MAD-OPT embeds Mahalanobis distance ellipsoid constraint d_M(x) to bound gas-turbine ANN extrapolation
+- name: surrogate_ood_mahalanobis_max
+  symbol: d_M_max
+  description: Hard OOD Mahalanobis distance ceiling above which surrogate predictions are rejected and forced to deterministic solver
+  kind: input
+  unit: dimensionless
+  valid_range:
+  - 1.5
+  - 10.0
+  je180_golden_value: 3.5
+  owner_subsystem: 08_software_arch_llm_mdo
+  upstream_from: []
+  downstream_to: []
+  optimization_role: fixed_requirement
+  evidence:
+  - id: '113'
+    pages:
+    - 15
+    level: TỔNG QUAN
+    note: Fig.9a p.15 PNG explicit extrapolation threshold contour
+  - id: '112'
+    pages:
+    - 6
+    level: TỔNG QUAN
+    note: Optimum must never be accepted at unsampled high-uncertainty regions
+- name: surrogate_cv_nrmse_pct
+  symbol: NRMSE_CV_pct
+  description: Cross-validation normalized RMSE (%) of trained forward surrogate on held-out physics samples (null if untrained; gate <=10%)
+  kind: output
+  unit: pct
+  valid_range:
+  - 0.0
+  - 50.0
+  je180_golden_value: null
+  owner_subsystem: 08_software_arch_llm_mdo
+  upstream_from: []
+  downstream_to: []
+  optimization_role: computed_state
+  evidence:
+  - id: "051"
+    pages:
+    - 15
+    - 19
+    level: AI / SURROGATE BENCHMARK + CFD/FEA
+    note: 'Fig.12 p.15 PNG: MF-IDACE NRMSE ~6.2% efficiency, ~7.3% reaction (>90% accuracy)'
+  - id: "047"
+    pages:
+    - 6
+    level: AI / SURROGATE BENCHMARK + CFD/FEA
+    note: R=0.95 test set regression check on impeller ANN
+- name: surrogate_conformal_coverage_pct
+  symbol: CP_cov_pct
+  description: Empirical coverage (%) of inductive conformal prediction uncertainty intervals on calibration set (null if untrained; target >=90%)
+  kind: output
+  unit: pct
+  valid_range:
+  - 50.0
+  - 99.9
+  je180_golden_value: null
+  owner_subsystem: 08_software_arch_llm_mdo
+  upstream_from: []
+  downstream_to: []
+  optimization_role: computed_state
+  evidence:
+  - id: "053"
+    pages:
+    - 8
+    - 15
+    level: AI / SURROGATE BENCHMARK
+    note: 'Sec.3.2 p.8 & Sec.4 p.15: inductive conformal prediction 95% confidence surfaces for gas-turbine ANN UQ'
+- name: surrogate_final_physics_reverify_required
+  symbol: Phys_reverif
+  description: Mandatory forward deterministic physics / 3D CFD re-verification of every Surrogate, PINN, RL-CRN or Diffusion optimum
+  kind: constant
+  unit: bool
+  valid_range: null
+  je180_golden_value: true
+  owner_subsystem: 08_software_arch_llm_mdo
+  upstream_from: []
+  downstream_to: []
+  optimization_role: fixed_requirement
+  evidence:
+  - id: "046"
+    pages:
+    - 20
+    level: AI / SURROGATE BENCHMARK + CFD/FEA
+    note: CFD validation required on inverse-diffusion 3D impellers (deviates 2% PR / 0.2% eta from meanline)
+  - id: "049"
+    pages:
+    - 8
+    - 15
+    level: AI / SURROGATE BENCHMARK + CFD/FEA
+    note: Independent forward viscous CFD (SharC) mandatory after 2D Euler frozen-field PINN
+  - id: '113'
+    pages:
+    - 18
+    level: TỔNG QUAN
+    note: PINN is explicitly NOT a viable replacement for first-principle CFD solvers
+- name: llm_cloud_provider
+  symbol: LLM_prov
+  description: 'Cloud LLM API backend (enum: google_gemini_api | openai_api | disabled_offline_deterministic)'
+  kind: design_var
+  unit: enum
+  valid_range: null
+  je180_golden_value: google_gemini_api
+  owner_subsystem: 08_software_arch_llm_mdo
+  upstream_from: []
+  downstream_to: []
+  optimization_role: llm_discrete
+  evidence:
+  - id: "060"
+    pages:
+    - 6
+    level: AI / SURROGATE BENCHMARK + CFD/FEA
+    note: Uses google-genai Python SDK (Gemini API) with fixed system instruction and JSON evidence payload
+  - id: "063"
+    pages:
+    - 6
+    - 13
+    level: AI / SURROGATE BENCHMARK + CFD/FEA
+    note: OpenAI GPT-4o API cost-effective ($0.03-$0.36/case) vs reasoning models
+  - id: JE180_INTERNAL
+    pages:
+    - 1
+    level: 0D/1D
+    note: "Locked Decision #5 in 00_SCHEMA_CONTRACT.md: Cloud LLM API only + 100% local RAG"
+- name: llm_agent_architecture_mode
+  symbol: Agent_arch
+  description: 'Multi-agent control topology (enum: orchestrator_reviewer_toolcaller_deterministic_veto | single_advisor_read_only)'
+  kind: design_var
+  unit: enum
+  valid_range: null
+  je180_golden_value: orchestrator_reviewer_toolcaller_deterministic_veto
+  owner_subsystem: 08_software_arch_llm_mdo
+  upstream_from: []
+  downstream_to: []
+  optimization_role: llm_discrete
+  evidence:
+  - id: "060"
+    pages:
+    - 3
+    - 6
+    level: AI / SURROGATE BENCHMARK + CFD/FEA
+    note: LLM proposes actions; registered deterministic scientific checks hold exclusive veto/acceptance power
+  - id: "065"
+    pages:
+    - 6
+    - 18
+    level: AI / SURROGATE BENCHMARK
+    note: 'Table 7 p.18: orchestrated multi-agent cuts chamfer std 194-208 down to 9-10 vs unconstrained single agent'
+  - id: "064"
+    pages:
+    - 7
+    - 8
+    level: AI / SURROGATE BENCHMARK + CFD/FEA
+    note: 4-role separation (Designer/Modeler/Verifier/Optimizer) + HITL
+- name: llm_rag_backend_local_only
+  symbol: RAG_local
+  description: Enforces 100% local RAG solely on papers/_research_index/fulltext.sqlite + bang-chung.md + master_parameter_graph.yaml
+  kind: constant
+  unit: bool
+  valid_range: null
+  je180_golden_value: true
+  owner_subsystem: 08_software_arch_llm_mdo
+  upstream_from: []
+  downstream_to: []
+  optimization_role: fixed_requirement
+  evidence:
+  - id: "076"
+    pages:
+    - 10
+    - 30
+    level: AI / SURROGATE BENCHMARK
+    note: Local dual-encoder RAG accuracy strictly bounded by curated source corpus
+  - id: "078"
+    pages:
+    - 24
+    level: AI / SURROGATE BENCHMARK
+    note: 'Fig.15 p.24 PNG: ontology-guided local retrieval attains highest Cohen kappa = 0.660'
+- name: llm_web_search_enabled
+  symbol: Web_RAG_on
+  description: Open-web search RAG toggle — HARD-LOCKED false to prevent diagnostic reliability collapse
+  kind: constant
+  unit: bool
+  valid_range: null
+  je180_golden_value: false
+  owner_subsystem: 08_software_arch_llm_mdo
+  upstream_from: []
+  downstream_to: []
+  optimization_role: fixed_requirement
+  evidence:
+  - id: "078"
+    pages:
+    - 24
+    level: AI / SURROGATE BENCHMARK
+    note: 'Fig.15 p.24 PNG: unconstrained open-web dynamic retrieval collapses Cohen kappa from 0.454 down to 0.109'
+- name: llm_ontology_rag_kappa_min
+  symbol: kappa_min
+  description: Minimum target AI-expert inter-rater agreement (Cohen kappa) for ontology-constrained local RAG advisory
+  kind: input
+  unit: dimensionless
+  valid_range:
+  - 0.4
+  - 0.95
+  je180_golden_value: 0.6
+  owner_subsystem: 08_software_arch_llm_mdo
+  upstream_from: []
+  downstream_to: []
+  optimization_role: fixed_requirement
+  evidence:
+  - id: "078"
+    pages:
+    - 24
+    level: AI / SURROGATE BENCHMARK
+    note: 'Fig.15 p.24 PNG: k > 0.60 defines substantial expert agreement; Config D achieves k = 0.660'
+- name: llm_rag_sha256_verified_pct
+  symbol: RAG_SHA_pct
+  description: Percentage of local indexed PDFs matching expected SHA-256 fingerprints in bang-chung.md (118/118 = 100%)
+  kind: output
+  unit: pct
+  valid_range:
+  - 0.0
+  - 100.0
+  je180_golden_value: 100.0
+  owner_subsystem: 08_software_arch_llm_mdo
+  upstream_from: []
+  downstream_to: []
+  optimization_role: computed_state
+  evidence:
+  - id: "079"
+    pages:
+    - 6
+    level: AI / SURROGATE BENCHMARK + RIG TEST
+    note: Deterministic integrity diffing before agentic interpretation
+  - id: JE180_INTERNAL
+    pages:
+    - 1
+    level: 0D/1D
+    note: tra_cuu.py SHA-256 verification enforced on every local page read
+- name: llm_rag_prohibited_ids_blocked
+  symbol: RAG_ban_ok
+  description: "Hard filter blocking #032 (mismatched METU ELT thesis) 100% and excluding #099 sizing / #072 aero-struct specs from RAG prompts"
+  kind: constant
+  unit: bool
+  valid_range: null
+  je180_golden_value: true
+  owner_subsystem: 08_software_arch_llm_mdo
+  upstream_from: []
+  downstream_to: []
+  optimization_role: fixed_requirement
+  evidence:
+  - id: "072"
+    pages:
+    - 1
+    - 10
+    level: AI / SURROGATE BENCHMARK
+    note: "NASA #072 (10/REF) is a Mars aircraft landing ideation pilot with zero turbojet aero/structural specs; must be quarantined from aero/structural\
+      \ RAG sizing alongside #032 and #099"
+  - id: "078"
+    pages:
+    - 24
+    level: AI / SURROGATE BENCHMARK
+    note: Unfiltered off-domain retrieval severely degrades diagnostic reliability
+- name: llm_rag_top_k_chunks
+  symbol: RAG_top_k
+  description: Number of local SQLite FTS5 BM25 verified PDF page chunks retrieved per LLM advisory query
+  kind: design_var
+  unit: dimensionless
+  valid_range:
+  - 3
+  - 25
+  je180_golden_value: 8
+  owner_subsystem: 08_software_arch_llm_mdo
+  upstream_from: []
+  downstream_to: []
+  optimization_role: fixed_requirement
+  evidence:
+  - id: "056"
+    pages:
+    - 1
+    - 5
+    level: AI / SURROGATE BENCHMARK + CFD/FEA
+    note: Hierarchical multi-index RAG retrieval bounded for precision
+  - id: "063"
+    pages:
+    - 7
+    level: AI / SURROGATE BENCHMARK + CFD/FEA
+    note: Focused RAG context retrieval keeping token costs bounded
+- name: llm_gate_self_approval_allowed
+  symbol: LLM_veto_no
+  description: 'HARD-LOCKED false: LLM is strictly forbidden from self-approving Pass/Fail/Accept on any deterministic gate'
+  kind: constant
+  unit: bool
+  valid_range: null
+  je180_golden_value: false
+  owner_subsystem: 08_software_arch_llm_mdo
+  upstream_from: []
+  downstream_to: []
+  optimization_role: fixed_requirement
+  evidence:
+  - id: "060"
+    pages:
+    - 3
+    - 6
+    level: AI / SURROGATE BENCHMARK + CFD/FEA
+    note: 'Table 1 p.3 PNG: LLM without deterministic check results falsely accepted 12 of 13 detectable planted CFD faults (92.3%)'
+  - id: '116'
+    pages:
+    - 12
+    level: AI / SURROGATE BENCHMARK
+    note: 'MIT Table 1 p.12 PNG Limitation L.2: LLMs produce inaccurate verification justifications'
+- name: llm_numeric_text_arithmetic_allowed
+  symbol: LLM_math_no
+  description: 'HARD-LOCKED false: LLM must delegate all physical/numeric arithmetic to typed deterministic local Python/MCP tools'
+  kind: constant
+  unit: bool
+  valid_range: null
+  je180_golden_value: false
+  owner_subsystem: 08_software_arch_llm_mdo
+  upstream_from: []
+  downstream_to: []
+  optimization_role: fixed_requirement
+  evidence:
+  - id: "073"
+    pages:
+    - 1
+    - 5
+    level: AI / SURROGATE BENCHMARK + CFD/FEA
+    note: Without local MCP tool calls, LLM fabricated 80% of numeric values vs 98.5% parsing & 100% compliance with MCP
+  - id: "062"
+    pages:
+    - 5
+    - 6
+    level: AI / SURROGATE BENCHMARK
+    note: Text-only LLMs failed gas-turbine Brayton calculations without external calculation tools
+  - id: '116'
+    pages:
+    - 12
+    level: AI / SURROGATE BENCHMARK
+    note: 'MIT Limitation L.1: spatial, analytical and numeric computation weaknesses'
+- name: llm_mcp_tool_schema_validation_enforced
+  symbol: MCP_schema
+  description: Strict JSON-schema / MCP typed tool contract validating every tool argument name, unit, and range before solver call
+  kind: constant
+  unit: bool
+  valid_range: null
+  je180_golden_value: true
+  owner_subsystem: 08_software_arch_llm_mdo
+  upstream_from: []
+  downstream_to: []
+  optimization_role: fixed_requirement
+  evidence:
+  - id: "056"
+    pages:
+    - 1
+    - 17
+    level: AI / SURROGATE BENCHMARK + CFD/FEA
+    note: MCP composable discrete tool interfaces
+  - id: "073"
+    pages:
+    - 1
+    - 5
+    level: AI / SURROGATE BENCHMARK + CFD/FEA
+    note: MCP parameter parsing 98.5% accuracy and 100% constraint compliance across 725 runs
+  - id: "062"
+    pages:
+    - 6
+    level: AI / SURROGATE BENCHMARK
+    note: 'Table 3 p.6: prevents malformed JSON tool calls and wrong station parameter selection'
+- name: llm_max_reflection_iters
+  symbol: N_refl_max
+  description: Hard cap on LLM tool-error reflection retries per advisory turn to prevent token-burning saturation (<=10)
+  kind: design_var
+  unit: dimensionless
+  valid_range:
+  - 1
+  - 15
+  je180_golden_value: 5
+  owner_subsystem: 08_software_arch_llm_mdo
+  upstream_from: []
+  downstream_to: []
+  optimization_role: fixed_requirement
+  evidence:
+  - id: "055"
+    pages:
+    - 10
+    level: AI / SURROGATE BENCHMARK + CFD/FEA
+    note: 'Fig.5c & 5f p.10 PNG: ChatCFD averages 7.8 reflections; diminishing returns past threshold'
+- name: llm_max_tokens_per_session
+  symbol: Tok_max
+  description: 'Per-session Cloud LLM token budget cap controlling API cost (benchmark: ChatCFD 192.1k tokens / $0.208/case)'
+  kind: design_var
+  unit: dimensionless
+  valid_range:
+  - 10000
+  - 500000
+  je180_golden_value: 150000
+  owner_subsystem: 08_software_arch_llm_mdo
+  upstream_from: []
+  downstream_to: []
+  optimization_role: fixed_requirement
+  evidence:
+  - id: "055"
+    pages:
+    - 1
+    - 10
+    level: AI / SURROGATE BENCHMARK + CFD/FEA
+    note: 'Fig.5a, 5e p.10 PNG: ChatCFD 192.1k tokens ($0.208) vs Foam-Agent 430.1k ($0.263)'
+  - id: "063"
+    pages:
+    - 13
+    level: AI / SURROGATE BENCHMARK + CFD/FEA
+    note: GPT-4o $0.03-$0.36/case vs reasoning model up to $1.60
+- name: llm_citation_grounding_rate_pct
+  symbol: Cite_pct
+  description: "Percentage of LLM engineering claims anchored to verified local (#ID, page) evidence or explicit DATA_GAP_P0 flag"
+  kind: output
+  unit: pct
+  valid_range:
+  - 0.0
+  - 100.0
+  je180_golden_value: 100.0
+  owner_subsystem: 08_software_arch_llm_mdo
+  upstream_from: []
+  downstream_to: []
+  optimization_role: computed_state
+  evidence:
+  - id: "076"
+    pages:
+    - 10
+    - 30
+    level: AI / SURROGATE BENCHMARK
+    note: Grounded retrieval from verified technical corpus
+  - id: "066"
+    pages:
+    - 22
+    level: AI / SURROGATE BENCHMARK
+    note: Template-based auditable report generation over retrieved knowledge
+- name: llm_api_key_storage_mode
+  symbol: Key_store
+  description: 'API credential storage policy (enum: os_env_or_windows_keyring_outside_repo | plaintext_repo_PROHIBITED)'
+  kind: constant
+  unit: enum
+  valid_range: null
+  je180_golden_value: os_env_or_windows_keyring_outside_repo
+  owner_subsystem: 08_software_arch_llm_mdo
+  upstream_from: []
+  downstream_to: []
+  optimization_role: fixed_requirement
+  evidence:
+  - id: '118'
+    pages:
+    - 13
+    level: AI / SURROGATE BENCHMARK + RIG TEST
+    note: Secure edge-cloud deployment hygiene
+  - id: JE180_INTERNAL
+    pages:
+    - 1
+    level: 0D/1D
+    note: "Locked Decision #5 in 00_SCHEMA_CONTRACT.md: API keys stored outside repo and logs"
+- name: llm_api_key_redacted_in_logs
+  symbol: Key_redact
+  description: Mandatory redaction filter stripping all API tokens/keys from UI logs, JSONL ledgers and exported Job Bundles
+  kind: constant
+  unit: bool
+  valid_range: null
+  je180_golden_value: true
+  owner_subsystem: 08_software_arch_llm_mdo
+  upstream_from: []
+  downstream_to: []
+  optimization_role: fixed_requirement
+  evidence:
+  - id: '118'
+    pages:
+    - 13
+    level: AI / SURROGATE BENCHMARK + RIG TEST
+    note: Data security partitioning between local edge and external cloud services
+- name: llm_cad_geometry_upload_blocked
+  symbol: CAD_no_up
+  description: 'Edge-Cloud privacy lock: raw STEP/STL meshes and LPBF G-code never uploaded to Cloud LLM API (only abstracted JSON metrics)'
+  kind: constant
+  unit: bool
+  valid_range: null
+  je180_golden_value: true
+  owner_subsystem: 08_software_arch_llm_mdo
+  upstream_from: []
+  downstream_to: []
+  optimization_role: fixed_requirement
+  evidence:
+  - id: '118'
+    pages:
+    - 13
+    level: AI / SURROGATE BENCHMARK + RIG TEST
+    note: 'Sec.5.4 p.13: external LLM consumes only abstracted descriptors/metrics, never proprietary CAD files or toolpaths'
+- name: llm_discrete_action_hitl_approved
+  symbol: HITL_LLM
+  description: Explicit engineer Human-in-the-Loop approval flag required before applying any LLM-proposed discrete architecture switch
+  kind: input
+  unit: bool
+  valid_range: null
+  je180_golden_value: false
+  owner_subsystem: 08_software_arch_llm_mdo
+  upstream_from: []
+  downstream_to: []
+  optimization_role: fixed_requirement
+  evidence:
+  - id: "071"
+    pages:
+    - 6
+    level: AI / SURROGATE BENCHMARK
+    note: Operator trust and adoption require human review and explainable recommendations
+  - id: "072"
+    pages:
+    - 7
+    - 10
+    level: AI / SURROGATE BENCHMARK
+    note: Training-data anchoring narrows diversity; engineer oversight preserves mission desirability
+  - id: '116'
+    pages:
+    - 12
+    level: AI / SURROGATE BENCHMARK
+    note: Limitations L.3-L.4 require human confirmation on multi-constraint discrete edits
+- name: llm_out_of_scope_refusal_enabled
+  symbol: OOS_refuse
+  description: Mandatory abstention rule outputting 'chua du bang chung trong kho / DATA_GAP_P0' when local PDFs lack support
+  kind: constant
+  unit: bool
+  valid_range: null
+  je180_golden_value: true
+  owner_subsystem: 08_software_arch_llm_mdo
+  upstream_from: []
+  downstream_to: []
+  optimization_role: fixed_requirement
+  evidence:
+  - id: "078"
+    pages:
+    - 24
+    - 25
+    level: AI / SURROGATE BENCHMARK
+    note: Ontology-bounded retrieval refuses unsupported extrapolations
+  - id: "060"
+    pages:
+    - 15
+    level: AI / SURROGATE BENCHMARK + CFD/FEA
+    note: FAIL_SAFELY / REJECT_UNSUPPORTED action vocabulary
+- name: llm_station_numbering_sae_as755_locked
+  symbol: SAE_stat_ok
+  description: "Locks canonical station indices 0-2-3-4-5-9 in all LLM tool schemas, blocking 1-2-3-4-5 mislabeling from #062"
+  kind: constant
+  unit: bool
+  valid_range: null
+  je180_golden_value: true
+  owner_subsystem: 08_software_arch_llm_mdo
+  upstream_from: []
+  downstream_to: []
+  optimization_role: fixed_requirement
+  evidence:
+  - id: "062"
+    pages:
+    - 3
+    - 6
+    level: AI / SURROGATE BENCHMARK
+    note: Fig.1 p.3 PNG uses 1-2-3-4-5 station indices and Table 3 p.6 showed LLMs confusing unmeasured turbine inlet stations
+- name: master_graph_subsystems_loaded
+  symbol: N_subs_ok
+  description: Number of validated subsystem schemas merged into master_parameter_graph.yaml (must equal 8)
+  kind: output
+  unit: dimensionless
+  valid_range:
+  - 1
+  - 8
+  je180_golden_value: 8
+  owner_subsystem: 08_software_arch_llm_mdo
+  upstream_from:
+  - 01_cycle_thermo_cht
+  - 02_compressor_diffuser
+  - 03_combustor_injection
+  - 04_turbine_hot_section
+  - 05_fea_rotordynamics
+  - 06_inlet_nozzle_control
+  - 07_dfam_mfg_qa
+  downstream_to: []
+  optimization_role: computed_state
+  evidence:
+  - id: JE180_INTERNAL
+    pages:
+    - 1
+    level: 0D/1D
+    note: validate_specs.py --all --merge-graph verifies all 8 subsystems 01..08
+- name: master_graph_unique_params_count
+  symbol: N_prm_tot
+  description: Total unique parameters across merged 8-subsystem master_parameter_graph.yaml (602 in 01..07 + 88 in 08 = 690)
+  kind: output
+  unit: dimensionless
+  valid_range:
+  - 100
+  - 2000
+  je180_golden_value: 690
+  owner_subsystem: 08_software_arch_llm_mdo
+  upstream_from:
+  - 01_cycle_thermo_cht
+  - 02_compressor_diffuser
+  - 03_combustor_injection
+  - 04_turbine_hot_section
+  - 05_fea_rotordynamics
+  - 06_inlet_nozzle_control
+  - 07_dfam_mfg_qa
+  downstream_to: []
+  optimization_role: computed_state
+  evidence:
+  - id: JE180_INTERNAL
+    pages:
+    - 1
+    level: 0D/1D
+    note: Exact merged graph unique parameter count verified by validate_specs.py
+- name: master_graph_validation_errors
+  symbol: N_val_err
+  description: Error count returned by validate_specs.py --all --merge-graph (must equal 0)
+  kind: output
+  unit: dimensionless
+  valid_range:
+  - 0
+  - 1000
+  je180_golden_value: 0
+  owner_subsystem: 08_software_arch_llm_mdo
+  upstream_from: []
+  downstream_to: []
+  optimization_role: computed_state
+  evidence:
+  - id: "060"
+    pages:
+    - 3
+    level: AI / SURROGATE BENCHMARK + CFD/FEA
+    note: Zero contract validation errors required
+- name: master_graph_validation_warnings
+  symbol: N_val_warn
+  description: Warning count returned by validate_specs.py --all --merge-graph (must equal 0, proving zero missing owners)
+  kind: output
+  unit: dimensionless
+  valid_range:
+  - 0
+  - 1000
+  je180_golden_value: 0
+  owner_subsystem: 08_software_arch_llm_mdo
+  upstream_from: []
+  downstream_to: []
+  optimization_role: computed_state
+  evidence:
+  - id: "060"
+    pages:
+    - 3
+    level: AI / SURROGATE BENCHMARK + CFD/FEA
+    note: Zero cross-subsystem ownership or unit warnings required
+- name: master_graph_bus_vars_synced_count
+  symbol: N_bus_sync
+  description: Count of Canonical Cross-Subsystem Bus variables synced with zero unit/owner conflicts (must equal 32/32)
+  kind: output
+  unit: dimensionless
+  valid_range:
+  - 0
+  - 32
+  je180_golden_value: 32
+  owner_subsystem: 08_software_arch_llm_mdo
+  upstream_from:
+  - 01_cycle_thermo_cht
+  - 02_compressor_diffuser
+  - 03_combustor_injection
+  - 04_turbine_hot_section
+  - 05_fea_rotordynamics
+  - 06_inlet_nozzle_control
+  - 07_dfam_mfg_qa
+  downstream_to: []
+  optimization_role: computed_state
+  evidence:
+  - id: JE180_INTERNAL
+    pages:
+    - 1
+    level: 0D/1D
+    note: 32 Canonical Bus variables locked in 00_SCHEMA_CONTRACT.md Sec. 3.3
+- name: master_graph_pdf_coverage_pct
+  symbol: PDF_cov_pct
+  description: "Percentage of valid local research PDFs directly audited across Passes 01..08 (117/117 = 100%, #032 quarantined)"
+  kind: output
+  unit: pct
+  valid_range:
+  - 0.0
+  - 100.0
+  je180_golden_value: 100.0
+  owner_subsystem: 08_software_arch_llm_mdo
+  upstream_from: []
+  downstream_to: []
+  optimization_role: computed_state
+  evidence:
+  - id: JE180_INTERNAL
+    pages:
+    - 1
+    level: 0D/1D
+    note: 102 PDFs in Passes 01..07 + 15 remaining Cat 09/10 PDFs in Pass 08 = 117/117 valid PDFs
+- name: golden_je180_tests_passed_count
+  symbol: JE180_tests
+  description: Passing unit tests in protected read-only JE-180 Golden Regression Suite (must preserve 27/27 PASS)
+  kind: output
+  unit: dimensionless
+  valid_range:
+  - 0
+  - 50
+  je180_golden_value: 27
+  owner_subsystem: 08_software_arch_llm_mdo
+  upstream_from: []
+  downstream_to: []
+  optimization_role: computed_state
+  evidence:
+  - id: "079"
+    pages:
+    - 6
+    level: AI / SURROGATE BENCHMARK + RIG TEST
+    note: Deterministic automated regression verification
+  - id: JE180_INTERNAL
+    pages:
+    - 1
+    level: 0D/1D
+    note: 27 unit tests across cycle(9), aero1d(5), dfam(2), fea(3), control(3), mfg(2), cloud(3)
+- name: golden_je180_thrust_drift_pct
+  symbol: dF_JE180
+  description: Relative SLS thrust drift (%) of generalized solver vs JE-180 Golden Benchmark 800.0 N (tolerance <=0.5%)
+  kind: output
+  unit: pct
+  valid_range:
+  - 0.0
+  - 10.0
+  je180_golden_value: 0.0
+  owner_subsystem: 08_software_arch_llm_mdo
+  upstream_from: []
+  downstream_to: []
+  optimization_role: computed_state
+  evidence:
+  - id: "004"
+    pages:
+    - 4
+    - 14
+    level: ENGINE HOT-FIRE + MÔ PHỎNG
+    note: Quantitative benchmark anchoring against reference engine data
+  - id: JE180_INTERNAL
+    pages:
+    - 1
+    level: 0D/1D
+    note: "Locked Decision #8: JE-180 preserved as immutable Golden Benchmark"
+- name: golden_je180_tsfc_drift_pct
+  symbol: dSFC_JE180
+  description: Relative total tank TSFC drift (%) of generalized solver vs JE-180 Golden Benchmark 0.12767 kg/(N*h) (tolerance <=0.5%)
+  kind: output
+  unit: pct
+  valid_range:
+  - 0.0
+  - 10.0
+  je180_golden_value: 0.0
+  owner_subsystem: 08_software_arch_llm_mdo
+  upstream_from: []
+  downstream_to: []
+  optimization_role: computed_state
+  evidence:
+  - id: JE180_INTERNAL
+    pages:
+    - 1
+    level: 0D/1D
+    note: Verifies cycle + secondary bleed + bearing lube accounting parity against JE-180
+- name: design_freeze_hitl_signoff_requested
+  symbol: Freeze_req
+  description: Boolean flag requesting formal system-level Design Freeze sign-off across all 8 subsystems
+  kind: input
+  unit: bool
+  valid_range: null
+  je180_golden_value: false
+  owner_subsystem: 08_software_arch_llm_mdo
+  upstream_from: []
+  downstream_to: []
+  optimization_role: fixed_requirement
+  evidence:
+  - id: "060"
+    pages:
+    - 3
+    - 6
+    level: AI / SURROGATE BENCHMARK + CFD/FEA
+    note: Explicit formal acceptance milestone triggering complete evidence verification
+- name: design_freeze_engineer_signed
+  symbol: HITL_signed
+  description: Lead propulsion engineer cryptographic/explicit sign-off flag for Design Freeze
+  kind: input
+  unit: bool
+  valid_range: null
+  je180_golden_value: false
+  owner_subsystem: 08_software_arch_llm_mdo
+  upstream_from: []
+  downstream_to: []
+  optimization_role: fixed_requirement
+  evidence:
+  - id: "064"
+    pages:
+    - 42
+    level: AI / SURROGATE BENCHMARK + CFD/FEA
+    note: Expert human validation mandatory before design commitment
+  - id: '114'
+    pages:
+    - 6
+    - 26
+    level: TỔNG QUAN
+    note: Human supervision mandatory across AI-assisted gas-turbine workflows
+- name: audit_trail_sha256_ledger_enabled
+  symbol: Ledger_SHA
+  description: Immutable append-only JSONL session ledger recording SHA-256 hashes of DesignState, gates, LLM prompts/citations and HITL sign-offs
+  kind: constant
+  unit: bool
+  valid_range: null
+  je180_golden_value: true
+  owner_subsystem: 08_software_arch_llm_mdo
+  upstream_from: []
+  downstream_to: []
+  optimization_role: fixed_requirement
+  evidence:
+  - id: "060"
+    pages:
+    - 6
+    - 15
+    level: AI / SURROGATE BENCHMARK + CFD/FEA
+    note: Session ledger recording per-call payloads, diagnostics and deterministic verdicts
+  - id: "066"
+    pages:
+    - 22
+    level: AI / SURROGATE BENCHMARK
+    note: Traceable template-based auditable engineering documentation
+- name: mvp_release_phase
+  symbol: Rel_phase
+  description: 'Software delivery roadmap milestone (enum: MVP_v1_0_local_loop_plus_job_bundle | v1_1_remote_ssh_api_and_deep_dfam_fadec | v1_2_multifidelity_surrogate_active_learning)'
+  kind: design_var
+  unit: enum
+  valid_range: null
+  je180_golden_value: MVP_v1_0_local_loop_plus_job_bundle
+  owner_subsystem: 08_software_arch_llm_mdo
+  upstream_from: []
+  downstream_to: []
+  optimization_role: llm_discrete
+  evidence:
+  - id: JE180_INTERNAL
+    pages:
+    - 1
+    level: 0D/1D
+    note: "Locked Decision #10 in 00_SCHEMA_CONTRACT.md: MVP v1.0 scope vs v1.1 expansion"
+- name: system_tr_level_current
+  symbol: TRL_sys
+  description: Honest Technology Readiness Level (1-9) of current engine design (3 = analytical/1D proof-of-concept; 5+ requires 3D CFD/FEA +
+    rig/coupon)
+  kind: output
+  unit: dimensionless
+  valid_range:
+  - 1
+  - 9
+  je180_golden_value: 3
+  owner_subsystem: 08_software_arch_llm_mdo
+  upstream_from: []
+  downstream_to: []
+  optimization_role: computed_state
+  evidence:
+  - id: '113'
+    pages:
+    - 14
+    - 18
+    level: TỔNG QUAN
+    note: Aeronautical certification evidence separation between simulation, ML and physical test
+  - id: '114'
+    pages:
+    - 6
+    - 26
+    level: TỔNG QUAN
+    note: Distinguishing surrogate/LLM benchmark readiness from rig/hot-fire TRL
+equations:
+- id: EQ-08-01
+  name: Outer Coupled MDA Fixed-Point Under-Relaxation (L1..L8)
+  formula: u^(k+1) = (1 - coupled_mda_relaxation_omega)*u^(k) + coupled_mda_relaxation_omega*F_01_07(u^(k)); coupled_mda_residual_rel = max_j(|u_j^(k+1)
+    - u_j^(k)| / max(|u_j^(k)|, 1e-12)) <= coupled_mda_tol_max
+  variables:
+  - coupled_mda_relaxation_omega
+  - coupled_mda_residual_rel
+  - coupled_mda_tol_max
+  - coupled_mda_max_iters
+  - coupled_mda_converged
+  validity_bounds: Coupled 01..07 local deterministic pipeline (< 2 s/iteration) across 20-2000 N single-shaft turbojets
+  evidence:
+  - id: '112'
+    pages:
+    - 6
+    level: TỔNG QUAN
+    note: Coupled turbomachinery residual convergence discipline
+  - id: "064"
+    pages:
+    - 7
+    - 8
+    level: AI / SURROGATE BENCHMARK + CFD/FEA
+    note: Closed-loop MDO orchestration
+- id: EQ-08-02
+  name: Feasibility-First Multi-Objective Pareto Composite Utility
+  formula: U_mdo = w_tsfc*u_hat(tsfc_total_tank_kg_N_h) + w_mass*u_hat(engine_dry_mass_total_kg) + w_part*u_hat(total_major_part_count) + w_marg*u_hat(min_margin)
+    if total_hard_gates_failed_count == 0 else -inf; sum(w_i) = 1.0
+  variables:
+  - mdo_composite_utility_score
+  - mdo_objective_weight_tsfc
+  - mdo_objective_weight_mass
+  - mdo_objective_weight_part_count
+  - mdo_objective_weight_margin
+  - total_hard_gates_failed_count
+  - tsfc_total_tank_kg_N_h
+  - engine_dry_mass_total_kg
+  - total_major_part_count
+  validity_bounds: Lexicographic feasibility-first Pareto screening over continuous numerical_optimizer_vars; HARD_BLOCK violation strictly disqualifies
+    candidate
+  evidence:
+  - id: "004"
+    pages:
+    - 4
+    - 14
+    level: ENGINE HOT-FIRE + MÔ PHỎNG
+    note: MOGA/MOGWO/MOPSO multi-objective micro-turbojet optimization
+  - id: "021"
+    pages:
+    - 3
+    - 7
+    level: CFD/FEA + RIG TEST
+    note: Aero-mass trade optimization
+  - id: "073"
+    pages:
+    - 1
+    - 5
+    level: AI / SURROGATE BENCHMARK + CFD/FEA
+    note: Margin-aware objective formulation
+- id: EQ-08-03
+  name: Kriging & Auto-Regressive Co-Kriging Multi-Fidelity Surrogate
+  formula: y_H(x) = rho * y_L(x) + Z_d(x); y_hat_h(x*) = beta_0 + c(x*)^T * C^(-1) * (y_s - beta_0 * F)
+  variables:
+  - surrogate_model_type
+  - surrogate_hf_lf_correlation_r
+  - surrogate_cv_nrmse_pct
+  validity_bounds: Valid when LF (0D/1D/coarse CFD) correlates positively with HF 3D CFD (r >= 0.70) inside convex hull of training DOE
+  evidence:
+  - id: "050"
+    pages:
+    - 3
+    level: AI / SURROGATE BENCHMARK + CFD/FEA
+    note: Eq.(1)-(4) p.3 PNG Kriging & Co-Kriging predictors
+  - id: "051"
+    pages:
+    - 15
+    - 19
+    level: AI / SURROGATE BENCHMARK + CFD/FEA
+    note: MF-IDACE ~35% HF cost reduction
+  - id: '113'
+    pages:
+    - 15
+    level: TỔNG QUAN
+    note: Co-Kriging UQ propagation
+- id: EQ-08-04
+  name: MSFO DBSCAN-Weighted Ensemble Surrogate & Maximum Expected Improvement (EI)
+  formula: y_EMFS(x) = p_G(x)*y_ck_G(x) + p_L(x)*y_krg_L(x); s_EMFS(x) = p_G(x)*s_ck_G(x) + p_L(x)*s_krg_L(x); EI(x) = (f_min - y_EMFS)*Phi(u)
+    + s_EMFS*phi(u), u = (f_min - y_EMFS)/s_EMFS
+  variables:
+  - surrogate_dbscan_lf_ineffective_weight
+  - surrogate_hf_lf_correlation_r
+  - surrogate_gp_uq_rel_std_pct
+  validity_bounds: Sequential multi-fidelity optimization where DBSCAN detects local HF high-density clusters (LF ineffectiveness) and shifts
+    weight p_L(x) to local HF-only Kriging
+  evidence:
+  - id: "050"
+    pages:
+    - 3
+    - 4
+    - 7
+    level: AI / SURROGATE BENCHMARK + CFD/FEA
+    note: Eq.(5)-(6) & Fig.2 p.3 PNG, Fig.7 p.7 PNG GE-E3 benchmark
+- id: EQ-08-05
+  name: PRESS-Based Weighted Multi-Surrogate Average (PBA)
+  formula: F_avg(x) = sum_i(w_i * F_hat_i(x)); w_i* = (E_i + xi*E_avg)^kappa; w_i = w_i* / sum_j(w_j*); E_i = sqrt(GMSE_i)
+  variables:
+  - surrogate_model_type
+  - surrogate_cv_nrmse_pct
+  validity_bounds: "Cross-validated ensemble combining RSA/Kriging/RBNN (0 < xi < 1, kappa < 0; Goel et al. standard xi=0.05, kappa=-1 per #112\
+    \ Eq.8 p.4) preventing single-surrogate spurious local optima"
+  evidence:
+  - id: '112'
+    pages:
+    - 4
+    - 6
+    level: TỔNG QUAN
+    note: Eq.(7)-(8) p.4 PBA formulation and p.6 robustness guidance
+- id: EQ-08-06
+  name: Online Active-Learning Uncertainty Fallback Oracle (ActiveCompDesign)
+  formula: P_eval(x) = mu_GP(x) if (sigma_GP_pct(x) < U_b_pct and d_M(x) <= d_M_max) else P_physics_oracle(x) [and append (x, P_phys) to GP]
+  variables:
+  - surrogate_gp_uq_rel_std_pct
+  - surrogate_gp_uq_threshold_pct
+  - surrogate_ood_mahalanobis_dist
+  - surrogate_ood_mahalanobis_max
+  - surrogate_active_learning_pretrain_n
+  validity_bounds: Online surrogate-assisted continuous optimization; forces deterministic physics oracle whenever GP epistemic variance or OOD
+    distance exceeds safe ceiling
+  evidence:
+  - id: "048"
+    pages:
+    - 3
+    - 4
+    level: AI / SURROGATE BENCHMARK
+    note: Algorithm 1 p.3 PNG online uncertainty-gated oracle fallback (15-21x speedup)
+- id: EQ-08-07
+  name: Two-Stage Active Learning Sample Enrichment (KD-Tree Diversity + Physics Residual)
+  formula: S_coarse = Top50_max_NN_dist_KDTree(LHS_100, D_train); S_fine = Top10_max_Loss([L_b(theta), L_0(theta)], S_coarse); D_train <- D_train
+    U CFD(S_fine)
+  variables:
+  - surrogate_active_learning_pretrain_n
+  - surrogate_active_learning_max_hf_budget
+  - surrogate_cv_nrmse_pct
+  validity_bounds: High-dimensional (10-30D) PINN/surrogate enrichment balancing global exploration and local PDE/BC error reduction up to HF
+    budget cap
+  evidence:
+  - id: '115'
+    pages:
+    - 14
+    - 24
+    - 29
+    level: AI / SURROGATE BENCHMARK + CFD/FEA + RIG TEST
+    note: Fig.9 p.14 PNG & Fig.18 p.24 PNG (10->500 samples, 272.3 s CFD -> 3.2 s PINN)
+- id: EQ-08-08
+  name: Mahalanobis Out-of-Distribution (OOD) Extrapolation Guard
+  formula: d_M(x) = sqrt((x - mu_train)^T * Sigma_train^(-1) * (x - mu_train)) <= surrogate_ood_mahalanobis_max
+  variables:
+  - surrogate_ood_mahalanobis_dist
+  - surrogate_ood_mahalanobis_max
+  validity_bounds: Standardized feature space; blocks surrogate/DDPM/PINN extrapolation outside training envelope and triggers epistemic UQ warning
+  evidence:
+  - id: '113'
+    pages:
+    - 14
+    - 15
+    level: TỔNG QUAN
+    note: Fig.9a p.15 PNG Mahalanobis iso-contour extrapolation threshold
+  - id: "054"
+    pages:
+    - 29
+    - 30
+    level: AI / SURROGATE BENCHMARK + CFD/FEA
+    note: DDPM OOD degradation outside training Re/alpha
+  - id: "053"
+    pages:
+    - 5
+    - 12
+    level: AI / SURROGATE BENCHMARK
+    note: MAD-OPT Mahalanobis ellipsoid constraint for safe gas-turbine ML extrapolation
+- id: EQ-08-09
+  name: Inductive Conformal Prediction Distribution-Free UQ Interval
+  formula: q_(1-alpha) = Quantile_(1-alpha)(|y_i - y_hat_i| / sigma_hat_i); I(x*) = [y_hat(x*) - q_(1-alpha)*sigma_hat(x*), y_hat(x*) + q_(1-alpha)*sigma_hat(x*)]
+  variables:
+  - surrogate_conformal_coverage_pct
+  - surrogate_gp_uq_rel_std_pct
+  validity_bounds: Exchangeable calibration holdout set; guarantees finite-sample coverage >= 90% without Gaussian residual assumptions
+  evidence:
+  - id: "053"
+    pages:
+    - 8
+    - 15
+    level: AI / SURROGATE BENCHMARK
+    note: Inductive conformal prediction 95% intervals validated on gas-turbine ANN test surfaces (Sec.3.2 p.8, Sec.4 p.15)
+- id: EQ-08-10
+  name: Pressure-Homotopy PINN Frozen-Field vs Full Adjoint Sensitivity Boundary
+  formula: dJ(theta*(q), q)/dq = J_q + J_theta * (dtheta*/dq); E_p,s = 100 * sqrt((1/N_s)*sum(((p_theta(z_s,i) - p*_s,i)/p_t,in)^2))
+  variables:
+  - surrogate_final_physics_reverify_required
+  - surrogate_model_type
+  validity_bounds: Alternating frozen-field PINN omits coupled adjoint term and solves 2D inviscid Euler; independent viscous forward CFD re-verification
+    is mandatory
+  evidence:
+  - id: "049"
+    pages:
+    - 8
+    - 15
+    level: AI / SURROGATE BENCHMARK + CFD/FEA
+    note: Eq.(13)-(14) p.8 PNG & Sec.7 p.15 mandatory SharC forward verification
+- id: EQ-08-11
+  name: Generative Inverse Diffusion / cINN Multi-Target Filter & Relative Error
+  formula: RMSE_PR = sqrt((1/N_test)*sum(((PR_act,i - PR_tar,i)/PR_tar,i)^2)); log p_theta(X|Y) = sum(log p(f_theta(x,y)) + log|det(df_theta/dx)|)
+  variables:
+  - surrogate_final_physics_reverify_required
+  - PR_c
+  - eta_c_is
+  - mdot_air_kg_s
+  - N_des_rpm
+  validity_bounds: Generative 3D blade candidates must pass 3D->1D meanline filter, off-design map check, DfAM >=45 deg, structural FEA and 3D
+    CFD
+  evidence:
+  - id: "046"
+    pages:
+    - 3
+    - 13
+    - 20
+    level: AI / SURROGATE BENCHMARK + CFD/FEA
+    note: Fig.1 p.3, Fig.7 & Eq.(17) p.13 PNG, p.20 CFD check
+  - id: "051"
+    pages:
+    - 7
+    - 15
+    level: AI / SURROGATE BENCHMARK + CFD/FEA
+    note: Eq.(12) cINN conditional log-likelihood
+- id: EQ-08-12
+  name: RL-Augmented Combustor Chemical Reactor Network (CRN) LBO Screening
+  formula: R_t = exp(-|T_t - T_c|/100) - 1; L_total = -J(theta) + lambda_V*L_V - lambda_H*L_H; Blowout if T_max(phi) < T_c
+  variables:
+  - phi_pz_decel_min_transient
+  - surrogate_final_physics_reverify_required
+  validity_bounds: Reduced-order 7-reactor Jet-A LBO screening validated vs LES CFD; must be verified on physical open/pressurized combustor rig
+  evidence:
+  - id: "052"
+    pages:
+    - 6
+    - 11
+    level: AI / SURROGATE BENCHMARK + CFD/FEA
+    note: Eq.(3)-(7) p.6 & p.11 0.14-0.46% error vs LES
+- id: EQ-08-13
+  name: Deterministic Verification Contract Veto Law (CFD Forge Architecture)
+  formula: Verdict = V_det(y_solver, G_01_08) in {ACCEPT, REJECT, INCONCLUSIVE, PENDING_3D_SOLVE}; Authority(LLM -> Verdict) = 0
+  variables:
+  - llm_gate_self_approval_allowed
+  - total_hard_gates_failed_count
+  - remote_3d_honest_pending_enforced
+  validity_bounds: Universal across all 102 HARD_BLOCK gates (GATE-01..08) and all 7 live 3D remote solver gates
+  evidence:
+  - id: "060"
+    pages:
+    - 3
+    - 6
+    - 15
+    level: AI / SURROGATE BENCHMARK + CFD/FEA
+    note: Table 1 p.3 & Fig.1 p.6 PNG blocking 12/13 LLM false acceptances
+- id: EQ-08-14
+  name: Local-Only Ontology-Constrained RAG & Cohen's Kappa Reliability Bound
+  formula: "kappa = (p_0 - p_e) / (1 - p_e) >= llm_ontology_rag_kappa_min; Corpus = Verified_SHA256(fulltext.sqlite + bang-chung.md) \\ {#032,\
+    \ #099_sizing, #072_aero}"
+  variables:
+  - llm_rag_backend_local_only
+  - llm_web_search_enabled
+  - llm_ontology_rag_kappa_min
+  - llm_rag_sha256_verified_pct
+  - llm_rag_prohibited_ids_blocked
+  validity_bounds: Local SQLite FTS5 BM25 + Topic Router ontology filter; disabling open-web RAG prevents kappa collapse 0.454 -> 0.109 and lifts
+    agreement to 0.660
+  evidence:
+  - id: "078"
+    pages:
+    - 24
+    level: AI / SURROGATE BENCHMARK
+    note: Fig.15 p.24 PNG exact Cohen kappa comparison across Configs A-D
+  - id: "076"
+    pages:
+    - 10
+    - 30
+    level: AI / SURROGATE BENCHMARK
+    note: Domain RAG corpus bounding
+- id: EQ-08-15
+  name: Typed MCP Tool-Calling Grounding & Bounded Reflection Budget
+  formula: NumericCall -> DeterministicTool_MCP(typed_args, SAE_023459); k_refl <= llm_max_reflection_iters <= 10; Tokens_session <= llm_max_tokens_per_session
+  variables:
+  - llm_numeric_text_arithmetic_allowed
+  - llm_mcp_tool_schema_validation_enforced
+  - llm_max_reflection_iters
+  - llm_max_tokens_per_session
+  - llm_citation_grounding_rate_pct
+  - llm_station_numbering_sae_as755_locked
+  validity_bounds: Eliminates 80% text-only fabrication and prevents ChatCFD/Foam-Agent runaway reflection loops
+  evidence:
+  - id: "073"
+    pages:
+    - 1
+    - 5
+    level: AI / SURROGATE BENCHMARK + CFD/FEA
+    note: MCP 98.5% parsing / 100% compliance vs 80% fabrication
+  - id: "055"
+    pages:
+    - 10
+    level: AI / SURROGATE BENCHMARK + CFD/FEA
+    note: Fig.5 p.10 PNG token & reflection saturation
+  - id: "056"
+    pages:
+    - 1
+    level: AI / SURROGATE BENCHMARK + CFD/FEA
+    note: MCP composable tool services
+  - id: "062"
+    pages:
+    - 3
+    - 5
+    - 6
+    level: AI / SURROGATE BENCHMARK
+    note: Tool-calling & station-mapping guard
+- id: EQ-08-16
+  name: Edge-Cloud Security Partitioning & Read-Only Artifact Protection
+  formula: CloudPayload = AbstractedJSON(params, gate_deltas, local_citations); LocalEdgeOnly = {STEP, STL, GCode, API_Keys, RawCAD}
+  variables:
+  - llm_cad_geometry_upload_blocked
+  - llm_api_key_storage_mode
+  - llm_api_key_redacted_in_logs
+  - lpbf_gcode_runtime_write_locked
+  - audit_trail_sha256_ledger_enabled
+  validity_bounds: Protects IP, credentials and physical LPBF toolpaths across all Cloud LLM and Remote Worker interactions
+  evidence:
+  - id: '118'
+    pages:
+    - 13
+    level: AI / SURROGATE BENCHMARK + RIG TEST
+    note: Sec.5.4 p.13 read-only G-code & edge-cloud sensitive geometry isolation
+  - id: "079"
+    pages:
+    - 6
+    level: AI / SURROGATE BENCHMARK + RIG TEST
+    note: Pre-execution deterministic diff check
+- id: EQ-08-17
+  name: Hybrid Job Bundle SHA-256 Manifest, Allowlist Import & Zero Template Drift
+  formula: 'forall f in Bundle: SHA256(f) == manifest[f]; ImportPath in {cad/step/*.step, fea/*.json|csv, cfd/*.json|csv}; |BC_tpl - BC_state|/|BC_state|
+    * 100 <= 0.1%'
+  variables:
+  - job_bundle_manifest_sha256_verified
+  - job_bundle_import_allowlist_enforced
+  - job_bundle_size_max_pct_limit
+  - job_bundle_template_drift_max_pct
+  validity_bounds: Portable Windows Desktop <-> Google Colab / Cloud Ubuntu VM / WSL2 exchange protocol (v1.0 ZIP bundle, v1.1 TLS/SSH API)
+  evidence:
+  - id: "060"
+    pages:
+    - 6
+    level: AI / SURROGATE BENCHMARK + CFD/FEA
+    note: Reproducible archived case ledger
+  - id: JE180_INTERNAL
+    pages:
+    - 1
+    level: 0D/1D
+    note: cloud/package_cloud_bundle.py, cloud/import_cloud_results.py & cfd/validate_solver_contracts.py
+- id: EQ-08-18
+  name: Master Parameter Graph SSOT & JE-180 Golden Benchmark Regression Tolerance
+  formula: '|F_SLS,new - 800.0|/800.0 * 100 <= 0.5%; |TSFC_tot,new - 0.127672|/0.127672 * 100 <= 0.5%; JE180_tests_pass >= 27; val_err == 0; val_warn
+    == 0'
+  variables:
+  - golden_je180_tests_passed_count
+  - golden_je180_thrust_drift_pct
+  - golden_je180_tsfc_drift_pct
+  - master_graph_validation_errors
+  - master_graph_validation_warnings
+  - master_graph_bus_vars_synced_count
+  validity_bounds: Mandatory continuous regression check on every MVP v1.0->v1.2 code change; JE-180 code & data remain read-only
+  evidence:
+  - id: "060"
+    pages:
+    - 15
+    level: AI / SURROGATE BENCHMARK + CFD/FEA
+    note: Automated deterministic regression replay
+  - id: JE180_INTERNAL
+    pages:
+    - 1
+    level: 0D/1D
+    note: "27/27 JE-180 golden unit tests and 00_SCHEMA_CONTRACT.md Decision #8 (immutable Golden Benchmark)"
+gates:
+- id: GATE-08-01
+  name: Master parameter graph integrity, zero warnings, 32/32 bus sync & 100% valid PDF coverage
+  expression: (master_graph_subsystems_loaded == 8) and (master_graph_validation_errors == 0) and (master_graph_validation_warnings == 0) and
+    (master_graph_bus_vars_synced_count == 32) and (master_graph_pdf_coverage_pct >= 99.9)
+  severity: HARD_BLOCK
+  evidence:
+  - id: "060"
+    pages:
+    - 3
+    level: AI / SURROGATE BENCHMARK + CFD/FEA
+    note: Zero contract errors across registered family
+  - id: JE180_INTERNAL
+    pages:
+    - 1
+    level: 0D/1D
+    note: validate_specs.py --all --merge-graph 0 errors / 0 warnings / 8 subsystems
+- id: GATE-08-02
+  name: Native PySide6 desktop architecture, MVC decoupling, immutable SSOT, DATA_GAP_P0 badges & <2 s local SLA
+  expression: (app_ui_framework == 'PySide6_Qt6_native_Windows') and (viewport_3d_backend in ('pyvista_vtk_embedded_qt', 'qt3d_lightweight_fallback',
+    'offscreen_multiview_png')) and (mvc_solver_ui_decoupled == True) and (design_state_immutable_ssot == True) and (ui_data_gap_p0_badges_visible
+    == True) and (local_fast_pipeline_target_max_s <= 2.0) and (local_fast_pipeline_time_s <= local_fast_pipeline_target_max_s) and (local_app_ram_limit_pct
+    <= 70.0) and (local_app_ram_usage_pct <= local_app_ram_limit_pct)
+  severity: HARD_BLOCK
+  evidence:
+  - id: "066"
+    pages:
+    - 15
+    - 37
+    level: AI / SURROGATE BENCHMARK
+    note: Decoupled deterministic-agentic software architecture
+  - id: "067"
+    pages:
+    - 1
+    - 5
+    level: AI / SURROGATE BENCHMARK
+    note: Interactive latency limits in aerospace desktop copilot
+  - id: '113'
+    pages:
+    - 14
+    - 15
+    level: TỔNG QUAN
+    note: Explicit UI epistemic gap visualization
+- id: GATE-08-03
+  name: Outer cross-subsystem MDA coupling convergence (L1..L8) & zero failed physical HARD_BLOCK gates
+  expression: (coupled_mda_converged == True) and (coupled_mda_tol_max <= 0.002) and (coupled_mda_residual_rel <= coupled_mda_tol_max) and (total_hard_gates_failed_count
+    == 0)
+  severity: HARD_BLOCK
+  evidence:
+  - id: '112'
+    pages:
+    - 6
+    level: TỔNG QUAN
+    note: Residual/imbalance convergence verification
+  - id: "060"
+    pages:
+    - 3
+    - 15
+    level: AI / SURROGATE BENCHMARK + CFD/FEA
+    note: Zero failed deterministic gates required
+- id: GATE-08-04
+  name: Cross-subsystem immutable physical, control & manufacturing safety locks (04, 06, 07 invariants)
+  expression: (in718_rotor_allowed == False) and (ai_in_fadec_loop_allowed == False) and (digital_twin_enabled_ground_only == True) and (dfam_hot_hollow_lattice_prohibited
+    == True) and (qa_density_alone_sufficient == False) and (lpbf_gcode_runtime_write_locked == True) and (lpbf_machine_recal_required == True)
+  severity: HARD_BLOCK
+  evidence:
+  - id: "064"
+    pages:
+    - 27
+    level: AI / SURROGATE BENCHMARK + CFD/FEA
+    note: Blocks cooled-blade IN718 precedent from leaking to uncooled micro-turbojet rotor
+  - id: '117'
+    pages:
+    - 23
+    - 24
+    level: TỔNG QUAN
+    note: Blocks cross-machine LPBF transfer without recalibration
+  - id: '118'
+    pages:
+    - 13
+    level: AI / SURROGATE BENCHMARK + RIG TEST
+    note: Locks G-code read-only
+- id: GATE-08-05
+  name: MDO objective weight normalization & bounded semi-autonomous local iteration cap (<=15)
+  expression: (abs((mdo_objective_weight_tsfc + mdo_objective_weight_mass + mdo_objective_weight_part_count + mdo_objective_weight_margin) - 1.0)
+    <= 0.001) and (mdo_local_autonomous_iters_max <= 15) and (mdo_local_autonomous_iters_used <= mdo_local_autonomous_iters_max)
+  severity: HARD_BLOCK
+  evidence:
+  - id: "004"
+    pages:
+    - 4
+    - 14
+    level: ENGINE HOT-FIRE + MÔ PHỎNG
+    note: Normalized multi-objective Pareto formulation
+  - id: "055"
+    pages:
+    - 10
+    level: AI / SURROGATE BENCHMARK + CFD/FEA
+    note: Fig.5f diminishing-returns cap preventing runaway reflection
+  - id: '116'
+    pages:
+    - 12
+    - 63
+    level: AI / SURROGATE BENCHMARK
+    note: Bounded autonomous loop curbing iterative editing drift
+- id: GATE-08-06
+  name: Surrogate / PINN / Diffusion OOD Mahalanobis guard (<=3.5), UQ bounds (<=5%), CV/Conformal checks & mandatory physics re-verification
+    (non-null when surrogate active)
+  expression: (surrogate_final_physics_reverify_required == True) and (surrogate_ood_mahalanobis_max <= 3.5) and (surrogate_gp_uq_threshold_pct
+    <= 5.0) and ((surrogate_model_type == 'none_direct_physics_only') or ((surrogate_ood_mahalanobis_dist is not None) and (surrogate_ood_mahalanobis_dist
+    <= surrogate_ood_mahalanobis_max) and (surrogate_gp_uq_rel_std_pct is not None) and (surrogate_gp_uq_rel_std_pct <= surrogate_gp_uq_threshold_pct)
+    and (surrogate_cv_nrmse_pct is not None) and (surrogate_cv_nrmse_pct <= 10.0) and (surrogate_conformal_coverage_pct is not None) and (surrogate_conformal_coverage_pct
+    >= 90.0)))
+  severity: HARD_BLOCK
+  evidence:
+  - id: "048"
+    pages:
+    - 3
+    level: AI / SURROGATE BENCHMARK
+    note: Alg.1 GP variance threshold fallback
+  - id: "049"
+    pages:
+    - 8
+    - 15
+    level: AI / SURROGATE BENCHMARK + CFD/FEA
+    note: Mandatory forward CFD after PINN
+  - id: "051"
+    pages:
+    - 15
+    level: AI / SURROGATE BENCHMARK + CFD/FEA
+    note: CV NRMSE <= 10%
+  - id: "053"
+    pages:
+    - 8
+    - 15
+    level: AI / SURROGATE BENCHMARK
+    note: Inductive conformal prediction 95% UQ intervals (p.8, 15) & MAD-OPT Mahalanobis bounds
+  - id: '113'
+    pages:
+    - 15
+    - 18
+    level: TỔNG QUAN
+    note: Fig.9a Mahalanobis OOD guard & PINN != CFD
+- id: GATE-08-07
+  name: Anti-hallucination, exclusive deterministic gate veto & typed MCP tool-calling lock
+  expression: (llm_gate_self_approval_allowed == False) and (llm_numeric_text_arithmetic_allowed == False) and (llm_mcp_tool_schema_validation_enforced
+    == True) and (llm_out_of_scope_refusal_enabled == True) and (llm_station_numbering_sae_as755_locked == True) and (llm_max_reflection_iters
+    <= 10) and (llm_citation_grounding_rate_pct >= 95.0)
+  severity: HARD_BLOCK
+  evidence:
+  - id: "060"
+    pages:
+    - 3
+    - 6
+    level: AI / SURROGATE BENCHMARK + CFD/FEA
+    note: Prevents 12/13 LLM false CFD acceptances
+  - id: "073"
+    pages:
+    - 1
+    - 5
+    level: AI / SURROGATE BENCHMARK + CFD/FEA
+    note: Eliminates 80% hallucination via MCP tools
+  - id: "062"
+    pages:
+    - 3
+    - 5
+    - 6
+    level: AI / SURROGATE BENCHMARK
+    note: Prevents text-only math errors & station numbering confusion
+  - id: '116'
+    pages:
+    - 11
+    - 12
+    level: AI / SURROGATE BENCHMARK
+    note: Addresses MIT L.1-L.2
+- id: GATE-08-08
+  name: Local-only ontology-constrained RAG & hard prohibition of open-web search
+  expression: (llm_rag_backend_local_only == True) and (llm_web_search_enabled == False) and (llm_rag_prohibited_ids_blocked == True) and (llm_rag_sha256_verified_pct
+    >= 100.0) and (llm_ontology_rag_kappa_min >= 0.60)
+  severity: HARD_BLOCK
+  evidence:
+  - id: "078"
+    pages:
+    - 24
+    level: AI / SURROGATE BENCHMARK
+    note: 'Fig.15 p.24 PNG: web RAG collapses Cohen kappa 0.454 -> 0.109; ontology local RAG attains 0.660'
+  - id: "076"
+    pages:
+    - 10
+    - 30
+    level: AI / SURROGATE BENCHMARK
+    note: Verified local RAG corpus grounding
+- id: GATE-08-09
+  name: API key hygiene outside repo/logs, Edge-Cloud CAD privacy lock & immutable SHA-256 audit ledger
+  expression: (llm_api_key_storage_mode == 'os_env_or_windows_keyring_outside_repo') and (llm_api_key_redacted_in_logs == True) and (llm_cad_geometry_upload_blocked
+    == True) and (audit_trail_sha256_ledger_enabled == True)
+  severity: HARD_BLOCK
+  evidence:
+  - id: '118'
+    pages:
+    - 13
+    level: AI / SURROGATE BENCHMARK + RIG TEST
+    note: Sec.5.4 p.13 edge-cloud CAD/toolpath confidentiality
+  - id: "060"
+    pages:
+    - 6
+    - 15
+    level: AI / SURROGATE BENCHMARK + CFD/FEA
+    note: Tamper-evident session ledger
+- id: GATE-08-10
+  name: Hybrid Job Bundle SHA-256 manifest, safe allowlist import, <1 MB budget & zero template drift (<=0.1%)
+  expression: (job_bundle_manifest_sha256_verified == True) and (job_bundle_import_allowlist_enforced == True) and (job_bundle_size_max_pct_limit
+    <= 100.0) and (job_bundle_template_drift_max_pct <= 0.1) and (remote_ssh_api_tls_mfa_enforced == True)
+  severity: HARD_BLOCK
+  evidence:
+  - id: "055"
+    pages:
+    - 4
+    level: AI / SURROGATE BENCHMARK + CFD/FEA
+    note: Structured template/BC verification
+  - id: '118'
+    pages:
+    - 13
+    level: AI / SURROGATE BENCHMARK + RIG TEST
+    note: Secure local-remote artifact control
+  - id: JE180_INTERNAL
+    pages:
+    - 1
+    level: 0D/1D
+    note: cloud/package_cloud_bundle.py & cloud/import_cloud_results.py
+- id: GATE-08-11
+  name: Strict 3D solver honesty (PENDING_3D_SOLVE), partial-import evidence parity & live CFD mass-balance (<=0.5%) / y+ (<=5.0) checks
+  expression: (remote_3d_honest_pending_enforced == True) and (remote_3d_gates_passed_count >= 0) and (remote_3d_gates_pending_count >= 0) and
+    ((remote_3d_gates_passed_count + remote_3d_gates_pending_count) <= remote_3d_job_queue_count) and ((remote_cfd_mass_balance_err_max_pct is
+    None) or (remote_cfd_mass_balance_err_max_pct <= 0.5)) and ((remote_cfd_yplus_max is None) or (remote_cfd_yplus_max <= 5.0)) and ((remote_3d_gates_passed_count
+    == 0) or ((remote_cfd_mass_balance_err_max_pct is not None) and (remote_cfd_yplus_max is not None)) or (remote_ross_completed == True) or
+    (calculix_3d_inherent_strain_verified == True)) and ((remote_3d_gates_passed_count <= 3) or ((remote_cfd_mass_balance_err_max_pct is not None)
+    and (remote_cfd_yplus_max is not None))) and ((remote_3d_job_queue_count == 0) or (remote_3d_gates_passed_count < remote_3d_job_queue_count)
+    or ((remote_cfd_mass_balance_err_max_pct is not None) and (remote_cfd_yplus_max is not None) and (remote_ross_completed == True) and (calculix_3d_inherent_strain_verified
+    == True)))
+  severity: HARD_BLOCK
+  evidence:
+  - id: "060"
+    pages:
+    - 3
+    - 21
+    - 22
+    level: AI / SURROGATE BENCHMARK + CFD/FEA
+    note: Mass-balance, wall y+ audit and honest acceptance separation
+  - id: "055"
+    pages:
+    - 1
+    level: AI / SURROGATE BENCHMARK + CFD/FEA
+    note: Execution success != physical fidelity (68.12%)
+- id: GATE-08-12
+  name: System-level coupled KPI feasibility envelope across L8_MDO_TRANSIENT_ENV, L8_MDO_DFAM_COST & rotor/cycle bus
+  expression: (SM_0D_pct >= 12.0) and (sm_transient_min_pct >= 5.0) and (phi_pz_decel_min_transient >= 0.42) and (t_snap_accel_75_100_s <= 5.0)
+    and (t_snap_decel_100_50_s <= 4.0) and (imp_disk_burst_ratio_100pct >= 1.20) and (turb_disk_burst_ratio_100pct >= 1.20) and (rotor_margin_bending_above_107pct
+    >= 20.0) and (total_major_part_count <= 60) and (dfam_overhang_lt45_area_pct <= 0.50)
+  severity: HARD_BLOCK
+  evidence:
+  - id: "004"
+    pages:
+    - 4
+    - 14
+    level: ENGINE HOT-FIRE + MÔ PHỎNG
+    note: Coupled system-level engine performance & safety envelope
+  - id: "021"
+    pages:
+    - 3
+    - 7
+    level: CFD/FEA + RIG TEST
+    note: Multidisciplinary aero-structural feasibility
+- id: GATE-08-13
+  name: Immutable JE-180 Golden Benchmark regression protection (27/27 tests PASS & <=0.5% thrust/TSFC drift)
+  expression: (golden_je180_tests_passed_count >= 27) and (golden_je180_thrust_drift_pct <= 0.5) and (golden_je180_tsfc_drift_pct <= 0.5)
+  severity: HARD_BLOCK
+  evidence:
+  - id: "079"
+    pages:
+    - 6
+    level: AI / SURROGATE BENCHMARK + RIG TEST
+    note: Automated regression diff gate
+  - id: JE180_INTERNAL
+    pages:
+    - 1
+    level: 0D/1D
+    note: 27/27 protected JE-180 golden benchmark unit tests
+- id: GATE-08-14
+  name: "Human-in-the-Loop (HITL) Design Freeze gate requiring full 3D CFD/FEA/ROSS, Inherent Strain, HIL & Build Plate #0 sign-off"
+  expression: (not design_freeze_hitl_signoff_requested) or ((design_freeze_engineer_signed == True) and (remote_dispatch_hitl_approved == True)
+    and (total_hard_gates_failed_count == 0) and (remote_3d_job_queue_count >= 1) and (remote_3d_gates_pending_count == 0) and (remote_3d_gates_passed_count
+    == remote_3d_job_queue_count) and (remote_cfd_mass_balance_err_max_pct is not None) and (remote_cfd_yplus_max is not None) and (remote_ross_completed
+    == True) and (calculix_3d_inherent_strain_verified == True) and (hil_verification_completed == True) and (qa_build_plate_zero_qualified ==
+    True))
+  severity: HARD_BLOCK
+  evidence:
+  - id: "060"
+    pages:
+    - 3
+    - 21
+    level: AI / SURROGATE BENCHMARK + CFD/FEA
+    note: Strict physical/3D evidence completeness before release
+  - id: "064"
+    pages:
+    - 42
+    level: AI / SURROGATE BENCHMARK + CFD/FEA
+    note: Expert sign-off gate
+  - id: '114'
+    pages:
+    - 6
+    - 26
+    level: TỔNG QUAN
+    note: Mandatory human supervision & experimental verification
+- id: GATE-08-15
+  name: Honest PENDING_3D_SOLVE & low-TRL (<5) advisory warning until live 3D CFD/FEA/ROSS results are imported
+  expression: (remote_3d_gates_pending_count == 0) and (system_tr_level_current >= 5)
+  severity: WARNING
+  evidence:
+  - id: "060"
+    pages:
+    - 6
+    - 21
+    level: AI / SURROGATE BENCHMARK + CFD/FEA
+    note: Distinguish preliminary/template state from verified 3D solver sign-off
+  - id: '113'
+    pages:
+    - 14
+    - 18
+    level: TỔNG QUAN
+    note: TRL honesty for aeronautical evidence
+- id: GATE-08-16
+  name: Multi-fidelity surrogate readiness warning (alerts when HF-LF correlation or CV NRMSE is still uncalibrated/null)
+  expression: (surrogate_hf_lf_correlation_r is not None) and (surrogate_hf_lf_correlation_r >= 0.70) and (surrogate_cv_nrmse_pct is not None)
+    and (surrogate_cv_nrmse_pct <= 5.0)
+  severity: WARNING
+  evidence:
+  - id: "050"
+    pages:
+    - 7
+    - 8
+    level: AI / SURROGATE BENCHMARK + CFD/FEA
+    note: MSFO LF-HF correlation check
+  - id: "051"
+    pages:
+    - 15
+    level: AI / SURROGATE BENCHMARK + CFD/FEA
+    note: MF-IDACE cross-validation error check
+- id: GATE-08-17
+  name: HITL approval pending & Cloud LLM token-budget advisory warning
+  expression: (llm_discrete_action_hitl_approved == True) and (remote_dispatch_hitl_approved == True) and (llm_max_tokens_per_session <= 200000)
+  severity: WARNING
+  evidence:
+  - id: "055"
+    pages:
+    - 10
+    level: AI / SURROGATE BENCHMARK + CFD/FEA
+    note: Token budget discipline (~192k ChatCFD benchmark)
+  - id: "072"
+    pages:
+    - 7
+    - 10
+    level: AI / SURROGATE BENCHMARK
+    note: Human-in-the-loop review required to counterbalance LLM anchoring
+coupling_loops:
+- id: L8_MDO_TRANSIENT_ENV
+  from_subsystem: 06_inlet_nozzle_control
+  to_subsystem: 08_software_arch_llm_mdo
+  variables:
+  - t_ground_start_idle_s
+  - t_snap_accel_75_100_s
+  - t_slam_accel_50_100_s
+  - t_snap_decel_100_50_s
+  - sm_transient_min_pct
+  - phi_pz_decel_min_transient
+  - fadec_loop_dt_ms
+  - hil_verification_completed
+  convergence_criterion: All 13 HARD_BLOCK gates GATE-06-01..13 PASS & GATE-08-12 transient envelope satisfied
+- id: L8_MDO_DFAM_COST
+  from_subsystem: 07_dfam_mfg_qa
+  to_subsystem: 08_software_arch_llm_mdo
+  variables:
+  - total_major_part_count
+  - lpbf_monolith_count
+  - engine_dry_mass_total_kg
+  - buy_to_fly_ratio_am
+  - dfam_overhang_lt45_area_pct
+  - distortion_max_pct_of_cnc_stock
+  - lpbf_ved_J_mm3
+  - qa_build_plate_zero_qualified
+  convergence_criterion: All 14 HARD_BLOCK gates GATE-07-01..14 PASS & GATE-08-12 DfAM/part-count targets satisfied
+- id: L8_MDO_FEEDBACK_CYCLE
+  from_subsystem: 08_software_arch_llm_mdo
+  to_subsystem: 01_cycle_thermo_cht
+  variables:
+  - PR_c
+  - Tt4_K
+  - mdot_air_kg_s
+  - F_sls_target_N
+  - OD_max_m
+  convergence_criterion: coupled_mda_residual_rel <= 0.002 & GATE-01-01..11 PASS
+- id: L8_MDO_FEEDBACK_COMP
+  from_subsystem: 08_software_arch_llm_mdo
+  to_subsystem: 02_compressor_diffuser
+  variables:
+  - N_des_rpm
+  - D2_imp_m
+  - eta_c_is
+  - tip_clearance_hot_m
+  convergence_criterion: abs(delta_eta_c_is) < 0.002 & remote 3D SU2 G4.1 parity when imported
+- id: L8_MDO_FEEDBACK_COMB
+  from_subsystem: 08_software_arch_llm_mdo
+  to_subsystem: 03_combustor_injection
+  variables:
+  - combustor_dp_frac
+  - eta_b
+  - pattern_factor_otdf
+  convergence_criterion: GATE-03-01..13 PASS & OpenFOAM reactingFoam G4.2 parity when imported
+- id: L8_MDO_FEEDBACK_TURB
+  from_subsystem: 08_software_arch_llm_mdo
+  to_subsystem: 04_turbine_hot_section
+  variables:
+  - A4_ngv_throat_m2
+  - eta_t_is
+  - turbine_AnN2_in2_rpm2
+  - ngv_throat_tol_pct
+  convergence_criterion: in718_rotor_allowed == False & GATE-04-01..12 PASS & SU2/CHT G4.3 parity when imported
+- id: L8_MDO_FEEDBACK_STRUCT
+  from_subsystem: 08_software_arch_llm_mdo
+  to_subsystem: 05_fea_rotordynamics
+  variables:
+  - stator_thermal_break_m
+  - secondary_air_bleed_frac
+  - bearing_lube_fuel_frac
+  - bearing_dmN_mm_rpm
+  - J_rotor_kg_m2
+  - m_rotor_kg
+  convergence_criterion: GATE-05-01..13 PASS & CalculiX G4.4 + ROSS G4.5 parity when imported
+- id: L8_MDO_FEEDBACK_CTRL
+  from_subsystem: 08_software_arch_llm_mdo
+  to_subsystem: 06_inlet_nozzle_control
+  variables:
+  - fuel_pump_tau_s
+  - fuel_pump_dead_time_s
+  - fadec_loop_dt_ms
+  - A9_geom_m2
+  convergence_criterion: ai_in_fadec_loop_allowed == False & GATE-06-01..13 PASS & S-duct/nozzle G5.1 parity when imported
+- id: L8_MDO_FEEDBACK_DFAM
+  from_subsystem: 08_software_arch_llm_mdo
+  to_subsystem: 07_dfam_mfg_qa
+  variables:
+  - lpbf_monolith_count
+  - total_major_part_count
+  - dfam_overhang_lt45_area_pct
+  - distortion_max_pct_of_cnc_stock
+  - lpbf_ved_J_mm3
+  convergence_criterion: lpbf_gcode_runtime_write_locked == True & GATE-07-01..14 PASS & CalculiX Inherent Strain verified
+pitfalls_and_exclusions:
+- id: "032"
+  severity: PROHIBITED_SOURCE
+  detail: Mismatched METU English Language Teaching thesis mislabeled as ECU thesis — 100% quarantined from local RAG, evidence, and schemas.
+- id: "099"
+  severity: PROHIBITED_SIZING
+  detail: Zhou et al. (2026) contains severe internal geometric/area contradiction (7x hole-to-tube ratio error, Fig.8 10x pressure typo) — banned
+    from sizing, gates and surrogate training.
+- id: "072"
+  severity: OUT_OF_DOMAIN_REFERENCE_ONLY
+  detail: NASA 20260002291 (10/REF) is an 8-participant ideation pilot for landing a fixed-wing aircraft on Mars — ZERO turbojet aero/structural/material
+    sizing data; cited ONLY for HITL review behavior and warning that LLM training-data anchoring reduces design diversity (48.5% vs 36.4% in
+    top-2 conventional categories, Table 6 p.7).
+- id: "060"
+  severity: CRITICAL_LLM_FAILURE_MODE
+  detail: CFD Forge p.3 PNG proves an LLM judging CFD evidence without deterministic gate verdicts falsely accepted 12 of 13 detectable planted
+    faults (92.3%), and repeated calls gave inconsistent corrective actions on 5/18 faults (p.22) — enforces llm_gate_self_approval_allowed ==
+    False.
+- id: "073"
+  severity: CRITICAL_LLM_FAILURE_MODE
+  detail: AgentAM Fig.1 p.5 PNG proves LLMs without local MCP deterministic tools fabricate 80% of numeric values — enforces llm_numeric_text_arithmetic_allowed
+    == False and strict typed MCP tool calls.
+- id: "078"
+  severity: CRITICAL_RAG_FAILURE_MODE
+  detail: Explainable Defect LLM Fig.15 p.24 PNG proves enabling unconstrained open-web RAG collapses diagnostic reliability Cohen kappa from
+    0.454 down to 0.109 (vs 0.660 with Ontology-constrained local RAG) — enforces llm_web_search_enabled == False.
+- id: "064"
+  severity: HOT_SECTION_MATERIAL_BOUNDARY
+  detail: MDO Agent Table 3 p.27 accepts Inconel 718 for an industrially cooled + TBC turbine blade (>40 bar) — strictly PROHIBITED from leaking
+    into uncooled micro-turbojet rotors (in718_rotor_allowed == False).
+- id: "062"
+  severity: STATION_NUMBERING_TRAP
+  detail: ReAct Gas Path Analysis Fig.1 p.3 PNG numbers stations 1-2-3-4-5 instead of SAE AS755 0-2-3-4-5-9 locked in 00_SCHEMA_CONTRACT.md, and
+    Table 3 p.6 shows LLMs mis-picking unmeasured turbine-inlet stations — enforces llm_station_numbering_sae_as755_locked == True.
+- id: "048"
+  severity: TABLE_ARITHMETIC_TYPO_AND_SCALE
+  detail: ActiveCompDesign Table 1 p.3 PNG prints row N_PT=150 with Number of runs=120 (<150) and Pre-training time=7020 s > Total time=6280 s;
+    industrial compressor model also omits micro-turbojet low-Re clearance losses.
+- id: "063"
+  severity: DIAGRAM_LOGIC_ERRATUM
+  detail: OpenFOAMGPT Fig.1 p.7 PNG swaps Yes/No branch labels on the 'Error' decision diamond (No -> Error logs, Yes -> Finish) — verify executable
+    state machine logic independently of schematic diagrams.
+- id: "046"
+  severity: SURROGATE_FIDELITY_AND_OOD_LIMIT
+  detail: "Generative Diffusion 3D impeller trained on 1D meanline labels only without splitter blades, diffuser or volute (p.5, 20), and DDPM\
+    \ (#054 p.29-30 PNG) suffers high multi-step inference latency and fails OOD extrapolation — mandatory OOD Mahalanobis guard + deterministic\
+    \ forward CFD re-verification."
+- id: "049"
+  severity: PINN_NOT_CFD_REPLACEMENT
+  detail: "Pressure-homotopy PINN solves 2D inviscid steady Euler with frozen-field partial derivative omitting full adjoint term (Eq.13 p.8 PNG);\
+    \ #115 validates only a 3 mm cold-air micro-EDM turbine; and #113 p.18 explicitly states PINNs are NOT a viable replacement for first-principle\
+    \ viscous 3D CFD solvers."
+- id: "055"
+  severity: EXECUTION_NEQ_PHYSICAL_FIDELITY
+  detail: "ChatCFD achieves 82.1% execution success and 97.4% summary narration fidelity across 315 cases but only 68.12% physical fidelity (p.1);\
+    \ #056 Foam-Agent 2.0 (88.2%) omits 3D rotating turbomachinery MRF/sliding meshes; and #114 Table 1 p.6 PNG confirms code execution does not\
+    \ establish physical accuracy."
+- id: '116'
+  severity: LLM_CAD_AND_SCALABILITY_LIMITS
+  detail: "MIT Part 1 Table 1 p.11-12 PNG documents 4 structural LLM limits (L.1 spatial/math, L.2 verification, L.3 multi-constraint scalability,\
+    \ L.4 iterative forgetting); #070 CAD-Llama is limited to sketch-extrude primitives; and #059 p.4 confirms LLMs cannot reliably generate CFD\
+    \ meshes — requiring deterministic ParaBlade/NURBS/CadQuery/Gmsh generators."
+- id: '118'
+  severity: SECURITY_AND_CROSS_MACHINE_TRANSFER
+  detail: "CMU #118 Sec.5.4 p.13 enforces read-only G-code protection and edge-cloud isolation (never uploading proprietary STEP/STL/G-code or\
+    \ API keys to Cloud LLM APIs); #117 p.23-24 strictly prohibits cross-machine LPBF ML/surrogate transfer without per-machine recalibration."
+data_gaps_p0:
+- gap_id: GAP-P0-MICRO-TURBOJET-SURROGATE-DATASET
+  description: "Local 118-PDF library contains zero standardized 3D CFD/CHT training datasets for 20-2000 N micro-turbojet stages capturing simultaneous\
+    \ miniature tip clearance, as-printed LPBF roughness (Ra 3-15 um), and low-Re effects (#046 uses 1D meanline labels without splitter/diffuser,\
+    \ #047 models closed industrial impellers, #049 solves 2D inviscid Euler, and #115 tests a 3 mm cold-air micro-EDM turbine)."
+  affected_parameters:
+  - surrogate_hf_lf_correlation_r
+  - surrogate_cv_nrmse_pct
+  - surrogate_ood_mahalanobis_dist
+  - surrogate_conformal_coverage_pct
+  fallback_policy: Ship MVP v1.0 in direct fast deterministic physics + NSGA-II/SLSQP mode; activate MSFO Co-Kriging / Active Learning only after
+    accumulating verified Remote 3D CFD samples under strict Mahalanobis OOD <= 3.5 & forward CFD re-verification.
+- gap_id: GAP-P0-LLM-MULTISUBSYSTEM-MDO-BENCHMARK
+  description: "No published empirical benchmark evaluates LLM multi-agent orchestration across all 8 tightly coupled turbojet subsystems 01<->08\
+    \ (#055/#056/#060 evaluate isolated OpenFOAM cases, #064 optimizes a single cooled blade, #065 modifies single machined parts, #072 is a Mars\
+    \ aircraft landing pilot, and #116 covers 2D vector/CAD/robotics benchmarks)."
+  affected_parameters:
+  - llm_citation_grounding_rate_pct
+  - llm_max_reflection_iters
+  - mdo_local_autonomous_iters_max
+  fallback_policy: "Restrict Cloud LLM Advisor to local-RAG diagnosis and bounded discrete architecture proposals with explicit (#ID, page) citations;\
+    \ enforce exclusive deterministic gate veto (GATE-01..08), <=5-10 loop cap, and mandatory engineer HITL approval."
+- gap_id: GAP-P0-REMOTE-3D-JE180-LIVE-SIGNOFF
+  description: All 7 heavy 3D verification gates of Golden Benchmark JE-180 (G3.1 STEP, G4.1-G4.5, G5.1) remain genuinely PENDING_3D_SOLVE awaiting
+    Google Colab / Cloud Ubuntu VM execution (local host has 3.94 GB RAM and VT-x=False).
+  affected_parameters:
+  - remote_3d_gates_passed_count
+  - remote_3d_gates_pending_count
+  - remote_cfd_mass_balance_err_max_pct
+  - remote_cfd_yplus_max
+  - system_tr_level_current
+  fallback_policy: Enforce remote_3d_honest_pending_enforced == True, display explicit PENDING_3D_SOLVE + TRL 3 badges (GATE-08-15), and hard-block
+    Design Freeze (GATE-08-14) until SHA-256 verified remote result bundles pass deterministic contract audits.
+- gap_id: GAP-P0-OEM12
+  description: Category 12 OEM Datasheets absent from local 118-PDF library (Kratos TDI-J85, PBS TJ100, P&W TJ150, EASA.E.098) — inherited P0
+    gap surfaced across the entire Desktop App UI.
+  affected_parameters:
+  - ui_data_gap_p0_badges_visible
+  - tsfc_total_tank_kg_N_h
+  - OD_max_m
+  - engine_dry_mass_total_kg
+  fallback_policy: Render persistent [External OEM / DATA_GAP_P0] badges in Desktop UI and force Cloud LLM Advisor to refuse fabricating unverified
+    OEM specs.
+ai_optimization_contract:
+  numerical_optimizer_vars:
+  - coupled_mda_relaxation_omega
+  - mdo_objective_weight_tsfc
+  - mdo_objective_weight_mass
+  - mdo_objective_weight_part_count
+  - mdo_objective_weight_margin
+  - mdo_pareto_population_size
+  - mdo_pareto_generations_max
+  - surrogate_active_learning_pretrain_n
+  llm_discrete_actions:
+  - trigger: (coupled_mda_converged == False) or (coupled_mda_residual_rel > coupled_mda_tol_max)
+    action: Switch outer MDA solver to damped Aitken under-relaxation (omega=0.4-0.5), identify dominant oscillating coupling loop (L1..L8), and
+      pause for engineer diagnostic review
+    evidence_ids:
+    - "062"
+    - "064"
+    - '112'
+    - '116'
+  - trigger: ((surrogate_ood_mahalanobis_dist is not None) and (surrogate_ood_mahalanobis_dist > surrogate_ood_mahalanobis_max)) or ((surrogate_gp_uq_rel_std_pct
+      is not None) and (surrogate_gp_uq_rel_std_pct > surrogate_gp_uq_threshold_pct))
+    action: Reject out-of-distribution / high-variance surrogate prediction, fall back to deterministic physics oracle, and queue HF 3D CFD infill
+      sample via 2-stage KD-tree + residual active learning
+    evidence_ids:
+    - "048"
+    - "054"
+    - '113'
+    - '115'
+  - trigger: (surrogate_hf_lf_correlation_r is not None) and (surrogate_hf_lf_correlation_r < 0.70)
+    action: Switch surrogate_model_type from global Co-Kriging to MSFO_CoKriging_DBSCAN_GP local HF-only Kriging or PBA_MultiSurrogate_Ensemble
+      to eliminate misleading low-fidelity bias
+    evidence_ids:
+    - "050"
+    - '112'
+    - '113'
+  - trigger: (local_app_ram_usage_pct > local_app_ram_limit_pct) or (local_fast_pipeline_time_s > local_fast_pipeline_target_max_s)
+    action: Switch viewport_3d_backend to qt3d_lightweight_fallback or offscreen_multiview_png, decimate interactive STL preview meshes, and enforce
+      background QThreadPool solver execution
+    evidence_ids:
+    - "065"
+    - "067"
+  - trigger: (remote_3d_gates_pending_count > 0) and (total_hard_gates_failed_count == 0) and (remote_dispatch_hitl_approved == False)
+    action: Export SHA-256 verified <1 MB Job Bundle (v1.0) for Google Colab / Cloud Ubuntu VM (SU2/OpenFOAM/CalculiX/ROSS), surface active DATA_GAP_P0
+      badges, and await explicit engineer HITL approval
+    evidence_ids:
+    - "056"
+    - "060"
+    - "063"
+  - trigger: (job_bundle_template_drift_max_pct > 0.1) or ((remote_cfd_mass_balance_err_max_pct is not None) and (remote_cfd_mass_balance_err_max_pct
+      > 0.5)) or ((remote_cfd_yplus_max is not None) and (remote_cfd_yplus_max > 5.0))
+    action: Enforce deterministic REJECT verdict, regenerate 3D templates strictly from immutable DesignState, refine wall-layer prism mesh (y+
+      <= 5), and escalate to human CFD engineer
+    evidence_ids:
+    - "055"
+    - "056"
+    - "060"
+    - "063"
+  - trigger: (llm_citation_grounding_rate_pct < 95.0) or (llm_rag_sha256_verified_pct < 100.0)
+    action: Halt LLM advisory output, re-verify fulltext.sqlite SHA-256 against bang-chung.md, keep llm_web_search_enabled == False, and emit
+      explicit 'chua du bang chung trong kho / DATA_GAP_P0' disclosure
+    evidence_ids:
+    - "073"
+    - "076"
+    - "078"
+    - '116'
+  - trigger: (mdo_local_autonomous_iters_used >= mdo_local_autonomous_iters_max) and (total_hard_gates_failed_count > 0)
+    action: Halt autonomous local loop before reflection saturation, present Pareto bottleneck diagnostics across 01..07, and propose cited discrete
+      architecture trades for engineer HITL decision
+    evidence_ids:
+    - "055"
+    - "064"
+    - "072"
+    - '116'
+  - trigger: (golden_je180_tests_passed_count < 27) or (golden_je180_thrust_drift_pct > 0.5) or (golden_je180_tsfc_drift_pct > 0.5)
+    action: Block software build/release, diff generalized solver outputs against read-only JE-180 Golden Benchmark (800 N / 0.12767 kg/(N*h)),
+      and restore unit/station contract parity
+    evidence_ids:
+    - "060"
+    - "079"
+    - '116'
+  - trigger: (design_freeze_hitl_signoff_requested == True) and ((design_freeze_engineer_signed == False) or (remote_dispatch_hitl_approved ==
+      False) or (total_hard_gates_failed_count > 0) or (remote_3d_job_queue_count < 1) or (remote_3d_gates_pending_count > 0) or (remote_3d_gates_passed_count
+      < remote_3d_job_queue_count) or (remote_cfd_mass_balance_err_max_pct is None) or (remote_cfd_yplus_max is None) or (remote_ross_completed
+      == False) or (calculix_3d_inherent_strain_verified == False) or (hil_verification_completed == False) or (qa_build_plate_zero_qualified
+      == False))
+    action: "Hard-block Design Freeze (GATE-08-14), export immutable SHA-256 audit ledger detailing missing 3D CFD/FEA/ROSS, Inherent Strain,\
+      \ HIL and Build Plate #0 evidence, and halt release until all physical sign-off gates pass"
+    evidence_ids:
+    - "060"
+    - "066"
+    - '114'
+    - '116'
+  prohibited_llm_actions:
+  - "Never self-approve Pass/Fail/Accept on ANY deterministic gate GATE-01..08 (#060 Table 1 p.3: LLM falsely accepted 12/13 planted CFD faults)"
+  - "Never perform thermodynamic, aerodynamic, structural, rotordynamic, GD&T, or LPBF VED arithmetic in free text — delegate 100% to typed local\
+    \ Python/MCP tools (#073 p.5: 80% hallucination; #062 p.5; #116 L.1-L.2)"
+  - "Never enable open-web search RAG (llm_web_search_enabled MUST stay False; #078 Fig.15 p.24: Cohen kappa collapses 0.454 -> 0.109)"
+  - "Never mark any 3D CFD/FEA/ROSS/STEP gate PASS from templates, 1D solvers, or surrogate/PINN/Diffusion predictions (#049 p.15; #055 p.1; #060\
+    \ p.3; #113 p.18; #114 p.6)"
+  - Never deploy any LLM, neural network, or surrogate inside the real-time 200 Hz FADEC control loop (ai_in_fadec_loop_allowed == False)
+  - "Never overwrite LPBF G-code/build files or upload proprietary raw STEP/STL CAD meshes or API keys to Cloud LLM APIs (#118 Sec.5.4 p.13)"
+  - "Never bypass explicit Human-in-the-Loop (HITL) approval before discrete architecture switches, heavy Remote 3D job dispatches, or Design\
+    \ Freeze / MRR sign-off (#064 p.42; #072 p.10)"
+  - "Never extrapolate GP/Co-Kriging/PINN/Diffusion predictions beyond OOD Mahalanobis threshold or across uncalibrated alloys/LPBF machines (#054\
+    \ p.29; #113 p.15; #117 p.23-24)"
+  - "Never recommend IN718 for an uncooled micro-turbojet turbine rotor (in718_rotor_allowed == False, overriding #064 Table 3 cooled-blade precedent)\
+    \ or closed hollow/lattice structures in hot sections"
+  - "Never cite prohibited #032, extract sizing/gates from #099, extract turbojet aero/structural parameters from 10/REF Mars-ideation #072, or\
+    \ fabricate missing DATA_GAP_P0 OEM/LMP/rig data"

@@ -1,0 +1,396 @@
+{
+  "metadata": {
+    "engine_code": "JE-180",
+    "control_loop_dt_ms": 5.0,
+    "control_loop_hz": 200.0,
+    "ai_in_control_loop": false,
+    "evidence_refs": [
+      "#027 p.44 (nonlinear shaft ODE)",
+      "#029 p.17 (fail-operational sensor synthesis + >98% command rate limit)",
+      "#013 p.18 (deceleration LBO floor FAR >= 0.014)",
+      "#040 p.12, 17 (transient acceleration & overspeed)",
+      "#089 p.16 (single-point EGT >10% low-RPM bias -> circumferential >=3-4 EGT probes)",
+      "#090 p.8, 15 (RPM sensor EMI shielding near ECU & mandatory HIL validation)",
+      "#102 p.5-9 & #109 p.9-11 (windmill air-start empirical envelope reserve, Decision D4)",
+      "#104 p.6, 13-16 (BLDC fuel-oil pump lag T=0.3 s / dead-time Td=0.6 s identification)",
+      "#105 p.21 & #114/#116/#118 (ground-only >=1 s Digital Twin; strictly zero AI in 200 Hz FADEC)"
+    ],
+    "hardware_instrumentation_and_hil_reqs": {
+      "egt_probe_ring": ">= 3-4 circumferential K-type Inconel-sheathed probes averaged (#089 p.16)",
+      "rpm_sensor_emi_protection": "Shielded twisted-pair Hall/reluctance harness physically routed away from BLDC/ECU switching stage + PMG 3-phase EMF backup (#090 p.8)",
+      "bldc_fuel_pump_max_lag_deadtime_spec": "Close-coupled to 12-vaporizer manifold; require bench-identified tau <= 0.050 s and transport dead-time Td <= 0.025 s so SnapDecel stays < 4.0 s (#104 p.6 ODE audit)",
+      "hil_verification_before_hotfire": "Mandatory Hardware-in-the-Loop (HIL) closed-loop verification of 200 Hz Min-Max governor & fault injection (#090 p.15)",
+      "windmill_start_reserve_D4": "Propane/torch-assist or electric reserve; MTE-D empirical kerosene light-off Ma0 0.045-0.315, FAR 2.38-7.78%, N_min 6000 rpm (#102 p.7-9); TR40 270 VDC BLDC benchmark up to 20,000 ft M=0.9 (#109 p.9-11)",
+      "offline_digital_twin_boundary": "Ground-station health monitoring at >= 1 s cycle only (#105 p.21); strictly prohibited inside 200 Hz flight-critical loop"
+    }
+  },
+  "limits": {
+    "N_idle_pct": 50.0,
+    "N_max_normal_pct": 100.0,
+    "N_overspeed_qual_pct": 107.0,
+    "N_hard_fuel_cut_pct": 108.5,
+    "block1_JE180A_al2618_caps": {
+      "N_initial_hotfire_cap_pct": 85.0,
+      "N_max_cap_pct": 90.0,
+      "N_max_cap_rpm": 57847.0,
+      "N_hard_fuel_cut_pct": 94.0,
+      "max_sea_level_mach": 0.5,
+      "max_Tt3_C": 200.0
+    },
+    "EGT_steady_max_C": 850.0,
+    "EGT_transient_limit_C": 865.0,
+    "SM_transient_min_gate_pct": 5.0,
+    "SM_schedule_design_floor_pct": 8.5,
+    "FAR_steady_idle_min_NASA_013": 0.014,
+    "FAR_decel_LBO_floor": 0.0098,
+    "phi_pz_decel_LBO_floor": 0.45,
+    "fuel_pump_tau_s": 0.035,
+    "fuel_pump_tau_max_spec_s": 0.05,
+    "fuel_pump_dead_time_nominal_s": 0.0,
+    "fuel_pump_dead_time_max_spec_s": 0.025,
+    "egt_thermocouple_tau_s": 0.3,
+    "egt_probe_count_min": 3
+  },
+  "steady_operating_table": [
+    {
+      "N_pct": 50,
+      "N_rpm": 32137.2,
+      "Pt3_bar": 1.7058,
+      "mdot_f_steady_g_s": 8.365,
+      "Wf_over_Pt3_g_s_bar": 4.904,
+      "FAR_steady": 0.01558,
+      "phi_pz_steady": 0.737,
+      "EGT_C": 577.6,
+      "Tt4_K": 915.7,
+      "SM_steady_pct": 31.38,
+      "F_net_N": 124.4
+    },
+    {
+      "N_pct": 55,
+      "N_rpm": 35350.9,
+      "Pt3_bar": 1.8621,
+      "mdot_f_steady_g_s": 8.933,
+      "Wf_over_Pt3_g_s_bar": 4.797,
+      "FAR_steady": 0.01464,
+      "phi_pz_steady": 0.692,
+      "EGT_C": 549.9,
+      "Tt4_K": 897.8,
+      "SM_steady_pct": 32.62,
+      "F_net_N": 154.3
+    },
+    {
+      "N_pct": 60,
+      "N_rpm": 38564.6,
+      "Pt3_bar": 2.0416,
+      "mdot_f_steady_g_s": 9.621,
+      "Wf_over_Pt3_g_s_bar": 4.713,
+      "FAR_steady": 0.01404,
+      "phi_pz_steady": 0.664,
+      "EGT_C": 532.1,
+      "Tt4_K": 890.3,
+      "SM_steady_pct": 33.2,
+      "F_net_N": 188.6
+    },
+    {
+      "N_pct": 65,
+      "N_rpm": 41778.4,
+      "Pt3_bar": 2.246,
+      "mdot_f_steady_g_s": 10.47,
+      "Wf_over_Pt3_g_s_bar": 4.662,
+      "FAR_steady": 0.01375,
+      "phi_pz_steady": 0.65,
+      "EGT_C": 522.7,
+      "Tt4_K": 891.6,
+      "SM_steady_pct": 33.18,
+      "F_net_N": 228.1
+    },
+    {
+      "N_pct": 70,
+      "N_rpm": 44992.1,
+      "Pt3_bar": 2.4772,
+      "mdot_f_steady_g_s": 11.496,
+      "Wf_over_Pt3_g_s_bar": 4.641,
+      "FAR_steady": 0.0137,
+      "phi_pz_steady": 0.648,
+      "EGT_C": 520.9,
+      "Tt4_K": 900.7,
+      "SM_steady_pct": 32.61,
+      "F_net_N": 273.4
+    },
+    {
+      "N_pct": 75,
+      "N_rpm": 48205.8,
+      "Pt3_bar": 2.7354,
+      "mdot_f_steady_g_s": 12.756,
+      "Wf_over_Pt3_g_s_bar": 4.663,
+      "FAR_steady": 0.0139,
+      "phi_pz_steady": 0.658,
+      "EGT_C": 527.5,
+      "Tt4_K": 918.2,
+      "SM_steady_pct": 31.64,
+      "F_net_N": 326.2
+    },
+    {
+      "N_pct": 80,
+      "N_rpm": 51419.5,
+      "Pt3_bar": 3.0194,
+      "mdot_f_steady_g_s": 14.37,
+      "Wf_over_Pt3_g_s_bar": 4.759,
+      "FAR_steady": 0.01441,
+      "phi_pz_steady": 0.682,
+      "EGT_C": 544.4,
+      "Tt4_K": 945.9,
+      "SM_steady_pct": 30.5,
+      "F_net_N": 388.9
+    },
+    {
+      "N_pct": 85,
+      "N_rpm": 54633.2,
+      "Pt3_bar": 3.3327,
+      "mdot_f_steady_g_s": 16.442,
+      "Wf_over_Pt3_g_s_bar": 4.933,
+      "FAR_steady": 0.01525,
+      "phi_pz_steady": 0.722,
+      "EGT_C": 572.6,
+      "Tt4_K": 984.7,
+      "SM_steady_pct": 29.07,
+      "F_net_N": 463.8
+    },
+    {
+      "N_pct": 90,
+      "N_rpm": 57847.0,
+      "Pt3_bar": 3.6807,
+      "mdot_f_steady_g_s": 19.133,
+      "Wf_over_Pt3_g_s_bar": 5.198,
+      "FAR_steady": 0.01651,
+      "phi_pz_steady": 0.781,
+      "EGT_C": 614.3,
+      "Tt4_K": 1036.9,
+      "SM_steady_pct": 27.2,
+      "F_net_N": 554.1
+    },
+    {
+      "N_pct": 95,
+      "N_rpm": 61060.7,
+      "Pt3_bar": 4.0719,
+      "mdot_f_steady_g_s": 22.719,
+      "Wf_over_Pt3_g_s_bar": 5.579,
+      "FAR_steady": 0.01835,
+      "phi_pz_steady": 0.868,
+      "EGT_C": 674.0,
+      "Tt4_K": 1107.1,
+      "SM_steady_pct": 24.66,
+      "F_net_N": 664.5
+    },
+    {
+      "N_pct": 100,
+      "N_rpm": 64274.4,
+      "Pt3_bar": 4.514,
+      "mdot_f_steady_g_s": 27.546,
+      "Wf_over_Pt3_g_s_bar": 6.102,
+      "FAR_steady": 0.02095,
+      "phi_pz_steady": 0.991,
+      "EGT_C": 756.8,
+      "Tt4_K": 1200.0,
+      "SM_steady_pct": 21.34,
+      "F_net_N": 800.0
+    },
+    {
+      "N_pct": 105,
+      "N_rpm": 67488.1,
+      "Pt3_bar": 4.9849,
+      "mdot_f_steady_g_s": 33.15,
+      "Wf_over_Pt3_g_s_bar": 6.65,
+      "FAR_steady": 0.02382,
+      "phi_pz_steady": 1.127,
+      "EGT_C": 845.9,
+      "Tt4_K": 1299.5,
+      "SM_steady_pct": 18.27,
+      "F_net_N": 947.1
+    }
+  ],
+  "acceleration_surge_egt_schedule": [
+    {
+      "N_pct": 50,
+      "Wf_max_g_s": 12.479,
+      "Wf_over_Pt3_max_g_s_bar": 6.852,
+      "SM_at_limit_pct": 15.98,
+      "Tt4_at_limit_K": 1209.1,
+      "EGT_at_limit_C": 845.0
+    },
+    {
+      "N_pct": 55,
+      "Wf_max_g_s": 14.094,
+      "Wf_over_Pt3_max_g_s_bar": 6.978,
+      "SM_at_limit_pct": 14.31,
+      "Tt4_at_limit_K": 1225.7,
+      "EGT_at_limit_C": 845.0
+    },
+    {
+      "N_pct": 60,
+      "Wf_max_g_s": 15.808,
+      "Wf_over_Pt3_max_g_s_bar": 7.053,
+      "SM_at_limit_pct": 12.73,
+      "Tt4_at_limit_K": 1241.6,
+      "EGT_at_limit_C": 845.0
+    },
+    {
+      "N_pct": 65,
+      "Wf_max_g_s": 17.596,
+      "Wf_over_Pt3_max_g_s_bar": 7.081,
+      "SM_at_limit_pct": 11.38,
+      "Tt4_at_limit_K": 1256.5,
+      "EGT_at_limit_C": 845.0
+    },
+    {
+      "N_pct": 70,
+      "Wf_max_g_s": 19.436,
+      "Wf_over_Pt3_max_g_s_bar": 7.07,
+      "SM_at_limit_pct": 10.46,
+      "Tt4_at_limit_K": 1269.6,
+      "EGT_at_limit_C": 845.0
+    },
+    {
+      "N_pct": 75,
+      "Wf_max_g_s": 21.34,
+      "Wf_over_Pt3_max_g_s_bar": 7.044,
+      "SM_at_limit_pct": 10.28,
+      "Tt4_at_limit_K": 1280.0,
+      "EGT_at_limit_C": 844.6
+    },
+    {
+      "N_pct": 80,
+      "Wf_max_g_s": 23.102,
+      "Wf_over_Pt3_max_g_s_bar": 6.955,
+      "SM_at_limit_pct": 11.05,
+      "Tt4_at_limit_K": 1280.0,
+      "EGT_at_limit_C": 837.3
+    },
+    {
+      "N_pct": 85,
+      "Wf_max_g_s": 24.917,
+      "Wf_over_Pt3_max_g_s_bar": 6.868,
+      "SM_at_limit_pct": 12.2,
+      "Tt4_at_limit_K": 1280.0,
+      "EGT_at_limit_C": 832.2
+    },
+    {
+      "N_pct": 90,
+      "Wf_max_g_s": 26.767,
+      "Wf_over_Pt3_max_g_s_bar": 6.783,
+      "SM_at_limit_pct": 13.64,
+      "Tt4_at_limit_K": 1280.0,
+      "EGT_at_limit_C": 829.3
+    },
+    {
+      "N_pct": 95,
+      "Wf_max_g_s": 28.639,
+      "Wf_over_Pt3_max_g_s_bar": 6.699,
+      "SM_at_limit_pct": 15.32,
+      "Tt4_at_limit_K": 1280.0,
+      "EGT_at_limit_C": 828.5
+    },
+    {
+      "N_pct": 100,
+      "Wf_max_g_s": 30.517,
+      "Wf_over_Pt3_max_g_s_bar": 6.615,
+      "SM_at_limit_pct": 17.2,
+      "Tt4_at_limit_K": 1280.0,
+      "EGT_at_limit_C": 828.5
+    },
+    {
+      "N_pct": 105,
+      "Wf_max_g_s": 32.368,
+      "Wf_over_Pt3_max_g_s_bar": 6.527,
+      "SM_at_limit_pct": 19.24,
+      "Tt4_at_limit_K": 1280.0,
+      "EGT_at_limit_C": 828.4
+    }
+  ],
+  "deceleration_lbo_schedule": [
+    {
+      "N_pct": 50,
+      "Wf_min_g_s": 4.966,
+      "Wf_over_Pt3_min_g_s_bar": 3.156,
+      "FAR_at_limit": 0.00895,
+      "phi_pz_at_limit": 0.423
+    },
+    {
+      "N_pct": 55,
+      "Wf_min_g_s": 5.621,
+      "Wf_over_Pt3_min_g_s_bar": 3.271,
+      "FAR_at_limit": 0.00895,
+      "phi_pz_at_limit": 0.423
+    },
+    {
+      "N_pct": 60,
+      "Wf_min_g_s": 6.294,
+      "Wf_over_Pt3_min_g_s_bar": 3.339,
+      "FAR_at_limit": 0.00895,
+      "phi_pz_at_limit": 0.423
+    },
+    {
+      "N_pct": 65,
+      "Wf_min_g_s": 6.983,
+      "Wf_over_Pt3_min_g_s_bar": 3.371,
+      "FAR_at_limit": 0.00895,
+      "phi_pz_at_limit": 0.423
+    },
+    {
+      "N_pct": 70,
+      "Wf_min_g_s": 7.691,
+      "Wf_over_Pt3_min_g_s_bar": 3.376,
+      "FAR_at_limit": 0.00895,
+      "phi_pz_at_limit": 0.423
+    },
+    {
+      "N_pct": 75,
+      "Wf_min_g_s": 8.416,
+      "Wf_over_Pt3_min_g_s_bar": 3.361,
+      "FAR_at_limit": 0.00895,
+      "phi_pz_at_limit": 0.423
+    },
+    {
+      "N_pct": 80,
+      "Wf_min_g_s": 9.16,
+      "Wf_over_Pt3_min_g_s_bar": 3.337,
+      "FAR_at_limit": 0.00895,
+      "phi_pz_at_limit": 0.423
+    },
+    {
+      "N_pct": 85,
+      "Wf_min_g_s": 9.926,
+      "Wf_over_Pt3_min_g_s_bar": 3.314,
+      "FAR_at_limit": 0.00895,
+      "phi_pz_at_limit": 0.423
+    },
+    {
+      "N_pct": 90,
+      "Wf_min_g_s": 10.713,
+      "Wf_over_Pt3_min_g_s_bar": 3.292,
+      "FAR_at_limit": 0.00895,
+      "phi_pz_at_limit": 0.423
+    },
+    {
+      "N_pct": 95,
+      "Wf_min_g_s": 11.519,
+      "Wf_over_Pt3_min_g_s_bar": 3.271,
+      "FAR_at_limit": 0.00895,
+      "phi_pz_at_limit": 0.423
+    },
+    {
+      "N_pct": 100,
+      "Wf_min_g_s": 12.344,
+      "Wf_over_Pt3_min_g_s_bar": 3.25,
+      "FAR_at_limit": 0.00895,
+      "phi_pz_at_limit": 0.423
+    },
+    {
+      "N_pct": 105,
+      "Wf_min_g_s": 13.184,
+      "Wf_over_Pt3_min_g_s_bar": 3.228,
+      "FAR_at_limit": 0.00895,
+      "phi_pz_at_limit": 0.423
+    }
+  ]
+}

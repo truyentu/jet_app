@@ -1,0 +1,448 @@
+{
+  "metadata": {
+    "engine_code": "JE-180",
+    "step": "Phase 4 Preliminary (Steps 4.4 & 4.5 Analytical/1D-2D Pre-Check)",
+    "verification_level": "ANALYTICAL_1D_2D_PRELIMINARY",
+    "gate_signoff_status": {
+      "G4_4_3D_FEA_Campbell_Creep": "PENDING_3D_SOLVE (requires CalculiX WSL2 + P0 LMP creep data)",
+      "G4_5_Full_ROSS_Timoshenko": "PRELIMINARY_1D_FEM_PASS (full ROSS Timoshenko sign-off pending WSL2)"
+    },
+    "evidence_refs": [
+      "#007 p.76 (Burst Speed formula sqrt(0.85*UTS_-3s/sigma_avg_hoop) >= 1.20)",
+      "#007 p.74, 79 (Goodman HCF >= 10 ksi = 68.95 MPa at -3sigma, Kt=1.35 & 3.0)",
+      "#039 p.21 (Soft damped Viton O-ring / spring mounts, shaft disp <= 12.7 um p-p)"
+    ],
+    "loop_L5_early_finding": "1D axisymmetric disk FEM proved a 20 mm through-bore in the hot turbine disk causes high bore hoop stress; locked NASA #039-style solid-center cob with bolted/Hirth stub-shaft interface for the axial turbine blisk (raises Burst Ratio to 1.43-1.50 and eliminates center-bore SCF).",
+    "material_data_warning": "High-temp -3sigma curves are handbook baseline values; P0 creep LMP PDFs (750-950 C) remain required in papers/00_inbox/ before final G4.4 sign-off."
+  },
+  "rotor_inertia_from_3d_cad": {
+    "m_rotating_total_3d_kg": 4.352,
+    "Ip_pmg_kg_m2": 2.9e-05,
+    "Ip_impeller_kg_m2": 0.002856,
+    "Ip_shaft_kg_m2": 0.000499,
+    "Ip_turbine_kg_m2": 0.00251,
+    "J_rotor_total_kg_m2": 0.005894
+  },
+  "burst_margin_analysis": {
+    "compressor_impeller": {
+      "CP1_SLS_100pct": {
+        "component": "Ti64_Impeller_CP1_SLS_100pct",
+        "alloy": "Ti-6Al-4V forged STA (T_hub~95 C -> T_rim~185 C)",
+        "disk_model_mass_kg": 1.58,
+        "blade_mass_kg": 0.424,
+        "sigma_avg_hoop_MPa": 357.39,
+        "sigma_avg_hoop_fem_check_MPa": 357.33,
+        "UTS_minus3sigma_MPa": 795.0,
+        "YS_minus3sigma_MPa": 710.0,
+        "burst_speed_ratio": 1.375,
+        "sigma_max_vm_centrifugal_MPa": 525.71,
+        "sigma_max_vm_thermo_mech_MPa": 549.32,
+        "yield_SF_centrifugal": 1.35,
+        "yield_SF_thermo_mech": 1.29,
+        "rim_centrifugal_growth_mm": 0.1757,
+        "rim_total_coupled_growth_mm": 0.2645
+      },
+      "CP4_SL_M08_HotDash": {
+        "component": "Ti64_Impeller_CP4_SL_M08_HotDash",
+        "alloy": "Ti-6Al-4V forged STA (T_hub~125 C -> T_rim~225 C)",
+        "disk_model_mass_kg": 1.58,
+        "blade_mass_kg": 0.424,
+        "sigma_avg_hoop_MPa": 357.39,
+        "sigma_avg_hoop_fem_check_MPa": 357.33,
+        "UTS_minus3sigma_MPa": 740.0,
+        "YS_minus3sigma_MPa": 640.0,
+        "burst_speed_ratio": 1.327,
+        "sigma_max_vm_centrifugal_MPa": 525.71,
+        "sigma_max_vm_thermo_mech_MPa": 553.07,
+        "yield_SF_centrifugal": 1.22,
+        "yield_SF_thermo_mech": 1.16,
+        "rim_centrifugal_growth_mm": 0.1827,
+        "rim_total_coupled_growth_mm": 0.2987
+      },
+      "CP8_107pct_Overspeed": {
+        "component": "Ti64_Impeller_CP8_107pct_Overspeed",
+        "alloy": "Ti-6Al-4V forged STA (107% N, T_rim~205 C)",
+        "disk_model_mass_kg": 1.58,
+        "blade_mass_kg": 0.424,
+        "sigma_avg_hoop_MPa": 409.17,
+        "sigma_avg_hoop_fem_check_MPa": 409.11,
+        "UTS_minus3sigma_MPa": 765.0,
+        "YS_minus3sigma_MPa": 670.0,
+        "burst_speed_ratio": 1.261,
+        "sigma_max_vm_centrifugal_MPa": 601.89,
+        "sigma_max_vm_thermo_mech_MPa": 627.42,
+        "yield_SF_centrifugal": 1.11,
+        "yield_SF_thermo_mech": 1.07,
+        "rim_centrifugal_growth_mm": 0.2051,
+        "rim_total_coupled_growth_mm": 0.3075
+      }
+    },
+    "turbine_rotor_blisk": {
+      "IN713C_cast": {
+        "solid_cob_100pct_N": {
+          "component": "TurbineDisk_SolidCob_IN713C_cast_100pct",
+          "alloy": "IN713C (Integral Cast + HIP)",
+          "disk_model_mass_kg": 1.317,
+          "blade_mass_kg": 0.095,
+          "sigma_avg_hoop_MPa": 305.04,
+          "sigma_avg_hoop_fem_check_MPa": 305.04,
+          "UTS_minus3sigma_MPa": 735.0,
+          "YS_minus3sigma_MPa": 620.0,
+          "burst_speed_ratio": 1.431,
+          "sigma_max_vm_centrifugal_MPa": 393.9,
+          "sigma_max_vm_thermo_mech_MPa": 505.33,
+          "yield_SF_centrifugal": 1.57,
+          "yield_SF_thermo_mech": 1.23,
+          "rim_centrifugal_growth_mm": 0.0641,
+          "rim_total_coupled_growth_mm": 0.5045
+        },
+        "solid_cob_107pct_N": {
+          "component": "TurbineDisk_SolidCob_IN713C_cast_107pct",
+          "alloy": "IN713C (Integral Cast + HIP)",
+          "disk_model_mass_kg": 1.317,
+          "blade_mass_kg": 0.095,
+          "sigma_avg_hoop_MPa": 349.24,
+          "sigma_avg_hoop_fem_check_MPa": 349.24,
+          "UTS_minus3sigma_MPa": 735.0,
+          "YS_minus3sigma_MPa": 620.0,
+          "burst_speed_ratio": 1.337,
+          "sigma_max_vm_centrifugal_MPa": 450.98,
+          "sigma_max_vm_thermo_mech_MPa": 567.67,
+          "yield_SF_centrifugal": 1.37,
+          "yield_SF_thermo_mech": 1.09,
+          "rim_centrifugal_growth_mm": 0.0734,
+          "rim_total_coupled_growth_mm": 0.5593
+        },
+        "comparison_20mm_through_bore_100pct_N": {
+          "burst_speed_ratio": 1.235,
+          "sigma_max_vm_centrifugal_MPa": 651.21,
+          "yield_SF_centrifugal": 0.95
+        }
+      },
+      "ABD900AM_IN738LC_LPBF": {
+        "solid_cob_100pct_N": {
+          "component": "TurbineDisk_SolidCob_ABD900AM_IN738LC_LPBF_100pct",
+          "alloy": "ABD-900AM / IN738LC (LPBF + HIP)",
+          "disk_model_mass_kg": 1.349,
+          "blade_mass_kg": 0.097,
+          "sigma_avg_hoop_MPa": 312.63,
+          "sigma_avg_hoop_fem_check_MPa": 312.63,
+          "UTS_minus3sigma_MPa": 820.0,
+          "YS_minus3sigma_MPa": 690.0,
+          "burst_speed_ratio": 1.493,
+          "sigma_max_vm_centrifugal_MPa": 403.71,
+          "sigma_max_vm_thermo_mech_MPa": 514.23,
+          "yield_SF_centrifugal": 1.71,
+          "yield_SF_thermo_mech": 1.34,
+          "rim_centrifugal_growth_mm": 0.0646,
+          "rim_total_coupled_growth_mm": 0.496
+        },
+        "solid_cob_107pct_N": {
+          "component": "TurbineDisk_SolidCob_ABD900AM_IN738LC_LPBF_107pct",
+          "alloy": "ABD-900AM / IN738LC (LPBF + HIP)",
+          "disk_model_mass_kg": 1.349,
+          "blade_mass_kg": 0.097,
+          "sigma_avg_hoop_MPa": 357.93,
+          "sigma_avg_hoop_fem_check_MPa": 357.93,
+          "UTS_minus3sigma_MPa": 820.0,
+          "YS_minus3sigma_MPa": 690.0,
+          "burst_speed_ratio": 1.395,
+          "sigma_max_vm_centrifugal_MPa": 462.21,
+          "sigma_max_vm_thermo_mech_MPa": 577.93,
+          "yield_SF_centrifugal": 1.49,
+          "yield_SF_thermo_mech": 1.19,
+          "rim_centrifugal_growth_mm": 0.0739,
+          "rim_total_coupled_growth_mm": 0.5499
+        },
+        "comparison_20mm_through_bore_100pct_N": {
+          "burst_speed_ratio": 1.289,
+          "sigma_max_vm_centrifugal_MPa": 667.42,
+          "yield_SF_centrifugal": 1.03
+        }
+      },
+      "MAR_M247_cast": {
+        "solid_cob_100pct_N": {
+          "component": "TurbineDisk_SolidCob_MAR_M247_cast_100pct",
+          "alloy": "MAR-M247 (Integral Cast + HIP)",
+          "disk_model_mass_kg": 1.421,
+          "blade_mass_kg": 0.103,
+          "sigma_avg_hoop_MPa": 329.21,
+          "sigma_avg_hoop_fem_check_MPa": 329.21,
+          "UTS_minus3sigma_MPa": 880.0,
+          "YS_minus3sigma_MPa": 730.0,
+          "burst_speed_ratio": 1.507,
+          "sigma_max_vm_centrifugal_MPa": 425.11,
+          "sigma_max_vm_thermo_mech_MPa": 535.57,
+          "yield_SF_centrifugal": 1.72,
+          "yield_SF_thermo_mech": 1.36,
+          "rim_centrifugal_growth_mm": 0.0661,
+          "rim_total_coupled_growth_mm": 0.4886
+        },
+        "solid_cob_107pct_N": {
+          "component": "TurbineDisk_SolidCob_MAR_M247_cast_107pct",
+          "alloy": "MAR-M247 (Integral Cast + HIP)",
+          "disk_model_mass_kg": 1.421,
+          "blade_mass_kg": 0.103,
+          "sigma_avg_hoop_MPa": 376.91,
+          "sigma_avg_hoop_fem_check_MPa": 376.91,
+          "UTS_minus3sigma_MPa": 880.0,
+          "YS_minus3sigma_MPa": 730.0,
+          "burst_speed_ratio": 1.409,
+          "sigma_max_vm_centrifugal_MPa": 486.71,
+          "sigma_max_vm_thermo_mech_MPa": 602.34,
+          "yield_SF_centrifugal": 1.5,
+          "yield_SF_thermo_mech": 1.21,
+          "rim_centrifugal_growth_mm": 0.0757,
+          "rim_total_coupled_growth_mm": 0.5418
+        },
+        "comparison_20mm_through_bore_100pct_N": {
+          "burst_speed_ratio": 1.301,
+          "sigma_max_vm_centrifugal_MPa": 702.81,
+          "yield_SF_centrifugal": 1.04
+        }
+      }
+    },
+    "min_burst_speed_ratio_100pct": 1.327,
+    "contract_min_burst_ratio": 1.2,
+    "prelim_pass": true
+  },
+  "goodman_hcf_analysis": {
+    "compressor_impeller": {
+      "CP1_SLS_100pct": {
+        "blade_root_fillet_Kt_1_35": {
+          "mean_stress_MPa": 285.0,
+          "allowable_vib_MPa": 199.58
+        },
+        "inducer_LE_FOD_Kt_3_0": {
+          "mean_stress_MPa": 85.0,
+          "allowable_vib_MPa": 125.03
+        }
+      },
+      "CP4_SL_M08_HotDash": {
+        "blade_root_fillet_Kt_1_35": {
+          "mean_stress_MPa": 295.0,
+          "allowable_vib_MPa": 171.5
+        },
+        "inducer_LE_FOD_Kt_3_0": {
+          "mean_stress_MPa": 88.0,
+          "allowable_vib_MPa": 113.07
+        }
+      }
+    },
+    "turbine_rotor_blisk": {
+      "IN713C_cast": {
+        "blade_metal_temp_C": 862.9,
+        "root_fillet_Kt_1_35": {
+          "mean_stress_MPa": 279.8,
+          "allowable_vib_MPa": 83.88
+        },
+        "leading_edge_Kt_3_0_sensitivity": {
+          "mean_stress_MPa": 104.1,
+          "allowable_vib_MPa": 63.24
+        }
+      },
+      "ABD900AM_IN738LC_LPBF": {
+        "blade_metal_temp_C": 862.9,
+        "root_fillet_Kt_1_35": {
+          "mean_stress_MPa": 286.0,
+          "allowable_vib_MPa": 96.39
+        },
+        "leading_edge_Kt_3_0_sensitivity": {
+          "mean_stress_MPa": 106.7,
+          "allowable_vib_MPa": 67.38
+        }
+      },
+      "MAR_M247_cast": {
+        "blade_metal_temp_C": 862.9,
+        "root_fillet_Kt_1_35": {
+          "mean_stress_MPa": 299.4,
+          "allowable_vib_MPa": 113.22
+        },
+        "leading_edge_Kt_3_0_sensitivity": {
+          "mean_stress_MPa": 112.3,
+          "allowable_vib_MPa": 75.35
+        }
+      }
+    },
+    "min_primary_allowable_vib_MPa": 83.88,
+    "contract_min_goodman_MPa": 68.95,
+    "prelim_pass": true,
+    "note_turbine_le_kt3": "Kt=3.0 FOD applies primarily to front compressor inducer (#007 p.79); on hot turbine LE behind combustor, MAR-M247 passes even Kt=3.0 (75.4 MPa), while IN713C (63.2 MPa) & ABD-900AM (67.4 MPa) pass root fillet Kt=1.35 cleanly (83.9-96.4 MPa)."
+  },
+  "rotordynamics_3d_mass_and_iso1940": {
+    "mount_stiffness_sensitivity": {
+      "0.5x_soft": {
+        "K_mount_MN_m": 4.0,
+        "mode1_bounce_rpm": 12109.9,
+        "mode2_conical_rpm": 14367.0,
+        "mode3_bending_cons_rpm": 96257.9,
+        "mode3_bending_fwd_rpm": 132947.1,
+        "margin_rigid_below_70pct_N_pct": 68.07,
+        "margin_bending_above_107pct_N_pct": 39.96
+      },
+      "1.0x_nominal": {
+        "K_mount_MN_m": 8.0,
+        "mode1_bounce_rpm": 17101.6,
+        "mode2_conical_rpm": 20150.4,
+        "mode3_bending_cons_rpm": 96957.6,
+        "mode3_bending_fwd_rpm": 133960.2,
+        "margin_rigid_below_70pct_N_pct": 55.21,
+        "margin_bending_above_107pct_N_pct": 40.98
+      },
+      "2.0x_stiff": {
+        "K_mount_MN_m": 16.0,
+        "mode1_bounce_rpm": 24115.9,
+        "mode2_conical_rpm": 28027.4,
+        "mode3_bending_cons_rpm": 98420.9,
+        "mode3_bending_fwd_rpm": 136020.3,
+        "margin_rigid_below_70pct_N_pct": 37.71,
+        "margin_bending_above_107pct_N_pct": 43.11
+      }
+    },
+    "log_decrement_rigid_mode_est": 0.363,
+    "iso1940_balance_specs": {
+      "G1_0_e_per_um": 0.149,
+      "G1_0_U_imp_g_mm": 0.252,
+      "G1_0_U_turb_g_mm": 0.21,
+      "G2_5_e_per_um": 0.371,
+      "G2_5_U_imp_g_mm": 0.63,
+      "G2_5_U_turb_g_mm": 0.524
+    },
+    "max_operating_70_107pct_pp_G1_0_um": 0.285,
+    "max_operating_70_107pct_pp_G2_5_um": 0.713,
+    "max_critical_crossing_pp_G2_5_um": 6.618,
+    "max_bearing_dynamic_load_G2_5_N": 3.65,
+    "min_bending_margin_across_K_05x_2x_pct": 39.96,
+    "min_rigid_margin_below_70pct_across_K_05x_2x_pct": 37.71,
+    "prelim_pass": true
+  },
+  "cold_to_hot_clearance_summary": {
+    "compressor_cold_exit_mm": 0.38,
+    "compressor_SLS_hot_exit_mm": 0.2816,
+    "compressor_107pct_pinch_exit_mm": 0.296,
+    "turbine_cold_radial_mm": 0.37,
+    "turbine_SLS_hot_radial_mm": 0.297,
+    "turbine_transient_pinch_radial_mm": 0.1923,
+    "sls_hot_in_contract_band": true,
+    "all_zero_rub_pass": true,
+    "prelim_pass": true
+  },
+  "block1_JE180A_al2618_prototype": {
+    "designation": "JE-180A (Block 1 Prototype — Drop-In Al 2618-T61 Impeller, Same M1/M2/M3 Casings)",
+    "impeller_mass_kg": 1.056,
+    "J_rotor_total_kg_m2": 0.004817,
+    "fadec_speed_cap_pct": 90.0,
+    "fadec_speed_cap_rpm": 57847.0,
+    "exit_undercut_vs_ti64_mm": 0.0,
+    "inducer_undercut_vs_ti64_mm": 0.02,
+    "cold_build_exit_clearance_mm": 0.38,
+    "cold_build_inducer_clearance_mm": 0.38,
+    "burst_85pct_initial": {
+      "component": "Al2618_Block1_85pct_InitialHotFire",
+      "alloy": "Al 2618-T61 forged (85% N = 54,633 rpm, Tt3=168 C)",
+      "disk_model_mass_kg": 0.984,
+      "blade_mass_kg": 0.264,
+      "sigma_avg_hoop_MPa": 160.87,
+      "sigma_avg_hoop_fem_check_MPa": 160.85,
+      "UTS_minus3sigma_MPa": 355.0,
+      "YS_minus3sigma_MPa": 290.0,
+      "burst_speed_ratio": 1.37,
+      "sigma_max_vm_centrifugal_MPa": 236.8,
+      "sigma_max_vm_thermo_mech_MPa": 271.34,
+      "yield_SF_centrifugal": 1.22,
+      "yield_SF_thermo_mech": 1.07,
+      "rim_centrifugal_growth_mm": 0.1203,
+      "rim_total_coupled_growth_mm": 0.2972
+    },
+    "burst_90pct_max_cap": {
+      "component": "Al2618_Block1_90pct_MaxCap",
+      "alloy": "Al 2618-T61 forged (90% N = 57,847 rpm, Tt3=182 C SLS / 195 C M0.5)",
+      "disk_model_mass_kg": 0.984,
+      "blade_mass_kg": 0.264,
+      "sigma_avg_hoop_MPa": 180.36,
+      "sigma_avg_hoop_fem_check_MPa": 180.33,
+      "UTS_minus3sigma_MPa": 340.0,
+      "YS_minus3sigma_MPa": 275.0,
+      "burst_speed_ratio": 1.266,
+      "sigma_max_vm_centrifugal_MPa": 265.47,
+      "sigma_max_vm_thermo_mech_MPa": 303.61,
+      "yield_SF_centrifugal": 1.04,
+      "yield_SF_thermo_mech": 0.91,
+      "rim_centrifugal_growth_mm": 0.1389,
+      "rim_total_coupled_growth_mm": 0.3436
+    },
+    "burst_100pct_prohibited_proof": {
+      "burst_speed_ratio": 1.079,
+      "sigma_avg_hoop_MPa": 222.66,
+      "passes_1_20_gate": false
+    },
+    "clearance_states_in_shared_M1_shroud": {
+      "B1_SLS_85pct_InitialTest": {
+        "impeller_centrifugal_dr_exit_mm": 0.1239,
+        "impeller_thermal_dr_exit_mm": 0.2255,
+        "shroud_thermal_plus_press_dr_exit_mm": 0.1164,
+        "normal_closure_exit_mm": 0.0795,
+        "hot_exit_normal_clearance_mm": 0.3005,
+        "hot_exit_TCR_pct": 2.72,
+        "hot_inducer_radial_clearance_mm": 0.3049,
+        "zero_rub_pass": true
+      },
+      "B1_SLS_90pct_MaxCap": {
+        "impeller_centrifugal_dr_exit_mm": 0.1389,
+        "impeller_thermal_dr_exit_mm": 0.2554,
+        "shroud_thermal_plus_press_dr_exit_mm": 0.1331,
+        "normal_closure_exit_mm": 0.0866,
+        "hot_exit_normal_clearance_mm": 0.2934,
+        "hot_exit_TCR_pct": 2.66,
+        "hot_inducer_radial_clearance_mm": 0.295,
+        "zero_rub_pass": true
+      },
+      "B1_SL_M05_90pct_FlightLimit": {
+        "impeller_centrifugal_dr_exit_mm": 0.1389,
+        "impeller_thermal_dr_exit_mm": 0.2783,
+        "shroud_thermal_plus_press_dr_exit_mm": 0.1456,
+        "normal_closure_exit_mm": 0.0895,
+        "hot_exit_normal_clearance_mm": 0.2905,
+        "hot_exit_TCR_pct": 2.63,
+        "hot_inducer_radial_clearance_mm": 0.2817,
+        "zero_rub_pass": true
+      },
+      "B1_Transient_Pinch_90pct_ColdCasing": {
+        "impeller_centrifugal_dr_exit_mm": 0.1389,
+        "impeller_thermal_dr_exit_mm": 0.1762,
+        "shroud_thermal_plus_press_dr_exit_mm": 0.0324,
+        "normal_closure_exit_mm": 0.0728,
+        "hot_exit_normal_clearance_mm": 0.3072,
+        "hot_exit_TCR_pct": 2.78,
+        "hot_inducer_radial_clearance_mm": 0.2735,
+        "zero_rub_pass": true
+      }
+    },
+    "rotordynamics_modes_1d_fem": {
+      "operating_band_70_to_107pct_rpm": [
+        40492.9,
+        61896.2
+      ],
+      "modes_conservative_non_gyro_rpm": [
+        17261.8,
+        22127.7,
+        101858.2,
+        198362.5
+      ],
+      "modes_forward_whirl_rpm": [
+        17405.1,
+        22543.2,
+        135142.3,
+        315977.5
+      ],
+      "mode1_rigid_bounce_rpm": 17405.1,
+      "mode2_rigid_conical_rpm": 22543.2,
+      "mode3_first_bending_conservative_rpm": 101858.2,
+      "mode3_first_bending_forward_whirl_rpm": 135142.3,
+      "margin_rigid_below_70pct_N_pct": 44.33,
+      "margin_bending_above_107pct_N_pct": 64.56,
+      "margin_bending_above_100pct_N_pct": 76.08
+    },
+    "block1_prelim_pass": true
+  }
+}

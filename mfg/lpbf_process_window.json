@@ -1,0 +1,67 @@
+{
+  "metadata": {
+    "engine_code": "JE-180",
+    "step": "Phase 6 - Step 6.2 (IN718 LPBF Process Window & Pre-Print QA Spec)",
+    "alloy": "Inconel 718 (static monoliths M1, M2, M3)",
+    "evidence_refs": [
+      "#045 p.11 (IN718 VED 60-120 J/mm^3 minimizes Laves phase, density > 99.5%)",
+      "#081 p.36 Table A.10 (MeltpoolNet benchmark: IN718 rho=8190, cp=435, k=11.2, Tm=1673 K)",
+      "#073 p.6 (Geometric criteria: Keyhole D/W>1.25 Scime & Beuth IN718, LoF D/t<1, Balling 2.35<L/W<3.7)",
+      "#100 p.10, 13 (SEBM!=LPBF boundary; proves density >99.5% & same VED still suffers Laves/delta elongation drop 34%->7.6% -> SEM + hot tensile mandatory)",
+      "#117 p.8, 23-24 (89-paper LPBF ML review incl. IN718: small-sample overfitting & non-transferability across LPBF machines)",
+      "#118 p.1, 13 (MEX/FDM polymer!=LPBF metal; retain hard G-code write lock & shutdown guardrails)"
+    ],
+    "strict_extrapolation_warnings": [
+      "DO NOT apply AgentAM (#073 p.6, 26) SS316L t=137 um polynomial (P,V) surrogates to IN718 at 30-40 um!",
+      "DO NOT apply PPB-DT (#082 p.6, 32) IN625 coefficients without physical IN718 recalibration!",
+      "DO NOT transfer SEBM (#100 p.3, 10: vacuum, 900 C bed, 50 um layer, room-temp as-built) process parameters to LPBF!",
+      "DO NOT transfer MEX/FDM polymer monitoring/control (#118 p.1, 6) to metal LPBF closed-loop meltpool control!",
+      "DO NOT transfer LPBF process windows across different machines without re-running Build Plate #0 (#117 p.23-24)!",
+      "DO NOT print full JE-180 monoliths before completing physical IN718 coupon qualification (mfg/coupon_test_plan.md)!"
+    ]
+  },
+  "nominal_starting_window_in718": {
+    "layer_thickness_t_um": [
+      30.0,
+      40.0
+    ],
+    "nominal_t_um": 40.0,
+    "laser_power_P_W": [
+      240.0,
+      300.0
+    ],
+    "scan_speed_v_mm_s": [
+      850.0,
+      1100.0
+    ],
+    "hatch_spacing_h_um": [
+      90.0,
+      110.0
+    ],
+    "volumetric_energy_density_VED_J_mm3": {
+      "formula": "VED = P / (v * h * t)",
+      "target_band": [
+        60.0,
+        120.0
+      ],
+      "nominal_center": 74.2
+    },
+    "baseplate_preheat_C": [
+      100.0,
+      150.0
+    ],
+    "scan_strategy": "67 deg layer rotation, 5 mm stripes, skywriting enabled, 2 contour passes"
+  },
+  "meltpool_defect_avoidance_criteria": {
+    "keyhole_avoidance": "Depth/Width (D/W) <= 1.25 (target conduction-transition 0.60-1.05; Scime & Beuth IN718 via #073 p.6)",
+    "lack_of_fusion_avoidance": "Meltpool Depth / Layer Thickness (D/t) >= 1.5 (strict minimum > 1.0, overlap >= 25%)",
+    "balling_avoidance": "Length/Width (L/W) <= 2.35 (avoid Plateau-Rayleigh breakup band 2.35-3.7)",
+    "coupon_acceptance_density_pct": 99.5,
+    "mandatory_metallography_and_hot_tensile_gate_100": {
+      "density_alone_sufficient": false,
+      "metallography_requirement": "SEM/OM XY & Z cross-sections after HIP + AMS 5664: 0 continuous grain-boundary Laves/delta chains, 0 lack-of-fusion clusters (#100 p.10, 13)",
+      "elevated_temp_tensile_ASTM_E21_650C": "Required (2 XY + 2 Z bars): YS >= 780 MPa, UTS >= 920 MPa, elongation >= 10%",
+      "machine_specific_qualification_required": true
+    }
+  }
+}

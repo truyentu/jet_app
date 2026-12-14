@@ -1,0 +1,57 @@
+[build-system]
+requires = ["setuptools>=65.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "turbojet-studio"
+version = "0.1.0"
+description = "MVP v1.0 Desktop Engineering Studio for Small Single-Shaft Turbojet Engines (20-2000 N) with Deterministic AST Gatekeeper and Coupled L1..L8 Fast MDA"
+readme = "docs/software_specs/08_software_arch_llm_mdo_spec.md"
+requires-python = ">=3.11"
+dependencies = [
+    "PyYAML>=6.0",
+    "numpy>=1.24",
+    "psutil>=5.9",
+]
+
+[project.optional-dependencies]
+ui = [
+    "PySide6>=6.6",
+    "pyvista>=0.43",
+    "pyvistaqt>=0.11",
+    "vtk>=9.3",
+]
+mdo = [
+    "scipy>=1.11",
+    "pymoo>=0.6.1",
+    "scikit-learn>=1.4",
+]
+llm = [
+    "google-genai>=1.0",
+    "openai>=1.30",
+    "keyring>=25.0",
+]
+dev = [
+    "pytest>=8.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["turbojet_studio*"]
+exclude = [
+    "cycle*",
+    "aero1d*",
+    "mech*",
+    "cad*",
+    "dfam*",
+    "fea*",
+    "cfd*",
+    "control*",
+    "mfg*",
+    "cloud*",
+    "configs*",
+    "papers*",
+    "docs*",
+    "scripts*",
+    "debug_output*",
+]

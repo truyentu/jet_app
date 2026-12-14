@@ -1,0 +1,290 @@
+{
+  "metadata": {
+    "engine_code": "JE-180",
+    "step": "Phase 1 - Step 1.1 (0D On-Design Real-Gas Cycle)",
+    "thermo_model": "NASA Glenn 7-coefficient polynomials (dry air + lean C12H23 Jet-A combustion products)",
+    "evidence_notes": "Avoids #002 equations (eta_b, BWR, static EGT bugs); sized for 800 N SLS with 2.5% rear-bearing bleed, 1.5 kW PMG, 3.0% casing heat loss (#087/#088 CHT boundary), plus explicit total-loss bearing fuel-oil TSFC accounting (#089 p.3, 16)."
+  },
+  "nominal_design_point": {
+    "inputs": {
+      "altitude_m": 0.0,
+      "mach": 0.0,
+      "ambient_T_K": 288.15,
+      "ambient_P_Pa": 101325.0,
+      "inlet_pressure_recovery": 0.99,
+      "mdot_air_kg_s": 1.3488268733024598,
+      "compressor_pr": 4.5,
+      "compressor_eff": 0.78,
+      "combustor_eff": 0.96,
+      "combustor_dp_frac": 0.05,
+      "combustor_heat_loss_frac": 0.03,
+      "fuel_lhv_J_kg": 43100000.0,
+      "turbine_inlet_T_K": 1200.0,
+      "fuel_flow_kg_s": null,
+      "turbine_eff": 0.84,
+      "mechanical_eff": 0.985,
+      "shaft_power_offtake_W": 1500.0,
+      "secondary_air_bleed_frac": 0.025,
+      "bleed_returned_to_nozzle": false,
+      "bearing_lube_fuel_frac": 0.0,
+      "nozzle_eff": 0.970225,
+      "nozzle_thrust_coeff": 1.0,
+      "nozzle_discharge_coeff": 0.98
+    },
+    "stations": {
+      "0": {
+        "station": "0",
+        "description": "Ambient static",
+        "T_t_K": 288.15,
+        "P_t_Pa": 101325.0,
+        "mdot_kg_s": 1.348827,
+        "far": 0.0,
+        "cp_J_kgK": 1004.21,
+        "gamma": 1.40026,
+        "h_J_kg": -10044.6
+      },
+      "2": {
+        "station": "2",
+        "description": "Compressor inlet",
+        "T_t_K": 288.15,
+        "P_t_Pa": 100311.75,
+        "mdot_kg_s": 1.348827,
+        "far": 0.0,
+        "cp_J_kgK": 1004.21,
+        "gamma": 1.40026,
+        "h_J_kg": -10044.6
+      },
+      "3": {
+        "station": "3",
+        "description": "Compressor exit / Diffuser exit",
+        "T_t_K": 484.593,
+        "P_t_Pa": 451402.88,
+        "mdot_kg_s": 1.348827,
+        "far": 0.0,
+        "cp_J_kgK": 1027.14,
+        "gamma": 1.38785,
+        "h_J_kg": 189064.0
+      },
+      "4": {
+        "station": "4",
+        "description": "Combustor exit / Turbine inlet (NGV)",
+        "T_t_K": 1200.0,
+        "P_t_Pa": 428832.73,
+        "mdot_kg_s": 1.342651,
+        "far": 0.020945,
+        "cp_J_kgK": 1215.1,
+        "gamma": 1.30927,
+        "h_J_kg": 1008568.8
+      },
+      "5": {
+        "station": "5",
+        "description": "Turbine exit (EGT station)",
+        "T_t_K": 1029.91,
+        "P_t_Pa": 197985.25,
+        "mdot_kg_s": 1.342651,
+        "far": 0.020945,
+        "cp_J_kgK": 1185.26,
+        "gamma": 1.31954,
+        "h_J_kg": 804364.1
+      },
+      "9": {
+        "station": "9",
+        "description": "Nozzle exit (static T9/P9 in summary)",
+        "T_t_K": 1029.91,
+        "P_t_Pa": 197985.25,
+        "mdot_kg_s": 1.342651,
+        "far": 0.020945,
+        "cp_J_kgK": 1185.26,
+        "gamma": 1.31954,
+        "h_J_kg": 804364.1
+      }
+    },
+    "ambient_T_K": 288.15,
+    "ambient_P_Pa": 101325.0,
+    "flight_V0_m_s": 0.0,
+    "inlet_RNI": 0.99,
+    "mdot_air_kg_s": 1.348827,
+    "mdot_comb_air_kg_s": 1.315106,
+    "mdot_bleed_kg_s": 0.033721,
+    "mdot_fuel_kg_s": 0.027545,
+    "mdot_turbine_kg_s": 1.342651,
+    "mdot_nozzle_kg_s": 1.342651,
+    "far_combustor": 0.020945,
+    "far_overall": 0.020422,
+    "compressor_work_W": 268563.09,
+    "turbine_work_W": 274175.72,
+    "turbine_pr": 2.16598,
+    "shaft_balance_rel_err": 0.0,
+    "mass_balance_rel_err": 0.0,
+    "Tt3_C": 211.44,
+    "Tt4_C": 926.85,
+    "egt_Tt5_K": 1029.91,
+    "egt_Tt5_C": 756.76,
+    "nozzle_static_T9_K": 885.47,
+    "nozzle_static_T9_C": 612.32,
+    "nozzle_static_P9_Pa": 104746.91,
+    "nozzle_exit_V9_m_s": 581.56,
+    "nozzle_exit_M9": 1.0,
+    "nozzle_npr": 1.95396,
+    "nozzle_npr_crit": 1.89013,
+    "nozzle_choked": true,
+    "nozzle_area_eff_m2": 0.0056016,
+    "nozzle_area_geom_m2": 0.005716,
+    "ngv_flow_capacity_SI": 0.00010845908875164835,
+    "gross_thrust_N": 800.0,
+    "ram_drag_N": 0.0,
+    "net_thrust_N": 800.0,
+    "specific_thrust_N_s_kg": 593.108,
+    "tsfc_kg_N_h": 0.123953,
+    "tsfc_lbm_lbf_h": 1.21557,
+    "thermal_eff": 0.19125,
+    "propulsive_eff": 0.0,
+    "overall_eff": 0.0
+  },
+  "fallback_PR42_design_point": {
+    "compressor_pr": 4.2,
+    "mdot_air_kg_s": 1.363359,
+    "net_thrust_N": 800.0,
+    "tsfc_kg_N_h": 0.12705,
+    "egt_Tt5_C": 766.45,
+    "nozzle_npr": 1.91179,
+    "nozzle_choked": true
+  },
+  "sensitivity_compressor_eff": [
+    {
+      "compressor_eff": 0.72,
+      "net_thrust_N": 752.974,
+      "tsfc_kg_N_h": 0.128929,
+      "Tt3_C": 227.57,
+      "egt_Tt5_C": 742.25,
+      "nozzle_npr": 1.81917,
+      "nozzle_choked": false
+    },
+    {
+      "compressor_eff": 0.74,
+      "net_thrust_N": 769.612,
+      "tsfc_kg_N_h": 0.127093,
+      "Tt3_C": 221.91,
+      "egt_Tt5_C": 747.36,
+      "nozzle_npr": 1.86572,
+      "nozzle_choked": false
+    },
+    {
+      "compressor_eff": 0.76,
+      "net_thrust_N": 785.237,
+      "tsfc_kg_N_h": 0.125446,
+      "Tt3_C": 216.54,
+      "egt_Tt5_C": 752.19,
+      "nozzle_npr": 1.91062,
+      "nozzle_choked": true
+    },
+    {
+      "compressor_eff": 0.78,
+      "net_thrust_N": 800.0,
+      "tsfc_kg_N_h": 0.123953,
+      "Tt3_C": 211.44,
+      "egt_Tt5_C": 756.76,
+      "nozzle_npr": 1.95396,
+      "nozzle_choked": true
+    },
+    {
+      "compressor_eff": 0.8,
+      "net_thrust_N": 813.746,
+      "tsfc_kg_N_h": 0.122627,
+      "Tt3_C": 206.6,
+      "egt_Tt5_C": 761.1,
+      "nozzle_npr": 1.9958,
+      "nozzle_choked": true
+    },
+    {
+      "compressor_eff": 0.82,
+      "net_thrust_N": 826.577,
+      "tsfc_kg_N_h": 0.121442,
+      "Tt3_C": 201.98,
+      "egt_Tt5_C": 765.22,
+      "nozzle_npr": 2.03622,
+      "nozzle_choked": true
+    }
+  ],
+  "sensitivity_casing_heat_loss": [
+    {
+      "combustor_heat_loss_frac": 0.0,
+      "net_thrust_N": 798.965,
+      "tsfc_kg_N_h": 0.120161,
+      "far_combustor": 0.020278,
+      "mdot_fuel_kg_s": 0.026668
+    },
+    {
+      "combustor_heat_loss_frac": 0.03,
+      "net_thrust_N": 800.0,
+      "tsfc_kg_N_h": 0.123953,
+      "far_combustor": 0.020945,
+      "mdot_fuel_kg_s": 0.027545
+    },
+    {
+      "combustor_heat_loss_frac": 0.06,
+      "net_thrust_N": 801.106,
+      "tsfc_kg_N_h": 0.127993,
+      "far_combustor": 0.021658,
+      "mdot_fuel_kg_s": 0.028482
+    },
+    {
+      "combustor_heat_loss_frac": 0.1,
+      "net_thrust_N": 802.701,
+      "tsfc_kg_N_h": 0.133808,
+      "far_combustor": 0.022687,
+      "mdot_fuel_kg_s": 0.029835
+    }
+  ],
+  "fuel_oil_lubrication_tsfc_budget_089": [
+    {
+      "case": "combustor_only_0pct_baseline",
+      "lube_tap_pct_of_combustor_fuel": 0.0,
+      "lube_tap_pct_of_total_tank_flow": 0.0,
+      "mdot_combustor_fuel_g_s": 27.545,
+      "mdot_bearing_lube_g_s": 0.0,
+      "mdot_total_tank_fuel_g_s": 27.545,
+      "tsfc_total_tank_kg_N_h": 0.123953,
+      "tsfc_penalty_pct": 0.0,
+      "within_JE180_tsfc_ceiling_0_132": true
+    },
+    {
+      "case": "JE180_nominal_3pct_total_loss_tap",
+      "lube_tap_pct_of_combustor_fuel": 3.0,
+      "lube_tap_pct_of_total_tank_flow": 2.91,
+      "mdot_combustor_fuel_g_s": 27.545,
+      "mdot_bearing_lube_g_s": 0.826,
+      "mdot_total_tank_fuel_g_s": 28.371,
+      "tsfc_total_tank_kg_N_h": 0.127672,
+      "tsfc_penalty_pct": 3.0,
+      "within_JE180_tsfc_ceiling_0_132": true
+    },
+    {
+      "case": "JE180_high_lube_5pct_tap",
+      "lube_tap_pct_of_combustor_fuel": 5.0,
+      "lube_tap_pct_of_total_tank_flow": 4.76,
+      "mdot_combustor_fuel_g_s": 27.545,
+      "mdot_bearing_lube_g_s": 1.377,
+      "mdot_total_tank_fuel_g_s": 28.922,
+      "tsfc_total_tank_kg_N_h": 0.130151,
+      "tsfc_penalty_pct": 5.0,
+      "within_JE180_tsfc_ceiling_0_132": true
+    },
+    {
+      "case": "JetCat_P300RX_1of13_analog_8_33pct_comb",
+      "lube_tap_pct_of_combustor_fuel": 8.33,
+      "lube_tap_pct_of_total_tank_flow": 7.69,
+      "mdot_combustor_fuel_g_s": 27.545,
+      "mdot_bearing_lube_g_s": 2.295,
+      "mdot_total_tank_fuel_g_s": 29.84,
+      "tsfc_total_tank_kg_N_h": 0.134283,
+      "tsfc_penalty_pct": 8.33,
+      "within_JE180_tsfc_ceiling_0_132": false
+    }
+  ],
+  "pareto_summary": {
+    "total_grid_points": 136,
+    "feasible_points": 26,
+    "pareto_optimal_points": 6
+  }
+}

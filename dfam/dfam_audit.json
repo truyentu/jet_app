@@ -1,0 +1,80 @@
+{
+  "metadata": {
+    "engine_code": "JE-180",
+    "step": "Phase 3 - Step 3.2 (Part Consolidation, Deterministic 3D DfAM Audit & CNC Allowance)",
+    "verification_level": "3D GEOMETRY AUDIT (exact binary STL triangle normals; inherent-strain FEA on CalculiX in Step 6.2)",
+    "lpbf_monolith_count": 3,
+    "total_major_part_count": 40,
+    "total_bom_mass_kg": 13.33
+  },
+  "monolith_overhang_audits_3d": {
+    "M1_FRONT_SHROUD_DIFFUSER": {
+      "file": "static_monolith_1_front_diffuser.stl",
+      "build_height_mm": 122.12,
+      "z_range_mm": [
+        33.0,
+        155.12
+      ],
+      "total_surface_area_cm2": 2140.98,
+      "elevated_downward_area_cm2": 693.68,
+      "critical_overhang_lt45_area_cm2": 0.0,
+      "critical_overhang_lt45_pct_of_total": 0.0,
+      "critical_triangles": 0,
+      "min_elevated_build_angle_deg": 46.03,
+      "critical_z_band_mm": []
+    },
+    "M2_COMBUSTOR_CASING_NGV": {
+      "file": "static_monolith_2_combustor_ngv.stl",
+      "build_height_mm": 138.8,
+      "z_range_mm": [
+        144.0,
+        282.8
+      ],
+      "total_surface_area_cm2": 5331.17,
+      "elevated_downward_area_cm2": 511.45,
+      "critical_overhang_lt45_area_cm2": 3.43,
+      "critical_overhang_lt45_pct_of_total": 0.06,
+      "critical_triangles": 92,
+      "min_elevated_build_angle_deg": 2.01,
+      "critical_z_band_mm": [
+        262.0,
+        262.0
+      ]
+    },
+    "M3_TURBINE_SHROUD_NOZZLE": {
+      "file": "static_monolith_3_exhaust_nozzle.stl",
+      "build_height_mm": 108.0,
+      "z_range_mm": [
+        280.0,
+        388.0
+      ],
+      "total_surface_area_cm2": 1486.23,
+      "elevated_downward_area_cm2": 468.23,
+      "critical_overhang_lt45_area_cm2": 0.0,
+      "critical_overhang_lt45_pct_of_total": 0.0,
+      "critical_triangles": 0,
+      "min_elevated_build_angle_deg": 54.43,
+      "critical_z_band_mm": []
+    }
+  },
+  "powder_and_assembly": {
+    "powder_escape_audit": {
+      "sealed_hollow_cavities_count": 0,
+      "M1_escape_paths": "Open axially at intake bore (D=104 mm) & diffuser exit annulus (OD=215 mm)",
+      "M2_escape_paths": "Open axially at combustor snout, outer/inner cooling annuli, NGV passages & 12 open vaporizer ends",
+      "M3_escape_paths": "Open axially at turbine shroud bore (D=145 mm) & nozzle exit (D=85.3 mm); tailcone hollow center open aft"
+    },
+    "axial_assembly_sequence": [
+      "1. Install rear 7004 bearing + 4-land spring collar into Monolith M2 shaft tunnel from front/rear",
+      "2. Insert 48/40 mm hollow drum shaft into M2; mount Ti-6Al-4V impeller & balance seal from front",
+      "3. Slide Monolith M1 (front shroud + diffuser + front 7004 bearing/O-ring) onto M2 pilot & clamp V-band",
+      "4. Install front PMG rotor/spinner & locknut (sets axial bearing preload)",
+      "5. Mount overhung IN713C/MAR-M247 axial turbine blisk onto rear shaft stub & torque rear locknut",
+      "6. Mate Monolith M3 (turbine shroud + fixed nozzle) onto M2 rear flange & clamp V-band"
+    ],
+    "disassembly_verified": true,
+    "min_lpbf_wall_thickness_mm": 1.0,
+    "min_cnc_stock_mm": 0.6,
+    "max_cnc_stock_mm": 1.5
+  }
+}

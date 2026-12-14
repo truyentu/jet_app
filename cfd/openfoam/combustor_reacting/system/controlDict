@@ -1,0 +1,63 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      controlDict;
+}
+// JE-180 Phase 4 - Step 4.2: 1/12 Sector (30 deg) Annular Combustor (1 Vaporizer Stick)
+// Cold-flow air-split check first with rhoSimpleFoam -> Hot reacting with reactingFoam + P1 radiation!
+application     reactingFoam;
+startFrom       startTime;
+startTime       0;
+stopAt          endTime;
+endTime         0.040;    // > 12x hot residence time (tau_res = 3.092 ms)
+deltaT          2e-6;
+adjustTimeStep  yes;
+maxCo           0.5;
+writeControl    adjustableRunTime;
+writeInterval   0.005;
+
+functions
+{
+    yPlusCheck
+    {
+        type            yPlus;
+        libs            ("libfieldFunctionObjects.so");
+        writeControl    writeTime;
+    }
+    inletMassFlow
+    {
+        type            surfaceFieldValue;
+        libs            ("libfieldFunctionObjects.so");
+        regionType      patch;
+        name            air_inlet;
+        operation       sum;
+        fields          (phi);
+        writeControl    timeStep;
+        writeInterval   50;
+    }
+    outletPatternFactor
+    {
+        // Monitors T_mean, T_max, P_total at Station 4 NGV inlet -> Pattern Factor PF = (Tmax - T4)/(T4 - T3)
+        type            surfaceFieldValue;
+        libs            ("libfieldFunctionObjects.so");
+        regionType      patch;
+        name            combustor_outlet;
+        operation       areaAverage;
+        fields          (T p U);
+        writeControl    timeStep;
+        writeInterval   50;
+    }
+    outletTmax
+    {
+        type            surfaceFieldValue;
+        libs            ("libfieldFunctionObjects.so");
+        regionType      patch;
+        name            combustor_outlet;
+        operation       max;
+        fields          (T);
+        writeControl    timeStep;
+        writeInterval   50;
+    }
+}

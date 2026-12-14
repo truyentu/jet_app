@@ -1,0 +1,254 @@
+{
+  "overall_status": "PASS",
+  "G2_1_status": "PASS",
+  "G2_2_status": "PASS",
+  "G2_3_status": "PASS",
+  "G2_4_status": "PASS",
+  "G2_1_checks": [
+    {
+      "check": "D2_in_range",
+      "passed": true,
+      "value": 158.0,
+      "threshold": [
+        148.0,
+        158.0
+      ],
+      "detail": ""
+    },
+    {
+      "check": "N_rpm_in_range",
+      "passed": true,
+      "value": 64274.4,
+      "threshold": [
+        62000.0,
+        68000.0
+      ],
+      "detail": ""
+    },
+    {
+      "check": "Ns_in_balje_band",
+      "passed": true,
+      "value": 0.9073,
+      "threshold": [
+        0.82,
+        0.98
+      ],
+      "detail": ""
+    },
+    {
+      "check": "M1_rel_tip_bound",
+      "passed": true,
+      "value": 1.1979,
+      "threshold": "<= 1.22",
+      "detail": ""
+    },
+    {
+      "check": "M2_abs_bound",
+      "passed": true,
+      "value": 0.9198,
+      "threshold": "<= 0.92 (#010 p.3)",
+      "detail": ""
+    },
+    {
+      "check": "Dmax_over_D2_fit",
+      "passed": true,
+      "value": 1.2785,
+      "threshold": "<= 1.4",
+      "detail": ""
+    },
+    {
+      "check": "aungier_diffuser_loading_L",
+      "passed": true,
+      "value": 0.3221,
+      "threshold": "<= 0.333 (#012 p.11)",
+      "detail": ""
+    },
+    {
+      "check": "b2_blade_height_min",
+      "passed": true,
+      "value": 11.031,
+      "threshold": ">= 5.5 mm",
+      "detail": ""
+    }
+  ],
+  "G2_2_checks": [
+    {
+      "check": "U_ref_upper_bound",
+      "passed": true,
+      "value": 12.713,
+      "threshold": "<= 25.0 m/s",
+      "detail": ""
+    },
+    {
+      "check": "M_ref_upper_bound",
+      "passed": true,
+      "value": 0.02893,
+      "threshold": "<= 0.06",
+      "detail": ""
+    },
+    {
+      "check": "tau_res_hot_min",
+      "passed": true,
+      "value": 3.092,
+      "threshold": ">= 2.5 ms",
+      "detail": ""
+    },
+    {
+      "check": "dPb_over_Pt3_max",
+      "passed": true,
+      "value": 0.05,
+      "threshold": "<= 0.06",
+      "detail": ""
+    },
+    {
+      "check": "air_split_exact_100pct",
+      "passed": true,
+      "value": 100.0,
+      "threshold": "== 100.0% (no #015 140% bug)",
+      "detail": ""
+    },
+    {
+      "check": "phi_primary_zone_band",
+      "passed": true,
+      "value": 0.9912,
+      "threshold": "[0.90, 1.10]",
+      "detail": ""
+    },
+    {
+      "check": "idle_far_above_0014_blowout",
+      "passed": true,
+      "value": 0.01559,
+      "threshold": ">= 0.014 (#013 p.18)",
+      "detail": ""
+    }
+  ],
+  "G2_3_checks": [
+    {
+      "check": "decision_D3_locked",
+      "passed": true,
+      "value": "SELECT_AXIAL_1STAGE",
+      "threshold": "SELECT_AXIAL_1STAGE",
+      "detail": ""
+    },
+    {
+      "check": "loop_L2_speed_match",
+      "passed": true,
+      "value": {
+        "turb_N": 64274.4,
+        "comp_N": 64274.4
+      },
+      "threshold": "Exact match",
+      "detail": ""
+    },
+    {
+      "check": "psi_t_loading_max",
+      "passed": true,
+      "value": 1.1005,
+      "threshold": "<= 1.6",
+      "detail": ""
+    },
+    {
+      "check": "R_hub_positive_margin",
+      "passed": true,
+      "value": 0.5183,
+      "threshold": "> 0.15",
+      "detail": ""
+    },
+    {
+      "check": "abs_alpha5_exit_swirl",
+      "passed": true,
+      "value": -12.0,
+      "threshold": "|alpha5| <= 20.0 deg",
+      "detail": ""
+    },
+    {
+      "check": "AnN2_centrifugal_limit",
+      "passed": true,
+      "value": 42785000000.0,
+      "threshold": "<= 4.50e+10 in2*rpm2",
+      "detail": ""
+    },
+    {
+      "check": "in718_rotor_prohibited",
+      "passed": true,
+      "value": false,
+      "threshold": "False (hard material safety lock)",
+      "detail": ""
+    },
+    {
+      "check": "ngv_throat_tolerance_spec",
+      "passed": true,
+      "value": 1.5,
+      "threshold": "<= +/-1.5% (#018 p.3)",
+      "detail": ""
+    }
+  ],
+  "G2_4_checks": [
+    {
+      "check": "bearing_dmN_design_and_107pct",
+      "passed": true,
+      "value": {
+        "des": 1992506.0,
+        "107pct": 2131982.0
+      },
+      "threshold": "<= 2.20e+06 mm*rpm",
+      "detail": ""
+    },
+    {
+      "check": "axial_thrust_unidirectional",
+      "passed": true,
+      "value": true,
+      "threshold": "True across all 4 corner points",
+      "detail": ""
+    },
+    {
+      "check": "bearing_L10_life_min",
+      "passed": true,
+      "value": {
+        "SLS_h": 3235.1,
+        "Dash_h": 2219.0
+      },
+      "threshold": ">= 25.0 h",
+      "detail": ""
+    },
+    {
+      "check": "critical_speed_margin_below_70pct",
+      "passed": true,
+      "value": 54.74,
+      "threshold": ">= 20.0%",
+      "detail": ""
+    },
+    {
+      "check": "critical_speed_margin_above_107pct_conservative",
+      "passed": true,
+      "value": 28.94,
+      "threshold": ">= 20.0%",
+      "detail": ""
+    },
+    {
+      "check": "rear_bearing_temp_target",
+      "passed": true,
+      "value": 182.0,
+      "threshold": "< 200.0 C",
+      "detail": ""
+    },
+    {
+      "check": "loop_L1_secondary_bleed_match",
+      "passed": true,
+      "value": 2.5,
+      "threshold": "== 2.5% Phase 1 bleed",
+      "detail": ""
+    },
+    {
+      "check": "envelope_OD_and_2D_svg",
+      "passed": true,
+      "value": {
+        "OD_mm": 220.0,
+        "L_mm": 388.0,
+        "svg": true
+      },
+      "threshold": "OD <= 220 mm & SVG generated",
+      "detail": ""
+    }
+  ]
+}

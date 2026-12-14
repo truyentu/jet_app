@@ -1,0 +1,52 @@
+** =============================================================================
+** JE-180 Phase 4 - Step 4.4: 1-Stage Axial Turbine Blisk (1/31 Cyclic Sector, Solid Cob)
+** ALLOY: IN713C (Cast+HIP) — INCONEL 718 STRICTLY PROHIBITED (T_metal ~ 863 C!)
+** Loop L5 Lock: Solid-center cob with bolted/Hirth stub-shaft (NO 20 mm through-bore!)
+** Run on WSL2: ccx turbine_rotor_cyclic  (after exporting C3D10 mesh from Gmsh)
+** =============================================================================
+*INCLUDE, INPUT=meshes/turbine_blisk_sector_c3d10.msh
+*MATERIAL, NAME=IN713C_CAST_HIP
+*DENSITY
+7913.0
+*ELASTIC
+205.0e9, 0.30, 293.15
+172.0e9, 0.30, 913.15
+152.0e9, 0.30, 1136.15
+*EXPANSION, ZERO=293.15
+12.5e-6, 293.15
+14.8e-6, 1136.15
+*SOLID SECTION, ELSET=EALL, MATERIAL=IN713C_CAST_HIP
+*SURFACE, NAME=SURF_LEFT
+N_PER_LEFT
+*SURFACE, NAME=SURF_RIGHT
+N_PER_RIGHT
+*TIE, NAME=CYC_TIE, CYCLIC SYMMETRY
+SURF_LEFT, SURF_RIGHT
+*CYCLIC SYMMETRY MODEL, N=31, TIE=CYC_TIE
+0.0, 0.0, 0.0, 0.0, 0.0, 1.0
+*BOUNDARY
+N_STUB_HIRTH_FACE, 3, 3, 0.0
+*INITIAL CONDITIONS, TYPE=TEMPERATURE
+NALL, 293.15
+** ---- STEP 1: Nonlinear Static Centrifugal (107% Overspeed Qual) + CHT Thermal Gradient ----
+*STEP, NLGEOM
+*STATIC
+*DLOAD
+EALL, CENTRIF, 5.186817e+07, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0
+** Replace uniform temp with OpenFOAM chtMultiRegionFoam mapped T_metal field (Step 4.3):
+** *INCLUDE, INPUT=loads/turbine_cht_temp.inc
+*TEMPERATURE
+NALL, 1023.15
+*NODE FILE
+U, NT
+*EL FILE
+S, E
+*END STEP
+** ---- STEP 2: Prestressed Cyclic-Symmetry Modal Sweep (Campbell vs 23EO NGV & 12EO Vaporizer!) ----
+*STEP, PERTURBATION
+*FREQUENCY
+12
+*SELECT CYCLIC SYMMETRY MODES, NMIN=0, NMAX=15
+*NODE FILE
+U
+*END STEP

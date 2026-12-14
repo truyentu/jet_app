@@ -1,0 +1,3041 @@
+schema_version: "1.0"
+pass_id: "03"
+subsystem_id: "03_combustor_injection"
+title: "Annular One-Sided-Air-Entry Combustor, Exact 100% Air Split, Multi-Mode Fuel Injection (Vaporizer / LPBF Swirler+Simplex / Slinger), Cold Light-Off, LBO, Pattern Factor, AM Liner Cooling & Multi-Fuel (20-2000 N)"
+updated_date: "2026-12-09"
+status: "VERIFIED_LOCAL_PDF"
+primary_categories: ["03"]
+secondary_categories: ["01", "06", "08", "09", "10", "11"]
+
+sources_reviewed:
+  - id: "013"
+    pages_checked: [1, 4, 5, 6, 7, 10, 12, 13, 15, 16, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 30, 31, 32, 33, 34, 35, 36, 37, 38]
+    png_rendered_pages: [6, 7, 18, 33, 34, 35, 36, 37, 38]
+    verification_level: "RIG TEST"
+    role: "Primary"
+    notes: "Fear (1973) NASA TM-X-2857 (1973 scan verified via 9 PNGs): annular one-sided-air-entry combustor eliminating inner housing wall (p.6 PNG); Fig.1-2 p.7 PNG exact 100% air split (74% outer = 23% primary + 15% outer film + 19%/17% dilution; 16% snout = 10% swirlers + 3%/3% dome; 10% inner cooling); Table I-III p.35-38 PNG (eta_b=0.94 alt cruise / 0.96 SL cruise, PF=0.264-0.274 < 0.30, L/H=2.58, HRR knee 37.3e4 J/(hr*cm3*atm) = 103.6 MW/(m3*atm) Fig.12/15 p.19/22); p.18 PNG idle blowout below FAR=0.014 (63% eff at 666 K) and Fig.11 isothermal dP/P = 0.78*M^2; p.19 diffuser dump loss ~2% at M=0.25 -> ~4% at M=0.35 (~0.32*M^2); p.16 upgrading 9->12 nozzles shrank pitch 66.5->49.8 mm improving PF; p.23-24 simplex atomization needs dP >= 170 kPa (25 psid) while small nozzles hit 7.87 MPa (1141 psid) at SL cruise, motivating dual-manifold/vaporizer."
+  - id: "014"
+    pages_checked: [1, 2, 3, 4, 5, 6, 11, 12, 21, 22, 26, 27, 28, 29, 46, 48, 54, 55, 56, 57, 58, 60, 62, 64, 65, 69, 70]
+    png_rendered_pages: []
+    verification_level: "RIG TEST"
+    role: "Primary"
+    notes: "Rosfjord (1984) NASA CR-168334 UTRC (144 p., targeted audit): 25 aviation & broad-spec fuels (H 9.1-15 wt%, aromatics 0-100 vol%, naphthalenes 0-30 vol%, Jet-A, JP-4, JP-7, No.2 oil/diesel, ERBS) in 12.7 cm louver burner at 1.3 MPa / 700 K / Tt4 1246-1473 K (p.11, 21); guidelines eta_b>99%, dP<8%, PF<0.30, U_ref=23-25.4 m/s (p.21-22); Ballal-Lefebvre & UTRC stream-tube vaporization critical droplet size SMD_c = 52 um (Jet-A) & 45 um (No.2 diesel) for 5 ms PZ tau_res, target 35 < SMD < 45 um (p.26-28); proves fuel Smoke Point and Naphthalene+Hydrogen content (NOT mono-ring aromatics) drive dome/liner radiative heat load and liner temperature rise (p.12, 56-57, 64); boundary: single high-power condition only (explicitly recommends low-power fuel-effect study p.64)."
+  - id: "015"
+    pages_checked: [1, 2, 3, 4, 5, 6]
+    png_rendered_pages: []
+    verification_level: "0D/1D / GIẢI TÍCH + CFD/FEA"
+    role: "Primary (QUARANTINED_EQUATIONS)"
+    notes: "Mohammed (2019) WASET 400 N annular combustor audited across all 6 pages: confirmed 7 fatal arithmetic/equation bugs — (1) Eq.5 p.3 qref missing Uref^2; (2) p.3 10x decimal error AL=0.109 m2 for Aref=0.0164 m2; (3) Eq.6 p.3 Aann-out=Aref-AL omits Aann-in; (4) p.3 zone lengths 0.071+0.018+0.061=0.150 m printed as LL=0.103 m; (5) p.3-4 circular Eq.14 m_sz=14.77*alpha*m_sz, reversed 60/40 PZ split, inconsistent subtractions, AND Table II p.4 70% outer + 70% inner = 140% dilution air bug; (6) Eq.22 p.4 J missing velocity squares; (7) Eq.15 p.4 linear n*dj contradicting Eq.16 n*dj^2 and Eq.21 m_a vs m_j. Equations 100% prohibited."
+  - id: "016"
+    pages_checked: [1, 2, 3, 4, 5, 6, 7, 8]
+    png_rendered_pages: []
+    verification_level: "CFD/FEA + RIG TEST"
+    role: "Primary"
+    notes: "Tozi et al. (2024) JGPP ITA/IAE/SENAI: LPBF 316L axial swirler (D=35 mm, 8-12 vanes, stagger 45-70 deg p.2, 4) for 5 kN turbojet; notes downskin angled-vane roughness penalty (p.3), heat-sink supports + stress relief + wire-EDM + ASTM E354/E1742/E192/E1417 QA (p.4); batch nesting 26 swirlers/plate yields ~20x unit cost reduction vs single build and AHP benefit-to-cost 2.825 vs 0.713 machining / 0.661 casting (p.5-7); notes IN718/IN625 for higher-temp zones (p.3); component mfg study without full-engine hot-fire."
+  - id: "017"
+    pages_checked: [1, 2, 3, 4, 5, 8, 10, 12, 15, 17, 18]
+    png_rendered_pages: []
+    verification_level: "TỔNG QUAN"
+    role: "Primary"
+    notes: "Dopieralski et al. (2025) Combustion Engines review: diffusion vs kinetic/premixed flame stabilization via recirculation vortices (p.2-4), injector coking disrupting exit temperature symmetry and cracking turbine blades (p.1, 8), energy density vs specific energy trade across Jet-A, diesel, SAF, biofuels, LNG, H2 (p.3-4, 12, 17), H2 embrittlement/NOx/tank-mass challenges (p.8, 12, 15, 18); narrative review without micro-turbojet sizing hardware data."
+  - id: "093"
+    pages_checked: [1, 2, 3, 4, 5, 6, 7]
+    png_rendered_pages: [6]
+    verification_level: "RIG TEST"
+    role: "Primary"
+    notes: "Choi et al. (2008) KARI JMST kerosene slinger combustor rig (up to 35k rpm, 3.5 bar, 450 K, 1.5 kg/s): ignition at 1 atm improves sharply 7.3k->10.4k rpm across subcritical->supercritical breakup transition (7.5k-10k rpm, p.3-4, 6 PNG); PNG p.6 recovered Font Symbol um bug (64 um @ 5k, 48 um @ 10k, 47 um @ 20k rpm vs OCR 'm P'); combustion eff 99.1->99.62%, PF=15%, profile factor=3% (peak at 75% vane height), stable >20k rpm, total dP=4.3% hot vs 3.6% cold at M=0.16 (84% aero / 16% Rayleigh heat-addition loss, Fig.14 p.6 PNG). PNG p.6 also caught 3 Nomenclature print typos: PF/Profile numerator T_max-T_inlet (should be -T_outlet) and dP sign (P_out-P_in)."
+  - id: "094"
+    pages_checked: [1, 2, 3, 5, 7, 8]
+    png_rendered_pages: []
+    verification_level: "RIG TEST"
+    role: "Primary"
+    notes: "Choi et al. (2010) JMST rotating fuel injector PDPA (111 points, D=40 mm slinger, 12 orifices d0=0.5/1.5/2.2 mm, 5k-40k rpm): Morishita SMD~Q^0.2*D^0.3/U_p^0.7 Eq.1 (p.1) and Dahm liquid film thickness t=(3*mu_L*q/(pi*rho_L*Omega^2*R*d0))^(1/3) Eq.3 (p.5); larger orifices (1.5-2.2 mm) produce thinner film and finer spray than 0.5 mm; at rim speed U_p >= 73.3 m/s (35k rpm), SMD < 60 um across full domain (p.1, 7). Boundary: cold water 15 kg/h at 1 atm without hot gas crossflow."
+  - id: "095"
+    pages_checked: [1, 2, 6, 9, 13, 16]
+    png_rendered_pages: [9]
+    verification_level: "CFD/FEA + RIG TEST"
+    role: "Primary"
+    notes: "Adamou et al. (2021) Bath/HiETA ECM: LPBF IN625 conical radial swirler + tubular combustor for 10 kW recuperated MGT (400 kPa, 720-750 C, 70 g/s, G20 methane); Table 2-3 p.6 Lefebvre dP/q_ref & L_DZ/D_L(Q) polynomials (note p.6 prose typo Rg=143.5 vs 287 J/(kg*K)); self-supporting teardrop LPBF fuel orifices (p.6); Table 5 & Fig.8-10 p.9 PNG curved backside cooling fins (angle 35 deg, t=0.2 mm, h=4 mm, s=1 mm); Table 10 p.13 flamelet CFD matches rig <5% on Tmax/Tout/dP (2.2%/5.0%/2.5%) but underpredicts NOx by -66.7% (2 vs 6 ppm). Boundary: gaseous G20 methane, NOT liquid Jet-A."
+  - id: "096"
+    pages_checked: [1, 2, 3, 4, 5, 6, 9, 10]
+    png_rendered_pages: [4]
+    verification_level: "RIG TEST"
+    role: "Primary"
+    notes: "Dubey et al. (2021) IIT Kanpur ASME JEGTP: atmospheric reverse-flow slinger (RFS) combustor (0.02 kg/s, ID 60 mm, L 85 mm, R=6 mm slinger, 2x0.4 mm holes) burning Jet A-1 & methanol; achieves ultralean global phi_LBO~0.1 (vs 0.3-0.6 swirl/bluff-body p.6) and NOx 0.4/0.1 g/kg, Eqs.8-9 p.5 separate combustion eff eta_c from burner eff eta_b (including wall heat loss); CRITICAL PUBLISHED FORMULA BUG VERIFIED ON p.4 PNG: Eq.(4) prints We = rho_g*U_c*d/sigma_L MISSING U_c^2 (units [s/m], non-dimensionless, causing Fig.4 linear We vs RPM and yielding buggy 0.04-0.13 vs 7.5!); physical rim speed at R=6 mm, 11k rpm is only U_p=6.91 m/s (true film Weber We_film=0.11, subcritical breakup -> Jet A-1 eta_c~55% / eta_b=52% requiring LPG pilot)."
+  - id: "097"
+    pages_checked: [1, 3, 4, 5, 9, 10, 11, 12]
+    png_rendered_pages: [11, 12]
+    verification_level: "RIG TEST + 0D/1D / GIẢI TÍCH"
+    role: "Primary"
+    notes: "Adamou et al. (2022) Bath/HiETA IJER: full-scale rig testing of 10 LPBF AM combustor geometries at 4 bar, 500/600/700 C, 35-70 g/s on G20 methane (Table 8-12 p.9-10; Fig.12-14 p.11-12 PNG); PROVES experimentally that ALL in-vane lattice structures (e-h) severely degrade NOx (7->78-229 ppm), THC (3->24-116 ppm), double/triple dP (12->18-39 kPa) and cause overheating; curved backside fin upstream LFI (i) lights off at full air mass flow (impossible for in-vane designs) but risks flashback at 700 C / flameout at low T, while OSF (d/j) flashes back or flames out (p.9, 11-12 PNG). Boundary: G20 methane only."
+  - id: "098"
+    pages_checked: [1, 2, 3, 4, 5, 12, 15]
+    png_rendered_pages: [5]
+    verification_level: "CFD/FEA"
+    role: "Primary"
+    notes: "Zhang et al. (2024) iScience: Fluent 19.2 DPM + orthogonal L9 CFD on 60 mm x ID 6 mm straight evaporator tube with 3 biomimetic honeycomb sheets (1 mm thick, 0.6 mm holes, C12H23 kerosene surrogate, 310 kPa / 430 K, adiabatic wall-film, non-reacting); PNG p.5 Table 2 recovered Font Symbol um->mm bug (SMD 68.3->29.9 um, evap 2.09%->41.74%) and proved honeycomb chokes airflow 3.44->2.34 g/s (-32.0% exact vs prose 30.8%); non-reacting CFD only, unmanufactured, no coking/soot test."
+  - id: "099"
+    pages_checked: [1, 7, 12, 13, 30]
+    png_rendered_pages: [13]
+    verification_level: "CFD/FEA + MÔ PHỎNG"
+    role: "Primary (QUARANTINED_SIZING_PROHIBITED)"
+    notes: "Zhou et al. (2026) Appl. Sci. audited strictly for quarantine: severe internal contradictions verified on PDF & p.13 PNG — claims D=2.6 mm lies inside 8-12 mm bound (p.7, 12), claims hole/tube area ratio 0.11 inside 0.05-0.15 vs p.7 0.25-0.50 and actual 8*0.8^2/2.6^2 = 0.757 (7x off), p.13 prose 192/187 kPa vs Fig.8 PNG 19.20/18.70 kPa (10x off), outlet 1098/1016 C violates 900 C limit, and p.30 says physical testing is future work. 100% excluded from sizing, gates, and AI actions."
+  - id: "042"
+    pages_checked: [1, 3, 10, 11, 12, 17]
+    png_rendered_pages: []
+    verification_level: "TỔNG QUAN + CFD/FEA"
+    role: "Secondary"
+    notes: "Sheykhpoor et al. (2023) IJAMT review: metal AM hot-section integration (IN718, IN625, ABD-900AM, IN738, CM247 p.10-12, 17); notes recuperator adds bulk/mass counter to compact expendable turbojet; IMPORTANT AUDIT NOTE p.11: uncritically cites #095 CFD lattice mixing promise without noting #097 experimental rig failure of lattices."
+  - id: "052"
+    pages_checked: [1, 3, 4, 6, 8, 10, 11]
+    png_rendered_pages: []
+    verification_level: "AI / SURROGATE BENCHMARK + CFD/FEA"
+    role: "Secondary"
+    notes: "John et al. (2026) LSU/Argonne arXiv:2607.19281: actor-critic RL merges micro-clusters into 7-reactor liquid-fueled CRN (Jet-A 119 species / 841 reactions, R=0.03 m, L=0.2 m swirl can, SMD=20 um, 350-500 K) predicting transient LBO via Damkohler Da=tau_flow/tau_chem (p.3, 8, 10); beats k-means (0.46% baseline & <0.14% T-sweep error vs k-means 41-65% error / missed extinction) in 22 s (>7,800x speedup vs 2-4 day 256-core LES, excluding upfront LES cost, p.11); CFD-validated only, no engine hot-fire."
+  - id: "086"
+    pages_checked: [6, 7, 8, 9, 13, 14]
+    png_rendered_pages: [14]
+    verification_level: "0D/1D / GIẢI TÍCH + CFD/FEA + ENGINE HOT-FIRE"
+    role: "Secondary"
+    notes: "Benini & Giacometti (2007) 200 N turbojet: straight-flow annular combustor without swirlers using large primary jets + plain smooth-bore vaporizer tubes (p.6-8); cold start uses natural-gas pilot + spark igniter before kerosene changeover at 20k rpm (p.9, 13); achieved >500 h operation with zero wall coking at PR=2.66 / TIT=950 K (p.14 PNG)."
+  - id: "089"
+    pages_checked: [3, 16]
+    png_rendered_pages: []
+    verification_level: "CFD/FEA + ENGINE HOT-FIRE"
+    role: "Secondary (Cross-ref)"
+    notes: "Lee et al. KARI (2024) JetCat P300-RX (300 N, PR 3.55): annular combustor with 12 vaporizer tubes, Jet A-1 + 5% oil, 3% secondary air bleed, 90% EDM combustion efficiency in 3D CFD validated <5% against ground & 0-3 km altitude tests (p.3, 16)."
+  - id: "102"
+    pages_checked: [1, 5, 7, 8, 9]
+    png_rendered_pages: []
+    verification_level: "ENGINE HOT-FIRE + CFD/FEA"
+    role: "Secondary (Cross-ref)"
+    notes: "Xia et al. (2013) MTE-D (D=12 cm, vaporizer-tube micro-turbojet) windmill starting: propane pilot envelope Ma0=0.063-0.130 (0.50-1.34%), stable 0.063-0.315; kerosene ignition envelope Ma0=0.045-0.315, FAR=2.38-7.78%, min combustor temp 465 K, min speed 6000 rpm, initial fuel 8.4% rated, 25.7 s windmill / 35.6 s to 80% N (p.5, 7-9); ground blower rig, no high-alt cold soak."
+  - id: "104"
+    pages_checked: [1, 5, 6, 13, 16]
+    png_rendered_pages: []
+    verification_level: "MÔ PHỎNG + RIG TEST + ENGINE HOT-FIRE"
+    role: "Secondary (Cross-ref)"
+    notes: "Fozo & Andoga (2022) iSTC-21v BLDC electric fuel-oil pump: nonlinear first-order plus dead-time model T=0.3 s, Td=0.6 s (MAPE 1.82%, Eq.1-4 p.5-6); Fuzzy-PID cuts rise time 3.1->2.26 s on engine and light-off 11->4 s (p.13, 16); motivates capping Td<=0.10 s to avoid transient LBO/flameout."
+  - id: "108"
+    pages_checked: [7, 12]
+    png_rendered_pages: [7, 12]
+    verification_level: "ENGINE HOT-FIRE + RIG TEST"
+    role: "Secondary"
+    notes: "Jones (1987) AIAA-87-2140 GEMJET (44 lbf expendable monorotor, scanned 1987 verified via PNG p.7 & p.12): p.7 PNG (zero OCR text) confirms Fig.8 monostator diffuser & non-adiabatic compressor PR equation; p.12 PNG documents initial engine light-off failure quickly resolved via a simple open-ended atmospheric combustor rig before resuming engine hot-fire."
+  - id: "114"
+    pages_checked: [1, 5, 6, 26]
+    png_rendered_pages: []
+    verification_level: "TỔNG QUAN"
+    role: "Secondary (Cross-ref)"
+    notes: "Fang et al. (2026) Energies 34-p. review of AI in gas turbine combustor design (6 directions): Table 1 p.6 locks governance rule that LLM/agent code execution success does NOT imply physical accuracy; mandates physics constraints, UQ, and human supervision."
+  - id: "060"
+    pages_checked: [3]
+    png_rendered_pages: []
+    verification_level: "AI / SURROGATE BENCHMARK + CFD/FEA"
+    role: "Secondary (Cross-ref)"
+    notes: "CFD Forge (2026) p.3: unassisted LLM falsely approved 12/13 planted CFD faults; enforces deterministic solver gate ownership."
+  - id: "062"
+    pages_checked: [5, 6]
+    png_rendered_pages: []
+    verification_level: "AI / SURROGATE BENCHMARK"
+    role: "Secondary (Cross-ref)"
+    notes: "Song et al. (2024) p.5-6: pure text LLMs fail coupled gas-path arithmetic; prohibits LLM stoichiometry, orifice sizing, or LBO calculations."
+  - id: "080"
+    pages_checked: [4]
+    png_rendered_pages: []
+    verification_level: "AI / SURROGATE BENCHMARK + CFD/FEA"
+    role: "Secondary (Cross-ref)"
+    notes: "PATO (2021) p.4: LPBF cooling-channel DfAM floor (>=0.5 mm feature / >=0.8 mm structural liner & vaporizer wall, 45 deg self-supporting overhang, powder-escape extrusion, MSSI crack index)."
+
+parameters:
+  # =========================================================================
+  # GROUP A: CANONICAL BUS VARIABLES OWNED BY 03_combustor_injection (2)
+  # =========================================================================
+  - name: "combustor_dp_frac"
+    symbol: "Delta_Pt34_frac"
+    description: "Fractional total pressure drop across combustor (Pt3 - Pt4) / Pt3 returned to 0D cycle via Loop L2 (Canonical Bus)"
+    kind: "output"
+    unit: "dimensionless"
+    valid_range: [0.02, 0.12]
+    je180_golden_value: 0.050
+    owner_subsystem: "03_combustor_injection"
+    upstream_from: ["01_cycle_thermo_cht", "02_compressor_diffuser"]
+    downstream_to: ["01_cycle_thermo_cht", "04_turbine_hot_section", "06_inlet_nozzle_control"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "013"
+        pages: [4, 18, 19, 37]
+        level: "RIG TEST"
+        note: "NASA TM-X-2857 measured 8.8-9.8% at high M_diff=0.335-0.355 (wasted ~4% in dump); lowering M4<=0.20 yields 4.5-6.0%"
+      - id: "093"
+        pages: [6]
+        level: "RIG TEST"
+        note: "Fig.14 p.6 PNG: KARI slinger rig measured 4.3% hot (3.6% cold) at M_in=0.16 (84% aero + 16% Rayleigh loss)"
+      - id: "095"
+        pages: [6]
+        level: "CFD/FEA + RIG TEST"
+        note: "Table 2 p.6 Lefebvre annular combustor benchmark dP3-4/P3 = 0.06"
+
+  - name: "eta_b"
+    symbol: "eta_b"
+    description: "Adiabatic combustion completeness efficiency (strictly in numerator of cycle energy balance, returned to Pass 01 via Loop L2; Canonical Bus)"
+    kind: "output"
+    unit: "dimensionless"
+    valid_range: [0.85, 0.995]
+    je180_golden_value: 0.96
+    owner_subsystem: "03_combustor_injection"
+    upstream_from: ["01_cycle_thermo_cht"]
+    downstream_to: ["01_cycle_thermo_cht", "06_inlet_nozzle_control", "08_software_arch_llm_mdo"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "013"
+        pages: [4, 28, 37, 38]
+        level: "RIG TEST"
+        note: "NASA TM-X-2857 measured 0.94 (alt cruise) to 0.96 (SL cruise) on low-cost annular combustor"
+      - id: "093"
+        pages: [5, 6]
+        level: "RIG TEST"
+        note: "KARI slinger rig measured 0.991-0.9962 via emission index method at 3.5 bar"
+      - id: "089"
+        pages: [16]
+        level: "CFD/FEA + ENGINE HOT-FIRE"
+        note: "JetCat P300-RX 12-vaporizer micro-combustor modeled at 0.90 EDM combustion efficiency"
+
+  # =========================================================================
+  # GROUP B: INHERITED INPUTS FROM PASS 01, PASS 02, PASS 05 & PASS 06 (23)
+  # Exact 100% match on name, unit, owner_subsystem, valid_range & JE-180 Golden!
+  # =========================================================================
+  - name: "F_sls_target_N"
+    symbol: "F_SLS,target"
+    description: "Required sea-level static nominal net thrust driving combustor scale & injector selection (inherited from Pass 01)"
+    kind: "input"
+    unit: "N"
+    valid_range: [20.0, 2000.0]
+    je180_golden_value: 800.0
+    owner_subsystem: "01_cycle_thermo_cht"
+    upstream_from: ["01_cycle_thermo_cht"]
+    downstream_to: ["03_combustor_injection"]
+    optimization_role: "fixed_requirement"
+    evidence:
+      - id: "086"
+        pages: [6, 7, 14]
+        level: "ENGINE HOT-FIRE"
+        note: "200 N turbojet straight vaporizer annular combustor (>500 h)"
+      - id: "013"
+        pages: [5]
+        level: "RIG TEST"
+        note: "NASA low-cost annular combustor designed for 2891 N SLS class"
+
+  - name: "OD_max_m"
+    symbol: "OD_max"
+    description: "Maximum allowable outer casing diameter constraining combustor outer casing D_case_in_m (inherited from Pass 01)"
+    kind: "input"
+    unit: "m"
+    valid_range: [0.055, 0.350]
+    je180_golden_value: 0.220
+    owner_subsystem: "01_cycle_thermo_cht"
+    upstream_from: ["01_cycle_thermo_cht"]
+    downstream_to: ["03_combustor_injection"]
+    optimization_role: "fixed_requirement"
+    evidence:
+      - id: "013"
+        pages: [5, 7]
+        level: "RIG TEST"
+        note: "Fig.1 p.7 PNG: NASA low-cost combustor housing OD = 290.4 mm inside 310 mm diameter limit"
+      - id: "094"
+        pages: [3]
+        level: "RIG TEST"
+        note: "Micro-jet slinger outer liner 160 mm"
+
+  - name: "alt_m"
+    symbol: "h"
+    description: "Operating flight altitude governing ambient pressure, low-pressure LBO, and windmill relight (inherited from Pass 01)"
+    kind: "input"
+    unit: "m"
+    valid_range: [-500.0, 15000.0]
+    je180_golden_value: 0.0
+    owner_subsystem: "01_cycle_thermo_cht"
+    upstream_from: ["01_cycle_thermo_cht"]
+    downstream_to: ["03_combustor_injection"]
+    optimization_role: "fixed_requirement"
+    evidence:
+      - id: "013"
+        pages: [4, 22, 23, 35]
+        level: "RIG TEST"
+        note: "Table I p.35 PNG & Fig.16 p.23: 0 to 6096 m (20,000 ft) cruise and windmilling ignition"
+
+  - name: "mdot_air_kg_s"
+    symbol: "mdot_a"
+    description: "Compressor inlet air mass flow rate prior to secondary bleed extraction (inherited from Pass 01)"
+    kind: "input"
+    unit: "kg/s"
+    valid_range: [0.008, 6.50]
+    je180_golden_value: 1.348827
+    owner_subsystem: "01_cycle_thermo_cht"
+    upstream_from: ["01_cycle_thermo_cht"]
+    downstream_to: ["03_combustor_injection"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "013"
+        pages: [35]
+        level: "RIG TEST"
+        note: "Table I p.35 PNG: 1.53 kg/s idle to 6.15 kg/s SL cruise"
+      - id: "093"
+        pages: [3, 5]
+        level: "RIG TEST"
+        note: "KARI slinger rig tested 0.6-1.5 kg/s"
+      - id: "096"
+        pages: [2]
+        level: "RIG TEST"
+        note: "Lab RFS micro-combustor 0.02 kg/s lower-scale bound"
+
+  - name: "PR_c"
+    symbol: "PR_c"
+    description: "Single-stage compressor total pressure ratio driving combustor inlet density and coking/atomization regime (inherited from Pass 01)"
+    kind: "input"
+    unit: "dimensionless"
+    valid_range: [1.5, 6.0]
+    je180_golden_value: 4.50
+    owner_subsystem: "01_cycle_thermo_cht"
+    upstream_from: ["01_cycle_thermo_cht"]
+    downstream_to: ["03_combustor_injection"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "086"
+        pages: [14]
+        level: "ENGINE HOT-FIRE"
+        note: "PR=2.66 vaporizer >500 h zero coking baseline"
+      - id: "089"
+        pages: [3, 16]
+        level: "CFD/FEA + ENGINE HOT-FIRE"
+        note: "PR=3.55 JetCat P300-RX 12 vaporizers"
+
+  - name: "Tt3_K"
+    symbol: "T_t3"
+    description: "Combustor inlet air total temperature at Station 3 (inherited from Pass 01; coupled in Loop L6_DIFF_COMB)"
+    kind: "input"
+    unit: "K"
+    valid_range: [250.0, 750.0]
+    je180_golden_value: 484.593
+    owner_subsystem: "01_cycle_thermo_cht"
+    upstream_from: ["01_cycle_thermo_cht", "02_compressor_diffuser"]
+    downstream_to: ["03_combustor_injection"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "013"
+        pages: [35]
+        level: "RIG TEST"
+        note: "Table I p.35 PNG: 321 K idle to 492 K SL Mach 0.8 cruise"
+      - id: "014"
+        pages: [21]
+        level: "RIG TEST"
+        note: "High-power test Tt3 = 700 K"
+
+  - name: "Pt3_Pa"
+    symbol: "P_t3"
+    description: "Combustor inlet air total pressure at Station 3 (inherited from Pass 01; coupled in Loop L6_DIFF_COMB)"
+    kind: "input"
+    unit: "Pa"
+    valid_range: [20000.0, 1500000.0]
+    je180_golden_value: 451402.88
+    owner_subsystem: "01_cycle_thermo_cht"
+    upstream_from: ["01_cycle_thermo_cht", "02_compressor_diffuser"]
+    downstream_to: ["03_combustor_injection"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "013"
+        pages: [35]
+        level: "RIG TEST"
+        note: "Table I p.35 PNG: 137 kPa idle to 540 kPa SL cruise"
+      - id: "014"
+        pages: [21]
+        level: "RIG TEST"
+        note: "High-power rig Pt3 = 1.3 MPa"
+
+  - name: "Tt4_K"
+    symbol: "T_t4"
+    description: "Target mass-averaged combustor exit / turbine inlet total temperature at Station 4 (inherited from Pass 01)"
+    kind: "input"
+    unit: "K"
+    valid_range: [800.0, 1400.0]
+    je180_golden_value: 1200.0
+    owner_subsystem: "01_cycle_thermo_cht"
+    upstream_from: ["01_cycle_thermo_cht"]
+    downstream_to: ["03_combustor_injection", "04_turbine_hot_section"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "013"
+        pages: [35]
+        level: "RIG TEST"
+        note: "Table I p.35 PNG: 1089-1119 K design points (666 K idle)"
+      - id: "014"
+        pages: [11]
+        level: "RIG TEST"
+        note: "Tested 1246, 1346, and 1473 K exit temperatures"
+
+  - name: "Pt4_Pa"
+    symbol: "P_t4"
+    description: "Combustor exit total pressure Pt3_Pa * (1 - combustor_dp_frac) entering NGV (inherited from Pass 01)"
+    kind: "input"
+    unit: "Pa"
+    valid_range: [18000.0, 1450000.0]
+    je180_golden_value: 428832.73
+    owner_subsystem: "01_cycle_thermo_cht"
+    upstream_from: ["01_cycle_thermo_cht"]
+    downstream_to: ["03_combustor_injection", "04_turbine_hot_section"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "013"
+        pages: [35, 37]
+        level: "RIG TEST"
+        note: "Station 4 total pressure after 8.8-10.6% pressure drop on NASA rig"
+
+  - name: "far_combustor"
+    symbol: "FAR_comb"
+    description: "Overall combustor fuel-to-air mass ratio mdot_fuel_comb_kg_s / mdot_comb_air_kg_s (inherited from Pass 01)"
+    kind: "input"
+    unit: "dimensionless"
+    valid_range: [0.008, 0.045]
+    je180_golden_value: 0.020945
+    owner_subsystem: "01_cycle_thermo_cht"
+    upstream_from: ["01_cycle_thermo_cht"]
+    downstream_to: ["03_combustor_injection"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "013"
+        pages: [35, 37, 38]
+        level: "RIG TEST"
+        note: "Table I & III p.35-38 PNG: design FAR = 0.0167-0.0212"
+      - id: "014"
+        pages: [21]
+        level: "RIG TEST"
+        note: "Jet-A test FAR = 0.015, 0.018, 0.022"
+
+  - name: "mdot_fuel_comb_kg_s"
+    symbol: "mdot_f,comb"
+    description: "Combustor fuel mass flow rate excluding bearing lubrication tap (inherited from Pass 01)"
+    kind: "input"
+    unit: "kg/s"
+    valid_range: [0.0001, 0.160]
+    je180_golden_value: 0.027545
+    owner_subsystem: "01_cycle_thermo_cht"
+    upstream_from: ["01_cycle_thermo_cht"]
+    downstream_to: ["03_combustor_injection"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "014"
+        pages: [29]
+        level: "RIG TEST"
+        note: "118-162 kg/hr (0.0328-0.0450 kg/s) single-injector rig test"
+      - id: "097"
+        pages: [9]
+        level: "RIG TEST"
+        note: "0-1.2 g/s (0.0012 kg/s) 10 kW micro-combustor"
+
+  - name: "fuel_lhv_J_kg"
+    symbol: "LHV"
+    description: "Fuel Lower Heating Value on mass basis (inherited from Pass 01)"
+    kind: "input"
+    unit: "J/kg"
+    valid_range: [38000000.0, 46000000.0]
+    je180_golden_value: 43100000.0
+    owner_subsystem: "01_cycle_thermo_cht"
+    upstream_from: ["01_cycle_thermo_cht"]
+    downstream_to: ["03_combustor_injection"]
+    optimization_role: "fixed_requirement"
+    evidence:
+      - id: "013"
+        pages: [13]
+        level: "RIG TEST"
+        note: "Enters combustor heat-release rate HRR = LHV*Wf*eta_b / (VOL*P)"
+      - id: "017"
+        pages: [3, 4]
+        level: "TỔNG QUAN"
+        note: "Jet-A, JP-8, JP-10, diesel, and SAF hydrocarbon heating values"
+
+  - name: "fuel_type"
+    symbol: "Fuel"
+    description: "Selected liquid aviation/alternative fuel driving stoichiometry, viscosity, smoke point, and SMD_crit (inherited from Pass 01)"
+    kind: "input"
+    unit: "enum"
+    valid_range: null
+    je180_golden_value: "Jet-A"
+    owner_subsystem: "01_cycle_thermo_cht"
+    upstream_from: ["01_cycle_thermo_cht"]
+    downstream_to: ["03_combustor_injection"]
+    optimization_role: "llm_discrete"
+    evidence:
+      - id: "014"
+        pages: [11, 27, 70]
+        level: "RIG TEST"
+        note: "25 aviation and broad-spec fuels (Jet-A, JP-4, JP-7, No.2 diesel, ERBS)"
+      - id: "017"
+        pages: [1, 3, 12]
+        level: "TỔNG QUAN"
+        note: "Multi-fuel turbine operation across Jet-A, diesel, SAF, and biofuels"
+
+  - name: "combustor_heat_loss_frac"
+    symbol: "q_loss,comb"
+    description: "Fraction of released combustion heat lost through liner/casing walls before Station 4 (inherited from Pass 01; coupled in Loop L2)"
+    kind: "input"
+    unit: "dimensionless"
+    valid_range: [0.0, 0.20]
+    je180_golden_value: 0.030
+    owner_subsystem: "01_cycle_thermo_cht"
+    upstream_from: ["01_cycle_thermo_cht", "05_fea_rotordynamics"]
+    downstream_to: ["03_combustor_injection", "04_turbine_hot_section"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "096"
+        pages: [5, 9]
+        level: "RIG TEST"
+        note: "Eqs.8-9 p.5 & Sec.4.6 p.9 explicitly separate adiabatic eta_c from burner efficiency eta_b including wall heat losses"
+
+  - name: "Q_ht_comb_W"
+    symbol: "Q_ht,comb"
+    description: "Net wall heat loss from combustor gas path before Station 4 (inherited from Pass 01; coupled in Loop L2)"
+    kind: "input"
+    unit: "W"
+    valid_range: [0.0, 120000.0]
+    je180_golden_value: 34188.9
+    owner_subsystem: "01_cycle_thermo_cht"
+    upstream_from: ["01_cycle_thermo_cht", "05_fea_rotordynamics"]
+    downstream_to: ["03_combustor_injection", "05_fea_rotordynamics"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "JE180_INTERNAL"
+        pages: []
+        level: "0D/1D"
+        note: "JE-180 3% released-heat loss: 0.96*0.03*0.027545*43.1e6 = 34,188.9 W"
+
+  - name: "D4_diff_max_m"
+    symbol: "D_4,max"
+    description: "Outer gas-path diameter at compressor diffuser exit entering combustor plenum (inherited from Pass 02; Loop L6_DIFF_COMB)"
+    kind: "input"
+    unit: "m"
+    valid_range: [0.045, 0.340]
+    je180_golden_value: 0.2020
+    owner_subsystem: "02_compressor_diffuser"
+    upstream_from: ["02_compressor_diffuser"]
+    downstream_to: ["03_combustor_injection"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "013"
+        pages: [7, 36]
+        level: "RIG TEST"
+        note: "Fig.1 p.7 & Table II p.36 PNG: compressor exit OD 210.3 mm transitions smoothly into 290.4 mm outer housing"
+
+  - name: "M4_diff_exit"
+    symbol: "M_4"
+    description: "Diffuser exit absolute Mach number entering combustor dump plenum (inherited from Pass 02; GATE-02-08 <= 0.20)"
+    kind: "input"
+    unit: "dimensionless"
+    valid_range: [0.08, 0.25]
+    je180_golden_value: 0.165
+    owner_subsystem: "02_compressor_diffuser"
+    upstream_from: ["02_compressor_diffuser"]
+    downstream_to: ["03_combustor_injection"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "013"
+        pages: [18, 19]
+        level: "RIG TEST"
+        note: "Fig.11 p.18 PNG & p.19 prose: high diffuser Mach 0.25->0.35 doubles wasted dump loss 2%->4%; M4<=0.20 keeps dump loss <=1.3%"
+      - id: "093"
+        pages: [6]
+        level: "RIG TEST"
+        note: "Fig.14 p.6 PNG: slinger combustor inlet critical Mach M=0.16 gives low 4.3% total pressure drop"
+
+  - name: "alpha4_diff_exit_deg"
+    symbol: "alpha_4"
+    description: "Residual swirl angle at diffuser exit entering combustor plenum (inherited from Pass 02; GATE-02-08 |alpha4| <= 20 deg)"
+    kind: "input"
+    unit: "deg"
+    valid_range: [-35.0, 35.0]
+    je180_golden_value: 12.0
+    owner_subsystem: "02_compressor_diffuser"
+    upstream_from: ["02_compressor_diffuser"]
+    downstream_to: ["03_combustor_injection"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "013"
+        pages: [6, 21]
+        level: "RIG TEST"
+        note: "Excessive inlet swirl/distortion skews liner jet entry and degrades circumferential exit temperature profile"
+
+  - name: "comp_diffuser_type"
+    symbol: "Type_diff"
+    description: "Upstream compressor diffuser topology governing combustor inlet annulus geometry (inherited from Pass 02)"
+    kind: "input"
+    unit: "enum"
+    valid_range: null
+    je180_golden_value: "crossover_vaned"
+    owner_subsystem: "02_compressor_diffuser"
+    upstream_from: ["02_compressor_diffuser"]
+    downstream_to: ["03_combustor_injection"]
+    optimization_role: "llm_discrete"
+    evidence:
+      - id: "086"
+        pages: [6, 8]
+        level: "ENGINE HOT-FIRE"
+        note: "Crossover/radial diffuser exit discharges axially into outer annulus of straight-flow annular combustor"
+
+  - name: "N_des_rpm"
+    symbol: "N_des"
+    description: "Nominal single-shaft design speed governing rotary slinger rim speed U_p when slinger option is active (inherited from Pass 02)"
+    kind: "input"
+    unit: "rpm"
+    valid_range: [18000.0, 350000.0]
+    je180_golden_value: 64274.4
+    owner_subsystem: "02_compressor_diffuser"
+    upstream_from: ["02_compressor_diffuser"]
+    downstream_to: ["03_combustor_injection"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "093"
+        pages: [3, 5, 6]
+        level: "RIG TEST"
+        note: "Slinger flame stabilizes >20,000 rpm and reaches 99.6% eff at 30,000-35,000 rpm"
+      - id: "094"
+        pages: [1, 7]
+        level: "RIG TEST"
+        note: "40 mm micro-slinger achieves SMD < 60 um above 35,000 rpm (73.3 m/s)"
+
+  - name: "secondary_air_bleed_frac"
+    symbol: "b_sec"
+    description: "Fraction of compressor air bled for bearings/seals before combustor entry (inherited from Pass 05)"
+    kind: "input"
+    unit: "dimensionless"
+    valid_range: [0.0, 0.06]
+    je180_golden_value: 0.025
+    owner_subsystem: "05_fea_rotordynamics"
+    upstream_from: ["05_fea_rotordynamics"]
+    downstream_to: ["01_cycle_thermo_cht", "03_combustor_injection", "04_turbine_hot_section", "06_inlet_nozzle_control"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "089"
+        pages: [3, 16]
+        level: "CFD/FEA + ENGINE HOT-FIRE"
+        note: "3% secondary bleed subtracted from compressor discharge prior to combustor"
+
+  - name: "fuel_pump_tau_s"
+    symbol: "tau_pump"
+    description: "First-order BLDC fuel pump time constant governing transient fuel-flow ramp & LBO margin (Canonical Bus; owner Pass 06)"
+    kind: "input"
+    unit: "s"
+    valid_range: [0.005, 0.50]
+    je180_golden_value: 0.035
+    owner_subsystem: "06_inlet_nozzle_control"
+    upstream_from: ["06_inlet_nozzle_control"]
+    downstream_to: ["03_combustor_injection", "08_software_arch_llm_mdo"]
+    optimization_role: "fixed_requirement"
+    evidence:
+      - id: "104"
+        pages: [5, 6]
+        level: "MÔ PHỎNG + RIG TEST + ENGINE HOT-FIRE"
+        note: "Eqs.1-4 p.5-6: iSTC-21v BLDC fuel-oil pump identified T = 0.3 s (high-speed micro-gear pump targets <= 0.05-0.15 s)"
+
+  - name: "fuel_pump_dead_time_s"
+    symbol: "T_d,pump"
+    description: "Fuel pump and manifold pure transport dead time governing decel LBO and light-off delay (Canonical Bus; owner Pass 06)"
+    kind: "input"
+    unit: "s"
+    valid_range: [0.0, 0.80]
+    je180_golden_value: 0.0
+    owner_subsystem: "06_inlet_nozzle_control"
+    upstream_from: ["06_inlet_nozzle_control"]
+    downstream_to: ["03_combustor_injection", "08_software_arch_llm_mdo"]
+    optimization_role: "fixed_requirement"
+    evidence:
+      - id: "104"
+        pages: [6, 13, 16]
+        level: "MÔ PHỎNG + RIG TEST + ENGINE HOT-FIRE"
+        note: "iSTC-21v Td = 0.6 s slowed PID ignition to 11 s (cut to 4 s with Fuzzy-PID); JE-180 caps Td <= 0.10 s"
+
+  # =========================================================================
+  # GROUP C: DISCRETE COMBUSTOR & FUEL-INJECTION ARCHITECTURE SWITCHES (6)
+  # =========================================================================
+  - name: "combustor_air_entry_type"
+    symbol: "Type_entry"
+    description: "Annular liner air-admission topology (one_sided_annular | two_sided_annular | reverse_flow_annular)"
+    kind: "design_var"
+    unit: "enum"
+    valid_range: null
+    je180_golden_value: "one_sided_annular"
+    owner_subsystem: "03_combustor_injection"
+    upstream_from: ["01_cycle_thermo_cht", "02_compressor_diffuser"]
+    downstream_to: ["04_turbine_hot_section", "05_fea_rotordynamics", "07_dfam_mfg_qa", "08_software_arch_llm_mdo"]
+    optimization_role: "llm_discrete"
+    evidence:
+      - id: "013"
+        pages: [6, 7]
+        level: "RIG TEST"
+        note: "Fig.1-2 p.6-7 PNG: one-sided-air-entry eliminates inner housing wall, maximizes hydraulic radius, and resists radial distortion"
+      - id: "086"
+        pages: [8]
+        level: "ENGINE HOT-FIRE"
+        note: "Straight-flow annular avoids excessive surface-to-volume heat loss of reverse-flow liners"
+
+  - name: "fuel_injection_type"
+    symbol: "Type_inj"
+    description: "Discrete fuel preparation & injection architecture (vaporizer_plain_bore | swirler_simplex | swirler_dual_orifice | rotary_slinger)"
+    kind: "design_var"
+    unit: "enum"
+    valid_range: null
+    je180_golden_value: "vaporizer_plain_bore"
+    owner_subsystem: "03_combustor_injection"
+    upstream_from: ["01_cycle_thermo_cht", "02_compressor_diffuser"]
+    downstream_to: ["05_fea_rotordynamics", "06_inlet_nozzle_control", "07_dfam_mfg_qa", "08_software_arch_llm_mdo"]
+    optimization_role: "llm_discrete"
+    evidence:
+      - id: "086"
+        pages: [7, 8, 9, 14]
+        level: "ENGINE HOT-FIRE"
+        note: "Plain vaporizer tubes ran >500 h zero coking at 200 N / PR 2.66 with low pump pressure"
+      - id: "013"
+        pages: [10, 18, 23, 24]
+        level: "RIG TEST"
+        note: "Simplex + swirler proved full-power PF<0.30 but suffered idle blowout FAR<0.014 and needed dual-manifold for low-flow dP"
+      - id: "016"
+        pages: [2, 5, 7]
+        level: "CFD/FEA + RIG TEST"
+        note: "LPBF axial swirlers (26/plate, ~20x batch cost drop)"
+      - id: "093"
+        pages: [5, 6]
+        level: "RIG TEST"
+        note: "Rotary slinger achieved 99.6% eff & PF=15% on kerosene at 35k rpm (requires hollow fuel-fed shaft)"
+
+  - name: "ignition_system_type"
+    symbol: "Type_ign"
+    description: "Cold light-off and windmill relight architecture (torch_starter_rail | high_energy_spark_main | glow_plug_vaporizer | propane_or_pyro_pilot)"
+    kind: "design_var"
+    unit: "enum"
+    valid_range: null
+    je180_golden_value: "torch_starter_rail"
+    owner_subsystem: "03_combustor_injection"
+    upstream_from: ["01_cycle_thermo_cht"]
+    downstream_to: ["06_inlet_nozzle_control", "08_software_arch_llm_mdo"]
+    optimization_role: "llm_discrete"
+    evidence:
+      - id: "086"
+        pages: [9, 13]
+        level: "ENGINE HOT-FIRE"
+        note: "Cold vaporizer cannot pre-evaporate kerosene at ambient -> requires gas/torch pilot before changeover"
+      - id: "102"
+        pages: [5, 7, 9]
+        level: "ENGINE HOT-FIRE + CFD/FEA"
+        note: "MTE-D windmill start preheats combustor to >=465 K with propane pilot before kerosene ignition"
+      - id: "108"
+        pages: [12]
+        level: "ENGINE HOT-FIRE + RIG TEST"
+        note: "GEMJET p.12 PNG achieved reliable main-fuel high-energy spark light-off after open-atmosphere rig tuning"
+
+  - name: "liner_cooling_type"
+    symbol: "Type_cool"
+    description: "Combustor liner thermal protection strategy (perforated_film_sheet | effusion_microhole | curved_backside_fins_am | louver_sheet)"
+    kind: "design_var"
+    unit: "enum"
+    valid_range: null
+    je180_golden_value: "perforated_film_sheet"
+    owner_subsystem: "03_combustor_injection"
+    upstream_from: ["01_cycle_thermo_cht"]
+    downstream_to: ["07_dfam_mfg_qa", "08_software_arch_llm_mdo"]
+    optimization_role: "llm_discrete"
+    evidence:
+      - id: "013"
+        pages: [6, 7]
+        level: "RIG TEST"
+        note: "Plain perforated-sheet film cooling cuts cost vs louvers while surviving short-life mission"
+      - id: "095"
+        pages: [9]
+        level: "CFD/FEA + RIG TEST"
+        note: "Table 5 & Fig.10 p.9 PNG: AM curved backside fins (35 deg, 4 mm tall) augment cooling on G20 methane"
+      - id: "097"
+        pages: [11, 12]
+        level: "RIG TEST"
+        note: "Curved fins outperformed OSF (which flamed out / flashed back) on G20 methane; liquid Jet-A requires CHT validation"
+
+  - name: "combustor_material"
+    symbol: "Mat_comb"
+    description: "Liner & dome alloy route (IN718_LPBF | IN625_LPBF | SS310S_sheet | Hastelloy_X_LPBF | ABD900AM_LPBF)"
+    kind: "design_var"
+    unit: "enum"
+    valid_range: null
+    je180_golden_value: "IN718_LPBF"
+    owner_subsystem: "03_combustor_injection"
+    upstream_from: ["01_cycle_thermo_cht", "07_dfam_mfg_qa"]
+    downstream_to: ["07_dfam_mfg_qa", "08_software_arch_llm_mdo"]
+    optimization_role: "llm_discrete"
+    evidence:
+      - id: "042"
+        pages: [11, 12, 17]
+        level: "TỔNG QUAN"
+        note: "LPBF combustor alloys: IN718, IN625, ABD-900AM for high-temp static hot sections"
+      - id: "095"
+        pages: [2, 6]
+        level: "CFD/FEA + RIG TEST"
+        note: "LPBF Inconel 625 validated at 4 bar / 1050-1123 C outlet"
+      - id: "016"
+        pages: [3]
+        level: "RIG TEST"
+        note: "316L limited to <=600 C cold-end swirlers; Ni alloys required for hot liner"
+
+  - name: "internal_lattice_or_honeycomb_used"
+    symbol: "flag_lattice"
+    description: "Boolean tracking prohibited internal swirler lattice or vaporizer honeycomb inserts (HARD-BLOCKED false by GATE-03-08)"
+    kind: "design_var"
+    unit: "bool"
+    valid_range: null
+    je180_golden_value: false
+    owner_subsystem: "03_combustor_injection"
+    upstream_from: ["07_dfam_mfg_qa"]
+    downstream_to: ["07_dfam_mfg_qa", "08_software_arch_llm_mdo"]
+    optimization_role: "llm_discrete"
+    evidence:
+      - id: "097"
+        pages: [9, 10, 11, 12]
+        level: "RIG TEST"
+        note: "Tables 9-12 & Fig.14 p.12 PNG: all in-vane lattice structures worsened NOx/THC, >2x dP, and caused overheating"
+      - id: "098"
+        pages: [5]
+        level: "CFD/FEA"
+        note: "Table 2 p.5 PNG: biomimetic honeycomb sheets choked evaporator airflow by -32.0% (3.44->2.34 g/s)"
+
+  # =========================================================================
+  # GROUP D: ANNULAR CASING, FLAME TUBE & ZONE GEOMETRY (17)
+  # =========================================================================
+  - name: "D_case_in_m"
+    symbol: "D_case,in"
+    description: "Combustor outer casing inner diameter inside OD_max_m"
+    kind: "design_var"
+    unit: "m"
+    valid_range: [0.048, 0.340]
+    je180_golden_value: 0.2120
+    owner_subsystem: "03_combustor_injection"
+    upstream_from: ["01_cycle_thermo_cht", "02_compressor_diffuser"]
+    downstream_to: ["05_fea_rotordynamics", "07_dfam_mfg_qa"]
+    optimization_role: "numerical_optimizer"
+    evidence:
+      - id: "013"
+        pages: [7]
+        level: "RIG TEST"
+        note: "Fig.1 p.7 PNG: NASA outer housing ID ~280 mm (OD 290.4 mm)"
+      - id: "JE180_INTERNAL"
+        pages: []
+        level: "0D/1D"
+        note: "JE-180 D_case_od=220 mm, 4 mm LPBF casing wall -> D_case_in = 0.2120 m"
+
+  - name: "D_shaft_tunnel_m"
+    symbol: "D_tun"
+    description: "Shaft tunnel outer diameter (or rotating shaft shroud diameter in pure one-sided-air-entry; interface with Pass 05)"
+    kind: "input"
+    unit: "m"
+    valid_range: [0.016, 0.120]
+    je180_golden_value: 0.0660
+    owner_subsystem: "03_combustor_injection"
+    upstream_from: ["05_fea_rotordynamics"]
+    downstream_to: ["05_fea_rotordynamics", "07_dfam_mfg_qa"]
+    optimization_role: "fixed_requirement"
+    evidence:
+      - id: "013"
+        pages: [6, 7]
+        level: "RIG TEST"
+        note: "Fig.1 p.7 PNG: shaft diameter 93.5 mm acts as inner boundary of cooling passage"
+      - id: "JE180_INTERNAL"
+        pages: []
+        level: "0D/1D"
+        note: "JE-180 shaft tunnel OD = 66.0 mm accommodating 20 mm shaft + bearing sleeve + thermal break"
+
+  - name: "D_liner_in_m"
+    symbol: "D_L,in"
+    description: "Annular flame-tube inner liner diameter"
+    kind: "design_var"
+    unit: "m"
+    valid_range: [0.022, 0.150]
+    je180_golden_value: 0.0780
+    owner_subsystem: "03_combustor_injection"
+    upstream_from: ["05_fea_rotordynamics"]
+    downstream_to: ["04_turbine_hot_section", "07_dfam_mfg_qa"]
+    optimization_role: "numerical_optimizer"
+    evidence:
+      - id: "013"
+        pages: [6, 7]
+        level: "RIG TEST"
+        note: "Fig.1 p.7 PNG: inner liner diam 103.1 mm leaving narrow 4.8 mm radial cooling gap to shaft"
+      - id: "JE180_INTERNAL"
+        pages: []
+        level: "0D/1D"
+        note: "JE-180 D_liner_in = 78.0 mm (6.0 mm inner radial cooling gap around 66 mm tunnel)"
+
+  - name: "D_liner_out_m"
+    symbol: "D_L,out"
+    description: "Annular flame-tube outer liner diameter"
+    kind: "design_var"
+    unit: "m"
+    valid_range: [0.040, 0.300]
+    je180_golden_value: 0.1740
+    owner_subsystem: "03_combustor_injection"
+    upstream_from: []
+    downstream_to: ["04_turbine_hot_section", "07_dfam_mfg_qa"]
+    optimization_role: "numerical_optimizer"
+    evidence:
+      - id: "013"
+        pages: [7]
+        level: "RIG TEST"
+        note: "Fig.1 p.7 PNG: outer liner diam 244.4 mm inside 290.4 mm housing"
+      - id: "094"
+        pages: [3]
+        level: "RIG TEST"
+        note: "Micro-jet outer liner diameter ~160 mm"
+
+  - name: "D_liner_mean_m"
+    symbol: "D_L,m"
+    description: "Mean annular flame-tube diameter 0.5*(D_liner_in_m + D_liner_out_m)"
+    kind: "derived"
+    unit: "m"
+    valid_range: [0.031, 0.225]
+    je180_golden_value: 0.1260
+    owner_subsystem: "03_combustor_injection"
+    upstream_from: []
+    downstream_to: ["04_turbine_hot_section"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "013"
+        pages: [7, 16]
+        level: "RIG TEST"
+        note: "Governs circumferential injector pitch S_inj = pi*D_liner_mean/n_injectors"
+
+  - name: "H_L_m"
+    symbol: "H_L"
+    description: "Annular flame-tube radial height 0.5*(D_liner_out_m - D_liner_in_m)"
+    kind: "derived"
+    unit: "m"
+    valid_range: [0.008, 0.095]
+    je180_golden_value: 0.0480
+    owner_subsystem: "03_combustor_injection"
+    upstream_from: []
+    downstream_to: ["04_turbine_hot_section"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "013"
+        pages: [6, 7, 36]
+        level: "RIG TEST"
+        note: "NASA one-sided-air-entry maximizes H_L (70.6 mm in Fig.1) and hydraulic radius for small-combustor efficiency"
+
+  - name: "D_hyd_liner_m"
+    symbol: "D_hyd"
+    description: "Hydraulic diameter of annular flame tube 2*H_L_m"
+    kind: "derived"
+    unit: "m"
+    valid_range: [0.016, 0.190]
+    je180_golden_value: 0.0960
+    owner_subsystem: "03_combustor_injection"
+    upstream_from: []
+    downstream_to: []
+    optimization_role: "computed_state"
+    evidence:
+      - id: "013"
+        pages: [6]
+        level: "RIG TEST"
+        note: "p.6 PNG cites NACA RM E52J09 correlation linking small-combustor efficiency directly to hydraulic radius"
+
+  - name: "A_ref_m2"
+    symbol: "A_ref"
+    description: "Combustor reference cross-sectional area (pi/4)*(D_case_in_m^2 - D_shaft_tunnel_m^2)"
+    kind: "derived"
+    unit: "m2"
+    valid_range: [0.0012, 0.085]
+    je180_golden_value: 0.031878
+    owner_subsystem: "03_combustor_injection"
+    upstream_from: []
+    downstream_to: []
+    optimization_role: "computed_state"
+    evidence:
+      - id: "013"
+        pages: [36]
+        level: "RIG TEST"
+        note: "Table II p.36 PNG: NASA reference area 593.58 cm2 (0.05936 m2)"
+      - id: "095"
+        pages: [6]
+        level: "CFD/FEA + RIG TEST"
+        note: "Table 2 p.6 Lefebvre reference area sizing from mdot*sqrt(Tt3)/(A_ref*Pt3)"
+
+  - name: "A_liner_m2"
+    symbol: "A_L"
+    description: "Annular flame-tube cross-sectional area (pi/4)*(D_liner_out_m^2 - D_liner_in_m^2)"
+    kind: "derived"
+    unit: "m2"
+    valid_range: [0.0007, 0.060]
+    je180_golden_value: 0.019000
+    owner_subsystem: "03_combustor_injection"
+    upstream_from: []
+    downstream_to: []
+    optimization_role: "computed_state"
+    evidence:
+      - id: "095"
+        pages: [6]
+        level: "CFD/FEA + RIG TEST"
+        note: "Sawyer/Lefebvre guideline A_L/A_ref ~ 0.60-0.70"
+
+  - name: "A_liner_over_A_ref"
+    symbol: "A_L/A_ref"
+    description: "Liner-to-reference area ratio controlling annulus velocity and pressure-drop split"
+    kind: "derived"
+    unit: "dimensionless"
+    valid_range: [0.45, 0.78]
+    je180_golden_value: 0.5960
+    owner_subsystem: "03_combustor_injection"
+    upstream_from: []
+    downstream_to: ["08_software_arch_llm_mdo"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "095"
+        pages: [6]
+        level: "CFD/FEA + RIG TEST"
+        note: "Baseline Sawyer guideline 0.70; annular one-sided-air-entry typically 0.55-0.68"
+
+  - name: "A_annulus_out_m2"
+    symbol: "A_ann,out"
+    description: "Outer annulus flow cross-sectional area (pi/4)*(D_case_in_m^2 - D_liner_out_m^2) carrying ~70-75% air in one-sided entry"
+    kind: "derived"
+    unit: "m2"
+    valid_range: [0.0003, 0.035]
+    je180_golden_value: 0.011520
+    owner_subsystem: "03_combustor_injection"
+    upstream_from: []
+    downstream_to: []
+    optimization_role: "computed_state"
+    evidence:
+      - id: "013"
+        pages: [6, 7]
+        level: "RIG TEST"
+        note: "Fig.2 p.7 PNG: outer annulus conveys 74% of total combustor airflow"
+
+  - name: "A_annulus_in_m2"
+    symbol: "A_ann,in"
+    description: "Inner annulus flow cross-sectional area (pi/4)*(D_liner_in_m^2 - D_shaft_tunnel_m^2) (strictly conserved: A_ref = A_L + A_ann_out + A_ann_in)"
+    kind: "derived"
+    unit: "m2"
+    valid_range: [0.0001, 0.020]
+    je180_golden_value: 0.001357
+    owner_subsystem: "03_combustor_injection"
+    upstream_from: []
+    downstream_to: []
+    optimization_role: "computed_state"
+    evidence:
+      - id: "013"
+        pages: [6, 7]
+        level: "RIG TEST"
+        note: "Fig.2 p.7 PNG: narrow inner passage carries 10% inner liner cooling air"
+
+  - name: "L_pz_m"
+    symbol: "L_PZ"
+    description: "Primary zone axial length (~0.65-0.85 * H_L for annular combustors)"
+    kind: "design_var"
+    unit: "m"
+    valid_range: [0.008, 0.080]
+    je180_golden_value: 0.0360
+    owner_subsystem: "03_combustor_injection"
+    upstream_from: []
+    downstream_to: ["05_fea_rotordynamics"]
+    optimization_role: "numerical_optimizer"
+    evidence:
+      - id: "095"
+        pages: [6]
+        level: "CFD/FEA + RIG TEST"
+        note: "Sawyer/Lefebvre guideline L_pz = (2/3 to 3/4) of flame-tube scale"
+
+  - name: "L_sz_m"
+    symbol: "L_SZ"
+    description: "Secondary / intermediate zone axial length (~0.45-0.60 * H_L for CO/soot burnout)"
+    kind: "design_var"
+    unit: "m"
+    valid_range: [0.005, 0.060]
+    je180_golden_value: 0.0240
+    owner_subsystem: "03_combustor_injection"
+    upstream_from: []
+    downstream_to: ["05_fea_rotordynamics"]
+    optimization_role: "numerical_optimizer"
+    evidence:
+      - id: "014"
+        pages: [12, 64]
+        level: "RIG TEST"
+        note: "Secondary zone oxidation controls soot burnout and CO consumption"
+
+  - name: "L_dz_m"
+    symbol: "L_DZ"
+    description: "Dilution zone axial length governing exit temperature pattern factor OTDF"
+    kind: "design_var"
+    unit: "m"
+    valid_range: [0.012, 0.140]
+    je180_golden_value: 0.0600
+    owner_subsystem: "03_combustor_injection"
+    upstream_from: []
+    downstream_to: ["04_turbine_hot_section", "05_fea_rotordynamics"]
+    optimization_role: "numerical_optimizer"
+    evidence:
+      - id: "095"
+        pages: [6]
+        level: "CFD/FEA + RIG TEST"
+        note: "Table 3 p.6 Lefebvre L_DZ/D_L polynomials vs pattern factor Q and dP/q_ref"
+
+  - name: "L_liner_total_m"
+    symbol: "L_L"
+    description: "Total flame-tube axial length L_pz_m + L_sz_m + L_dz_m directly constraining shaft bearing span in Loop L3_ROTOR_SPAN"
+    kind: "output"
+    unit: "m"
+    valid_range: [0.025, 0.280]
+    je180_golden_value: 0.1200
+    owner_subsystem: "03_combustor_injection"
+    upstream_from: []
+    downstream_to: ["05_fea_rotordynamics", "07_dfam_mfg_qa", "08_software_arch_llm_mdo"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "013"
+        pages: [7, 36]
+        level: "RIG TEST"
+        note: "Table II p.36 PNG: firewall-to-turbine length 169.7 mm (L/H = 2.58)"
+      - id: "094"
+        pages: [3]
+        level: "RIG TEST"
+        note: "Micro-jet slinger combustor length ~200 mm"
+
+  - name: "V_liner_m3"
+    symbol: "V_L"
+    description: "Internal combustor flame-tube volume A_liner_m2 * L_liner_total_m governing residence time and HRR"
+    kind: "derived"
+    unit: "m3"
+    valid_range: [2.0e-5, 0.015]
+    je180_golden_value: 0.002280
+    owner_subsystem: "03_combustor_injection"
+    upstream_from: []
+    downstream_to: []
+    optimization_role: "computed_state"
+    evidence:
+      - id: "013"
+        pages: [13, 36]
+        level: "RIG TEST"
+        note: "Table II p.36 PNG: NASA liner volume 0.0057 m3 (5.7 L)"
+
+  # =========================================================================
+  # GROUP E: EXACT 100%-CONSERVING AIR DISTRIBUTION & ORIFICE SIZING (15)
+  # =========================================================================
+  - name: "air_split_snout_swirler_pct"
+    symbol: "f_sw,pct"
+    description: "Percentage of combustor air admitted through swirlers or vaporizer stick bores"
+    kind: "design_var"
+    unit: "pct"
+    valid_range: [5.0, 25.0]
+    je180_golden_value: 10.0
+    owner_subsystem: "03_combustor_injection"
+    upstream_from: []
+    downstream_to: ["07_dfam_mfg_qa"]
+    optimization_role: "numerical_optimizer"
+    evidence:
+      - id: "013"
+        pages: [7]
+        level: "RIG TEST"
+        note: "Fig.2 p.7 PNG: 12 firewall swirlers admit 10% of total combustor airflow"
+
+  - name: "air_split_dome_cooling_pct"
+    symbol: "f_dome,pct"
+    description: "Percentage of combustor air admitted through snout/dome cooling slots"
+    kind: "design_var"
+    unit: "pct"
+    valid_range: [0.0, 12.0]
+    je180_golden_value: 4.0
+    owner_subsystem: "03_combustor_injection"
+    upstream_from: []
+    downstream_to: ["07_dfam_mfg_qa"]
+    optimization_role: "numerical_optimizer"
+    evidence:
+      - id: "013"
+        pages: [7]
+        level: "RIG TEST"
+        note: "Fig.2 p.7 PNG: snout dome cooling splits 3% outer + 3% inner = 6% (adapted to 4% in JE-180)"
+
+  - name: "air_split_primary_jets_pct"
+    symbol: "f_pzj,pct"
+    description: "Percentage of combustor air admitted through primary-zone liner air holes/slots"
+    kind: "design_var"
+    unit: "pct"
+    valid_range: [10.0, 35.0]
+    je180_golden_value: 17.0
+    owner_subsystem: "03_combustor_injection"
+    upstream_from: []
+    downstream_to: ["07_dfam_mfg_qa"]
+    optimization_role: "numerical_optimizer"
+    evidence:
+      - id: "013"
+        pages: [7, 16]
+        level: "RIG TEST"
+        note: "Fig.2 p.7 PNG: 23% primary outer slots; adapted to 17% in JE-180 to keep phi_pz ~ 0.99"
+
+  - name: "air_split_secondary_jets_pct"
+    symbol: "f_szj,pct"
+    description: "Percentage of combustor air admitted through secondary/intermediate oxidation holes"
+    kind: "design_var"
+    unit: "pct"
+    valid_range: [0.0, 25.0]
+    je180_golden_value: 12.0
+    owner_subsystem: "03_combustor_injection"
+    upstream_from: []
+    downstream_to: ["07_dfam_mfg_qa"]
+    optimization_role: "numerical_optimizer"
+    evidence:
+      - id: "014"
+        pages: [12, 64]
+        level: "RIG TEST"
+        note: "Strong oxidizing secondary-zone mixing burns out soot from lower-smoke-point fuels"
+      - id: "016"
+        pages: [2]
+        level: "CFD/FEA + RIG TEST"
+        note: "Intermediate zone completes CO oxidation without chilling primary flame"
+
+  - name: "air_split_dilution_jets_pct"
+    symbol: "f_dzj,pct"
+    description: "Percentage of combustor air admitted through dilution holes/slots controlling exit temperature profile"
+    kind: "design_var"
+    unit: "pct"
+    valid_range: [15.0, 50.0]
+    je180_golden_value: 32.0
+    owner_subsystem: "03_combustor_injection"
+    upstream_from: []
+    downstream_to: ["04_turbine_hot_section", "07_dfam_mfg_qa"]
+    optimization_role: "numerical_optimizer"
+    evidence:
+      - id: "013"
+        pages: [7]
+        level: "RIG TEST"
+        note: "Fig.2 p.7 PNG: 19% + 17% = 36% outer dilution slots (32% in JE-180)"
+      - id: "097"
+        pages: [10, 12]
+        level: "RIG TEST"
+        note: "Excessive dilution reduction increases NOx and THC (p.12 PNG)"
+
+  - name: "air_split_outer_film_pct"
+    symbol: "f_film,out,pct"
+    description: "Percentage of combustor air devoted to outer liner perforated/effusion film cooling"
+    kind: "design_var"
+    unit: "pct"
+    valid_range: [0.0, 25.0]
+    je180_golden_value: 15.0
+    owner_subsystem: "03_combustor_injection"
+    upstream_from: []
+    downstream_to: ["07_dfam_mfg_qa"]
+    optimization_role: "numerical_optimizer"
+    evidence:
+      - id: "013"
+        pages: [6, 7]
+        level: "RIG TEST"
+        note: "Fig.2 p.7 PNG: 15% outer liner perforated film cooling"
+
+  - name: "air_split_inner_film_pct"
+    symbol: "f_film,in,pct"
+    description: "Percentage of combustor air devoted to inner liner cooling passage (shaft side)"
+    kind: "design_var"
+    unit: "pct"
+    valid_range: [0.0, 20.0]
+    je180_golden_value: 10.0
+    owner_subsystem: "03_combustor_injection"
+    upstream_from: []
+    downstream_to: ["05_fea_rotordynamics", "07_dfam_mfg_qa"]
+    optimization_role: "numerical_optimizer"
+    evidence:
+      - id: "013"
+        pages: [6, 7]
+        level: "RIG TEST"
+        note: "Fig.2 p.7 PNG: 10% inner liner cooling flow along rotating shaft"
+
+  - name: "air_split_sum_pct"
+    symbol: "sum_f_pct"
+    description: "Sum of all 7 air-split streams (strictly locked == 100.0% by GATE-03-04, blocking #015 140% bug)"
+    kind: "derived"
+    unit: "pct"
+    valid_range: [99.9, 100.1]
+    je180_golden_value: 100.0
+    owner_subsystem: "03_combustor_injection"
+    upstream_from: []
+    downstream_to: ["08_software_arch_llm_mdo"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "013"
+        pages: [7]
+        level: "RIG TEST"
+        note: "Fig.2 p.7 PNG: 10 + 3 + 3 + 23 + 15 + 19 + 17 + 10 = 100.0% exact conservation"
+
+  - name: "Cd_liner_hole"
+    symbol: "C_d,h"
+    description: "Flush liner air-admission orifice discharge coefficient (Lefebvre K-factor closure; baseline 0.60)"
+    kind: "input"
+    unit: "dimensionless"
+    valid_range: [0.50, 0.85]
+    je180_golden_value: 0.60
+    owner_subsystem: "03_combustor_injection"
+    upstream_from: []
+    downstream_to: ["07_dfam_mfg_qa"]
+    optimization_role: "fixed_requirement"
+    evidence:
+      - id: "013"
+        pages: [16, 36]
+        level: "RIG TEST"
+        note: "Final low-cost model uses flush punched/printed liner holes rather than plunged scoops (p.16)"
+      - id: "JE180_INTERNAL"
+        pages: []
+        level: "0D/1D"
+        note: "Standard flush plain-hole Cd = 0.60 used in aero1d/combustor_1d.py"
+
+  - name: "d_hole_primary_m"
+    symbol: "d_h,PZ"
+    description: "Geometric diameter of primary-zone air admission holes (from exact continuity A_geom = m_j / (Cd*rho3*v_jet))"
+    kind: "derived"
+    unit: "m"
+    valid_range: [0.0015, 0.025]
+    je180_golden_value: 0.00751
+    owner_subsystem: "03_combustor_injection"
+    upstream_from: []
+    downstream_to: ["07_dfam_mfg_qa"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "013"
+        pages: [7, 36]
+        level: "RIG TEST"
+        note: "Table II p.36 PNG: NASA primary row open area 27.16 cm2 across 12 slots"
+      - id: "JE180_INTERNAL"
+        pages: []
+        level: "0D/1D"
+        note: "JE-180 24 primary outer holes of diameter 7.51 mm (10.622 cm2)"
+
+  - name: "d_hole_secondary_m"
+    symbol: "d_h,SZ"
+    description: "Geometric diameter of secondary-zone air admission holes"
+    kind: "derived"
+    unit: "m"
+    valid_range: [0.0015, 0.025]
+    je180_golden_value: 0.00631
+    owner_subsystem: "03_combustor_injection"
+    upstream_from: []
+    downstream_to: ["07_dfam_mfg_qa"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "052"
+        pages: [3]
+        level: "CFD/FEA"
+        note: "Micro swirl-can secondary/dilution holes 8 mm"
+      - id: "JE180_INTERNAL"
+        pages: []
+        level: "0D/1D"
+        note: "JE-180 24 secondary outer holes of diameter 6.31 mm (7.498 cm2)"
+
+  - name: "d_hole_dilution_m"
+    symbol: "d_h,DZ"
+    description: "Geometric diameter of dilution-zone air admission holes"
+    kind: "derived"
+    unit: "m"
+    valid_range: [0.0020, 0.040]
+    je180_golden_value: 0.01457
+    owner_subsystem: "03_combustor_injection"
+    upstream_from: []
+    downstream_to: ["07_dfam_mfg_qa"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "013"
+        pages: [7, 36]
+        level: "RIG TEST"
+        note: "Table II p.36 PNG: NASA 1st/2nd diluent rows 27.16 / 24.58 cm2"
+      - id: "014"
+        pages: [22]
+        level: "RIG TEST"
+        note: "UTRC generic burner dilution holes 6.4-18.0 mm"
+
+  - name: "momentum_flux_ratio_J_dil"
+    symbol: "J_dil"
+    description: "Exact dilution-jet-to-crossflow momentum flux ratio (rho_j * v_jet^2) / (rho_g * V_g^2) (fixes #015 Eq.22 missing squares)"
+    kind: "derived"
+    unit: "dimensionless"
+    valid_range: [5.0, 120.0]
+    je180_golden_value: 20.47
+    owner_subsystem: "03_combustor_injection"
+    upstream_from: []
+    downstream_to: []
+    optimization_role: "computed_state"
+    evidence:
+      - id: "JE180_INTERNAL"
+        pages: []
+        level: "0D/1D"
+        note: "Exact Lefebvre quadratic definition J = (rho3*v_jet^2)/(rho_g_sz*V_g_sz^2) = 20.47 on JE-180"
+
+  - name: "Y_max_primary_over_HL"
+    symbol: "Y_max,PZ/H_L"
+    description: "Normalized primary-zone jet penetration depth into crossflow relative to flame-tube height H_L_m"
+    kind: "derived"
+    unit: "dimensionless"
+    valid_range: [0.12, 0.85]
+    je180_golden_value: 0.343
+    owner_subsystem: "03_combustor_injection"
+    upstream_from: []
+    downstream_to: []
+    optimization_role: "computed_state"
+    evidence:
+      - id: "013"
+        pages: [6, 7]
+        level: "RIG TEST"
+        note: "One-sided outer primary jets penetrate 0.20-0.50*H_L to anchor toroidal recirculation without opposite-wall impingement"
+
+  - name: "Y_max_dilution_over_HL"
+    symbol: "Y_max,DZ/H_L"
+    description: "Normalized dilution jet penetration depth relative to H_L_m (0.50-0.85 for one-sided vs 0.25-0.50 for two-sided opposed jets)"
+    kind: "derived"
+    unit: "dimensionless"
+    valid_range: [0.15, 0.90]
+    je180_golden_value: 0.787
+    owner_subsystem: "03_combustor_injection"
+    upstream_from: []
+    downstream_to: ["04_turbine_hot_section"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "013"
+        pages: [6, 7, 20]
+        level: "RIG TEST"
+        note: "One-sided dilution jets must traverse >50% of H_L to mix inner hot core and place peak T at ~70-75% blade span"
+      - id: "093"
+        pages: [5, 6]
+        level: "RIG TEST"
+        note: "Desirable turbine exit radial peak achieved at ~75% blade height"
+
+  # =========================================================================
+  # GROUP F: AEROTHERMODYNAMICS, RESIDENCE TIME, PATTERN FACTOR & LBO (21)
+  # =========================================================================
+  - name: "mdot_comb_air_kg_s"
+    symbol: "mdot_a,comb"
+    description: "Actual air mass flow entering combustor after subtracting secondary bleed: mdot_air_kg_s * (1 - secondary_air_bleed_frac)"
+    kind: "derived"
+    unit: "kg/s"
+    valid_range: [0.007, 6.40]
+    je180_golden_value: 1.31511
+    owner_subsystem: "03_combustor_injection"
+    upstream_from: ["01_cycle_thermo_cht", "05_fea_rotordynamics"]
+    downstream_to: []
+    optimization_role: "computed_state"
+    evidence:
+      - id: "089"
+        pages: [3, 16]
+        level: "CFD/FEA + ENGINE HOT-FIRE"
+        note: "Combustor air equals compressor mass flow minus secondary bearing/seal bleed"
+
+  - name: "U_ref_m_s"
+    symbol: "U_ref"
+    description: "Combustor bulk cold reference velocity mdot_comb_air_kg_s / (rho_3 * A_ref_m2) (upper-bounded <= 25 m/s; no artificial lower floor)"
+    kind: "derived"
+    unit: "m/s"
+    valid_range: [4.0, 30.0]
+    je180_golden_value: 12.713
+    owner_subsystem: "03_combustor_injection"
+    upstream_from: []
+    downstream_to: ["08_software_arch_llm_mdo"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "013"
+        pages: [23, 35]
+        level: "RIG TEST"
+        note: "Table I p.35 PNG: 17.4 m/s idle, 24.5-27.1 m/s cruise/SLS (high U_ref worsened altitude ignition p.27)"
+      - id: "014"
+        pages: [22]
+        level: "RIG TEST"
+        note: "UTRC generic combustor U_ref = 23-25.4 m/s"
+
+  - name: "M_ref"
+    symbol: "M_ref"
+    description: "Combustor bulk cold reference Mach number U_ref_m_s / a_3"
+    kind: "derived"
+    unit: "dimensionless"
+    valid_range: [0.008, 0.080]
+    je180_golden_value: 0.02893
+    owner_subsystem: "03_combustor_injection"
+    upstream_from: []
+    downstream_to: []
+    optimization_role: "computed_state"
+    evidence:
+      - id: "013"
+        pages: [35]
+        level: "RIG TEST"
+        note: "Table I SLS U_ref=24.8 m/s at 455 K -> M_ref = 0.058 <= 0.06 ceiling"
+
+  - name: "q_ref_Pa"
+    symbol: "q_ref"
+    description: "Combustor reference dynamic head 0.5 * rho_3 * U_ref_m_s^2 (fixes #015 Eq.5 missing square)"
+    kind: "derived"
+    unit: "Pa"
+    valid_range: [20.0, 5000.0]
+    je180_golden_value: 262.2
+    owner_subsystem: "03_combustor_injection"
+    upstream_from: []
+    downstream_to: []
+    optimization_role: "computed_state"
+    evidence:
+      - id: "095"
+        pages: [6]
+        level: "CFD/FEA + RIG TEST"
+        note: "Table 2-3 p.6 uses pressure loss factor dP3-4/q_ref to size dilution mixing length"
+
+  - name: "dP_liner_frac"
+    symbol: "Delta_P_L/P_t3"
+    description: "Fractional cold pressure drop across liner walls/swirlers driving jet mixing velocity v_jet_liner_m_s"
+    kind: "design_var"
+    unit: "dimensionless"
+    valid_range: [0.015, 0.090]
+    je180_golden_value: 0.042
+    owner_subsystem: "03_combustor_injection"
+    upstream_from: []
+    downstream_to: ["01_cycle_thermo_cht"]
+    optimization_role: "numerical_optimizer"
+    evidence:
+      - id: "013"
+        pages: [19]
+        level: "RIG TEST"
+        note: "Adequate liner dP is mandatory for jet mixing and PF < 0.30 at high HRR"
+      - id: "095"
+        pages: [6, 13]
+        level: "CFD/FEA + RIG TEST"
+        note: "Baseline 3% liner dP (12 kPa / 400 kPa)"
+
+  - name: "dP_diff_dump_frac"
+    symbol: "Delta_P_dump/P_t3"
+    description: "Non-productive diffuser-exit Borda-Carnot dump & Rayleigh thermal-momentum pressure loss fraction (K_dump*(M4 - M_ref)^2 + Rayleigh)"
+    kind: "derived"
+    unit: "dimensionless"
+    valid_range: [0.003, 0.050]
+    je180_golden_value: 0.008
+    owner_subsystem: "03_combustor_injection"
+    upstream_from: ["02_compressor_diffuser"]
+    downstream_to: ["01_cycle_thermo_cht"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "013"
+        pages: [18, 19]
+        level: "RIG TEST"
+        note: "p.19 explicitly notes diffuser dump wastes ~2% at M=0.25 and ~4% at M=0.35 without aiding mixing"
+      - id: "093"
+        pages: [6]
+        level: "RIG TEST"
+        note: "Fig.14 p.6 PNG shows Rayleigh heat-addition loss is ~16% of total combustor dP"
+
+  - name: "v_jet_liner_m_s"
+    symbol: "v_jet"
+    description: "Liner air-admission jet velocity sqrt(2 * dP_liner_frac * Pt3_Pa / rho_3)"
+    kind: "derived"
+    unit: "m/s"
+    valid_range: [30.0, 180.0]
+    je180_golden_value: 108.09
+    owner_subsystem: "03_combustor_injection"
+    upstream_from: []
+    downstream_to: []
+    optimization_role: "computed_state"
+    evidence:
+      - id: "JE180_INTERNAL"
+        pages: []
+        level: "0D/1D"
+        note: "Exact Bernoulli orifice jet velocity = 108.09 m/s on JE-180 at 4.2% liner dP"
+
+  - name: "tau_res_hot_ms"
+    symbol: "tau_res,hot"
+    description: "Bulk hot-gas residence time inside flame tube (V_liner * rho_mean_hot / (mdot_comb + mdot_f)) * 1000 (>= 2.5 ms for >=200 N; >= 1.8 ms for 20-200 N micro-class)"
+    kind: "derived"
+    unit: "ms"
+    valid_range: [1.0, 15.0]
+    je180_golden_value: 3.092
+    owner_subsystem: "03_combustor_injection"
+    upstream_from: []
+    downstream_to: ["08_software_arch_llm_mdo"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "014"
+        pages: [27]
+        level: "RIG TEST"
+        note: "Primary-zone residence time ~5 ms requires complete droplet vaporization within <= 2.5 ms"
+      - id: "052"
+        pages: [8, 10]
+        level: "CFD/FEA"
+        note: "Flow residence time tau_flow = rho*V/mdot directly governs Damkohler LBO margin Da = tau_flow/tau_chem"
+
+  - name: "tau_res_cold_ms"
+    symbol: "tau_res,cold"
+    description: "Bulk cold-gas reference residence time inside flame tube (V_liner * rho_3 / mdot_comb) * 1000"
+    kind: "derived"
+    unit: "ms"
+    valid_range: [2.5, 25.0]
+    je180_golden_value: 5.626
+    owner_subsystem: "03_combustor_injection"
+    upstream_from: []
+    downstream_to: []
+    optimization_role: "computed_state"
+    evidence:
+      - id: "JE180_INTERNAL"
+        pages: []
+        level: "0D/1D"
+        note: "JE-180 cold bulk residence time 5.626 ms"
+
+  - name: "phi_pz"
+    symbol: "phi_PZ"
+    description: "Primary-zone equivalence ratio (far_combustor / FAR_stoich) / f_pz at nominal design point"
+    kind: "derived"
+    unit: "dimensionless"
+    valid_range: [0.55, 1.35]
+    je180_golden_value: 0.9912
+    owner_subsystem: "03_combustor_injection"
+    upstream_from: []
+    downstream_to: ["08_software_arch_llm_mdo"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "013"
+        pages: [16, 27]
+        level: "RIG TEST"
+        note: "Leaning PZ improves PF while richer PZ aids ignition/LBO; near-stoichiometric 0.90-1.15 balances both"
+      - id: "086"
+        pages: [8]
+        level: "ENGINE HOT-FIRE"
+        note: "Near-stoichiometric PZ mixture required for stable ignition and flame holding"
+
+  - name: "phi_sz"
+    symbol: "phi_SZ"
+    description: "Secondary-zone cumulative equivalence ratio (far_combustor / FAR_stoich) / (f_pz + f_sz)"
+    kind: "derived"
+    unit: "dimensionless"
+    valid_range: [0.40, 1.00]
+    je180_golden_value: 0.7146
+    owner_subsystem: "03_combustor_injection"
+    upstream_from: []
+    downstream_to: []
+    optimization_role: "computed_state"
+    evidence:
+      - id: "014"
+        pages: [12, 48, 64]
+        level: "RIG TEST"
+        note: "Fuel-lean oxidizing secondary zone (phi_sz < 0.85) burns out primary-zone soot and CO"
+
+  - name: "combustor_heat_release_W"
+    symbol: "Q_rel"
+    description: "Total chemical heat release rate eta_b * mdot_fuel_comb_kg_s * fuel_lhv_J_kg"
+    kind: "derived"
+    unit: "W"
+    valid_range: [3000.0, 7000000.0]
+    je180_golden_value: 1139700.0
+    owner_subsystem: "03_combustor_injection"
+    upstream_from: ["01_cycle_thermo_cht"]
+    downstream_to: ["05_fea_rotordynamics"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "013"
+        pages: [13]
+        level: "RIG TEST"
+        note: "Numerator of combustor volumetric heat-release rate HRR"
+
+  - name: "hrr_intensity_ratio"
+    symbol: "HRR/HRR_knee"
+    description: "Volumetric heat-release rate normalized by NASA #013 Fig.12/15 knee 103.6 MW/(m3*atm) [37.3e4 J/(hr*cm3*atm)]"
+    kind: "derived"
+    unit: "dimensionless"
+    valid_range: [0.05, 3.50]
+    je180_golden_value: 1.083
+    owner_subsystem: "03_combustor_injection"
+    upstream_from: []
+    downstream_to: ["08_software_arch_llm_mdo"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "013"
+        pages: [13, 19, 22, 37]
+        level: "RIG TEST"
+        note: "Fig.12 p.19 & Fig.15 p.22: above 37.3e4 J/(hr*cm3*atm) = 103.6 MW/(m3*atm), both required dP and PF rise steeply"
+      - id: "096"
+        pages: [1]
+        level: "RIG TEST"
+        note: "Atmospheric RFS lab combustor tested at 30-52 MW/(m3*atm) (ratio 0.29-0.50)"
+
+  - name: "pattern_factor_otdf"
+    symbol: "OTDF"
+    description: "Overall exit temperature pattern factor (T4_max_local - Tt4_K) / (Tt4_K - Tt3_K) handed off to Pass 04 turbine hot section"
+    kind: "output"
+    unit: "dimensionless"
+    valid_range: [0.08, 0.45]
+    je180_golden_value: 0.183
+    owner_subsystem: "03_combustor_injection"
+    upstream_from: []
+    downstream_to: ["04_turbine_hot_section", "08_software_arch_llm_mdo"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "013"
+        pages: [12, 22, 28, 37]
+        level: "RIG TEST"
+        note: "Exact definition p.12; NASA low-cost annular achieved 0.264-0.274 (< 0.30 design ceiling)"
+      - id: "014"
+        pages: [12, 21, 46]
+        level: "RIG TEST"
+        note: "Design ceiling PF < 0.30 (UTRC burner achieved 0.12-0.14)"
+      - id: "093"
+        pages: [5, 6]
+        level: "RIG TEST"
+        note: "Slinger rig achieved PF = 0.15 (15%) due to circumferentially uniform rotating spray"
+
+  - name: "radial_profile_factor_rtdf"
+    symbol: "RTDF"
+    description: "Radial exit temperature profile factor (T4_radial_avg_max - Tt4_K) / (Tt4_K - Tt3_K) governing turbine rotor blade creep (handoff to Pass 04)"
+    kind: "output"
+    unit: "dimensionless"
+    valid_range: [0.02, 0.25]
+    je180_golden_value: 0.100
+    owner_subsystem: "03_combustor_injection"
+    upstream_from: []
+    downstream_to: ["04_turbine_hot_section", "08_software_arch_llm_mdo"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "013"
+        pages: [12, 13, 20, 28]
+        level: "RIG TEST"
+        note: "Separates stator peak (local hotspot) from rotor radial average (peaked at ~70% blade span, within +/-33 K)"
+      - id: "093"
+        pages: [5, 6]
+        level: "RIG TEST"
+        note: "Slinger rig measured profile factor 0.03 (3%) with peak at 75% vane height"
+
+  - name: "far_combustor_idle"
+    symbol: "FAR_idle"
+    description: "Combustor fuel-to-air ratio at CP-7 sea-level idle (~50% speed) screened against NASA #013 p.18 LBO floor >= 0.014"
+    kind: "input"
+    unit: "dimensionless"
+    valid_range: [0.005, 0.030]
+    je180_golden_value: 0.01559
+    owner_subsystem: "03_combustor_injection"
+    upstream_from: ["01_cycle_thermo_cht", "06_inlet_nozzle_control"]
+    downstream_to: ["06_inlet_nozzle_control", "08_software_arch_llm_mdo"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "013"
+        pages: [18]
+        level: "RIG TEST"
+        note: "p.18 PNG: combustion is NOT maintained below FAR = 0.014 at 50% speed idle"
+      - id: "JE180_INTERNAL"
+        pages: []
+        level: "0D/1D"
+        note: "JE-180 CP-7 idle FAR = 0.01559 >= 0.014 (Gate G2.2 PASS)"
+
+  - name: "phi_pz_idle"
+    symbol: "phi_PZ,idle"
+    description: "Primary-zone equivalence ratio at CP-7 idle (far_combustor_idle / FAR_stoich) / f_pz"
+    kind: "derived"
+    unit: "dimensionless"
+    valid_range: [0.25, 1.15]
+    je180_golden_value: 0.738
+    owner_subsystem: "03_combustor_injection"
+    upstream_from: []
+    downstream_to: ["06_inlet_nozzle_control"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "052"
+        pages: [8, 10, 11]
+        level: "CFD/FEA + AI / SURROGATE BENCHMARK"
+        note: "Compared directly against RL-CRN/CFD phi_lbo_pred at idle air flow and Tt3"
+
+  - name: "theta_loading_index_cp6"
+    symbol: "theta_CP6"
+    description: "Normalized Lefebvre combustor loading parameter (Pt3^1.75 * A_ref * H_L^0.75 * exp(Tt3/300) / mdot_comb) / 1e7 at CP-6 high-altitude corner"
+    kind: "derived"
+    unit: "dimensionless"
+    valid_range: [0.10, 50.0]
+    je180_golden_value: 5.213
+    owner_subsystem: "03_combustor_injection"
+    upstream_from: ["01_cycle_thermo_cht"]
+    downstream_to: ["08_software_arch_llm_mdo"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "013"
+        pages: [18, 23, 35]
+        level: "RIG TEST"
+        note: "Low inlet Pt3 and Tt3 at high altitude reduce loading parameter and combustion efficiency"
+      - id: "JE180_INTERNAL"
+        pages: []
+        level: "0D/1D"
+        note: "JE-180 CP-6 (9.1 km M0.8) theta_SI = 5.213e7 -> normalized index 5.213"
+
+  - name: "theta_loading_index_cp7"
+    symbol: "theta_CP7"
+    description: "Normalized Lefebvre combustor loading parameter at CP-7 SLS idle corner (most severe LBO loading point)"
+    kind: "derived"
+    unit: "dimensionless"
+    valid_range: [0.10, 50.0]
+    je180_golden_value: 2.872
+    owner_subsystem: "03_combustor_injection"
+    upstream_from: ["01_cycle_thermo_cht"]
+    downstream_to: ["06_inlet_nozzle_control", "08_software_arch_llm_mdo"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "013"
+        pages: [18, 35]
+        level: "RIG TEST"
+        note: "Idle Pt3=137 kPa, Tt3=321 K drops combustion efficiency to ~63% near blowout"
+      - id: "JE180_INTERNAL"
+        pages: []
+        level: "0D/1D"
+        note: "JE-180 CP-7 (SLS 50% idle) theta_SI = 2.872e7 -> normalized index 2.872"
+
+  - name: "phi_lbo_pred"
+    symbol: "phi_LBO"
+    description: "Predicted primary-zone lean blowout equivalence ratio at idle/low-pressure condition (1D Ballal-Lefebvre or RL-CRN #052)"
+    kind: "derived"
+    unit: "dimensionless"
+    valid_range: [0.08, 0.65]
+    je180_golden_value: 0.380
+    owner_subsystem: "03_combustor_injection"
+    upstream_from: []
+    downstream_to: ["06_inlet_nozzle_control", "08_software_arch_llm_mdo"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "052"
+        pages: [8, 10, 11]
+        level: "CFD/FEA + AI / SURROGATE BENCHMARK"
+        note: "Liquid Jet-A swirl burner phi_LBO = 0.197-0.325 across 350-500 K and mass-flow sweep; RL-CRN tracks <0.46% baseline error"
+      - id: "096"
+        pages: [6]
+        level: "RIG TEST"
+        note: "Literature swirl/bluff-body PZ phi_LBO = 0.30-0.60 (RFS reached global 0.10 at 1 atm)"
+
+  - name: "damkohler_pz_idle"
+    symbol: "Da_PZ,idle"
+    description: "Primary-zone Damkohler number tau_flow_pz / tau_chem at CP-7 idle (blowout occurs as Da -> 1.0)"
+    kind: "derived"
+    unit: "dimensionless"
+    valid_range: [0.50, 20.0]
+    je180_golden_value: 2.15
+    owner_subsystem: "03_combustor_injection"
+    upstream_from: []
+    downstream_to: ["06_inlet_nozzle_control", "08_software_arch_llm_mdo"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "052"
+        pages: [8, 10]
+        level: "CFD/FEA + AI / SURROGATE BENCHMARK"
+        note: "Sec.3.4 p.8 & p.10 define Da = tau_flow/tau_chem showing LBO when Da drops below unity as tau_chem spikes"
+
+  # =========================================================================
+  # GROUP G: FUEL INJECTION SUB-MODELS & MULTI-FUEL PROPERTIES (19)
+  # =========================================================================
+  - name: "n_injectors"
+    symbol: "N_inj"
+    description: "Number of circumferential vaporizer sticks, swirler/nozzle stations, or slinger orifices (coprime-safe vs diffuser/NGV counts)"
+    kind: "design_var"
+    unit: "dimensionless"
+    valid_range: [6, 24]
+    je180_golden_value: 12
+    owner_subsystem: "03_combustor_injection"
+    upstream_from: []
+    downstream_to: ["04_turbine_hot_section", "07_dfam_mfg_qa"]
+    optimization_role: "llm_discrete"
+    evidence:
+      - id: "013"
+        pages: [7, 16]
+        level: "RIG TEST"
+        note: "Upgrading 9->12 fuel stations improved Pattern Factor substantially"
+      - id: "089"
+        pages: [3]
+        level: "ENGINE HOT-FIRE"
+        note: "JetCat P300-RX uses 12 vaporizer tubes"
+      - id: "016"
+        pages: [5]
+        level: "RIG TEST"
+        note: "Small gas turbines typically use 8-12 swirlers"
+      - id: "094"
+        pages: [3]
+        level: "RIG TEST"
+        note: "Table 1 p.3: 12 slinger orifices (8 Section A + 4 Section B)"
+
+  - name: "injector_pitch_over_HL"
+    symbol: "S_inj/H_L"
+    description: "Circumferential injector arc pitch normalized by liner height (pi * D_liner_mean_m / n_injectors) / H_L_m"
+    kind: "derived"
+    unit: "dimensionless"
+    valid_range: [0.35, 1.80]
+    je180_golden_value: 0.687
+    owner_subsystem: "03_combustor_injection"
+    upstream_from: []
+    downstream_to: []
+    optimization_role: "computed_state"
+    evidence:
+      - id: "013"
+        pages: [16]
+        level: "RIG TEST"
+        note: "Reducing arc spacing 66.5->49.8 mm (S_inj/H_L ~ 0.71) reduced circumferential hotspots and PF"
+
+  - name: "vaporizer_tube_id_m"
+    symbol: "d_vap,in"
+    description: "Plain smooth-bore vaporizer stick internal bore diameter (active when fuel_injection_type == 'vaporizer_plain_bore'; excludes #099)"
+    kind: "design_var"
+    unit: "m"
+    valid_range: [0.0035, 0.014]
+    je180_golden_value: 0.0070
+    owner_subsystem: "03_combustor_injection"
+    upstream_from: []
+    downstream_to: ["07_dfam_mfg_qa"]
+    optimization_role: "numerical_optimizer"
+    evidence:
+      - id: "086"
+        pages: [7, 14]
+        level: "ENGINE HOT-FIRE"
+        note: "Plain cylindrical smooth-bore vaporizer pipes ran >500 h without coking at 200 N"
+      - id: "098"
+        pages: [15]
+        level: "CFD/FEA"
+        note: "Baseline traditional straight evaporator tube ID = 6.0 mm, length 60 mm (used as scale anchor ONLY; honeycomb inserts rejected)"
+
+  - name: "vaporizer_wall_m"
+    symbol: "t_vap"
+    description: "Vaporizer stick wall thickness (must satisfy LPBF structural minimum >= 0.8 mm)"
+    kind: "design_var"
+    unit: "m"
+    valid_range: [0.0008, 0.0025]
+    je180_golden_value: 0.0010
+    owner_subsystem: "03_combustor_injection"
+    upstream_from: ["07_dfam_mfg_qa"]
+    downstream_to: ["07_dfam_mfg_qa"]
+    optimization_role: "fixed_requirement"
+    evidence:
+      - id: "080"
+        pages: [4]
+        level: "AI / SURROGATE BENCHMARK + CFD/FEA"
+        note: "LPBF minimum printable feature 0.5 mm -> structural hot-section wall floor >= 0.8 mm"
+
+  - name: "vaporizer_afr_internal"
+    symbol: "AFR_vap"
+    description: "Air-to-fuel mass ratio inside vaporizer sticks (kept fuel-rich in [1.5, 8.0] above rich flammability limit to prevent internal autoignition/flashback and flooding)"
+    kind: "derived"
+    unit: "dimensionless"
+    valid_range: [1.5, 10.0]
+    je180_golden_value: 4.77
+    owner_subsystem: "03_combustor_injection"
+    upstream_from: []
+    downstream_to: ["08_software_arch_llm_mdo"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "086"
+        pages: [7, 14]
+        level: "ENGINE HOT-FIRE"
+        note: "Rich fuel-air vapor stream inside hot vaporizer tube prevents flashback and coking stagnation"
+      - id: "DATA_GAP_P0"
+        pages: []
+        level: "DATA_GAP_P0"
+        note: "GAP-P0-VAPORIZER-COKING-HP: no experimental Jet-A coking limit inside LPBF vaporizers at PR>=4.2 & TIT>=1200 K"
+
+  - name: "vaporizer_cd_req"
+    symbol: "C_d,vap,req"
+    description: "Required vaporizer stick inlet discharge coefficient U_air_vap / v_jet_liner_m_s enforcing Bernoulli bore continuity (<= 0.85 HARD_BLOCK bellmouth ceiling; > 0.70 WARNING to print bellmouth or widen ID)"
+    kind: "derived"
+    unit: "dimensionless"
+    valid_range: [0.10, 1.20]
+    je180_golden_value: 0.812
+    owner_subsystem: "03_combustor_injection"
+    upstream_from: []
+    downstream_to: ["07_dfam_mfg_qa", "08_software_arch_llm_mdo"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "086"
+        pages: [7, 14]
+        level: "ENGINE HOT-FIRE"
+        note: "Smooth-bore vaporizer tubes must pass allotted snout airflow within available liner pressure drop"
+      - id: "JE180_INTERNAL"
+        pages: []
+        level: "0D/1D"
+        note: "JE-180 12xID 7.0 mm at 10% air split gives U_air_vap=87.75 m/s vs v_jet=108.10 m/s -> Cd_vap_req=0.812 (requires LPBF bellmouth entry or widening ID to 7.5-7.8 mm)"
+
+  - name: "swirler_vane_count"
+    symbol: "Z_sw"
+    description: "Number of vanes per axial/conical LPBF swirler (typical 8-12 per #016 p.2)"
+    kind: "design_var"
+    unit: "dimensionless"
+    valid_range: [6, 16]
+    je180_golden_value: 10
+    owner_subsystem: "03_combustor_injection"
+    upstream_from: []
+    downstream_to: ["07_dfam_mfg_qa"]
+    optimization_role: "llm_discrete"
+    evidence:
+      - id: "016"
+        pages: [2]
+        level: "CFD/FEA + RIG TEST"
+        note: "NREC/Tozi guideline: 8-12 swirler vanes"
+      - id: "013"
+        pages: [10]
+        level: "RIG TEST"
+        note: "Fig.6 p.10: NASA low-cost firewall used 6-bladed swirlers"
+
+  - name: "swirler_angle_deg"
+    symbol: "theta_sw"
+    description: "Swirler vane stagger angle relative to axial direction (45-70 deg per #016 p.2)"
+    kind: "design_var"
+    unit: "deg"
+    valid_range: [40.0, 70.0]
+    je180_golden_value: 55.0
+    owner_subsystem: "03_combustor_injection"
+    upstream_from: []
+    downstream_to: ["07_dfam_mfg_qa"]
+    optimization_role: "numerical_optimizer"
+    evidence:
+      - id: "016"
+        pages: [2]
+        level: "CFD/FEA + RIG TEST"
+        note: "Stagger angle typically 45-70 deg to establish toroidal CRZ"
+
+  - name: "swirler_hub_outer_ratio"
+    symbol: "D_sw,h/D_sw,o"
+    description: "Axial swirler hub-to-outer diameter ratio entering geometric Swirl Number SN"
+    kind: "design_var"
+    unit: "dimensionless"
+    valid_range: [0.25, 0.65]
+    je180_golden_value: 0.4167
+    owner_subsystem: "03_combustor_injection"
+    upstream_from: []
+    downstream_to: ["07_dfam_mfg_qa"]
+    optimization_role: "numerical_optimizer"
+    evidence:
+      - id: "016"
+        pages: [2, 4]
+        level: "CFD/FEA + RIG TEST"
+        note: "Swirler OD 35 mm (5 kN) / 24 mm OD with 10 mm hub bore (JE-180 Option B backup)"
+
+  - name: "swirl_number_SN"
+    symbol: "SN"
+    description: "Geometric axial Swirl Number (2/3)*((1 - r^3)/(1 - r^2))*tan(theta_sw) (requires >= 0.60 for robust central recirculation zone)"
+    kind: "derived"
+    unit: "dimensionless"
+    valid_range: [0.40, 1.80]
+    je180_golden_value: 1.069
+    owner_subsystem: "03_combustor_injection"
+    upstream_from: []
+    downstream_to: ["08_software_arch_llm_mdo"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "016"
+        pages: [2]
+        level: "CFD/FEA + RIG TEST"
+        note: "Strong swirl (SN > 0.6) induces toroidal vortex breakdown and flame stabilization"
+      - id: "095"
+        pages: [16]
+        level: "CFD/FEA + RIG TEST"
+        note: "Evaluates swirl number alongside emissions and pressure drop across AM swirlers"
+
+  - name: "nozzle_dp_idle_Pa"
+    symbol: "Delta_P_f,idle"
+    description: "Fuel injector differential pressure at CP-7 idle/light-off (simplex requires >= 170 kPa [25 psid] per #013 p.23)"
+    kind: "derived"
+    unit: "Pa"
+    valid_range: [50000.0, 3000000.0]
+    je180_golden_value: 250000.0
+    owner_subsystem: "03_combustor_injection"
+    upstream_from: ["06_inlet_nozzle_control"]
+    downstream_to: ["06_inlet_nozzle_control"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "013"
+        pages: [23, 24, 26]
+        level: "RIG TEST"
+        note: "p.23 proves simplex nozzles need dP >= 17 N/cm2 (170 kPa / 25 psid) for satisfactory atomization; 61 kPa failed ignition"
+      - id: "096"
+        pages: [5]
+        level: "RIG TEST"
+        note: "Rotary/low-pressure systems operate at < 3 bar (< 300 kPa)"
+
+  - name: "nozzle_dp_max_Pa"
+    symbol: "Delta_P_f,max"
+    description: "Fuel injector differential pressure at maximum SL Mach 0.8 dash fuel flow (governs fuel pump sizing)"
+    kind: "derived"
+    unit: "Pa"
+    valid_range: [200000.0, 8000000.0]
+    je180_golden_value: 500000.0
+    owner_subsystem: "03_combustor_injection"
+    upstream_from: ["06_inlet_nozzle_control"]
+    downstream_to: ["06_inlet_nozzle_control"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "013"
+        pages: [24]
+        level: "RIG TEST"
+        note: "p.24 warns single-orifice 3-gph simplex nozzle hits 7.87 MPa (1141 psid) at SL cruise, necessitating dual-manifold/dual-orifice or vaporizer"
+
+  - name: "slinger_rim_speed_m_s"
+    symbol: "U_p,sling"
+    description: "Rotary slinger outer-rim peripheral velocity pi * D_slinger * N_des_rpm / 60 (requires >= 73.3 m/s per #094 p.7; null when non-slinger)"
+    kind: "derived"
+    unit: "m/s"
+    valid_range: [10.0, 300.0]
+    je180_golden_value: null
+    owner_subsystem: "03_combustor_injection"
+    upstream_from: ["02_compressor_diffuser"]
+    downstream_to: ["05_fea_rotordynamics"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "094"
+        pages: [1, 3, 7]
+        level: "RIG TEST"
+        note: "40 mm slinger reaches SMD < 60 um across full PDPA grid once U_p >= 73.3 m/s (35,000 rpm)"
+      - id: "096"
+        pages: [9]
+        level: "RIG TEST"
+        note: "Practical GT slinger operates at U_c ~ 150 m/s (R=50 mm, 30k rpm)"
+
+  - name: "slinger_orifice_dia_m"
+    symbol: "d_0,sling"
+    description: "Rotary slinger radial discharge orifice diameter (1.5-2.2 mm optimal for thin film per #094 p.1, 3; null when non-slinger)"
+    kind: "design_var"
+    unit: "m"
+    valid_range: [0.0004, 0.0030]
+    je180_golden_value: null
+    owner_subsystem: "03_combustor_injection"
+    upstream_from: []
+    downstream_to: ["05_fea_rotordynamics", "07_dfam_mfg_qa"]
+    optimization_role: "numerical_optimizer"
+    evidence:
+      - id: "094"
+        pages: [1, 3, 5, 7]
+        level: "RIG TEST"
+        note: "Table 1 p.3 & Sec.3 p.5: 1.5 mm and 2.2 mm orifices yield thinner liquid film and finer SMD than 0.5 mm"
+
+  - name: "slinger_weber_num"
+    symbol: "We_film,sling"
+    description: "Dimensionless rotary slinger aerodynamic film breakup Weber number (rho_air_3 * U_p^2 * t_film) / sigma_fuel (requires >= 3.0 for supercritical breakup per #093/#094; replaces #096 Eq.4 buggy linear We)"
+    kind: "derived"
+    unit: "dimensionless"
+    valid_range: [0.01, 500.0]
+    je180_golden_value: null
+    owner_subsystem: "03_combustor_injection"
+    upstream_from: []
+    downstream_to: ["08_software_arch_llm_mdo"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "093"
+        pages: [4, 6]
+        level: "RIG TEST"
+        note: "Subcritical->supercritical breakup transition at 7.5k-10k rpm (1 atm) corresponds to We_film ~ 1.7-3.3; hot 3.5 bar rig reaches We_film ~ 52"
+      - id: "094"
+        pages: [1, 5, 7]
+        level: "RIG TEST"
+        note: "40 mm micro-slinger at U_p=73.3 m/s (1 atm) achieves SMD < 60 um at We_film = 3.38 >= 3.0"
+      - id: "096"
+        pages: [4, 9]
+        level: "RIG TEST"
+        note: "p.4 PNG Eq.(4) printed dimensionally invalid linear We=rho_g*U_c*d/sigma_L; true quadratic We_film=0.11 at R=6 mm trapped Jet A-1 in subcritical breakup (eta_b=52%)"
+
+  - name: "spray_smd_um"
+    symbol: "SMD"
+    description: "Effective Sauter Mean Diameter of injected fuel spray (or vaporizer exit equivalent droplet size, strictly in um)"
+    kind: "derived"
+    unit: "um"
+    valid_range: [10.0, 120.0]
+    je180_golden_value: 30.0
+    owner_subsystem: "03_combustor_injection"
+    upstream_from: []
+    downstream_to: ["08_software_arch_llm_mdo"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "014"
+        pages: [27, 28]
+        level: "RIG TEST"
+        note: "Target 35 < SMD < 45 um eliminates physical fuel-property sensitivity across 25 fuels"
+      - id: "093"
+        pages: [6]
+        level: "RIG TEST"
+        note: "p.6 PNG verified um unit: slinger SMD = 64 -> 48 -> 47 um (5k -> 10k -> 20k rpm)"
+      - id: "094"
+        pages: [1, 7]
+        level: "RIG TEST"
+        note: "40 mm micro-slinger achieves SMD < 60 um above 73.3 m/s"
+      - id: "052"
+        pages: [3]
+        level: "CFD/FEA"
+        note: "Swirl micro-can Jet-A spray d32 = 20 um"
+
+  - name: "spray_smd_crit_um"
+    symbol: "SMD_crit"
+    description: "Ballal-Lefebvre critical Sauter Mean Diameter below which combustion is reaction-controlled rather than vaporization-limited"
+    kind: "derived"
+    unit: "um"
+    valid_range: [30.0, 75.0]
+    je180_golden_value: 52.0
+    owner_subsystem: "03_combustor_injection"
+    upstream_from: ["01_cycle_thermo_cht"]
+    downstream_to: []
+    optimization_role: "computed_state"
+    evidence:
+      - id: "014"
+        pages: [26, 27, 28]
+        level: "RIG TEST"
+        note: "p.27-28: SMD_c = 52 um for Jet-A and 45 um for heavier No.2 diesel (5 ms PZ residence time)"
+
+  - name: "fuel_smoke_point_mm"
+    symbol: "SP_fuel"
+    description: "ASTM D1655 fuel smoke point governing luminous soot radiation and liner temperature rise (Jet-A ~25 mm, Diesel ~15-18 mm, SAF ~30+ mm)"
+    kind: "input"
+    unit: "mm"
+    valid_range: [10.0, 45.0]
+    je180_golden_value: 25.0
+    owner_subsystem: "03_combustor_injection"
+    upstream_from: ["01_cycle_thermo_cht"]
+    downstream_to: []
+    optimization_role: "fixed_requirement"
+    evidence:
+      - id: "014"
+        pages: [11, 12, 56, 57, 64]
+        level: "RIG TEST"
+        note: "Conclusions #1-2 p.64 prove smoke point is the best single ASTM spec indicator of liner radiative heat load & soot"
+
+  - name: "fuel_kin_viscosity_m2_s"
+    symbol: "nu_fuel"
+    description: "Liquid fuel kinematic viscosity at delivery temperature (Jet-A @ 20 C ~1.8e-6 m2/s; cold -40 C Jet-A ~1.2-1.6e-5, JP-10 -40/-54 C ~1.9-4.0e-5, Diesel -20 C ~2.0e-5 m2/s)"
+    kind: "input"
+    unit: "m2/s"
+    valid_range: [5.0e-7, 4.0e-5]
+    je180_golden_value: 1.8e-6
+    owner_subsystem: "03_combustor_injection"
+    upstream_from: ["01_cycle_thermo_cht"]
+    downstream_to: ["06_inlet_nozzle_control"]
+    optimization_role: "fixed_requirement"
+    evidence:
+      - id: "014"
+        pages: [26]
+        level: "RIG TEST"
+        note: "High viscosity coarsens pressure-atomized sprays and shifts heat-release downstream"
+      - id: "094"
+        pages: [5]
+        level: "RIG TEST"
+        note: "Eq.3 p.5: slinger liquid film thickness scales with (mu_L/rho_L)^(1/3)"
+      - id: "096"
+        pages: [9, 10]
+        level: "RIG TEST"
+        note: "Lower viscosity/higher volatility of methanol raised eta_c from 55% (Jet A-1) to 90% at low We"
+
+  # =========================================================================
+  # GROUP H: LINER THERMAL INTEGRITY, LPBF DFAM & REMOTE CFD / RIG GATES (11)
+  # =========================================================================
+  - name: "liner_wall_thickness_m"
+    symbol: "t_liner"
+    description: "Combustor liner wall thickness (must satisfy LPBF minimum structural wall >= 0.8 mm)"
+    kind: "design_var"
+    unit: "m"
+    valid_range: [0.0008, 0.0035]
+    je180_golden_value: 0.0012
+    owner_subsystem: "03_combustor_injection"
+    upstream_from: ["07_dfam_mfg_qa"]
+    downstream_to: ["05_fea_rotordynamics", "07_dfam_mfg_qa"]
+    optimization_role: "fixed_requirement"
+    evidence:
+      - id: "080"
+        pages: [4]
+        level: "AI / SURROGATE BENCHMARK + CFD/FEA"
+        note: "LPBF minimum feature 0.5 mm -> structural hot-liner floor >= 0.8 mm (JE-180 1.2 mm)"
+
+  - name: "liner_temp_max_K"
+    symbol: "T_liner,max"
+    description: "Peak predicted liner metal temperature from convective+radiative wall balance (depends on fuel_smoke_point_mm and film cooling)"
+    kind: "output"
+    unit: "K"
+    valid_range: [600.0, 1300.0]
+    je180_golden_value: 1050.0
+    owner_subsystem: "03_combustor_injection"
+    upstream_from: []
+    downstream_to: ["05_fea_rotordynamics", "07_dfam_mfg_qa", "08_software_arch_llm_mdo"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "014"
+        pages: [12, 56, 57]
+        level: "RIG TEST"
+        note: "39 liner thermocouples show liner temperature rise correlates directly with fuel smoke point & naphthalene radiation"
+      - id: "095"
+        pages: [6, 9]
+        level: "CFD/FEA + RIG TEST"
+        note: "Backside curved fins reduce liner temperature with minimal pressure penalty"
+
+  - name: "am_backside_fin_height_m"
+    symbol: "h_cf"
+    description: "Height of optional LPBF curved backside cooling fins on outer liner (0.0 when perforated_film_sheet; ~0.004 m per #095 p.9 PNG)"
+    kind: "design_var"
+    unit: "m"
+    valid_range: [0.0, 0.008]
+    je180_golden_value: 0.0
+    owner_subsystem: "03_combustor_injection"
+    upstream_from: ["07_dfam_mfg_qa"]
+    downstream_to: ["07_dfam_mfg_qa"]
+    optimization_role: "numerical_optimizer"
+    evidence:
+      - id: "095"
+        pages: [9]
+        level: "CFD/FEA + RIG TEST"
+        note: "Table 5 & Fig.10 p.9 PNG: curved fin height h_cf = 4 mm, angle 35 deg, spacing 1 mm (boundary: G20 methane)"
+      - id: "097"
+        pages: [11, 12]
+        level: "RIG TEST"
+        note: "Curved fin liner maintained emissions & enabled full-airflow light-off on G20 methane"
+
+  - name: "comb_cfd_run_completed"
+    symbol: "flag_CFD,comb"
+    description: "Boolean indicating Remote OpenFOAM reactingFoam/sprayFoam 3D CFD metrics are populated for GATE-03-12"
+    kind: "input"
+    unit: "bool"
+    valid_range: null
+    je180_golden_value: false
+    owner_subsystem: "03_combustor_injection"
+    upstream_from: ["08_software_arch_llm_mdo"]
+    downstream_to: ["08_software_arch_llm_mdo"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "060"
+        pages: [3]
+        level: "AI / SURROGATE BENCHMARK + CFD/FEA"
+        note: "Separates local 1D sizing from Remote 3D reacting-CFD deterministic gate evaluation"
+
+  - name: "comb_cfd_mass_err_pct"
+    symbol: "err_m,CFD,comb"
+    description: "Inlet-to-outlet mass conservation residual from Remote 3D OpenFOAM reacting CFD"
+    kind: "output"
+    unit: "pct"
+    valid_range: [0.0, 5.0]
+    je180_golden_value: null
+    owner_subsystem: "03_combustor_injection"
+    upstream_from: ["08_software_arch_llm_mdo"]
+    downstream_to: ["08_software_arch_llm_mdo"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "060"
+        pages: [3]
+        level: "AI / SURROGATE BENCHMARK + CFD/FEA"
+        note: "Deterministic conservation check (<= 0.3%)"
+
+  - name: "comb_cfd_energy_err_pct"
+    symbol: "err_E,CFD,comb"
+    description: "Global enthalpy + heat-release energy conservation residual from Remote 3D OpenFOAM reacting CFD"
+    kind: "output"
+    unit: "pct"
+    valid_range: [0.0, 5.0]
+    je180_golden_value: null
+    owner_subsystem: "03_combustor_injection"
+    upstream_from: ["08_software_arch_llm_mdo"]
+    downstream_to: ["08_software_arch_llm_mdo"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "095"
+        pages: [13]
+        level: "CFD/FEA + RIG TEST"
+        note: "Table 10 p.13: validated reacting CFD matches outlet temp & dP within < 5% while steady RANS misses NOx (-66.7%)"
+
+  - name: "comb_cfd_otdf_actual"
+    symbol: "OTDF_CFD"
+    description: "Actual Pattern Factor (OTDF) extracted from Station 4 exit plane of Remote 3D OpenFOAM reacting CFD"
+    kind: "output"
+    unit: "dimensionless"
+    valid_range: [0.05, 0.60]
+    je180_golden_value: null
+    owner_subsystem: "03_combustor_injection"
+    upstream_from: ["08_software_arch_llm_mdo"]
+    downstream_to: ["04_turbine_hot_section", "08_software_arch_llm_mdo"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "013"
+        pages: [12, 22, 28]
+        level: "RIG TEST"
+        note: "Must satisfy OTDF <= 0.30 to prevent local NGV burning"
+
+  - name: "comb_cfd_rtdf_actual"
+    symbol: "RTDF_CFD"
+    description: "Actual Radial Profile Factor (RTDF) extracted from Station 4 exit plane of Remote 3D OpenFOAM reacting CFD"
+    kind: "output"
+    unit: "dimensionless"
+    valid_range: [0.01, 0.40]
+    je180_golden_value: null
+    owner_subsystem: "03_combustor_injection"
+    upstream_from: ["08_software_arch_llm_mdo"]
+    downstream_to: ["04_turbine_hot_section", "08_software_arch_llm_mdo"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "013"
+        pages: [12, 20]
+        level: "RIG TEST"
+        note: "Peak radial average aligned near ~70-75% blade span with RTDF <= 0.15"
+
+  - name: "comb_cfd_eta_b_actual"
+    symbol: "eta_b,CFD"
+    description: "Actual combustion completeness efficiency returned from Remote 3D OpenFOAM reacting CFD"
+    kind: "output"
+    unit: "dimensionless"
+    valid_range: [0.50, 1.00]
+    je180_golden_value: null
+    owner_subsystem: "03_combustor_injection"
+    upstream_from: ["08_software_arch_llm_mdo"]
+    downstream_to: ["01_cycle_thermo_cht", "08_software_arch_llm_mdo"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "013"
+        pages: [4, 28]
+        level: "RIG TEST"
+        note: "Design-point combustion efficiency >= 0.94 (alt cruise) to 0.96+ (SLS)"
+
+  - name: "open_atm_ignition_rig_passed"
+    symbol: "flag_rig_ign"
+    description: "Hardware verification flag confirming liquid-fuel cold light-off passed on an open-atmosphere combustor rig before engine hot-fire"
+    kind: "input"
+    unit: "bool"
+    valid_range: null
+    je180_golden_value: false
+    owner_subsystem: "03_combustor_injection"
+    upstream_from: ["08_software_arch_llm_mdo"]
+    downstream_to: ["08_software_arch_llm_mdo"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "108"
+        pages: [12]
+        level: "ENGINE HOT-FIRE + RIG TEST"
+        note: "GEMJET p.12 PNG: open-ended atmospheric combustor rig rapidly resolved failed engine light-off prior to engine hot-fire"
+
+  - name: "hot_fire_readiness_requested"
+    symbol: "flag_hotfire_gate"
+    description: "Workflow stage switch enabling hardware hot-fire release gate GATE-03-13 (false during digital design phase)"
+    kind: "input"
+    unit: "bool"
+    valid_range: null
+    je180_golden_value: false
+    owner_subsystem: "03_combustor_injection"
+    upstream_from: ["08_software_arch_llm_mdo"]
+    downstream_to: ["08_software_arch_llm_mdo"]
+    optimization_role: "fixed_requirement"
+    evidence:
+      - id: "108"
+        pages: [12]
+        level: "ENGINE HOT-FIRE + RIG TEST"
+        note: "Separates digital 0D/1D/CFD design sign-off from full-engine hot-fire release"
+
+equations:
+  - id: "EQ-03-01"
+    name: "Post-Bleed Combustor Airflow & Exact Reference Quantities (Corrects #015 Eq.5)"
+    formula: "mdot_comb_air_kg_s = mdot_air_kg_s * (1.0 - secondary_air_bleed_frac); rho_3 = Pt3_Pa / (R_air * Tt3_K); A_ref_m2 = (pi/4) * (D_case_in_m^2 - D_shaft_tunnel_m^2); U_ref_m_s = mdot_comb_air_kg_s / (rho_3 * A_ref_m2); M_ref = U_ref_m_s / sqrt(gamma_3 * R_air * Tt3_K); q_ref_Pa = 0.5 * rho_3 * U_ref_m_s^2"
+    variables: ["mdot_comb_air_kg_s", "mdot_air_kg_s", "secondary_air_bleed_frac", "Pt3_Pa", "Tt3_K", "D_case_in_m", "D_shaft_tunnel_m", "A_ref_m2", "U_ref_m_s", "M_ref", "q_ref_Pa"]
+    validity_bounds: "Real-gas air properties from Pass 01 NASA-7; upper-bounded U_ref <= 25 m/s, M_ref <= 0.06 with NO artificial >= 15 m/s floor"
+    evidence:
+      - id: "013"
+        pages: [35, 36]
+        level: "RIG TEST"
+      - id: "089"
+        pages: [3, 16]
+        level: "CFD/FEA + ENGINE HOT-FIRE"
+    replaces_buggy_source: "#015 Eq.(5) p.3 printing q_ref = (rho_in * U_ref)/2 missing U_ref^2"
+
+  - id: "EQ-03-02"
+    name: "Exact Annular Flame-Tube & One-Sided/Two-Sided Annulus Geometry (Corrects #015 p.3)"
+    formula: "H_L_m = 0.5*(D_liner_out_m - D_liner_in_m); D_liner_mean_m = 0.5*(D_liner_out_m + D_liner_in_m); D_hyd_liner_m = 2.0*H_L_m; A_liner_m2 = (pi/4)*(D_liner_out_m^2 - D_liner_in_m^2); A_annulus_out_m2 = (pi/4)*(D_case_in_m^2 - D_liner_out_m^2); A_annulus_in_m2 = (pi/4)*(D_liner_in_m^2 - D_shaft_tunnel_m^2); A_ref_m2 == A_liner_m2 + A_annulus_out_m2 + A_annulus_in_m2; L_liner_total_m = L_pz_m + L_sz_m + L_dz_m; V_liner_m3 = A_liner_m2 * L_liner_total_m"
+    variables: ["D_case_in_m", "D_shaft_tunnel_m", "D_liner_in_m", "D_liner_out_m", "D_liner_mean_m", "H_L_m", "D_hyd_liner_m", "A_ref_m2", "A_liner_m2", "A_liner_over_A_ref", "A_annulus_out_m2", "A_annulus_in_m2", "L_pz_m", "L_sz_m", "L_dz_m", "L_liner_total_m", "V_liner_m3"]
+    validity_bounds: "Exact annular area identity enforced to <1e-12; one-sided-air-entry sets narrow inner gap (D_liner_in - D_shaft_tunnel)/2 = 4-8 mm to maximize H_L and D_hyd"
+    evidence:
+      - id: "013"
+        pages: [6, 7, 36]
+        level: "RIG TEST"
+      - id: "095"
+        pages: [6]
+        level: "CFD/FEA + RIG TEST"
+    replaces_buggy_source: "#015 p.3 10x decimal error AL=0.109 m2, Eq.(6) A_ann_out=A_ref-A_L omitting A_ann_in, and zone-length sum 0.071+0.018+0.061=0.150!=0.103 m"
+
+  - id: "EQ-03-03"
+    name: "Exact 100%-Conserving Multi-Zone Air Distribution & Zone Equivalence Ratios (Blocks #015 140% Bug)"
+    formula: "air_split_sum_pct = air_split_snout_swirler_pct + air_split_dome_cooling_pct + air_split_primary_jets_pct + air_split_secondary_jets_pct + air_split_dilution_jets_pct + air_split_outer_film_pct + air_split_inner_film_pct == 100.0; f_pz = (air_split_snout_swirler_pct + air_split_dome_cooling_pct + air_split_primary_jets_pct)/100.0; phi_pz = (far_combustor / FAR_stoich(fuel_type)) / f_pz; phi_sz = (far_combustor / FAR_stoich(fuel_type)) / (f_pz + air_split_secondary_jets_pct/100.0); phi_pz_idle = (far_combustor_idle / FAR_stoich(fuel_type)) / f_pz"
+    variables: ["air_split_snout_swirler_pct", "air_split_dome_cooling_pct", "air_split_primary_jets_pct", "air_split_secondary_jets_pct", "air_split_dilution_jets_pct", "air_split_outer_film_pct", "air_split_inner_film_pct", "air_split_sum_pct", "far_combustor", "far_combustor_idle", "fuel_type", "phi_pz", "phi_sz", "phi_pz_idle"]
+    validity_bounds: "Exact mass-fraction conservation across all 7 streams; FAR_stoich computed dynamically from Pass 01 NASA-7 fuel_type (Jet-A = 0.0681)"
+    evidence:
+      - id: "013"
+        pages: [7]
+        level: "RIG TEST"
+      - id: "014"
+        pages: [12, 64]
+        level: "RIG TEST"
+    replaces_buggy_source: "#015 Table II p.4 70%+70%=140% dilution split bug and Eq.(14) p.3 circular m_sz=14.77*alpha_sz*m_sz"
+
+  - id: "EQ-03-04"
+    name: "Combustor Total Pressure Loss Decomposition (Borda-Carnot Diffuser Dump + Liner Orifice + Hot Rayleigh Loss)"
+    formula: "dP_rayleigh_frac = (q_ref_Pa / Pt3_Pa) * (1.0 / A_liner_over_A_ref^2) * max(0.0, Tt4_K / Tt3_K - 1.0); K_dump = (0.32 if comp_diffuser_type in ('crossover_vaned', 'pipe_diffuser') else 0.55); dP_diff_dump_frac = K_dump * (max(0.0, M4_diff_exit - M_ref)^2) + dP_rayleigh_frac; combustor_dp_frac = dP_diff_dump_frac + dP_liner_frac; Pt4_Pa = Pt3_Pa * (1.0 - combustor_dp_frac)"
+    variables: ["combustor_dp_frac", "dP_diff_dump_frac", "dP_liner_frac", "M4_diff_exit", "M_ref", "comp_diffuser_type", "q_ref_Pa", "A_liner_over_A_ref", "Pt3_Pa", "Pt4_Pa", "Tt3_K", "Tt4_K"]
+    validity_bounds: "Borda-Carnot (M4 - M_ref)^2 + Rayleigh matches JE-180 golden (0.593% dump + 0.241% Rayleigh = 0.834% vs 0.800% -> dP_tot=5.034% within 0.00034 << 0.002 Loop L2 tol) while unfaired K_dump=0.55 tracks NASA #013 p.19 (2.03% @ M4=0.25, 4.69% @ M4=0.35); positive loss convention (Pt3-Pt4)/Pt3 captures #093 Fig.14 p.6 PNG ~16% hot Rayleigh share"
+    evidence:
+      - id: "013"
+        pages: [18, 19]
+        level: "RIG TEST"
+      - id: "093"
+        pages: [6]
+        level: "RIG TEST"
+    replaces_buggy_source: "#093 p.6 PNG Nomenclature sign typo printing (P_outlet - P_inlet)/P_inlet"
+
+  - id: "EQ-03-05"
+    name: "Liner Air-Admission Orifice Sizing & Lefebvre Discharge Coefficient"
+    formula: "v_jet_liner_m_s = sqrt(2.0 * dP_liner_frac * Pt3_Pa / rho_3); K_hole = 1.0 + (dP_liner_frac * Pt3_Pa) / q_ann; Cd_plain = 1.25*(K_hole - 1.0)/sqrt(4*K_hole^2 - K_hole*(2 - alpha_bleed)^2); A_geom_row = (mdot_comb_air_kg_s * frac_pct / 100.0) / (Cd_liner_hole * rho_3 * v_jet_liner_m_s); d_hole_row = sqrt(4.0 * A_geom_row / (pi * n_holes_row))"
+    variables: ["v_jet_liner_m_s", "dP_liner_frac", "Pt3_Pa", "Tt3_K", "mdot_comb_air_kg_s", "Cd_liner_hole", "d_hole_primary_m", "d_hole_secondary_m", "d_hole_dilution_m", "n_injectors"]
+    validity_bounds: "Exact quadratic orifice continuity (A ~ n*d^2); flush plain-hole default Cd_liner_hole = 0.60 or K-factor closure; enforces minimum printable LPBF hole diameter >= 1.5 mm"
+    evidence:
+      - id: "013"
+        pages: [16, 36]
+        level: "RIG TEST"
+      - id: "JE180_INTERNAL"
+        pages: []
+        level: "0D/1D"
+    replaces_buggy_source: "#015 Eq.(15) p.4 printing linear n*d_j instead of quadratic n*d_j^2"
+
+  - id: "EQ-03-06"
+    name: "Exact Jet-in-Crossflow Momentum Flux Ratio J & Architecture-Aware Penetration Y_max/H_L"
+    formula: "momentum_flux_ratio_J_dil = (rho_3 * v_jet_liner_m_s^2) / (rho_g_sz * V_g_sz^2); d_j_eff = d_hole_row * sqrt(Cd_liner_hole); Y_max_row = 1.15 * d_j_eff * sqrt(J_row) * (m_g_up / (m_g_up + m_j_row)); Y_max_over_HL = Y_max_row / H_L_m"
+    variables: ["momentum_flux_ratio_J_dil", "v_jet_liner_m_s", "d_hole_primary_m", "d_hole_dilution_m", "Cd_liner_hole", "H_L_m", "Y_max_primary_over_HL", "Y_max_dilution_over_HL", "combustor_air_entry_type"]
+    validity_bounds: "Uses exact squared velocities in J and row jet mass flow m_j_row in denominator; targets Y_max_dil/H_L in [0.50, 0.85] for one-sided-air-entry vs [0.25, 0.50] for two-sided opposed jets"
+    evidence:
+      - id: "013"
+        pages: [6, 7, 20]
+        level: "RIG TEST"
+      - id: "JE180_INTERNAL"
+        pages: []
+        level: "0D/1D"
+    replaces_buggy_source: "#015 Eq.(22) p.4 missing velocity squares in J and Eq.(21) substituting total m_a instead of row m_j"
+
+  - id: "EQ-03-07"
+    name: "Hot/Cold Residence Time & Volumetric Heat-Release Intensity Ratio"
+    formula: "T_mean_hot = 0.5*(Tt3_K + Tt4_K); rho_mean_hot = (Pt3_Pa*(1 - 0.5*combustor_dp_frac)) / (R_gas*T_mean_hot); tau_res_hot_ms = 1000.0 * V_liner_m3 * rho_mean_hot / (mdot_comb_air_kg_s + mdot_fuel_comb_kg_s); tau_res_cold_ms = 1000.0 * V_liner_m3 * rho_3 / mdot_comb_air_kg_s; combustor_heat_release_W = eta_b * mdot_fuel_comb_kg_s * fuel_lhv_J_kg; hrr_intensity_ratio = (combustor_heat_release_W / (V_liner_m3 * (Pt3_Pa / 101325.0))) / 1.036e+8"
+    variables: ["tau_res_hot_ms", "tau_res_cold_ms", "V_liner_m3", "Pt3_Pa", "Tt3_K", "Tt4_K", "combustor_dp_frac", "mdot_comb_air_kg_s", "mdot_fuel_comb_kg_s", "eta_b", "fuel_lhv_J_kg", "combustor_heat_release_W", "hrr_intensity_ratio"]
+    validity_bounds: "1.036e8 W/(m3*atm) = 37.3e4 J/(hr*cm3*atm) = 10e6 Btu/(hr*ft3*atm) is NASA #013 Fig.12 & Fig.15 knee above which dP & PF escalate"
+    evidence:
+      - id: "013"
+        pages: [13, 19, 22]
+        level: "RIG TEST"
+      - id: "096"
+        pages: [1]
+        level: "RIG TEST"
+
+  - id: "EQ-03-08"
+    name: "Canonical Pattern Factor (OTDF), Radial Profile Factor (RTDF) & Stator Peak (Fixes #093 Typo)"
+    formula: "OTDF_def = (T4_max_local - Tt4_K) / (Tt4_K - Tt3_K); RTDF_def = (T4_radial_avg_max - Tt4_K) / (Tt4_K - Tt3_K); PF_lefebvre = 1.0 - exp(-1.0 / (0.05 * (L_liner_total_m / H_L_m) * (dP_liner_frac * Pt3_Pa / q_ref_Pa))); injector_pitch_over_HL = (pi * D_liner_mean_m / n_injectors) / H_L_m; PF_arch_floor = (0.14 if fuel_injection_type == 'rotary_slinger' else 0.18) + 0.04*max(0.0, hrr_intensity_ratio - 1.0) + 0.05*max(0.0, injector_pitch_over_HL - 0.70); pattern_factor_otdf = max(PF_lefebvre, PF_arch_floor)"
+    variables: ["pattern_factor_otdf", "radial_profile_factor_rtdf", "Tt4_K", "Tt3_K", "L_liner_total_m", "H_L_m", "dP_liner_frac", "Pt3_Pa", "q_ref_Pa", "D_liner_mean_m", "n_injectors", "injector_pitch_over_HL", "fuel_injection_type", "hrr_intensity_ratio"]
+    validity_bounds: "Corrects #093 p.6 PNG Nomenclature numerator T_max-T_inlet -> T_max-T_outlet; PF_lefebvre matches NASA #013 SLS (0.288 vs 0.274 measured); PF_arch_floor guards against overly optimistic 1D PF at very high dP_L/q_ref (>40) and requires Remote 3D OpenFOAM verification"
+    evidence:
+      - id: "013"
+        pages: [12, 13, 16, 22, 37]
+        level: "RIG TEST"
+      - id: "093"
+        pages: [5, 6]
+        level: "RIG TEST"
+      - id: "095"
+        pages: [6]
+        level: "CFD/FEA + RIG TEST"
+    replaces_buggy_source: "#093 p.6 PNG Nomenclature printing Pattern/Profile numerator T_max - T_inlet instead of T_max - T_outlet"
+
+  - id: "EQ-03-09"
+    name: "Lefebvre Theta Loading Index, Adiabatic vs Burner Efficiency Closure & Loop L2 Coupling"
+    formula: "theta_loading_index = ((Pt3_Pa^1.75) * A_ref_m2 * (H_L_m^0.75) * exp(Tt3_K / 300.0) / max(1.0e-4, mdot_comb_air_kg_s)) / 1.0e+7; eta_b_eff_burner = eta_b * (1.0 - combustor_heat_loss_frac) = eta_b - Q_ht_comb_W / (mdot_fuel_comb_kg_s * fuel_lhv_J_kg)"
+    variables: ["theta_loading_index_cp6", "theta_loading_index_cp7", "Pt3_Pa", "A_ref_m2", "H_L_m", "Tt3_K", "mdot_comb_air_kg_s", "eta_b", "combustor_heat_loss_frac", "Q_ht_comb_W", "mdot_fuel_comb_kg_s", "fuel_lhv_J_kg"]
+    validity_bounds: "Exact algebraic compatibility with Pass 01 EQ-01-08 and #096 Eqs.8-9 separating chemical completeness eta_b from non-adiabatic burner efficiency eta_b_eff_burner"
+    evidence:
+      - id: "096"
+        pages: [5, 9]
+        level: "RIG TEST"
+      - id: "013"
+        pages: [18, 35]
+        level: "RIG TEST"
+      - id: "JE180_INTERNAL"
+        pages: []
+        level: "0D/1D"
+
+  - id: "EQ-03-10"
+    name: "Lean Blowout (LBO) Damkohler Criterion, Normalized Ballal-Lefebvre 1D Screening & RL-CRN Interface"
+    formula: "tau_flow_pz = (rho_pz * A_liner_m2 * L_pz_m) / (mdot_comb_air_kg_s * f_pz); damkohler_pz_idle = tau_flow_pz / tau_chem_lbo(Pt3_idle, Tt3_idle, phi_pz_idle, spray_smd_um); L_pz_norm = mdot_pz_idle / (V_pz * ((Pt3_idle / 101325.0)^1.3) * exp(Tt3_idle / 300.0)); phi_lbo_pred = phi_lbo_ref * (L_pz_norm / 60.0)^0.35 * (spray_smd_um / 35.0)^0.5; LBO_safe: far_combustor_idle >= 0.014 and phi_pz_idle >= 1.25 * phi_lbo_pred and damkohler_pz_idle >= 1.25"
+    variables: ["damkohler_pz_idle", "phi_lbo_pred", "phi_pz_idle", "far_combustor_idle", "A_liner_m2", "L_pz_m", "mdot_comb_air_kg_s", "spray_smd_um", "theta_loading_index_cp7"]
+    validity_bounds: "Atmosphere-normalized loading L_pz_norm [kg/(s*m3)] keeps dimensionless phi_lbo_ref ~ 0.35-0.40 O(1) across 20-2000 N (JE-180 idle L_pz_norm = 58.8 -> phi_lbo_pred = 0.38); anchored to NASA #013 p.18 (FAR>=0.014) and #052 Sec.3.4 p.8, 10 (Da=tau_flow/tau_chem -> 1 at LBO); optional 7-reactor RL-CRN (#052, 22 s/case after baseline LES) refines phi_lbo_pred across Tt3/mdot sweeps"
+    evidence:
+      - id: "013"
+        pages: [18]
+        level: "RIG TEST"
+      - id: "052"
+        pages: [8, 10, 11]
+        level: "CFD/FEA + AI / SURROGATE BENCHMARK"
+      - id: "096"
+        pages: [6]
+        level: "RIG TEST"
+
+  - id: "EQ-03-11"
+    name: "Plain Smooth-Bore Vaporizer Stick Internal Aerothermal, Continuity & Anti-Flashback Closure"
+    formula: "A_vap_tot = n_injectors * (pi/4) * vaporizer_tube_id_m^2; mdot_air_vap = mdot_comb_air_kg_s * (air_split_snout_swirler_pct / 100.0); vaporizer_afr_internal = mdot_air_vap / mdot_fuel_comb_kg_s; U_air_vap = mdot_air_vap / (rho_3 * A_vap_tot); vaporizer_cd_req = U_air_vap / v_jet_liner_m_s"
+    variables: ["n_injectors", "vaporizer_tube_id_m", "vaporizer_wall_m", "mdot_comb_air_kg_s", "air_split_snout_swirler_pct", "mdot_fuel_comb_kg_s", "vaporizer_afr_internal", "v_jet_liner_m_s", "vaporizer_cd_req"]
+    validity_bounds: "Active when fuel_injection_type == 'vaporizer_plain_bore'; keeps internal mixture fuel-rich (1.5 <= AFR <= 8.0), enforces Bernoulli bore continuity vaporizer_cd_req <= 0.85 (bellmouth ceiling; WARNING > 0.70), wall >= 0.8 mm, strictly plain smooth bore without internal lattice/honeycomb (#097, #098); excludes #099"
+    evidence:
+      - id: "086"
+        pages: [7, 8, 14]
+        level: "ENGINE HOT-FIRE"
+      - id: "097"
+        pages: [11, 12]
+        level: "RIG TEST"
+      - id: "098"
+        pages: [5, 15]
+        level: "CFD/FEA"
+      - id: "080"
+        pages: [4]
+        level: "AI / SURROGATE BENCHMARK + CFD/FEA"
+
+  - id: "EQ-03-12"
+    name: "Axial LPBF Swirler Swirl Number & Pressure-Atomizer Turn-Down Pressure Scaling"
+    formula: "swirl_number_SN = (2.0/3.0) * ((1.0 - swirler_hub_outer_ratio^3) / (1.0 - swirler_hub_outer_ratio^2)) * tan(rad(swirler_angle_deg)); nozzle_dp_Pa = (mdot_f_station / (FN_si * sqrt(rho_fuel)))^2; nozzle_dp_max_Pa / nozzle_dp_idle_Pa = (mdot_f_max / mdot_f_idle)^2 * (n_active_idle / n_injectors)^2"
+    variables: ["swirl_number_SN", "swirler_hub_outer_ratio", "swirler_angle_deg", "swirler_vane_count", "nozzle_dp_idle_Pa", "nozzle_dp_max_Pa", "n_injectors", "mdot_fuel_comb_kg_s"]
+    validity_bounds: "SN >= 0.60 guarantees toroidal central recirculation zone; simplex single-rail turndown scales quadratically with flow (5:1 flow -> 25:1 dP), causing either idle dP < 170 kPa (#013 p.23) or dash dP > 4 MPa (#013 p.24) unless switched to dual-orifice, staged-manifold, or vaporizer"
+    evidence:
+      - id: "013"
+        pages: [23, 24, 26]
+        level: "RIG TEST"
+      - id: "016"
+        pages: [2, 5, 7]
+        level: "CFD/FEA + RIG TEST"
+
+  - id: "EQ-03-13"
+    name: "Rotary Slinger Rim Velocity, Dahm Liquid Film Thickness, Dimensionless Film Weber Number & SMD Scaling (Replaces #096 Eq.4 Bug)"
+    formula: "slinger_rim_speed_m_s = pi * D_slinger_m * N_des_rpm / 60.0; t_film = (3.0 * fuel_kin_viscosity_m2_s * q_orifice / (pi * (omega_shaft^2) * R_slinger * slinger_orifice_dia_m))^(1/3); slinger_weber_num = (rho_air_3 * slinger_rim_speed_m_s^2 * t_film) / sigma_fuel; SMD_morishita ~ C_s * (Q_tot^0.2 * D_slinger_m^0.3) / (slinger_rim_speed_m_s^0.7)"
+    variables: ["slinger_rim_speed_m_s", "N_des_rpm", "slinger_orifice_dia_m", "slinger_weber_num", "fuel_kin_viscosity_m2_s", "spray_smd_um"]
+    validity_bounds: "Active only when fuel_injection_type == 'rotary_slinger'; dimensionally exact quadratic aerodynamic film Weber number requires U_p >= 73.3 m/s (#094 p.7), d_0 >= 1.0-2.2 mm (#094 p.1, 3), and We_film >= 3.0 (calibrated to #093 7.5k-10k rpm transition We_film ~ 1.7-3.3 & #094 validated 3.38, reaching 52-200 at 3.5-5.5 bar, while cleanly blocking #096 subcritical We_film=0.11); #094 water-spray calibration requires fuel viscosity/surface-tension correction"
+    evidence:
+      - id: "093"
+        pages: [4, 6]
+        level: "RIG TEST"
+      - id: "094"
+        pages: [1, 2, 5, 7]
+        level: "RIG TEST"
+      - id: "096"
+        pages: [2, 4, 9]
+        level: "RIG TEST"
+    replaces_buggy_source: "#096 Eq.(4) p.4 PNG dimensionally invalid We = rho_g*U_c*d/sigma_L missing U_c^2 (units s/m, linear in RPM)"
+
+  - id: "EQ-03-14"
+    name: "Ballal-Lefebvre Critical Evaporation Droplet Size (SMD_crit) & Multi-Fuel Chemical Radiation Index"
+    formula: "spray_smd_crit_um = SMD_crit_ref(fuel_type) * sqrt(tau_res_pz_ms / 5.0) * (Tt3_K / 700.0)^0.35; Delta_T_liner_chem_K = C_rad * (Pt3_Pa / 1.3e6)^0.5 * max(0.0, 25.0 - fuel_smoke_point_mm); SMD_simplex_um ~ 2.25e6 * (sigma_fuel * mu_fuel * mdot_f_inj)^0.25 * (nozzle_dp_Pa)^(-0.5) * (rho_3)^(-0.25)"
+    variables: ["spray_smd_um", "spray_smd_crit_um", "fuel_type", "fuel_smoke_point_mm", "fuel_kin_viscosity_m2_s", "nozzle_dp_idle_Pa", "Pt3_Pa", "Tt3_K", "liner_temp_max_K"]
+    validity_bounds: "Anchored to #014 p.27-28 (SMD_crit_ref = 52 um Jet-A, 45 um No.2 diesel at 5 ms PZ tau_res; target 35-45 um) and #014 p.12, 56-57, 64 (smoke point governs dome/liner radiative temperature rise across 25 aviation/broad-spec fuels)"
+    evidence:
+      - id: "014"
+        pages: [12, 26, 27, 28, 56, 57, 64]
+        level: "RIG TEST"
+      - id: "017"
+        pages: [2, 3, 4]
+        level: "TỔNG QUAN"
+
+  - id: "EQ-03-15"
+    name: "Liner Wall Thermal Energy Balance (Perforated Film Cooling + Optional AM Curved Backside Fins)"
+    formula: "q_conv_in + q_rad_soot(fuel_smoke_point_mm, Pt3_Pa, T_flame) = q_conv_ann_out(am_backside_fin_height_m) + q_rad_out; T_film_aw = T_flame - eta_film(air_split_outer_film_pct) * (T_flame - Tt3_K); liner_temp_max_K = f_balance(T_film_aw, Tt3_K, q_rad_soot, h_ann_out, liner_wall_thickness_m)"
+    variables: ["liner_temp_max_K", "liner_wall_thickness_m", "air_split_outer_film_pct", "air_split_inner_film_pct", "am_backside_fin_height_m", "liner_cooling_type", "fuel_smoke_point_mm", "Pt3_Pa", "Tt3_K", "combustor_material"]
+    validity_bounds: "Lower smoke point (<19 mm, e.g., Diesel/high-naphthalene) elevates q_rad_soot requiring >=22% total film air or validated backside cooling; AM curved backside fins (#095 p.9, #097 p.11-12) verified ONLY on G20 methane -> flagged GAP-P0-AM-FINS-JET-A for liquid Jet-A"
+    evidence:
+      - id: "013"
+        pages: [6]
+        level: "RIG TEST"
+      - id: "014"
+        pages: [12, 56, 57]
+        level: "RIG TEST"
+      - id: "095"
+        pages: [9]
+        level: "CFD/FEA + RIG TEST"
+      - id: "097"
+        pages: [11, 12]
+        level: "RIG TEST"
+
+  - id: "EQ-03-16"
+    name: "Windmill / Cold Light-Off Envelope & BLDC Fuel Pump Dynamic Lag Coupling"
+    formula: "F_pump(s) = K_FF(PWM) * exp(-fuel_pump_dead_time_s * s) / (fuel_pump_tau_s * s + 1); windmill_kerosene_window: 0.045 <= Ma0_wm <= 0.315 and 0.0238 <= FAR_ign <= 0.0778 and T_preheat >= 465.0 K"
+    variables: ["fuel_pump_tau_s", "fuel_pump_dead_time_s", "ignition_system_type", "open_atm_ignition_rig_passed"]
+    validity_bounds: "BLDC pump model from #104 Eqs.1-4 p.5-6 (1.82% MAPE on iSTC-21v); windmill vaporizer preheat/ignition window from #102 p.5, 7, 9 (MTE-D ground blower rig; cold-soak -35 C altitude gap flagged GAP-P0-ALT-COLD-LIGHT-OFF); open-atm rig mandatory per #108 p.12 PNG"
+    evidence:
+      - id: "102"
+        pages: [5, 7, 9]
+        level: "ENGINE HOT-FIRE + CFD/FEA"
+      - id: "104"
+        pages: [5, 6, 13, 16]
+        level: "MÔ PHỎNG + RIG TEST + ENGINE HOT-FIRE"
+      - id: "108"
+        pages: [12]
+        level: "ENGINE HOT-FIRE + RIG TEST"
+
+  - id: "EQ-03-17"
+    name: "Remote 3D OpenFOAM Reacting CFD (reactingFoam/sprayFoam) & Steady-RANS Bias Protocol"
+    formula: "err_mass = abs(mdot_out - (mdot_comb_air_kg_s + mdot_fuel_comb_kg_s)) / mdot_comb_air_kg_s * 100 <= 0.3; err_energy <= 1.0; OTDF_CFD = (T4_max_local - Tt4_CFD)/(Tt4_CFD - Tt3_K) <= 0.30; NOx_steady_RANS_disclaimer: steady RANS underpredicts thermal NOx by up to 67% (#095 Table 10)"
+    variables: ["comb_cfd_run_completed", "comb_cfd_mass_err_pct", "comb_cfd_energy_err_pct", "comb_cfd_otdf_actual", "comb_cfd_rtdf_actual", "comb_cfd_eta_b_actual", "Tt3_K"]
+    validity_bounds: "Remote Worker packages 30-deg periodic sector (1/12 annulus) or 360-deg mesh with Rosin-Rammler spray / pre-vaporized inlet + skeletal Jet-A chemistry; steady RANS accepted for Tt4/OTDF/dP (<5% error per #095 Table 10) but NOT for absolute NOx certification or transient LBO (use LES + RL-CRN #052)"
+    evidence:
+      - id: "095"
+        pages: [13]
+        level: "CFD/FEA + RIG TEST"
+      - id: "052"
+        pages: [3, 8, 11]
+        level: "CFD/FEA + AI / SURROGATE BENCHMARK"
+      - id: "114"
+        pages: [6, 26]
+        level: "TỔNG QUAN"
+      - id: "060"
+        pages: [3]
+        level: "AI / SURROGATE BENCHMARK + CFD/FEA"
+
+gates:
+  - id: "GATE-03-01"
+    name: "Annular Combustor Radial Packaging Inside OD_max_m, Area Ratio & Liner Aspect Ratio L/H Window"
+    expression: "D_case_in_m <= OD_max_m - max(0.0025, 0.025 * OD_max_m) and D_liner_out_m < D_case_in_m - 0.004 and D_liner_in_m > D_shaft_tunnel_m + 0.004 and 0.45 <= A_liner_over_A_ref <= 0.78 and 1.8 <= (L_liner_total_m / H_L_m) <= 4.5"
+    severity: "HARD_BLOCK"
+    evidence:
+      - id: "013"
+        pages: [6, 7, 36]
+        level: "RIG TEST"
+      - id: "095"
+        pages: [6]
+        level: "CFD/FEA + RIG TEST"
+
+  - id: "GATE-03-02"
+    name: "Diffuser-to-Combustor Inlet Handoff (Loop L6_DIFF_COMB / Inherited GATE-02-08)"
+    expression: "M4_diff_exit <= 0.20 and abs(alpha4_diff_exit_deg) <= 20.0 and D4_diff_max_m <= OD_max_m - max(0.0025, 0.03 * OD_max_m)"
+    severity: "HARD_BLOCK"
+    evidence:
+      - id: "013"
+        pages: [18, 19]
+        level: "RIG TEST"
+      - id: "093"
+        pages: [6]
+        level: "RIG TEST"
+
+  - id: "GATE-03-03"
+    name: "Reference Velocity, Reference Mach & Scale-Aware Minimum Hot Residence Time (No Artificial Lower U_ref Floor)"
+    expression: "U_ref_m_s <= 25.0 and M_ref <= 0.06 and ((F_sls_target_N >= 200.0 and tau_res_hot_ms >= 2.5) or (F_sls_target_N < 200.0 and tau_res_hot_ms >= 1.8))"
+    severity: "HARD_BLOCK"
+    evidence:
+      - id: "013"
+        pages: [27, 35]
+        level: "RIG TEST"
+      - id: "014"
+        pages: [22, 27]
+        level: "RIG TEST"
+      - id: "JE180_INTERNAL"
+        pages: []
+        level: "0D/1D"
+
+  - id: "GATE-03-04"
+    name: "Exact 100%-Conserving Air Distribution & Primary/Secondary Stoichiometry Windows (Blocks #015 140% Bug)"
+    expression: "abs(air_split_sum_pct - 100.0) < 0.001 and 0.90 <= phi_pz <= 1.15 and phi_sz <= 0.85"
+    severity: "HARD_BLOCK"
+    evidence:
+      - id: "013"
+        pages: [7, 16]
+        level: "RIG TEST"
+      - id: "014"
+        pages: [12, 64]
+        level: "RIG TEST"
+
+  - id: "GATE-03-05"
+    name: "Combustor Total Pressure Drop & Liner Mixing Pressure-Drop Budget"
+    expression: "0.025 <= combustor_dp_frac <= 0.065 and dP_liner_frac >= 0.020 and dP_diff_dump_frac <= 0.025"
+    severity: "HARD_BLOCK"
+    evidence:
+      - id: "013"
+        pages: [18, 19]
+        level: "RIG TEST"
+      - id: "093"
+        pages: [6]
+        level: "RIG TEST"
+      - id: "095"
+        pages: [6]
+        level: "CFD/FEA + RIG TEST"
+
+  - id: "GATE-03-06"
+    name: "Architecture-Aware Primary & Dilution Jet Penetration Depth (One-Sided vs Two-Sided/Reverse-Flow)"
+    expression: "(combustor_air_entry_type == 'one_sided_annular' and 0.50 <= Y_max_dilution_over_HL <= 0.85 and 0.20 <= Y_max_primary_over_HL <= 0.50) or (combustor_air_entry_type != 'one_sided_annular' and 0.25 <= Y_max_dilution_over_HL <= 0.50 and 0.14 <= Y_max_primary_over_HL <= 0.35)"
+    severity: "HARD_BLOCK"
+    evidence:
+      - id: "013"
+        pages: [6, 7, 20]
+        level: "RIG TEST"
+      - id: "JE180_INTERNAL"
+        pages: []
+        level: "0D/1D"
+
+  - id: "GATE-03-07"
+    name: "Exit Temperature Pattern Factor (OTDF <= 0.30), Radial Profile Factor (RTDF <= 0.15) & Scale-Aware Efficiency Floor"
+    expression: "pattern_factor_otdf <= 0.30 and radial_profile_factor_rtdf <= 0.15 and ((F_sls_target_N >= 400.0 and eta_b >= 0.94) or (F_sls_target_N < 400.0 and eta_b >= 0.90))"
+    severity: "HARD_BLOCK"
+    evidence:
+      - id: "013"
+        pages: [4, 6, 12, 22, 28, 37]
+        level: "RIG TEST"
+      - id: "014"
+        pages: [21]
+        level: "RIG TEST"
+      - id: "089"
+        pages: [16]
+        level: "CFD/FEA + ENGINE HOT-FIRE"
+      - id: "093"
+        pages: [5, 6]
+        level: "RIG TEST"
+
+  - id: "GATE-03-08"
+    name: "Hard Prohibition of Lattice/Honeycomb, Minimum LPBF Wall & Hole Diameters, Rich Vaporizer Window & Bore Continuity Lock"
+    expression: "internal_lattice_or_honeycomb_used == false and liner_wall_thickness_m >= 0.0008 and d_hole_primary_m >= 0.0015 and d_hole_secondary_m >= 0.0015 and d_hole_dilution_m >= 0.0020 and (fuel_injection_type != 'vaporizer_plain_bore' or (vaporizer_wall_m >= 0.0008 and vaporizer_tube_id_m >= 0.0040 and 1.5 <= vaporizer_afr_internal <= 8.0 and vaporizer_cd_req <= 0.85))"
+    severity: "HARD_BLOCK"
+    evidence:
+      - id: "097"
+        pages: [9, 11, 12]
+        level: "RIG TEST"
+      - id: "098"
+        pages: [5]
+        level: "CFD/FEA"
+      - id: "086"
+        pages: [7, 14]
+        level: "ENGINE HOT-FIRE"
+      - id: "080"
+        pages: [4]
+        level: "AI / SURROGATE BENCHMARK + CFD/FEA"
+
+  - id: "GATE-03-09"
+    name: "Idle Lean Blowout (LBO) Margin & Primary-Zone Damkohler Stability"
+    expression: "far_combustor_idle >= 0.014 and phi_pz_idle >= 1.25 * phi_lbo_pred and damkohler_pz_idle >= 1.25"
+    severity: "HARD_BLOCK"
+    evidence:
+      - id: "013"
+        pages: [18]
+        level: "RIG TEST"
+      - id: "052"
+        pages: [8, 10, 11]
+        level: "CFD/FEA + AI / SURROGATE BENCHMARK"
+
+  - id: "GATE-03-10"
+    name: "Injector-Mode Atomization, Swirl Number, Simplex/Dual-Orifice Pressure Window & Slinger Supercritical Film Weber Lock"
+    expression: "(fuel_injection_type != 'swirler_simplex' or (swirl_number_SN >= 0.60 and nozzle_dp_idle_Pa >= 170000.0 and nozzle_dp_max_Pa <= 4000000.0 and spray_smd_um <= spray_smd_crit_um)) and (fuel_injection_type != 'swirler_dual_orifice' or (swirl_number_SN >= 0.60 and nozzle_dp_idle_Pa >= 170000.0 and nozzle_dp_max_Pa <= 4500000.0 and spray_smd_um <= spray_smd_crit_um)) and (fuel_injection_type != 'rotary_slinger' or (slinger_rim_speed_m_s >= 73.3 and slinger_weber_num >= 3.0 and slinger_orifice_dia_m >= 0.0010 and spray_smd_um <= 60.0)) and (fuel_injection_type != 'vaporizer_plain_bore' or spray_smd_um <= spray_smd_crit_um)"
+    severity: "HARD_BLOCK"
+    evidence:
+      - id: "013"
+        pages: [23, 24]
+        level: "RIG TEST"
+      - id: "014"
+        pages: [27, 28]
+        level: "RIG TEST"
+      - id: "016"
+        pages: [2]
+        level: "CFD/FEA + RIG TEST"
+      - id: "093"
+        pages: [4, 6]
+        level: "RIG TEST"
+      - id: "094"
+        pages: [1, 3, 7]
+        level: "RIG TEST"
+      - id: "096"
+        pages: [4, 9]
+        level: "RIG TEST"
+
+  - id: "GATE-03-11"
+    name: "Liner Alloy Thermal Ceiling, Baseline Film-Cooling Floor & Low-Smoke-Point Multi-Fuel Margin"
+    expression: "(combustor_material != 'SS310S_sheet' or liner_temp_max_K <= 1073.15) and (combustor_material != 'IN718_LPBF' or liner_temp_max_K <= 1123.15) and (combustor_material not in ('IN625_LPBF', 'Hastelloy_X_LPBF', 'ABD900AM_LPBF') or liner_temp_max_K <= 1223.15) and (liner_cooling_type == 'curved_backside_fins_am' or (air_split_outer_film_pct + air_split_inner_film_pct) >= 12.0) and (fuel_smoke_point_mm >= 19.0 or (air_split_outer_film_pct + air_split_inner_film_pct) >= 22.0)"
+    severity: "HARD_BLOCK"
+    evidence:
+      - id: "013"
+        pages: [6, 7]
+        level: "RIG TEST"
+      - id: "014"
+        pages: [12, 56, 57, 64]
+        level: "RIG TEST"
+      - id: "042"
+        pages: [11, 12, 17]
+        level: "TỔNG QUAN"
+      - id: "095"
+        pages: [6]
+        level: "CFD/FEA + RIG TEST"
+
+  - id: "GATE-03-12"
+    name: "Remote 3D Reacting CFD (OpenFOAM reactingFoam/sprayFoam) Conservation & Scale-Aware Exit Quality Protocol"
+    expression: "comb_cfd_run_completed == false or (comb_cfd_mass_err_pct <= 0.3 and comb_cfd_energy_err_pct <= 1.0 and comb_cfd_otdf_actual <= 0.30 and comb_cfd_rtdf_actual <= 0.15 and ((F_sls_target_N >= 400.0 and comb_cfd_eta_b_actual >= 0.94) or (F_sls_target_N < 400.0 and comb_cfd_eta_b_actual >= 0.90)))"
+    severity: "HARD_BLOCK"
+    evidence:
+      - id: "095"
+        pages: [13]
+        level: "CFD/FEA + RIG TEST"
+      - id: "060"
+        pages: [3]
+        level: "AI / SURROGATE BENCHMARK + CFD/FEA"
+      - id: "114"
+        pages: [6]
+        level: "TỔNG QUAN"
+
+  - id: "GATE-03-13"
+    name: "Cold-Vaporizer Pilot Ignition Compatibility & Mandatory Open-Atmosphere Ignition Rig Verification Before Engine Hot-Fire"
+    expression: "(fuel_injection_type != 'vaporizer_plain_bore' or ignition_system_type != 'high_energy_spark_main') and (hot_fire_readiness_requested == false or open_atm_ignition_rig_passed == true)"
+    severity: "HARD_BLOCK"
+    evidence:
+      - id: "086"
+        pages: [9, 13]
+        level: "ENGINE HOT-FIRE"
+      - id: "102"
+        pages: [7, 9]
+        level: "ENGINE HOT-FIRE + CFD/FEA"
+      - id: "108"
+        pages: [12]
+        level: "ENGINE HOT-FIRE + RIG TEST"
+
+  - id: "GATE-03-14"
+    name: "High-HRR Intensity, High-PR/TIT Vaporizer Coking, Vaporizer Bellmouth Inlet & AM-Fin Liquid-Fuel Qualification Advisory"
+    expression: "hrr_intensity_ratio <= 1.50 and (fuel_injection_type != 'vaporizer_plain_bore' or (PR_c <= 3.6 and Tt4_K <= 1050.0 and vaporizer_cd_req <= 0.70)) and (liner_cooling_type != 'curved_backside_fins_am' or comb_cfd_run_completed == true)"
+    severity: "WARNING"
+    evidence:
+      - id: "013"
+        pages: [19, 22]
+        level: "RIG TEST"
+      - id: "086"
+        pages: [14]
+        level: "ENGINE HOT-FIRE"
+      - id: "089"
+        pages: [3, 16]
+        level: "CFD/FEA + ENGINE HOT-FIRE"
+      - id: "097"
+        pages: [9, 11, 12]
+        level: "RIG TEST"
+
+  - id: "GATE-03-15"
+    name: "BLDC Fuel Pump Dynamic Lag & Cold-Fuel Viscosity Multi-Fuel Light-Off Advisory"
+    expression: "fuel_pump_dead_time_s <= 0.10 and fuel_pump_tau_s <= 0.15 and fuel_kin_viscosity_m2_s <= 4.0e-6"
+    severity: "WARNING"
+    evidence:
+      - id: "104"
+        pages: [6, 13, 16]
+        level: "MÔ PHỎNG + RIG TEST + ENGINE HOT-FIRE"
+      - id: "014"
+        pages: [26]
+        level: "RIG TEST"
+
+coupling_loops:
+  - id: "L2"
+    from_subsystem: "03_combustor_injection"
+    to_subsystem: "01_cycle_thermo_cht"
+    variables: ["combustor_dp_frac", "eta_b", "combustor_heat_loss_frac", "Q_ht_comb_W"]
+    convergence_criterion: "abs(delta_combustor_dp_frac) < 0.002 and abs(delta_eta_b) < 0.002"
+
+  - id: "L6_DIFF_COMB"
+    from_subsystem: "02_compressor_diffuser"
+    to_subsystem: "03_combustor_injection"
+    variables: ["D4_diff_max_m", "M4_diff_exit", "alpha4_diff_exit_deg", "Pt3_Pa", "Tt3_K"]
+    convergence_criterion: "M4_diff_exit <= 0.20 and abs(alpha4_diff_exit_deg) <= 20.0"
+
+  - id: "L3_COMB_TURB_PROFILE"
+    from_subsystem: "03_combustor_injection"
+    to_subsystem: "04_turbine_hot_section"
+    variables: ["pattern_factor_otdf", "radial_profile_factor_rtdf", "Tt4_K", "Pt4_Pa", "D_liner_in_m", "D_liner_out_m"]
+    convergence_criterion: "pattern_factor_otdf <= 0.30 and radial_profile_factor_rtdf <= 0.15 and abs(delta_D_annulus_exit_m) < 0.002"
+
+  - id: "L3_ROTOR_SPAN"
+    from_subsystem: "03_combustor_injection"
+    to_subsystem: "05_fea_rotordynamics"
+    variables: ["L_liner_total_m", "D_shaft_tunnel_m", "secondary_air_bleed_frac", "Q_ht_comb_W"]
+    convergence_criterion: "abs(delta_L_liner_total_m) < 0.002 and critical_speed_margin_pct >= 20.0"
+
+  - id: "L8_FUEL_CTRL_LBO"
+    from_subsystem: "06_inlet_nozzle_control"
+    to_subsystem: "03_combustor_injection"
+    variables: ["fuel_pump_tau_s", "fuel_pump_dead_time_s", "far_combustor_idle", "phi_lbo_pred"]
+    convergence_criterion: "far_combustor_idle >= 0.014 and fuel_pump_dead_time_s <= 0.10 and phi_pz_idle >= 1.25 * phi_lbo_pred"
+
+  - id: "L7_DFAM_COMB"
+    from_subsystem: "07_dfam_mfg_qa"
+    to_subsystem: "03_combustor_injection"
+    variables: ["liner_wall_thickness_m", "vaporizer_wall_m", "combustor_material", "liner_cooling_type"]
+    convergence_criterion: "liner_wall_thickness_m >= 0.0008 and internal_lattice_or_honeycomb_used == false and sealed_powder_cavities == 0"
+
+pitfalls_and_exclusions:
+  - id: "015"
+    severity: "PROHIBITED_EQUATIONS"
+    detail: "Mohammed (2019) WASET audited on PDF p.1-6 contains 7 fatal arithmetic/equation errors: (1) Eq.5 p.3 q_ref = (rho*U_ref)/2 missing square; (2) p.3 10x decimal error AL=0.109 m2 > Aref=0.0164 m2; (3) Eq.6 p.3 A_ann_out=A_ref-A_L omits A_ann_in; (4) p.3 zone lengths 0.071+0.018+0.061=0.150 m printed as LL=0.103 m; (5) Table II p.4 70% outer + 70% inner = 140% dilution air split bug + circular Eq.14 m_sz=14.77*alpha*m_sz + reversed 60/40 PZ split; (6) Eq.22 p.4 J=(rho_j*U_j)/(rho_g*U_g) missing velocity squares; (7) Eq.15 p.4 linear n*d_j contradicting Eq.16 quadratic n*d_j^2 and Eq.21 m_a vs m_j. 100% prohibited from software."
+  - id: "099"
+    severity: "PROHIBITED_SIZING"
+    detail: "Zhou et al. (2026) Appl. Sci. verified via PDF p.7, 12-13, 30 & PNG p.13 has disqualifying internal numerical contradictions: claims D=2.6 mm satisfies 8-12 mm bound (p.12), claims hole/tube area ratio 0.11 inside 0.05-0.15 contradicting p.7 0.25-0.50 and actual 8*0.8^2/2.6^2 = 0.757 (7x off), p.13 prose 192/187 kPa contradicts Fig.8 PNG 19.20/18.70 kPa (10x off), outlet 1098/1016 C violates 900 C limit, and p.30 admits physical testing is future work. 100% prohibited for any sizing, gates, or LLM actions."
+  - id: "032"
+    severity: "PROHIBITED_OUT_OF_DOMAIN"
+    detail: "Mislabeled METU English Language Teaching thesis (Oktay Aslan 2009). 100% prohibited from RAG retrieval, evidence, and citations."
+  - id: "093"
+    severity: "OCR_FONT_SYMBOL_AND_NOMENCLATURE_TYPOS"
+    detail: "Choi et al. (2008) verified via p.6 PNG: (1) Font Symbol corrupts 'um' into 'm P' in text extraction (true values 64, 48, 47 um); (2) Nomenclature p.6 PNG prints Pattern Factor & Profile Factor numerators as (T_max - T_inlet) instead of (T_max - T_outlet) and Pressure Loss as (P_out - P_in)/P_in (inverted sign). Always use canonical EQ-03-04 & EQ-03-08."
+  - id: "098"
+    severity: "OCR_FONT_SYMBOL_AND_AIRFLOW_CHOKE_TRAP"
+    detail: "Zhang et al. (2024) verified via p.5 PNG Table 2: (1) OCR/PyMuPDF corrupts 'um' to 'mm' (1000x error; true SMD 68.3->29.9 um); (2) biomimetic honeycomb inserts choke tube airflow 3.44->2.34 g/s = -32.0% exact (prose misstates -30.8%) in non-reacting adiabatic-wall CFD only. Blocked by GATE-03-08."
+  - id: "095"
+    severity: "GASEOUS_FUEL_BOUNDARY_AND_RANS_NOX_BIAS"
+    detail: "Adamou et al. (2021) & (2022, #097) tested all 10 AM geometries exclusively on gaseous G20 methane in a 10 kW recuperated MGT (70 g/s, 500-700 C inlet), NOT liquid Jet-A; #095 Table 10 p.13 steady RANS underpredicted NOx by -66.7% (2 vs 6 ppm), and #095 p.6 prose prints typo Rg=143.5 vs 287 J/(kg*K). Curved fins (t=0.2 mm) & upstream LFI require liquid-fuel CHT/coking/flashback validation (GAP-P0-AM-FINS-JET-A)."
+  - id: "097"
+    severity: "EXPERIMENTAL_LATTICE_FAILURE_AND_REVIEW_DISCREPANCY"
+    detail: "Adamou et al. (2022) p.9-12 PNG proved experimentally that ALL in-vane LPBF lattice structures severely increased NOx (7->78-229 ppm), THC (3->24-116 ppm), doubled/tripled dP (12->18-39 kPa), and overheated — contradicting earlier CFD optimism in #095 and uncritical review citation in #042 p.11. Blocked by GATE-03-08."
+  - id: "094"
+    severity: "COLD_WATER_SPRAY_BOUNDARY"
+    detail: "Choi et al. (2010) 40 mm micro-slinger PDPA (SMD < 60 um above 73.3 m/s) used cold water (15 kg/h, 1 atm, zero crossflow); apply surface-tension/viscosity correction for Jet-A/Diesel and verify in hot reacting crossflow."
+  - id: "096"
+    severity: "PUBLISHED_WEBER_DIMENSIONAL_BUG_AND_SCALE_COLLAPSE"
+    detail: "Dubey et al. (2021) ASME JEGTP verified via p.4 PNG contains a published dimensional error in Eq.(4): prints We = (rho_g * U_c * d) / sigma_L MISSING U_c^2 (units [s/m] instead of dimensionless, causing Fig.4 linear We vs RPM and producing the non-physical 0.04-0.13 vs 7.5 numbers on p.9). Physically, tiny R=6 mm at 11k rpm gave U_p=6.91 m/s and true quadratic film Weber We_film=0.11 (subcritical breakup -> Jet A-1 eta_c~55%, eta_b=52%, requiring LPG pilot). Always use exact quadratic EQ-03-13 (We_film >= 3.0, U_p >= 73.3 m/s in GATE-03-10)."
+  - id: "014"
+    severity: "SINGLE_HIGH_POWER_BOUNDARY"
+    detail: "Rosfjord (1984) NASA CR-168334 tested 25 fuels exclusively at high power (1.3 MPa / 700 K) with fine 35-45 um sprays; p.64 Rec.4 explicitly warns low-power/idle fuel physical+chemical effects must be evaluated separately."
+  - id: "108"
+    severity: "MISSING_OCR_PAGE_AND_SCALE_BOUNDARY"
+    detail: "Jones (1987) GEMJET p.7 has zero embedded OCR text (verified via PNG render); 44 lbf monorotor scale is smaller than 800 N, but open-atmosphere combustor ignition rig lesson (p.12 PNG) applies across 20-2000 N."
+
+data_gaps_p0:
+  - gap_id: "GAP-P0-VAPORIZER-COKING-HP"
+    description: "Local 118-PDF library lacks experimental endurance & coking-rate datasets for plain LPBF IN718 vaporizer tubes operating on Jet-A/JP-8/JP-10/Diesel at high cycle pressure & TIT (PR >= 4.2, Tt3 >= 480 K, TIT >= 1200 K). Verified #086 (>500 h zero coking) operated at low PR=2.66 / TIT=950 K; #089 ran PR=3.55 without coking endurance hours; #098 is non-reacting cold CFD; #099 is quarantined."
+    affected_parameters: ["vaporizer_tube_id_m", "vaporizer_afr_internal", "liner_temp_max_K", "eta_b", "fuel_type"]
+    fallback_policy: "Enforce plain smooth-bore LPBF vaporizers (ID >= 4.0 mm, wall >= 0.8 mm, rich internal AFR <= 8.0, zero lattice/honeycomb per GATE-03-08), trigger GATE-03-14 WARNING when PR_c > 3.6 or Tt4_K > 1050 K, keep Option B (12 LPBF swirlers + dual-orifice) as drop-in backup, and mandate 1-5 h hot-rig tear-down coking inspection prior to production."
+  - gap_id: "GAP-P0-ALT-COLD-LIGHT-OFF"
+    description: "Local library lacks pressurized sub-atmospheric and cold-fuel (-35 C) altitude windmill relight experimental maps specifically for plain vaporizer-stick micro/small turbojets across 20-2000 N (#013 p.23-27 tested 6 km windmilling on simplex nozzles; #093 ran 1 atm ambient; #102 MTE-D ran ground wind-tunnel with propane pilot; #109 TR40 20k ft / -35 C provides no combustor sizing geometry)."
+    affected_parameters: ["ignition_system_type", "far_combustor_idle", "phi_lbo_pred", "fuel_kin_viscosity_m2_s", "open_atm_ignition_rig_passed"]
+    fallback_policy: "Mandate torch/starter-rail or propane/pyro pilot for vaporizer cold light-off, enforce GATE-03-09 (idle FAR >= 0.014, Da >= 1.25) and GATE-03-13 (open-atmosphere Jet-A combustor ignition rig PASS before engine hot-fire per #108 p.12), and require cold-chamber/altitude relight rig test if air-launch windmill start is specified."
+  - gap_id: "GAP-P0-AM-FINS-JET-A"
+    description: "Local library lacks liquid-fuel (Jet-A/JP-8/Diesel) experimental test data for LPBF curved backside cooling fins and upstream liner fuel injection (LFI). Both #095 and #097 tested all 10 AM geometries exclusively on gaseous G20 methane in a 10 kW recuperated MGT (500-700 C inlet), leaving liquid droplet impingement, coking, flashback, and luminous soot radiation on AM curved fins experimentally unverified."
+    affected_parameters: ["liner_cooling_type", "am_backside_fin_height_m", "liner_temp_max_K", "combustor_dp_frac"]
+    fallback_policy: "Default to proven perforated-sheet/effusion film cooling (#013) for MVP v1.0; if curved_backside_fins_am is selected, lock wall/fin thickness to LPBF-qualified limits, forbid gaseous-LFI premixing with liquid kerosene without Remote 3D sprayFoam/CHT verification (GATE-03-14 WARNING), and require rig validation."
+  - gap_id: "GAP-P0-OEM12"
+    description: "Inherited Category 12 gap: official OEM datasheets for Kratos TDI-J85, P&W TJ150, PBS TJ80-120, and PBS TJ100 (combustor injector type, liner cooling, and pattern factor specs) are absent from papers/12_oem_datasheets_benchmarks/."
+    affected_parameters: ["fuel_injection_type", "L_liner_total_m", "OD_max_m", "pattern_factor_otdf"]
+    fallback_policy: "Tag external OEM combustor references strictly as [External OEM] / DATA_GAP_P0; never treat as verified local PDF gate evidence."
+
+ai_optimization_contract:
+  numerical_optimizer_vars:
+    - "D_case_in_m"
+    - "D_liner_in_m"
+    - "D_liner_out_m"
+    - "L_pz_m"
+    - "L_sz_m"
+    - "L_dz_m"
+    - "dP_liner_frac"
+    - "air_split_snout_swirler_pct"
+    - "air_split_dome_cooling_pct"
+    - "air_split_primary_jets_pct"
+    - "air_split_secondary_jets_pct"
+    - "air_split_dilution_jets_pct"
+    - "air_split_outer_film_pct"
+    - "air_split_inner_film_pct"
+    - "vaporizer_tube_id_m"
+    - "swirler_angle_deg"
+    - "swirler_hub_outer_ratio"
+    - "slinger_orifice_dia_m"
+    - "am_backside_fin_height_m"
+  llm_discrete_actions:
+    - trigger: "fuel_injection_type == 'swirler_simplex' and (nozzle_dp_idle_Pa < 170000.0 or nozzle_dp_max_Pa > 4000000.0 or far_combustor_idle < 0.015)"
+      action: "Switch fuel_injection_type from 'swirler_simplex' to 'vaporizer_plain_bore' (low 2-6 bar pump pressure, superior idle LBO & multi-fuel tolerance) or 'swirler_dual_orifice' / staged-manifold (4x idle dP lift per #013 p.24)"
+      evidence_ids: ["013", "086", "089"]
+    - trigger: "fuel_injection_type == 'rotary_slinger' and (slinger_rim_speed_m_s < 73.3 or slinger_weber_num < 3.0 or F_sls_target_N < 150.0)"
+      action: "Reject rotary slinger (subcritical breakup collapses Jet A-1 eta_b to ~52% per #096) and switch to 'vaporizer_plain_bore' (compact 20-800 N) or 'swirler_dual_orifice'"
+      evidence_ids: ["093", "094", "096", "086"]
+    - trigger: "pattern_factor_otdf > 0.30 or injector_pitch_over_HL > 1.0"
+      action: "Increase n_injectors (e.g. 9->12 or 12->16, keeping coprime-safe vs Z_diff_vanes and Z_ngv), slightly lean phi_pz toward 0.95, or lengthen L_dz_m while checking Loop L3_ROTOR_SPAN critical speed margin"
+      evidence_ids: ["013", "095"]
+    - trigger: "fuel_smoke_point_mm < 19.0 or liner_temp_max_K > 1100.0"
+      action: "Increase outer/inner film cooling air split to >= 22-25%, strengthen secondary-zone oxidation mixing, upgrade combustor_material from IN718_LPBF to IN625_LPBF / ABD900AM_LPBF, or evaluate curved_backside_fins_am via Remote OpenFOAM CHT"
+      evidence_ids: ["014", "042", "095", "097"]
+    - trigger: "M4_diff_exit > 0.20 or abs(alpha4_diff_exit_deg) > 20.0"
+      action: "Trigger Loop L6_DIFF_COMB escalation back to Pass 02 (lengthen crossover diffuser / adjust EGV deswirl) instead of attempting to absorb >2% wasted dump pressure loss inside combustor liner"
+      evidence_ids: ["013", "093"]
+    - trigger: "fuel_injection_type == 'vaporizer_plain_bore' and ((PR_c > 3.6 and Tt4_K > 1050.0) or vaporizer_cd_req > 0.70 or ignition_system_type == 'high_energy_spark_main')"
+      action: "Flag GAP-P0-VAPORIZER-COKING-HP when PR>3.6/TIT>1050 K, enforce LPBF bellmouth inlet or widen vaporizer_tube_id_m when vaporizer_cd_req > 0.70, lock torch/glow/pilot ignition for cold vaporizers, maintain Option B ('swirler_dual_orifice' with 10-vane 55 deg LPBF swirlers, 26/plate batch) as drop-in backup, and package Remote OpenFOAM reactingFoam/sprayFoam + 7-reactor RL-CRN LBO job bundle"
+      evidence_ids: ["086", "016", "052", "102", "108"]
+    - trigger: "fuel_pump_dead_time_s > 0.10 or phi_pz_idle < 1.25 * phi_lbo_pred"
+      action: "Escalate via Loop L8_FUEL_CTRL_LBO to Pass 06 (tighten BLDC pump response / Fuzzy-PID schedule per #104, raise idle RPM floor, or enrich PZ split) and trigger open-atmosphere combustor ignition rig check (#108)"
+      evidence_ids: ["013", "052", "104", "108"]
+  prohibited_llm_actions:
+    - "Never self-approve Pass/Fail on any deterministic gate GATE-03-01..GATE-03-15 (#060 p.3; #114 Table 1 p.6: code execution success != physical accuracy)"
+    - "Never compute stoichiometry, air splits, orifice areas, jet penetration J/Y_max, OTDF, or LBO Damkohler numbers via LLM text arithmetic (#062 p.5-6)"
+    - "Never recommend internal swirler lattice structures or biomimetic honeycomb inserts inside vaporizer tubes (blocked by GATE-03-08 per #097 p.11-12 & #098 p.5)"
+    - "Never cite, retrieve, or inject buggy equations from #015 (140% dilution split, 10x AL, missing U^2 in q_ref/J, linear n*dj), #096 Eq.(4) p.4 PNG (linear We missing U_c^2), #093 p.6 Nomenclature typos (T_max-T_inlet), #099 (quarantined internal contradictions), or #032 (ELT thesis)"
+    - "Never extrapolate G20 methane AM-combustor results (#095/#097) or cold water slinger PDPA (#094) to liquid Jet-A/Diesel hot-fire without disclosing fuel/phase boundary and Remote 3D CFD + rig validation"
+    - "Never bypass GATE-03-13 (open-atmosphere combustor ignition rig check per #108 p.12) before authorizing full-engine hot-fire testing"

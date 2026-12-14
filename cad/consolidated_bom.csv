@@ -1,0 +1,18 @@
+item_no,part_id,name,qty,material,process,est_mass_kg,functional_datum_locked
+1,JE180-M1,Front Shroud + Intake Struts + Crossover Diffuser Monolith (25 vanes),1,Inconel 718 (LPBF),LPBF + Stress Relief/HIP + CNC Shroud/Bore/Flange,1.819,True
+2,JE180-M2,Main Casing + Annular Combustor + 12 Vaporizers + Shaft Tunnel + 23 NGVs Monolith,1,Inconel 718 (LPBF),LPBF + Stress Relief/HIP + CNC/EDM NGV Throat (+/-1.5%) & Rear Bearing Bore,4.197,True
+3,JE180-M3,Turbine Shroud + Fixed Convergent Nozzle + Tailcone & 4 Struts Monolith,1,Inconel 718 (LPBF),LPBF + Stress Relief + CNC Turbine Shroud & Flange,1.32,True
+4,JE180-R1,"Mixed-Flow Compressor Impeller (10 main + 10 splitters, D2=158 mm)",1,Ti-6Al-4V (Forged Billet),Ultrasonic NDT (#007 p.81) + 5-Axis CNC + ISO 1940 G1.0 Balance,1.695,True
+5,JE180-R2,"1-Stage Uncooled Axial Turbine Rotor Blisk (31 blades, Dt=144.6 mm)",1,IN713C / MAR-M247 (Cast) or ABD-900AM (LPBF+HIP) — NO IN718,Integral Investment Casting (or LPBF+HIP) + CNC Hub/Tip + Ping-Test + G1.0 Balance,1.003,True
+6,JE180-R3,"Hollow Central Drum Shaft (48/40 mm drum, 20 mm bearing journals)",1,4340 / A286 / IN718,CNC Turning/Deep-Hole Bore + Precision Cylindrical Grinding (runout <= 0.01 mm),1.078,True
+7,JE180-R4,Coaxial 1.5 kW PMG Rotor + Intake Spinner Cone,1,SmCo/NdFeB + Ti/Al Spinner,COTS Rotor Assembly + CNC Spinner,0.167,False
+8,JE180-R5,Front & Rear Rotor Locknuts + Axial Preload Spacer Sleeve,3,IN718 / 17-4PH,CNC Turning/Threading,0.12,False
+9,JE180-B1,"ISO 7004C/HQ1 Hybrid Ceramic Angular-Contact Bearings (Si3N4 balls, 15 deg)",2,M-50 Steel Rings + Si3N4 Balls,COTS Aerospace Precision (ABEC-7 / P4),0.14,True
+10,JE180-B2,Front Soft-Mount Viton O-Ring Damper Pair (#039 p.21),2,FKM Viton (200 C rated),COTS Elastomer,0.02,False
+11,JE180-B3,Rear 4-Land Metal Spring Collar Damper (#039 p.21),1,IN718 / 17-7PH Spring Alloy,Wire EDM + Heat Treat,0.08,True
+12,JE180-B4,Compressor Backface Balance Labyrinth Seal (r=36 mm) + Rear Rim Seal Ring,2,IN718 / Abradable,CNC Turning,0.16,True
+13,JE180-F1,External Fuel Distribution Manifold Ring + 12 Feed Stubs,1,SS316L / IN718,LPBF or CNC Tube Manifold,0.18,False
+14,JE180-F2,BLDC Electric Fuel Gear Pump + Check Valve + Fuel-Oil Purge Line,3,COTS Aerospace Fuel Hardware,COTS,0.32,False
+15,JE180-E1,Coaxial 1.5 kW PMG Stator Winding + Ignition Plugs (x2),3,Cu/Si-Steel + Ceramic Igniters,COTS,0.45,False
+16,JE180-S1,FADEC Control Board + 3x Circumferential K-Type EGT Probes (#089 p.16) + EMI-Shielded RPM (#090 p.8) & Pt3 Sensors,6,COTS Electronics / Inconel Sheath / Shielded Twisted-Pair,COTS,0.3,False
+17,JE180-H1,High-Temp V-Band Clamps (M1-M2 & M2-M3 joints) + Retention Bolts,10,IN718 / A286,COTS / CNC Fasteners,0.28,False

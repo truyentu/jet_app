@@ -1,0 +1,6 @@
+criterion,axial_1stage,radial_1stage,winner
+Outer Diameter Fit (<= 220 mm),"168.62 mm (PASS, straight-through from 126 mm combustor)",195.8 mm annular / 229.15 mm volute (tight!),Axial
+Tip Speed & Stress,"U_tip=486.69 m/s, AnN2=4.28e+10 (<=4.5e10), sigma_root_713C=247.8 MPa","U4=488.1 m/s, D4=145.03 mm (high hub thermal/centrifugal mass)",Axial
+Overhung Wheel Mass & Rotor Inertia (Rotordynamics),"Mass ~1.45 kg, Ip=0.00285 kg*m2 (light overhung load)","Mass ~2.063 kg, Ip=0.00456 kg*m2 (~2.5-3.5x heavier overhang!)",Axial
+Combustor-to-Turbine Integration & LPBF Part Count,Direct annular transition from 78-174 mm liner into integral LPBF IN718 NGV ring,Requires reverse-flow bend or radial nozzle ring turning 90 deg -> complex powder escape,Axial
+Local Evidence Depth (84-PDF Repo),"Strong RIG + HOT-FIRE (#018 TN D-7625, #019 SP-290, #038/#039 integral cast)","1D RTD (#020) & micro-GT MDO (#021), smaller 10-kW class rig data",Axial

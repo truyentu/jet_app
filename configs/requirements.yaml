@@ -1,0 +1,99 @@
+# Frozen System Requirements & Architecture Baseline — JE-180 (Gate G0 PASSED: 2026-12-05)
+# All units strictly SI unless explicitly suffixed.
+metadata:
+  engine_code: "JE-180"
+  version: "1.0-G0-frozen"
+  approved_date: "2026-12-05"
+  gate_status: "G0_PASSED"
+  reference_doc: "docs/spec-engine-baseline.md"
+  workflow_doc: "docs/plan-turbojet-design-workflow.md"
+
+mission:
+  class: "small_single_shaft_expendable_turbojet"
+  thrust_sls_nominal_N: 800.0
+  thrust_sls_min_N: 670.0
+  thrust_sls_max_N: 890.0
+  thrust_sls_degraded_min_N: 750.0  # Gate G1.1 at eta_c = 0.74
+  max_outer_diameter_m: 0.220
+  length_target_range_m: [0.360, 0.450]
+  dry_mass_target_range_kg: [10.0, 13.0]
+  part_count_max: 60
+  life_full_load_h: [1.0, 5.0]
+  creep_design_factor: [3.0, 5.0]   # 15-25 h LMP target
+  bearing_l10_min_h: 25.0
+  flight_envelope:
+    altitude_m_range: [0.0, 9144.0]
+    mach_range: [0.0, 0.8]
+    sea_level_dash_mach: 0.8        # Decision D1 = A (mandatory SL M=0.8)
+    cruise_altitude_m: 6096.0
+    cruise_mach: 0.8
+    overspeed_fraction: 1.07        # NASA #039/#040 107% overspeed qualification
+    idle_speed_fraction: 0.50
+
+architecture_decisions_g0:
+  D1_sl_mach08_dash: "A_required_Ti6Al4V_compressor"
+  D1_staged_development: "Block1_JE180A_Al2618_90pct_cap_then_Block2_JE180T_Ti64_100pct_SL_M08"
+  D2_fuel_injection: "compare_vaporizer_vs_simplex_swirler_in_step_2_2"
+  D3_turbine_type: "trade_axial_vs_radial_in_step_2_3_axial_primary"
+  D4_start_and_pmg: "BLDC_ground_start_coaxial_PMG_1500W_with_windmilling_reserve"
+
+staged_blocks:
+  block_1_JE180A:
+    description: "Low-cost Al 2618-T61 CNC impeller prototype sharing 100% of M1/M2/M3 LPBF casings, shaft, bearings, and IN713C turbine blisk"
+    compressor_alloy: "Al 2618-T61"
+    fadec_N_cap_pct: 90.0
+    fadec_N_initial_test_pct: 85.0
+    sls_thrust_range_N: [464.0, 554.0]
+    max_sea_level_mach: 0.50
+    max_Tt3_C: 200.0
+    exit_undercut_vs_ti64_mm: 0.00
+    inducer_undercut_vs_ti64_mm: 0.02
+  block_2_JE180T:
+    description: "Full-envelope forged Ti-6Al-4V impeller drop-in upgrade (800 N SLS, SL Mach 0.8 dash, 107% qual)"
+    compressor_alloy: "Ti-6Al-4V"
+    fadec_N_cap_pct: 100.0
+    fadec_N_qual_pct: 107.0
+    sls_thrust_nominal_N: 800.0
+    max_sea_level_mach: 0.80
+
+design_point_baseline:
+  altitude_m: 0.0
+  mach: 0.0
+  ambient_T_K: 288.15
+  ambient_P_Pa: 101325.0
+  inlet_pressure_recovery_static: 0.990
+  inlet_pressure_recovery_flight: 0.980
+  compressor_pressure_ratio: 4.50
+  compressor_pressure_ratio_fallback: 4.20
+  compressor_isentropic_eff: 0.78
+  compressor_isentropic_eff_degraded: 0.74
+  combustor_eff: 0.96
+  combustor_dp_frac: 0.050
+  combustor_heat_loss_frac: 0.030   # Conservative 3% casing heat loss at 800 N (~750 kW thermal); verified by CHT in Step 4.3
+  turbine_inlet_T_K: 1200.0
+  turbine_inlet_T_range_K: [1180.0, 1230.0]
+  turbine_isentropic_eff_hot: 0.84
+  mechanical_eff: 0.985
+  shaft_power_offtake_W: 1500.0     # Coaxial PMG 1.5 kW (Decision D4)
+  secondary_air_bleed_frac: 0.025   # 2.5% rear-bearing cooling/sealing air (2-3% budget, #039 p.21)
+  nozzle_velocity_coeff: 0.985      # Equivalent to eta_n ~= 0.97 (C_v = sqrt(eta_n))
+  nozzle_discharge_coeff: 0.980
+  nozzle_thrust_coeff_min: 0.96
+  fuel:
+    name: "Jet-A"
+    formula: "C12H23"
+    lhv_J_per_kg: 43100000.0        # 43.1 MJ/kg standard Jet-A / Jet-A1
+    stoich_far: 0.06818
+
+preliminary_mechanical_bounds:
+  compressor_D2_range_m: [0.148, 0.158]
+  compressor_D2_nominal_m: 0.155
+  shaft_speed_range_rpm: [62000.0, 68000.0]
+  shaft_speed_nominal_rpm: 64100.0
+  compressor_M1_rel_tip_max: 1.22
+  compressor_M2_max: 0.92
+  compressor_Ns_range: [0.82, 0.98]
+  turbine_AnN2_max_in2_rpm2: 4.5e+10
+  bearing_dmN_max_mm_rpm: 2.2e+6
+  egt_total_max_C: 850.0
+  tsfc_sls_target_range_kg_per_N_h: [0.120, 0.132]

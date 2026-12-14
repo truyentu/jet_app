@@ -1,0 +1,1881 @@
+schema_version: "1.0"
+pass_id: "01"
+subsystem_id: "01_cycle_thermo_cht"
+title: "0D Real-Gas Brayton Cycle, Off-Design Matching, Scaling Laws (20-2000 N), Internal CHT & Secondary Flow/Lube Accounting"
+updated_date: "2026-12-09"
+status: "VERIFIED_LOCAL_PDF"
+primary_categories: ["01"]
+secondary_categories: ["02", "05", "08", "10"]
+
+sources_reviewed:
+  - id: "001"
+    pages_checked: [1, 2, 3, 4, 5, 6, 7]
+    png_rendered_pages: []
+    verification_level: "TỔNG QUAN"
+    role: "Primary"
+    notes: "83-engine quarter-century survey; defines Micro (<=44.5 daN / <=1 kg/s) vs Small (<=445 daN / <=10 kg/s) classes, EGT structural ceiling 850 C (p.5), single-stage hobby PR<4 limit (p.5), fuel~1/30 daN & T/W~10:1 hobby benchmarks (p.5, 7)."
+  - id: "002"
+    pages_checked: [1, 3, 4, 5, 6, 7, 13]
+    png_rendered_pages: []
+    verification_level: "0D/1D / GIẢI TÍCH + MÔ PHỎNG"
+    role: "Primary (QUARANTINED_EQUATIONS)"
+    notes: "Audited directly on PDF: confirmed 3 fatal thermodynamic errors (Eq.8 eta_b in denominator p.4, Eq.12 power-cycle BWR=0.67-0.81 p.5/7, Eq.27 static T5 labeled as EGT p.6) + naive density scaling p.5. Equations strictly prohibited; qualitative subsonic Mach-dip trend at M=0.4-0.6 noted only (p.7, 13)."
+  - id: "003"
+    pages_checked: [1, 2, 3, 4, 15]
+    png_rendered_pages: []
+    verification_level: "0D/1D / GIẢI TÍCH + CFD/FEA"
+    role: "Primary"
+    notes: "Student Zenodo baseline workflow (Brayton -> CAD -> CFD/FEA -> 3D print) at 0.8 kg/s, TIT 1200 K, PR 2.198; no industrial hot-fire or endurance validation; used for workflow context only."
+  - id: "004"
+    pages_checked: [1, 2, 3, 4, 5, 12, 14]
+    png_rendered_pages: []
+    verification_level: "ENGINE HOT-FIRE + MÔ PHỎNG"
+    role: "Primary"
+    notes: "JetCat P80 measured test-stand hot-fire dataset (9-92 N, reported PR 0.95-3.5 with <1.0 idle sensor offset p.4, fuel 0.000969-0.00479 kg/s, LHV 42.8 MJ/kg p.5, EGT 503-613 C, SFC 0.178-0.466 kg/(N*h), eta_th 1.13-8.37%, Table 2 p.4 & Table 8 p.12) + ANN/MOGA/MOPSO/MOGWO; SLS ground test only, air mass flow not instrumented."
+  - id: "085"
+    pages_checked: [1, 2, 3, 4, 5, 6, 7, 8, 12, 15, 16, 21]
+    png_rendered_pages: [5, 8, 12]
+    verification_level: "TỔNG QUAN + 0D/1D / GIẢI TÍCH + RIG TEST"
+    role: "Primary"
+    notes: "Epstein (2004) MEMS scaling laws: cube-square law (p.2), low-Re viscous & heat-transfer scaling (p.3, 7), Fig.12 non-adiabatic compressor PR/eta drop vs Q/W (p.8 PNG), Fig.13 compressor polytropic efficiency vs inlet-corrected mdot (p.8 PNG). PNG verified Font Symbol um->mm bug on p.5, 8, 12."
+  - id: "086"
+    pages_checked: [1, 2, 3, 4, 5, 7, 12, 13, 14]
+    png_rendered_pages: [4, 14]
+    verification_level: "0D/1D / GIẢI TÍCH + CFD/FEA + ENGINE HOT-FIRE"
+    role: "Primary"
+    notes: "Benini & Giacometti (2007) 200 N turbojet (>500 h hot-fire, PR 2.66 @ 60k rpm, TIT 950 K, mdot 0.53 kg/s, Fs 377 m/s, eta_th 12%, Table 1 p.4 PNG & Fig.13 p.14 PNG); semi-ideal gas thermo; notes superalloys mandatory above 950 K (p.14)."
+  - id: "087"
+    pages_checked: [1, 2, 3, 4, 5, 6, 7]
+    png_rendered_pages: [4, 6]
+    verification_level: "CFD/FEA"
+    role: "Primary"
+    notes: "Verstraete et al. (2007) 3D CHT on D2=10/20/40 mm MGTs (Tables 2-4 p.4, 6 PNG; nomenclature p.7 confirms polytropic eta): 3 heat paths (shaft ~D2, cavities ~D2^2, stator diffuser-NGV), Q=C1*D2+C2*D2^2 (Eq.9 p.5), compressor polytropic eta drop 0.7-1.7 pts vs adiabatic with constant-T shroud (Table 3 p.6 PNG) and 3.9 pts vs adiabatic (75.1%->71.2%, -3.2 pts vs cooled shroud) with adiabatic shroud (prose p.6 PNG); 2 mm stator insulation gap cuts diffuser heat inflow 60% (140->56 W, Table 2 p.4 & Fig.10 p.6 PNG)."
+  - id: "088"
+    pages_checked: [1, 2, 3, 4]
+    png_rendered_pages: [3, 4]
+    verification_level: "0D/1D / GIẢI TÍCH + MÔ PHỎNG"
+    role: "Primary"
+    notes: "Verstraete & Bowkett (2015) 1D lumped-capacitance thermal network (Biot<0.1, 3 nodes/rotor p.2, Nu=0.0695*Pr^(1/3)*Re^(4/5) Eq.1 p.2, eta_CC_eff Eq.2 p.3 PNG); micro-turbojet layout (combustor between C and T) raises turbine heat loss 39->195 W, drops turbine non-adiabatic polytropic eta 80%->78.6%->75%, cuts net power 2% (1109->1086 W) and relative thermal eff 3.2% (6.3%->6.1%, -0.2 pts) (p.3-4, Figs.2-5 PNG; note p.5 is references only)."
+  - id: "089"
+    pages_checked: [1, 2, 3, 4, 12, 13, 14, 15, 16, 17]
+    png_rendered_pages: [12, 13, 14, 15]
+    verification_level: "CFD/FEA + ENGINE HOT-FIRE"
+    role: "Primary"
+    notes: "Lee et al. KARI (2024) JetCat P300-RX (300 N, PR 3.55, 0.5 kg/s, 12 vaporizers + 1/13 lube line 5% oil, 3% secondary bleed, ground + 0-3 km AETF); omitting lube tap caused 7% Wf & 10% TSFC error (dropped to 1% & 2.8% after correction, p.14-15 PNG); single-point EGT biased >10% up to 200 K (24%) <70k rpm (p.13-14 PNG); fixed 3% bleed biases idle Wf ~3% (p.15 PNG). PNG caught print typos in Eq.5-6 (p.12-13)."
+  - id: "090"
+    pages_checked: [1, 2, 5, 8, 15, 18]
+    png_rendered_pages: []
+    verification_level: "TỔNG QUAN"
+    role: "Primary"
+    notes: "Shehata & Schoen (2025) MTE experimentation & sensors survey: identifies casing heat-loss & tip-clearance scaling (p.5), EGT radiation/recovery bias & EMI near ECU (p.8), steady mapping stabilization tolerances (+/-0.5 RPM, +/-5 C for 30-60 s, p.8), and critical gaps in traceable in-situ TIT and 50-100 h endurance data (p.8, 18)."
+  - id: "039"
+    pages_checked: [1, 2, 3, 6, 9, 13, 21]
+    png_rendered_pages: [21]
+    verification_level: "ENGINE HOT-FIRE"
+    role: "Secondary"
+    notes: "NASA TM-X-3392 Part 1 (Dengler & Macioce 1976): 600-lbf (2669 N) expendable turbojet, OD 290 mm, 157 h hot-fire / 4 engines, TIT up to 1255 K, compressor bleed for rear bearing cooling (p.13), bearing temperatures 367/461 K (p.21 PNG)."
+  - id: "040"
+    pages_checked: [1, 5, 11, 12, 13, 16, 17, 19, 20, 30, 31]
+    png_rendered_pages: [19, 20, 30, 31]
+    verification_level: "ENGINE HOT-FIRE"
+    role: "Secondary"
+    notes: "NASA TM-X-3463 Part 2 (1976): Table I design SLS/Cruise cycle (p.19 PNG), Table II 100%/107% hot-fire + standard corrected formulas (p.20 PNG), Table III & Figs.13-14 RNI=delta2/(phi2*sqrt(theta2)) generalization breakdown below RNI=0.50 (p.16-17, 20, 30-31 PNG), eta_c shortfall 0.83->0.738 impact on thrust & SFC (p.11, 20)."
+  - id: "062"
+    pages_checked: [1, 2, 3, 4, 5, 6]
+    png_rendered_pages: []
+    verification_level: "AI / SURROGATE BENCHMARK"
+    role: "Secondary"
+    notes: "Song et al. Tsinghua (2024) LLM ReAct Gas Path Analysis: proves pure text LLMs fail component thermodynamics (Table 2 p.5) and even tool-calling LLMs struggle with multi-component coupled chains without deterministic solvers & structured guidance (Table 4 p.6)."
+  - id: "007"
+    pages_checked: [21, 104]
+    png_rendered_pages: []
+    verification_level: "CFD/FEA + RIG TEST"
+    role: "Secondary (Cross-ref)"
+    notes: "NASA/UTRC HECC: single-stage centrifugal PR_TT=4.68, eta_poly=85.5%, SM=7.5% measured on cold rig vs 12% steady CFD & 13% target (Table 1 p.21, Table 5 p.104); anchors single-stage PR upper envelope and 0D/CFD SM margin."
+  - id: "060"
+    pages_checked: [3]
+    png_rendered_pages: []
+    verification_level: "AI / SURROGATE BENCHMARK + CFD/FEA"
+    role: "Secondary (Cross-ref)"
+    notes: "CFD Forge (2026) Table 1 & prose p.3: LLM given evidence without deterministic check results wrongly approved 12 of 13 planted faults; enforces strict deterministic gate ownership."
+
+parameters:
+  # --- Mission & Envelope Requirements (Canonical Bus + Extended Flight Envelope) ---
+  - name: "F_sls_target_N"
+    symbol: "F_SLS,target"
+    description: "Required sea-level static (SLS) nominal net thrust across supported platform range (20-2000 N)"
+    kind: "input"
+    unit: "N"
+    valid_range: [20.0, 2000.0]
+    je180_golden_value: 800.0
+    owner_subsystem: "01_cycle_thermo_cht"
+    upstream_from: []
+    downstream_to: ["02_compressor_diffuser", "04_turbine_hot_section", "06_inlet_nozzle_control", "08_software_arch_llm_mdo"]
+    optimization_role: "fixed_requirement"
+    evidence:
+      - id: "001"
+        pages: [1, 7]
+        level: "TỔNG QUAN"
+        note: "Micro (<=445 N) and Small (445-4450 N) single-shaft turbojet thrust regimes"
+      - id: "004"
+        pages: [4]
+        level: "ENGINE HOT-FIRE + MÔ PHỎNG"
+        note: "JetCat P80 measured 92 N SLS"
+      - id: "086"
+        pages: [1, 4]
+        level: "ENGINE HOT-FIRE"
+        note: "Benini & Giacometti 200 N SLS"
+      - id: "089"
+        pages: [4]
+        level: "ENGINE HOT-FIRE"
+        note: "JetCat P300-RX 300 N SLS"
+      - id: "040"
+        pages: [19, 20]
+        level: "ENGINE HOT-FIRE"
+        note: "NASA expendable turbojet 2230-3120 N SLS reference upper bound"
+
+  - name: "OD_max_m"
+    symbol: "OD_max"
+    description: "Maximum allowable outer casing diameter"
+    kind: "input"
+    unit: "m"
+    valid_range: [0.055, 0.350]
+    je180_golden_value: 0.220
+    owner_subsystem: "01_cycle_thermo_cht"
+    upstream_from: []
+    downstream_to: ["02_compressor_diffuser", "03_combustor_injection", "05_fea_rotordynamics", "07_dfam_mfg_qa"]
+    optimization_role: "fixed_requirement"
+    evidence:
+      - id: "001"
+        pages: [5, 6]
+        level: "TỔNG QUAN"
+        note: "<90 mm for 44-54 mm class micro-turbojets; 107-120 mm for Gen-1 KJ66 class"
+      - id: "089"
+        pages: [4]
+        level: "ENGINE HOT-FIRE"
+        note: "JetCat P300-RX OD = 132 mm (300 N)"
+      - id: "039"
+        pages: [3]
+        level: "ENGINE HOT-FIRE"
+        note: "NASA 2669 N expendable turbojet OD = 290 mm"
+
+  - name: "alt_m"
+    symbol: "h"
+    description: "Operating geometric/geopotential flight altitude (ISA 1975)"
+    kind: "input"
+    unit: "m"
+    valid_range: [-500.0, 15000.0]
+    je180_golden_value: 0.0
+    owner_subsystem: "01_cycle_thermo_cht"
+    upstream_from: []
+    downstream_to: ["02_compressor_diffuser", "03_combustor_injection", "06_inlet_nozzle_control"]
+    optimization_role: "fixed_requirement"
+    evidence:
+      - id: "040"
+        pages: [5, 20]
+        level: "ENGINE HOT-FIRE"
+        note: "NASA simulated flight tests up to 9144 m (30,000 ft); Table III p.20"
+      - id: "089"
+        pages: [12, 15]
+        level: "ENGINE HOT-FIRE"
+        note: "KARI AETF altitude validation 0-3000 m on JetCat P300-RX"
+
+  - name: "M0"
+    symbol: "M_0"
+    description: "Free-stream flight Mach number"
+    kind: "input"
+    unit: "dimensionless"
+    valid_range: [0.0, 1.2]
+    je180_golden_value: 0.0
+    owner_subsystem: "01_cycle_thermo_cht"
+    upstream_from: []
+    downstream_to: ["02_compressor_diffuser", "06_inlet_nozzle_control"]
+    optimization_role: "fixed_requirement"
+    evidence:
+      - id: "040"
+        pages: [5, 13, 20]
+        level: "ENGINE HOT-FIRE"
+        note: "NASA simulated flight envelope M0 = 0.0 to 1.24, design cruise M0 = 0.8"
+
+  - name: "delta_T_isa_K"
+    symbol: "Delta_T_ISA"
+    description: "Ambient static temperature deviation from ISA standard day (negative=Cold Day, positive=Hot Day)"
+    kind: "input"
+    unit: "K"
+    valid_range: [-40.0, 35.0]
+    je180_golden_value: 0.0
+    owner_subsystem: "01_cycle_thermo_cht"
+    upstream_from: []
+    downstream_to: ["02_compressor_diffuser", "06_inlet_nozzle_control"]
+    optimization_role: "fixed_requirement"
+    evidence:
+      - id: "090"
+        pages: [8, 18]
+        level: "TỔNG QUAN"
+        note: "Standard-day correction chains required for cross-day ambient temperature comparison"
+      - id: "040"
+        pages: [19, 20]
+        level: "ENGINE HOT-FIRE"
+        note: "Normalization via theta_2 = Tt2/288.15 K and delta_2 = Pt2/101325 Pa"
+
+  - name: "T0_K"
+    symbol: "T_0"
+    description: "Ambient static temperature at Station 0 (max(190.0, T_ISA(alt_m) + delta_T_isa_K) per MIL-STD-210C stratosphere cold floor)"
+    kind: "derived"
+    unit: "K"
+    valid_range: [190.0, 335.0]
+    je180_golden_value: 288.15
+    owner_subsystem: "01_cycle_thermo_cht"
+    upstream_from: []
+    downstream_to: ["06_inlet_nozzle_control"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "086"
+        pages: [3]
+        level: "0D/1D / GIẢI TÍCH"
+        note: "ISO sea-level standard ambient T0 = 288.15 K"
+      - id: "040"
+        pages: [19]
+        level: "ENGINE HOT-FIRE"
+        note: "Table I SLS 288 K, Cruise 6096 m 249 K"
+
+  - name: "P0_Pa"
+    symbol: "P_0"
+    description: "Ambient static pressure at Station 0"
+    kind: "derived"
+    unit: "Pa"
+    valid_range: [12000.0, 110000.0]
+    je180_golden_value: 101325.0
+    owner_subsystem: "01_cycle_thermo_cht"
+    upstream_from: []
+    downstream_to: ["06_inlet_nozzle_control"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "086"
+        pages: [3]
+        level: "0D/1D / GIẢI TÍCH"
+        note: "ISO sea-level standard P0 = 101.3 kPa"
+      - id: "040"
+        pages: [19]
+        level: "ENGINE HOT-FIRE"
+        note: "Table I SLS 101.325 kPa and 6096 m altitude pressure"
+
+  # --- Station 2: Inlet & Reynolds Scaling ---
+  - name: "pi_inlet"
+    symbol: "pi_d"
+    description: "Inlet total pressure recovery factor Pt2 / Pt2_ideal"
+    kind: "input"
+    unit: "dimensionless"
+    valid_range: [0.88, 1.00]
+    je180_golden_value: 0.990
+    owner_subsystem: "06_inlet_nozzle_control"
+    upstream_from: ["06_inlet_nozzle_control"]
+    downstream_to: ["01_cycle_thermo_cht", "02_compressor_diffuser"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "040"
+        pages: [19]
+        level: "ENGINE HOT-FIRE"
+        note: "Table I uses 0.95 (test-cell SLS bellmouth/duct) and 0.99 (cruise M=0.8)"
+      - id: "086"
+        pages: [3]
+        level: "0D/1D / GIẢI TÍCH"
+        note: "Bell-mouth intake isentropic efficiency 0.97"
+
+  - name: "Tt2_K"
+    symbol: "T_t2"
+    description: "Compressor inlet total temperature (Station 2)"
+    kind: "derived"
+    unit: "K"
+    valid_range: [190.0, 430.0]
+    je180_golden_value: 288.15
+    owner_subsystem: "01_cycle_thermo_cht"
+    upstream_from: []
+    downstream_to: ["02_compressor_diffuser", "06_inlet_nozzle_control"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "040"
+        pages: [19]
+        level: "ENGINE HOT-FIRE"
+        note: "Table I Station 2 Tt2 = 288 K (SLS), 281 K (6096 m M=0.8)"
+
+  - name: "Pt2_Pa"
+    symbol: "P_t2"
+    description: "Compressor inlet total pressure (Station 2)"
+    kind: "derived"
+    unit: "Pa"
+    valid_range: [10000.0, 270000.0]
+    je180_golden_value: 100311.75
+    owner_subsystem: "01_cycle_thermo_cht"
+    upstream_from: ["06_inlet_nozzle_control"]
+    downstream_to: ["02_compressor_diffuser", "06_inlet_nozzle_control"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "040"
+        pages: [19]
+        level: "ENGINE HOT-FIRE"
+        note: "Table I Station 2 Pt2 = 96,530 Pa (SLS), 70,330 Pa (Cruise)"
+
+  - name: "rni_inlet"
+    symbol: "RNI"
+    description: "Inlet Reynolds Number Index delta_2 / (phi_2 * sqrt(theta_2))"
+    kind: "derived"
+    unit: "dimensionless"
+    valid_range: [0.10, 2.50]
+    je180_golden_value: 0.990
+    owner_subsystem: "01_cycle_thermo_cht"
+    upstream_from: ["06_inlet_nozzle_control"]
+    downstream_to: ["02_compressor_diffuser"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "040"
+        pages: [16, 20, 30, 31]
+        level: "ENGINE HOT-FIRE"
+        note: "NASA TM-X-3463 Table III p.20 & Figs.13-14 p.30-31 (tested RNI = 0.35-1.17)"
+
+  - name: "rni_threshold"
+    symbol: "RNI_crit"
+    description: "Threshold inlet RNI below which altitude low-Reynolds airflow and efficiency penalties activate"
+    kind: "constant"
+    unit: "dimensionless"
+    valid_range: [0.35, 0.75]
+    je180_golden_value: 0.50
+    owner_subsystem: "01_cycle_thermo_cht"
+    upstream_from: []
+    downstream_to: ["02_compressor_diffuser"]
+    optimization_role: "fixed_requirement"
+    evidence:
+      - id: "040"
+        pages: [16, 17, 31]
+        level: "ENGINE HOT-FIRE"
+        note: "Data generalize for RNI >= 0.50 and diverge for RNI <= 0.50 (p.16-17, Fig.14 p.31)"
+
+  # --- Station 2-3: Compressor Thermodynamics & CHT Coupling ---
+  - name: "D2_imp_m"
+    symbol: "D_2"
+    description: "Compressor impeller exit outer diameter governing cube-square and CHT geometric scaling (Canonical Bus)"
+    kind: "input"
+    unit: "m"
+    valid_range: [0.030, 0.280]
+    je180_golden_value: 0.158
+    owner_subsystem: "02_compressor_diffuser"
+    upstream_from: ["02_compressor_diffuser"]
+    downstream_to: ["01_cycle_thermo_cht", "05_fea_rotordynamics", "07_dfam_mfg_qa"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "086"
+        pages: [4]
+        level: "ENGINE HOT-FIRE"
+        note: "200 N Benini centrifugal impeller outer diameter D2 = 129 mm"
+      - id: "087"
+        pages: [4, 5, 6]
+        level: "CFD/FEA"
+        note: "Geometric CHT scaling Q = C1*D2 + C2*D2^2 derived across D2 = 10/20/40 mm"
+      - id: "007"
+        pages: [21, 104]
+        level: "CFD/FEA + RIG TEST"
+        note: "Single-stage high-PR centrifugal sizing envelope (Dmax/D2 <= 1.45)"
+
+  - name: "mdot_air_kg_s"
+    symbol: "mdot_a"
+    description: "Compressor inlet air mass flow rate (Station 2) across full 20-2000 N and off-design envelope"
+    kind: "design_var"
+    unit: "kg/s"
+    valid_range: [0.008, 6.50]
+    je180_golden_value: 1.348827
+    owner_subsystem: "01_cycle_thermo_cht"
+    upstream_from: ["02_compressor_diffuser"]
+    downstream_to: ["02_compressor_diffuser", "03_combustor_injection", "04_turbine_hot_section", "05_fea_rotordynamics", "06_inlet_nozzle_control"]
+    optimization_role: "numerical_optimizer"
+    evidence:
+      - id: "001"
+        pages: [7]
+        level: "TỔNG QUAN"
+        note: "Micro class <= 1 kg/s, Small class 1-10 kg/s"
+      - id: "086"
+        pages: [3]
+        level: "ENGINE HOT-FIRE"
+        note: "0.53 kg/s for 200 N turbojet"
+      - id: "089"
+        pages: [4]
+        level: "ENGINE HOT-FIRE"
+        note: "0.50 kg/s for 300 N JetCat P300-RX"
+      - id: "040"
+        pages: [19]
+        level: "ENGINE HOT-FIRE"
+        note: "4.387 kg/s for 2543 N NASA expendable turbojet"
+
+  - name: "PR_c"
+    symbol: "PR_c"
+    description: "Single-stage compressor total-to-total pressure ratio Pt3 / Pt2"
+    kind: "design_var"
+    unit: "dimensionless"
+    valid_range: [1.5, 6.0]
+    je180_golden_value: 4.50
+    owner_subsystem: "01_cycle_thermo_cht"
+    upstream_from: ["02_compressor_diffuser"]
+    downstream_to: ["02_compressor_diffuser", "03_combustor_injection", "05_fea_rotordynamics", "06_inlet_nozzle_control"]
+    optimization_role: "numerical_optimizer"
+    evidence:
+      - id: "001"
+        pages: [5]
+        level: "TỔNG QUAN"
+        note: "Conventional 1R-1 micro-jets typically PR < 4"
+      - id: "007"
+        pages: [21, 104]
+        level: "CFD/FEA + RIG TEST"
+        note: "NASA HECC single-stage achieved PR_TT = 4.68 on cold rig (Table 5 p.104)"
+      - id: "086"
+        pages: [1, 4]
+        level: "ENGINE HOT-FIRE"
+        note: "PR = 2.66 at 200 N"
+      - id: "089"
+        pages: [4]
+        level: "ENGINE HOT-FIRE"
+        note: "PR = 3.55 at 300 N JetCat P300-RX"
+
+  - name: "eta_c_is"
+    symbol: "eta_c,is"
+    description: "Adiabatic (aerodynamic) compressor total-to-total isentropic efficiency"
+    kind: "input"
+    unit: "dimensionless"
+    valid_range: [0.55, 0.86]
+    je180_golden_value: 0.78
+    owner_subsystem: "02_compressor_diffuser"
+    upstream_from: ["02_compressor_diffuser"]
+    downstream_to: ["01_cycle_thermo_cht", "06_inlet_nozzle_control"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "085"
+        pages: [8]
+        level: "TỔNG QUAN + 0D/1D / GIẢI TÍCH"
+        note: "Fig.13 p.8 PNG: polytropic efficiency scales from ~0.70 (micro) to 0.85+ (1-10 kg/s)"
+      - id: "086"
+        pages: [3]
+        level: "0D/1D / GIẢI TÍCH"
+        note: "200 N centrifugal compressor eta_c_is = 0.78"
+      - id: "040"
+        pages: [11, 19, 20]
+        level: "ENGINE HOT-FIRE"
+        note: "Design 0.83 vs actual measured 0.69-0.745 on low-cost cast blading"
+      - id: "007"
+        pages: [104]
+        level: "CFD/FEA + RIG TEST"
+        note: "HECC measured eta_poly,TT = 0.855 on 2x cold rig"
+
+  - name: "eta_c_diabatic_app"
+    symbol: "eta_c,app"
+    description: "Apparent (diabatic) compressor isentropic efficiency including internal CHT heat inflow Q_ht_comp_W"
+    kind: "derived"
+    unit: "dimensionless"
+    valid_range: [0.45, 0.86]
+    je180_golden_value: 0.78
+    owner_subsystem: "01_cycle_thermo_cht"
+    upstream_from: ["02_compressor_diffuser", "05_fea_rotordynamics"]
+    downstream_to: ["02_compressor_diffuser", "08_software_arch_llm_mdo"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "085"
+        pages: [8]
+        level: "0D/1D / GIẢI TÍCH"
+        note: "Fig.12 p.8 PNG: non-adiabatic compressor efficiency & PR drop with Q/W"
+      - id: "087"
+        pages: [6]
+        level: "CFD/FEA"
+        note: "Table 3 & prose p.6 PNG: CHT drops polytropic efficiency 0.7-1.7 pts vs adiabatic (constant-T shroud) and 3.9 pts vs adiabatic (75.1%->71.2%, -3.2 pts vs cooled shroud) with adiabatic shroud"
+
+  - name: "Tt3_K"
+    symbol: "T_t3"
+    description: "Compressor/diffuser exit total temperature (Station 3) across full 20-2000 N and CP-1..CP-10 envelope"
+    kind: "derived"
+    unit: "K"
+    valid_range: [250.0, 750.0]
+    je180_golden_value: 484.593
+    owner_subsystem: "01_cycle_thermo_cht"
+    upstream_from: ["02_compressor_diffuser"]
+    downstream_to: ["02_compressor_diffuser", "03_combustor_injection", "05_fea_rotordynamics", "07_dfam_mfg_qa"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "086"
+        pages: [4]
+        level: "0D/1D / GIẢI TÍCH"
+        note: "Table 1 p.4 PNG: Tt3 = 407 K at PR=2.66"
+      - id: "040"
+        pages: [19]
+        level: "ENGINE HOT-FIRE"
+        note: "Table I p.19 PNG: Tt3 = 455 K (SLS PR=4.0), 439 K (Cruise)"
+
+  - name: "Pt3_Pa"
+    symbol: "P_t3"
+    description: "Compressor/diffuser exit total pressure (Station 3) across full 20-2000 N and 0-15 km / M=0-1.2 envelope"
+    kind: "derived"
+    unit: "Pa"
+    valid_range: [20000.0, 1500000.0]
+    je180_golden_value: 451402.88
+    owner_subsystem: "01_cycle_thermo_cht"
+    upstream_from: ["02_compressor_diffuser"]
+    downstream_to: ["02_compressor_diffuser", "03_combustor_injection", "05_fea_rotordynamics", "06_inlet_nozzle_control"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "086"
+        pages: [4]
+        level: "0D/1D / GIẢI TÍCH"
+        note: "Table 1 p.4 PNG: Pt3 = 262 kPa"
+      - id: "040"
+        pages: [19]
+        level: "ENGINE HOT-FIRE"
+        note: "Table I p.19 PNG: Pt3 = 384,740 Pa (SLS), 281,320 Pa (Cruise)"
+
+  - name: "W_c_W"
+    symbol: "W_c"
+    description: "Compressor shaft power required across full 20-2000 N and off-design envelope"
+    kind: "derived"
+    unit: "W"
+    valid_range: [500.0, 1800000.0]
+    je180_golden_value: 268563.09
+    owner_subsystem: "01_cycle_thermo_cht"
+    upstream_from: ["02_compressor_diffuser"]
+    downstream_to: ["04_turbine_hot_section", "05_fea_rotordynamics"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "087"
+        pages: [6]
+        level: "CFD/FEA"
+        note: "Table 3 p.6 PNG: 900-14,250 W for 10-40 mm micro-compressors"
+      - id: "JE180_INTERNAL"
+        pages: []
+        level: "0D/1D"
+        note: "JE-180 golden SLS design point W_c = 268.56 kW; CP4 SL M=0.8 reaches 363.69 kW"
+
+  # --- Secondary Air Bleed & Bearing Fuel-Oil Lubrication Accounting ---
+  - name: "secondary_air_bleed_frac"
+    symbol: "b_sec"
+    description: "Fraction of compressor exit air bled for bearing cooling, sealing, and axial thrust balance"
+    kind: "input"
+    unit: "dimensionless"
+    valid_range: [0.0, 0.06]
+    je180_golden_value: 0.025
+    owner_subsystem: "05_fea_rotordynamics"
+    upstream_from: ["05_fea_rotordynamics"]
+    downstream_to: ["01_cycle_thermo_cht", "03_combustor_injection", "04_turbine_hot_section", "06_inlet_nozzle_control"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "089"
+        pages: [1, 3, 15, 16]
+        level: "CFD/FEA + ENGINE HOT-FIRE"
+        note: "JetCat P300-RX modeled with 3% secondary bleed (0/1.5/3% sweep p.15 Fig.23 PNG); recommends RPM-dependent bleed"
+      - id: "039"
+        pages: [13]
+        level: "ENGINE HOT-FIRE"
+        note: "NASA expendable engine bled compressor air for oil-mist & rear-bearing cooling"
+
+  - name: "bearing_lube_fuel_frac"
+    symbol: "f_lube"
+    description: "Total-loss bearing lubrication fuel-oil tap expressed as fraction of combustor fuel flow (mdot_lube / mdot_fuel_comb)"
+    kind: "input"
+    unit: "dimensionless"
+    valid_range: [0.0, 0.10]
+    je180_golden_value: 0.030
+    owner_subsystem: "05_fea_rotordynamics"
+    upstream_from: ["05_fea_rotordynamics"]
+    downstream_to: ["01_cycle_thermo_cht", "06_inlet_nozzle_control"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "089"
+        pages: [3, 14, 15, 16]
+        level: "CFD/FEA + ENGINE HOT-FIRE"
+        note: "JetCat P300-RX taps 1 of 13 fuel lines (7.69% of tank = 8.33% of combustor fuel, 5% oil mix); omitting caused 7% Wf & 10% TSFC error (p.14 PNG)"
+      - id: "001"
+        pages: [7]
+        level: "TỔNG QUAN"
+        note: "Small-class engines (>1 kg/s) may transition to closed lossless oil sump (f_lube=0)"
+
+  # --- Station 3-4: Combustor Energy Balance & Fuel Properties ---
+  - name: "combustor_dp_frac"
+    symbol: "Delta_Pt34_frac"
+    description: "Fractional total pressure drop across combustor (Pt3 - Pt4) / Pt3"
+    kind: "input"
+    unit: "dimensionless"
+    valid_range: [0.02, 0.12]
+    je180_golden_value: 0.050
+    owner_subsystem: "03_combustor_injection"
+    upstream_from: ["03_combustor_injection"]
+    downstream_to: ["01_cycle_thermo_cht", "04_turbine_hot_section", "06_inlet_nozzle_control"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "040"
+        pages: [19]
+        level: "ENGINE HOT-FIRE"
+        note: "Table I p.19 PNG: burner pressure ratio 0.937 (combustor_dp_frac = 0.063)"
+      - id: "086"
+        pages: [3, 4]
+        level: "0D/1D / GIẢI TÍCH"
+        note: "Table 1 p.4 PNG: Pt3=262 kPa -> Pt4=246 kPa (6.1% drop; 0.90 pneumatic eff assumption p.3)"
+
+  - name: "eta_b"
+    symbol: "eta_b"
+    description: "Adiabatic combustion completeness efficiency (strictly in numerator of energy balance)"
+    kind: "input"
+    unit: "dimensionless"
+    valid_range: [0.85, 0.995]
+    je180_golden_value: 0.96
+    owner_subsystem: "03_combustor_injection"
+    upstream_from: ["03_combustor_injection"]
+    downstream_to: ["01_cycle_thermo_cht", "06_inlet_nozzle_control"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "040"
+        pages: [19]
+        level: "ENGINE HOT-FIRE"
+        note: "Table I p.19 PNG: adiabatic combustor efficiency 0.96"
+      - id: "086"
+        pages: [3]
+        level: "0D/1D / GIẢI TÍCH"
+        note: "Burner efficiency 0.94 at 200 N"
+      - id: "089"
+        pages: [1, 16]
+        level: "CFD/FEA + ENGINE HOT-FIRE"
+        note: "EDM combustion efficiency 0.90 on JetCat P300-RX"
+
+  - name: "combustor_heat_loss_frac"
+    symbol: "q_loss,comb"
+    description: "Fraction of released combustion heat lost through combustor walls before Station 4: Q_ht_comb_W / (eta_b * mdot_fuel_comb_kg_s * fuel_lhv_J_kg)"
+    kind: "input"
+    unit: "dimensionless"
+    valid_range: [0.0, 0.20]
+    je180_golden_value: 0.030
+    owner_subsystem: "01_cycle_thermo_cht"
+    upstream_from: ["05_fea_rotordynamics"]
+    downstream_to: ["03_combustor_injection", "04_turbine_hot_section"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "088"
+        pages: [3, 4]
+        level: "0D/1D / GIẢI TÍCH + MÔ PHỎNG"
+        note: "Eq.(2) p.3 PNG: eta_CC_eff = eta_CC - Q_CC/(mdot_f*LHV) = eta_CC*(1 - q_loss,comb); 302 W combustor loss drops eta_CC 98%->96.3% on 1.1 kW MGT"
+      - id: "090"
+        pages: [5]
+        level: "TỔNG QUAN"
+        note: "Relative casing heat loss grows with surface-area-to-volume ratio as engine shrinks"
+
+  - name: "Q_ht_comb_W"
+    symbol: "Q_ht,comb"
+    description: "Net heat transfer lost from combustor gas path across liner/casing walls before Station 4 (positive denotes heat loss)"
+    kind: "derived"
+    unit: "W"
+    valid_range: [0.0, 120000.0]
+    je180_golden_value: 34188.9
+    owner_subsystem: "01_cycle_thermo_cht"
+    upstream_from: ["03_combustor_injection", "05_fea_rotordynamics"]
+    downstream_to: ["03_combustor_injection", "05_fea_rotordynamics"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "088"
+        pages: [3, 4]
+        level: "0D/1D / GIẢI TÍCH + MÔ PHỎNG"
+        note: "Fig.2 p.3 PNG & Fig.5 p.4 PNG: Q_CC = 302 W (monorotor) / 318 W (micro-turbojet layout) on 1.1 kW MGT"
+      - id: "JE180_INTERNAL"
+        pages: []
+        level: "0D/1D"
+        note: "JE-180 3% released-heat loss: 0.96 * 0.03 * 0.027545 * 43.1e6 = 34,188.9 W"
+
+  - name: "fuel_lhv_J_kg"
+    symbol: "LHV"
+    description: "Fuel Lower Heating Value (mass basis)"
+    kind: "input"
+    unit: "J/kg"
+    valid_range: [38000000.0, 46000000.0]
+    je180_golden_value: 43100000.0
+    owner_subsystem: "01_cycle_thermo_cht"
+    upstream_from: []
+    downstream_to: ["03_combustor_injection"]
+    optimization_role: "fixed_requirement"
+    evidence:
+      - id: "040"
+        pages: [19]
+        level: "ENGINE HOT-FIRE"
+        note: "Table I p.19 PNG: Jet fuel LHV = 4.33e7 J/kg"
+      - id: "086"
+        pages: [3]
+        level: "0D/1D / GIẢI TÍCH"
+        note: "Liquid kerosene LHV = 42.7 MJ/kg"
+      - id: "004"
+        pages: [5]
+        level: "ENGINE HOT-FIRE + MÔ PHỎNG"
+        note: "Kerosene LHV = 42.8 MJ/kg"
+
+  - name: "fuel_type"
+    symbol: "Fuel"
+    description: "Selected aviation/alternative fuel key driving NASA-7 stoichiometry (Jet-A, Jet-A1, JP-8, JP-10, Diesel, SAF)"
+    kind: "input"
+    unit: "enum"
+    valid_range: null
+    je180_golden_value: "Jet-A"
+    owner_subsystem: "01_cycle_thermo_cht"
+    upstream_from: []
+    downstream_to: ["03_combustor_injection"]
+    optimization_role: "llm_discrete"
+    evidence:
+      - id: "090"
+        pages: [2, 18]
+        level: "TỔNG QUAN"
+        note: "Multi-fuel MTE testing across kerosene, diesel, SAF, and biofuels"
+      - id: "089"
+        pages: [3]
+        level: "ENGINE HOT-FIRE"
+        note: "Jet A-1 mixed with 5% Mobil Jet Oil 2"
+
+  - name: "Tt4_K"
+    symbol: "T_t4"
+    description: "Turbine inlet total temperature / combustor exit mass-averaged total temperature (Station 4, TIT)"
+    kind: "design_var"
+    unit: "K"
+    valid_range: [800.0, 1400.0]
+    je180_golden_value: 1200.0
+    owner_subsystem: "01_cycle_thermo_cht"
+    upstream_from: ["03_combustor_injection"]
+    downstream_to: ["03_combustor_injection", "04_turbine_hot_section", "05_fea_rotordynamics", "06_inlet_nozzle_control"]
+    optimization_role: "numerical_optimizer"
+    evidence:
+      - id: "086"
+        pages: [1, 4, 14]
+        level: "ENGINE HOT-FIRE"
+        note: "TIT = 950 K for low-cost steel turbine; notes Ni superalloys required above"
+      - id: "039"
+        pages: [2, 21]
+        level: "ENGINE HOT-FIRE"
+        note: "NASA cast IN-100 uncooled turbine tested up to 1255 K (157 h campaign)"
+      - id: "040"
+        pages: [5]
+        level: "ENGINE HOT-FIRE"
+        note: "NASA peak test TIT up to 1272 K"
+      - id: "088"
+        pages: [3]
+        level: "0D/1D / GIẢI TÍCH + MÔ PHỎNG"
+        note: "TIT = 1175 K cited as near metallic uncooled turbine material limit"
+
+  - name: "Pt4_Pa"
+    symbol: "P_t4"
+    description: "Turbine inlet total pressure (Station 4) across full 20-2000 N and 0-15 km / M=0-1.2 envelope"
+    kind: "derived"
+    unit: "Pa"
+    valid_range: [18000.0, 1450000.0]
+    je180_golden_value: 428832.73
+    owner_subsystem: "01_cycle_thermo_cht"
+    upstream_from: ["03_combustor_injection"]
+    downstream_to: ["03_combustor_injection", "04_turbine_hot_section", "06_inlet_nozzle_control"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "040"
+        pages: [19]
+        level: "ENGINE HOT-FIRE"
+        note: "Table I p.19 PNG: Pt4 = 360,610 Pa (SLS), 263,390 Pa (Cruise)"
+      - id: "086"
+        pages: [4]
+        level: "0D/1D / GIẢI TÍCH"
+        note: "Table 1 p.4 PNG: Pt4 = 246 kPa"
+
+  - name: "far_combustor"
+    symbol: "FAR_comb"
+    description: "Combustor fuel-to-air mass ratio mdot_fuel_comb / mdot_comb_air"
+    kind: "derived"
+    unit: "dimensionless"
+    valid_range: [0.008, 0.045]
+    je180_golden_value: 0.020945
+    owner_subsystem: "01_cycle_thermo_cht"
+    upstream_from: []
+    downstream_to: ["03_combustor_injection", "06_inlet_nozzle_control"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "040"
+        pages: [19]
+        level: "ENGINE HOT-FIRE"
+        note: "Table I p.19 PNG: FAR = 0.0183 (SLS), 0.0172 (Cruise)"
+      - id: "086"
+        pages: [4]
+        level: "0D/1D / GIẢI TÍCH"
+        note: "Table 1 p.4 PNG: FAR = 0.0137 at TIT 950 K"
+
+  - name: "mdot_fuel_comb_kg_s"
+    symbol: "mdot_f,comb"
+    description: "Fuel mass flow rate burned in the combustor (excludes total-loss bearing lubrication tap)"
+    kind: "output"
+    unit: "kg/s"
+    valid_range: [0.0001, 0.160]
+    je180_golden_value: 0.027545
+    owner_subsystem: "01_cycle_thermo_cht"
+    upstream_from: []
+    downstream_to: ["03_combustor_injection", "05_fea_rotordynamics", "06_inlet_nozzle_control"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "004"
+        pages: [4]
+        level: "ENGINE HOT-FIRE + MÔ PHỎNG"
+        note: "JetCat P80 measured 0.000969-0.00479 kg/s (9-92 N)"
+      - id: "089"
+        pages: [14, 15, 16]
+        level: "CFD/FEA + ENGINE HOT-FIRE"
+        note: "Separates ~92% combustor fuel from total measured fuel flow on JetCat P300-RX"
+
+  - name: "mdot_fuel_total_tank_kg_s"
+    symbol: "mdot_f,tank"
+    description: "Total fuel-oil mass flow drawn from tank (mdot_fuel_comb * (1 + bearing_lube_fuel_frac))"
+    kind: "output"
+    unit: "kg/s"
+    valid_range: [0.0001, 0.180]
+    je180_golden_value: 0.028371
+    owner_subsystem: "01_cycle_thermo_cht"
+    upstream_from: ["05_fea_rotordynamics"]
+    downstream_to: ["06_inlet_nozzle_control", "08_software_arch_llm_mdo"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "089"
+        pages: [3, 14, 15, 16]
+        level: "CFD/FEA + ENGINE HOT-FIRE"
+        note: "Total tank flow includes 1/13 bearing lube line; required to match test-stand Wf within 1% (p.14 PNG)"
+
+  # --- Station 4-5: Turbine Expansion, Shaft Balance & EGT ---
+  - name: "eta_t_is"
+    symbol: "eta_t,is"
+    description: "Hot-section single-stage turbine adiabatic total-to-total isentropic efficiency"
+    kind: "input"
+    unit: "dimensionless"
+    valid_range: [0.65, 0.90]
+    je180_golden_value: 0.84
+    owner_subsystem: "04_turbine_hot_section"
+    upstream_from: ["04_turbine_hot_section"]
+    downstream_to: ["01_cycle_thermo_cht", "06_inlet_nozzle_control"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "086"
+        pages: [3]
+        level: "0D/1D / GIẢI TÍCH"
+        note: "200 N axial turbine eta_t_is = 0.80"
+      - id: "088"
+        pages: [3, 4]
+        level: "0D/1D / GIẢI TÍCH + MÔ PHỎNG"
+        note: "Micro turbine polytropic efficiency 0.80 adiabatic -> 0.786 (monorotor) -> 0.750 (micro-turbojet layout)"
+      - id: "040"
+        pages: [19]
+        level: "ENGINE HOT-FIRE"
+        note: "Table I p.19 PNG: NASA axial turbine design adiabatic efficiency 0.88"
+
+  - name: "eta_t_diabatic_app"
+    symbol: "eta_t,diab"
+    description: "Diabatic work-based turbine total-to-total efficiency W_t / (mdot_t*(h_t4 - h_t5s)) accounting for pre-expansion/in-stage CHT heat loss Q_ht_turb_W <= 0"
+    kind: "derived"
+    unit: "dimensionless"
+    valid_range: [0.55, 0.90]
+    je180_golden_value: 0.84
+    owner_subsystem: "01_cycle_thermo_cht"
+    upstream_from: ["04_turbine_hot_section", "05_fea_rotordynamics"]
+    downstream_to: ["04_turbine_hot_section", "08_software_arch_llm_mdo"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "088"
+        pages: [3, 4]
+        level: "0D/1D / GIẢI TÍCH + MÔ PHỎNG"
+        note: "Turbine heat outflow (39->195 W) drops non-adiabatic polytropic efficiency 80%->78.6%->75.0% (Figs.2, 5 p.3-4 PNG)"
+      - id: "087"
+        pages: [6]
+        level: "CFD/FEA"
+        note: "Stator NGV heat loss cools flow prior to expansion, reducing available turbine work (p.6 PNG)"
+
+  - name: "eta_m"
+    symbol: "eta_m"
+    description: "Mechanical transmission efficiency of single shaft and bearings"
+    kind: "input"
+    unit: "dimensionless"
+    valid_range: [0.94, 0.995]
+    je180_golden_value: 0.985
+    owner_subsystem: "05_fea_rotordynamics"
+    upstream_from: ["05_fea_rotordynamics"]
+    downstream_to: ["01_cycle_thermo_cht", "06_inlet_nozzle_control"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "040"
+        pages: [19]
+        level: "ENGINE HOT-FIRE"
+        note: "Table I NASA cycle shaft power balance consistent with eta_m ~ 0.99"
+      - id: "JE180_INTERNAL"
+        pages: []
+        level: "0D/1D"
+        note: "JE-180 baseline eta_m = 0.985 accounting for ceramic hybrid bearing drag"
+
+  - name: "P_elec_W"
+    symbol: "P_elec"
+    description: "Coaxial permanent-magnet generator (PMG) shaft electrical power offtake"
+    kind: "input"
+    unit: "W"
+    valid_range: [0.0, 5000.0]
+    je180_golden_value: 1500.0
+    owner_subsystem: "01_cycle_thermo_cht"
+    upstream_from: []
+    downstream_to: ["05_fea_rotordynamics", "06_inlet_nozzle_control"]
+    optimization_role: "fixed_requirement"
+    evidence:
+      - id: "090"
+        pages: [18]
+        level: "TỔNG QUAN"
+        note: "Hybrid-electric / generator shaft load integration on micro-turbojets"
+      - id: "JE180_INTERNAL"
+        pages: []
+        level: "0D/1D"
+        note: "JE-180 Decision D4 coaxial PMG = 1500 W (~0.56% of compressor work)"
+
+  - name: "W_t_W"
+    symbol: "W_t"
+    description: "Turbine shaft power extracted (exact single-shaft balance Wt*eta_m = Wc + P_elec)"
+    kind: "derived"
+    unit: "W"
+    valid_range: [520.0, 1850000.0]
+    je180_golden_value: 274175.72
+    owner_subsystem: "01_cycle_thermo_cht"
+    upstream_from: ["04_turbine_hot_section"]
+    downstream_to: ["04_turbine_hot_section", "05_fea_rotordynamics"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "087"
+        pages: [6]
+        level: "CFD/FEA"
+        note: "Table 4 p.6 PNG: turbine shaft power 1079-18,377 W on 10-40 mm scale"
+      - id: "JE180_INTERNAL"
+        pages: []
+        level: "0D/1D"
+        note: "JE-180 exact balance Wt = (268563.09 + 1500)/0.985 = 274175.72 W (0.0 rel err)"
+
+  - name: "PR_t"
+    symbol: "PR_t"
+    description: "Turbine total-to-total expansion ratio Pt4 / Pt5"
+    kind: "derived"
+    unit: "dimensionless"
+    valid_range: [1.15, 3.50]
+    je180_golden_value: 2.16598
+    owner_subsystem: "01_cycle_thermo_cht"
+    upstream_from: ["04_turbine_hot_section"]
+    downstream_to: ["04_turbine_hot_section", "06_inlet_nozzle_control"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "040"
+        pages: [19]
+        level: "ENGINE HOT-FIRE"
+        note: "Table I p.19 PNG: PR_t = 1.881 (SLS), 1.854 (Cruise)"
+      - id: "086"
+        pages: [4]
+        level: "0D/1D / GIẢI TÍCH"
+        note: "Table 1 p.4 PNG: Pt4/Pt5 = 246/137 = 1.796"
+
+  - name: "A4_ngv_throat_m2"
+    symbol: "A_4,NGV"
+    description: "Turbine nozzle guide vane (NGV) geometric throat flow area controlling off-design matching"
+    kind: "derived"
+    unit: "m2"
+    valid_range: [0.0001, 0.015]
+    je180_golden_value: 0.002959
+    owner_subsystem: "04_turbine_hot_section"
+    upstream_from: ["04_turbine_hot_section"]
+    downstream_to: ["01_cycle_thermo_cht", "06_inlet_nozzle_control", "07_dfam_mfg_qa"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "039"
+        pages: [3, 21]
+        level: "ENGINE HOT-FIRE"
+        note: "Opening turbine stator throat area directly governs compressor-turbine matching line"
+
+  - name: "ngv_flow_capacity_SI"
+    symbol: "K_NGV"
+    description: "Turbine NGV choked mass-flow capacity parameter mdot_t * sqrt(Tt4) / Pt4"
+    kind: "derived"
+    unit: "kg*sqrt(K)/(s*Pa)"
+    valid_range: [2.0e-6, 5.0e-4]
+    je180_golden_value: 0.000108459
+    owner_subsystem: "01_cycle_thermo_cht"
+    upstream_from: ["04_turbine_hot_section"]
+    downstream_to: ["04_turbine_hot_section", "06_inlet_nozzle_control"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "040"
+        pages: [19]
+        level: "ENGINE HOT-FIRE"
+        note: "Table I SLS: 4.468*sqrt(1119)/360610 = 4.145e-4; Cruise: 3.296*sqrt(1089)/263390 = 4.130e-4 (constant choked NGV)"
+
+  - name: "Tt5_K"
+    symbol: "T_t5"
+    description: "Turbine exit mass-averaged total temperature (canonical EGT station; strictly NOT static T9)"
+    kind: "output"
+    unit: "K"
+    valid_range: [500.0, 1260.0]
+    je180_golden_value: 1029.91
+    owner_subsystem: "01_cycle_thermo_cht"
+    upstream_from: ["04_turbine_hot_section"]
+    downstream_to: ["04_turbine_hot_section", "06_inlet_nozzle_control"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "001"
+        pages: [5]
+        level: "TỔNG QUAN"
+        note: "850 C (1123.15 K) structural EGT ceiling for 1R-1 single-spool micro gas turbines"
+      - id: "040"
+        pages: [19, 20]
+        level: "ENGINE HOT-FIRE"
+        note: "Table I Tt5 = 979 K (SLS); Table II 107% overspeed 1123-1173 K"
+      - id: "089"
+        pages: [13, 14]
+        level: "CFD/FEA + ENGINE HOT-FIRE"
+        note: "Distinguishes mass-averaged Tt5 from single-point near-wall thermocouple (>10% / 200 K low-RPM bias)"
+
+  - name: "Pt5_Pa"
+    symbol: "P_t5"
+    description: "Turbine exit total pressure / nozzle inlet total pressure (Station 5) across full 20-2000 N and 0-15 km / M=0-1.2 envelope"
+    kind: "derived"
+    unit: "Pa"
+    valid_range: [12000.0, 700000.0]
+    je180_golden_value: 197985.25
+    owner_subsystem: "01_cycle_thermo_cht"
+    upstream_from: ["04_turbine_hot_section"]
+    downstream_to: ["04_turbine_hot_section", "06_inlet_nozzle_control"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "040"
+        pages: [19]
+        level: "ENGINE HOT-FIRE"
+        note: "Table I p.19 PNG: Pt5 = 191,680 Pa (SLS), 142,040 Pa (Cruise)"
+      - id: "086"
+        pages: [4]
+        level: "0D/1D / GIẢI TÍCH"
+        note: "Table 1 p.4 PNG: Pt5 = 137 kPa"
+
+  # --- Station 5-9: Convergent Nozzle & Thrust/Performance Outputs ---
+  - name: "nozzle_eff"
+    symbol: "eta_n"
+    description: "Fixed convergent nozzle adiabatic efficiency (approx C_v^2)"
+    kind: "input"
+    unit: "dimensionless"
+    valid_range: [0.90, 0.995]
+    je180_golden_value: 0.970225
+    owner_subsystem: "06_inlet_nozzle_control"
+    upstream_from: ["06_inlet_nozzle_control"]
+    downstream_to: ["01_cycle_thermo_cht"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "086"
+        pages: [3]
+        level: "0D/1D / GIẢI TÍCH"
+        note: "Convergent nozzle isentropic efficiency 0.98"
+      - id: "040"
+        pages: [19]
+        level: "ENGINE HOT-FIRE"
+        note: "Table I uses C_fg = 0.99 equivalent to eta_n ~ 0.98"
+
+  - name: "nozzle_discharge_coeff"
+    symbol: "C_d9"
+    description: "Nozzle discharge coefficient A9_eff / A9_geom"
+    kind: "input"
+    unit: "dimensionless"
+    valid_range: [0.92, 0.995]
+    je180_golden_value: 0.980
+    owner_subsystem: "06_inlet_nozzle_control"
+    upstream_from: ["06_inlet_nozzle_control"]
+    downstream_to: ["01_cycle_thermo_cht", "07_dfam_mfg_qa"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "040"
+        pages: [13, 20]
+        level: "ENGINE HOT-FIRE"
+        note: "JE-180 benchmark validation on Table II 37 in^2 nozzle independently recovered Cd ~ 0.94-0.98"
+
+  - name: "NPR"
+    symbol: "NPR"
+    description: "Nozzle pressure ratio Pt5 / P0 determining choked vs unchoked expansion"
+    kind: "derived"
+    unit: "dimensionless"
+    valid_range: [1.01, 6.00]
+    je180_golden_value: 1.95396
+    owner_subsystem: "01_cycle_thermo_cht"
+    upstream_from: []
+    downstream_to: ["06_inlet_nozzle_control"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "040"
+        pages: [19]
+        level: "ENGINE HOT-FIRE"
+        note: "Table I p.19 PNG: NPR = 1.891 (SLS near-choked), 3.048 (Cruise choked)"
+      - id: "086"
+        pages: [3, 4]
+        level: "0D/1D / GIẢI TÍCH"
+        note: "Unchoked convergent nozzle at PR=2.66 (NPR = 137/101.3 = 1.35)"
+
+  - name: "T9_K"
+    symbol: "T_9"
+    description: "Nozzle exit STATIC temperature (strictly distinct from EGT = Tt5_K)"
+    kind: "derived"
+    unit: "K"
+    valid_range: [450.0, 1150.0]
+    je180_golden_value: 885.47
+    owner_subsystem: "01_cycle_thermo_cht"
+    upstream_from: []
+    downstream_to: ["06_inlet_nozzle_control"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "JE180_INTERNAL"
+        pages: []
+        level: "0D/1D"
+        note: "JE-180 choked SLS T9_static = 885.47 K (612.32 C), 144.4 K below total EGT Tt5 = 1029.91 K"
+
+  - name: "V9_m_s"
+    symbol: "V_9"
+    description: "Nozzle exit jet velocity across idle unchoked to high-TIT choked operation"
+    kind: "derived"
+    unit: "m/s"
+    valid_range: [80.0, 850.0]
+    je180_golden_value: 581.56
+    owner_subsystem: "01_cycle_thermo_cht"
+    upstream_from: []
+    downstream_to: ["06_inlet_nozzle_control"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "086"
+        pages: [4]
+        level: "0D/1D / GIẢI TÍCH"
+        note: "Specific thrust 377 m/s at 200 N unchoked SLS"
+      - id: "JE180_INTERNAL"
+        pages: []
+        level: "0D/1D"
+        note: "JE-180 sonic exit V9 = 581.56 m/s (M9 = 1.0)"
+
+  - name: "A9_geom_m2"
+    symbol: "A_9,geom"
+    description: "Fixed convergent exhaust nozzle geometric exit area"
+    kind: "design_var"
+    unit: "m2"
+    valid_range: [0.0002, 0.025]
+    je180_golden_value: 0.005716
+    owner_subsystem: "01_cycle_thermo_cht"
+    upstream_from: ["06_inlet_nozzle_control"]
+    downstream_to: ["06_inlet_nozzle_control", "07_dfam_mfg_qa"]
+    optimization_role: "numerical_optimizer"
+    evidence:
+      - id: "040"
+        pages: [19]
+        level: "ENGINE HOT-FIRE"
+        note: "Table I p.19 PNG: A9 = 0.0179 m2 (0.193 ft2) for 2543 N SLS"
+      - id: "039"
+        pages: [3]
+        level: "ENGINE HOT-FIRE"
+        note: "Tested three fixed exhaust nozzle areas to tune operating line"
+
+  - name: "F_net_N"
+    symbol: "F_net"
+    description: "Computed net propulsive thrust at current operating point (F_gross - ram_drag) across 20 N idle/high-alt to 2000 N cold-day/overspeed"
+    kind: "output"
+    unit: "N"
+    valid_range: [0.5, 3400.0]
+    je180_golden_value: 800.0
+    owner_subsystem: "01_cycle_thermo_cht"
+    upstream_from: []
+    downstream_to: ["06_inlet_nozzle_control", "08_software_arch_llm_mdo"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "004"
+        pages: [4]
+        level: "ENGINE HOT-FIRE + MÔ PHỎNG"
+        note: "JetCat P80 measured 9 N idle to 92 N max"
+      - id: "089"
+        pages: [4, 13]
+        level: "ENGINE HOT-FIRE"
+        note: "JetCat P300-RX measured 14 N idle to 300 N max"
+      - id: "040"
+        pages: [19, 20]
+        level: "ENGINE HOT-FIRE"
+        note: "NASA 2230 N (100% actual) to 3120 N (107% overspeed)"
+
+  - name: "specific_thrust_N_s_kg"
+    symbol: "F_s"
+    description: "Net specific thrust F_net / mdot_air across idle/high-altitude flight to high-TIT SLS"
+    kind: "output"
+    unit: "N*s/kg"
+    valid_range: [50.0, 850.0]
+    je180_golden_value: 593.108
+    owner_subsystem: "01_cycle_thermo_cht"
+    upstream_from: []
+    downstream_to: ["08_software_arch_llm_mdo"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "086"
+        pages: [3, 4]
+        level: "0D/1D / GIẢI TÍCH"
+        note: "377 N*s/kg (m/s) at PR=2.66, TIT=950 K"
+      - id: "040"
+        pages: [19]
+        level: "ENGINE HOT-FIRE"
+        note: "2543 / 4.387 = 579.7 N*s/kg at PR=4.0, TIT=1119 K"
+
+  - name: "tsfc_comb_kg_N_h"
+    symbol: "TSFC_comb"
+    description: "Combustor-only thrust-specific fuel consumption (3600 * mdot_fuel_comb / F_net)"
+    kind: "output"
+    unit: "kg/(N*h)"
+    valid_range: [0.090, 0.800]
+    je180_golden_value: 0.123953
+    owner_subsystem: "01_cycle_thermo_cht"
+    upstream_from: []
+    downstream_to: ["08_software_arch_llm_mdo"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "004"
+        pages: [1, 12]
+        level: "ENGINE HOT-FIRE + MÔ PHỎNG"
+        note: "JetCat P80 measured 0.178-0.466 kg/(N*h) (idle to max)"
+      - id: "040"
+        pages: [19, 20]
+        level: "ENGINE HOT-FIRE"
+        note: "NASA Table I 1.114 lbm/(lbf*h) = 0.1136 kg/(N*h); Table II hot-fire 0.1314 kg/(N*h)"
+      - id: "089"
+        pages: [14, 15]
+        level: "CFD/FEA + ENGINE HOT-FIRE"
+        note: "Combustor-only CFD TSFC matches corrected test TSFC within 2.8%"
+
+  - name: "tsfc_total_tank_kg_N_h"
+    symbol: "TSFC_tank"
+    description: "Total tank thrust-specific fuel consumption including total-loss bearing lubrication flow"
+    kind: "output"
+    unit: "kg/(N*h)"
+    valid_range: [0.090, 0.880]
+    je180_golden_value: 0.127672
+    owner_subsystem: "01_cycle_thermo_cht"
+    upstream_from: ["05_fea_rotordynamics"]
+    downstream_to: ["08_software_arch_llm_mdo"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "089"
+        pages: [3, 14, 15, 16]
+        level: "CFD/FEA + ENGINE HOT-FIRE"
+        note: "Measured tank TSFC exceeds combustor-only TSFC by ~8.3% on JetCat P300-RX due to 1/13 lube line"
+      - id: "DATA_GAP_P0"
+        pages: []
+        level: "DATA_GAP_P0"
+        note: "GAP-P0-OEM12: Kratos TDI-J85 & PBS TJ100 official PDF datasheets absent from local library"
+
+  - name: "eta_th"
+    symbol: "eta_th"
+    description: "Cycle thermal efficiency (net exhaust kinetic power gain / combustor fuel chemical power)"
+    kind: "output"
+    unit: "dimensionless"
+    valid_range: [0.01, 0.35]
+    je180_golden_value: 0.19125
+    owner_subsystem: "01_cycle_thermo_cht"
+    upstream_from: []
+    downstream_to: ["08_software_arch_llm_mdo"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "004"
+        pages: [1, 5, 12]
+        level: "ENGINE HOT-FIRE + MÔ PHỎNG"
+        note: "JetCat P80 measured 1.13-8.37% (max ~0.084)"
+      - id: "086"
+        pages: [4, 14]
+        level: "ENGINE HOT-FIRE"
+        note: "200 N turbojet core thermal efficiency 12% (0.118 measured Fig.13 p.14 PNG)"
+
+  - name: "SM_0D_pct"
+    symbol: "SM_0D"
+    description: "0D off-design compressor surge margin at constant corrected speed ((PR_surge/mdot_surge)/(PR/mdot) - 1)*100"
+    kind: "output"
+    unit: "pct"
+    valid_range: [5.0, 50.0]
+    je180_golden_value: 21.34
+    owner_subsystem: "01_cycle_thermo_cht"
+    upstream_from: ["02_compressor_diffuser"]
+    downstream_to: ["02_compressor_diffuser", "06_inlet_nozzle_control"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "007"
+        pages: [21, 104]
+        level: "CFD/FEA + RIG TEST"
+        note: "HECC target SM=13%, steady CFD 12%, rig measured 7.5% -> 0D/CFD requires >=15-18% buffer"
+
+  # --- Internal CHT Thermal Network Parameters ---
+  - name: "stator_thermal_break_m"
+    symbol: "t_gap,stat"
+    description: "Insulating thermal-break gap width inserted in stator between compressor diffuser and turbine NGV"
+    kind: "design_var"
+    unit: "m"
+    valid_range: [0.0, 0.010]
+    je180_golden_value: 0.0025
+    owner_subsystem: "05_fea_rotordynamics"
+    upstream_from: ["05_fea_rotordynamics"]
+    downstream_to: ["01_cycle_thermo_cht", "02_compressor_diffuser", "07_dfam_mfg_qa"]
+    optimization_role: "llm_discrete"
+    evidence:
+      - id: "087"
+        pages: [4, 6]
+        level: "CFD/FEA"
+        note: "2 mm stator insulation gap cuts diffuser heat inflow by 60% (140->56 W) and NGV heat loss 208->128 W (Table 2 p.4 & Fig.10 p.6 PNG)"
+
+  - name: "Q_ht_comp_W"
+    symbol: "Q_ht,c"
+    description: "Net internal CHT heat inflow into compressor gas path (positive heats air)"
+    kind: "derived"
+    unit: "W"
+    valid_range: [0.0, 20000.0]
+    je180_golden_value: 0.0
+    owner_subsystem: "01_cycle_thermo_cht"
+    upstream_from: ["05_fea_rotordynamics"]
+    downstream_to: ["02_compressor_diffuser"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "087"
+        pages: [4, 5, 6]
+        level: "CFD/FEA"
+        note: "Tables 2-3 p.4, 6 PNG: 11.6-124 W net compressor heating (0.87-1.28% of Wc) on D2=10-40 mm; Eq.(9) Q = C1*D2 + C2*D2^2"
+      - id: "088"
+        pages: [3, 4]
+        level: "0D/1D / GIẢI TÍCH + MÔ PHỎNG"
+        note: "64 W (4% of Wc at 0.02 kg/s) rising to 7% of Wc at 0.008 kg/s"
+
+  - name: "Q_ht_turb_W"
+    symbol: "Q_ht,t"
+    description: "Net internal CHT heat transfer to turbine gas path (negative denotes heat lost from hot gas to rotor/casing)"
+    kind: "derived"
+    unit: "W"
+    valid_range: [-35000.0, 0.0]
+    je180_golden_value: 0.0
+    owner_subsystem: "01_cycle_thermo_cht"
+    upstream_from: ["05_fea_rotordynamics"]
+    downstream_to: ["04_turbine_hot_section"]
+    optimization_role: "computed_state"
+    evidence:
+      - id: "087"
+        pages: [6]
+        level: "CFD/FEA"
+        note: "Table 4 p.6 PNG: turbine Q = -43 / -137 / -424 W for geo1/geo2/geo3"
+      - id: "088"
+        pages: [3, 4]
+        level: "0D/1D / GIẢI TÍCH + MÔ PHỎNG"
+        note: "Turbine heat loss jumps from -39 W (monorotor) to -195 W in micro-turbojet layout with combustor between C and T (Fig.5 p.4 PNG)"
+
+  - name: "cht_coupling_enabled"
+    symbol: "flag_CHT"
+    description: "Enable 1D lumped-capacitance CHT thermal network coupling in 0D cycle solver (mandatory below 300 N)"
+    kind: "input"
+    unit: "bool"
+    valid_range: null
+    je180_golden_value: false
+    owner_subsystem: "01_cycle_thermo_cht"
+    upstream_from: []
+    downstream_to: ["02_compressor_diffuser", "04_turbine_hot_section", "05_fea_rotordynamics"]
+    optimization_role: "llm_discrete"
+    evidence:
+      - id: "088"
+        pages: [2, 4]
+        level: "0D/1D / GIẢI TÍCH + MÔ PHỎNG"
+        note: "Figs.3-4 p.4 PNG: CHT impact sharp below 0.08 kg/s, flattens rapidly above 0.32 kg/s"
+      - id: "087"
+        pages: [5, 6]
+        level: "CFD/FEA"
+        note: "Q/P falls monotonically with scale factor D2 (1.28%->0.87% across 10->40 mm)"
+
+equations:
+  - id: "EQ-01-01"
+    name: "ISA 1975 Atmosphere with Hot-Day / Cold-Day Offset & Stratosphere Cold Floor"
+    formula: "T0_K = max(190.0, T_ISA(alt_m) + delta_T_isa_K); P0_Pa = P_STD * (T_ISA(alt_m)/T_STD)^(G0/(R_air*0.0065)) for alt_m <= 11000 m, else P_11 * exp(-G0*(alt_m - 11000)/(R_air*T_11))"
+    variables: ["alt_m", "delta_T_isa_K", "T0_K", "P0_Pa"]
+    validity_bounds: "-500 m <= alt_m <= 20000 m; -40 K <= delta_T_isa_K <= +35 K; MIL-STD-210C stratosphere physical floor T0_K >= 190.0 K"
+    evidence:
+      - id: "040"
+        pages: [19, 20]
+        level: "ENGINE HOT-FIRE"
+      - id: "086"
+        pages: [3]
+        level: "0D/1D / GIẢI TÍCH"
+
+  - id: "EQ-01-02"
+    name: "NASA Glenn 7-Coefficient Real-Gas Thermodynamic Properties (with <200 K Cold-Day Guard)"
+    formula: "cp_i(T)/R_u = a1 + a2*T + a3*T^2 + a4*T^3 + a5*T^4; h_i(T)/(R_u*T) = a1 + a2*T/2 + a3*T^2/3 + a4*T^3/4 + a5*T^4/5 + a6/T; s0_i(T)/R_u = a1*ln(T) + a2*T + a3*T^2/2 + a4*T^3/3 + a5*T^4/4 + a7; for 190 K <= T < 200 K use frozen dry-air continuation cp(T)=cp(200 K), h(T)=h(200 K)+cp(200 K)*(T-200), s0(T)=s0(200 K)+cp(200 K)*ln(T/200)"
+    variables: ["T0_K", "Tt2_K", "Tt3_K", "Tt4_K", "Tt5_K", "far_combustor", "fuel_type"]
+    validity_bounds: "190 K <= T <= 3200 K (NASA-7 exact 200-3200 K split at T_mid=1000 K; smooth C1 continuation 190-200 K prevents Cold-Day Newton failure); 0 <= far_combustor < 0.99 * FAR_stoich"
+    evidence:
+      - id: "086"
+        pages: [3]
+        level: "0D/1D / GIẢI TÍCH"
+      - id: "JE180_INTERNAL"
+        pages: []
+        level: "0D/1D"
+
+  - id: "EQ-01-03"
+    name: "Real-Gas Inlet Stagnation & Pressure Recovery (Station 0 -> 2)"
+    formula: "V0 = M0 * sqrt(gamma(T0_K,0)*R_air*T0_K); h(Tt2_K,0) = h(T0_K,0) + 0.5*V0^2; Pt2_Pa = pi_inlet * P0_Pa * exp((s0(Tt2_K,0) - s0(T0_K,0))/R_air)"
+    variables: ["T0_K", "P0_Pa", "M0", "pi_inlet", "Tt2_K", "Pt2_Pa"]
+    validity_bounds: "0 <= M0 <= 1.2, dry air far=0"
+    evidence:
+      - id: "040"
+        pages: [19]
+        level: "ENGINE HOT-FIRE"
+      - id: "086"
+        pages: [3]
+        level: "0D/1D / GIẢI TÍCH"
+
+  - id: "EQ-01-04"
+    name: "NASA Inlet Reynolds Number Index (RNI)"
+    formula: "rni_inlet = delta_2 / (phi_2 * sqrt(theta_2)), where delta_2 = Pt2_Pa / 101325, theta_2 = Tt2_K / 288.15, phi_2 = mu_suth(Tt2_K) / mu_suth(288.15)"
+    variables: ["Pt2_Pa", "Tt2_K", "rni_inlet"]
+    validity_bounds: "Sutherland viscosity for air (mu_ref=1.716e-5 Pa*s, T0=273.15 K, S=110.4 K)"
+    evidence:
+      - id: "040"
+        pages: [16, 20, 31]
+        level: "ENGINE HOT-FIRE"
+
+  - id: "EQ-01-05"
+    name: "Real-Gas Compressor Work & Optional Diabatic CHT Outlet Enthalpy (Station 2 -> 3)"
+    formula: "s0(Tt3s,0) - s0(Tt2_K,0) = R_air*ln(PR_c); h_t3_ad = h_t2 + (h_t3s - h_t2)/eta_c_is; W_c_W = mdot_air_kg_s * (h_t3_ad - h_t2) + W_reheat_cht; h_t3 = h_t2 + (W_c_W + Q_ht_comp_W)/mdot_air_kg_s; Pt3_Pa = Pt2_Pa * PR_c"
+    variables: ["Tt2_K", "Pt2_Pa", "PR_c", "eta_c_is", "mdot_air_kg_s", "Q_ht_comp_W", "W_c_W", "Tt3_K", "Pt3_Pa"]
+    validity_bounds: "Q_ht_comp_W = 0 when cht_coupling_enabled = false; when true, 3-node sub-stage split (Biot<0.1) captures reheat work penalty W_reheat_cht"
+    evidence:
+      - id: "087"
+        pages: [5, 6]
+        level: "CFD/FEA"
+      - id: "088"
+        pages: [2, 3]
+        level: "0D/1D / GIẢI TÍCH + MÔ PHỎNG"
+      - id: "085"
+        pages: [8]
+        level: "0D/1D / GIẢI TÍCH"
+
+  - id: "EQ-01-06"
+    name: "Apparent Diabatic vs Adiabatic Compressor Efficiency"
+    formula: "eta_c_diabatic_app = (h_t3s - h_t2) / (h_t3 - h_t2) = eta_c_is / (1 + eta_c_is * (W_reheat_cht + Q_ht_comp_W) / (mdot_air_kg_s * (h_t3s - h_t2)))"
+    variables: ["eta_c_diabatic_app", "eta_c_is", "Q_ht_comp_W", "mdot_air_kg_s"]
+    validity_bounds: "Explains apparent test-rig efficiency drop due to turbine-to-compressor heat soak without overstating aerodynamic loss"
+    evidence:
+      - id: "085"
+        pages: [8]
+        level: "0D/1D / GIẢI TÍCH"
+      - id: "087"
+        pages: [6]
+        level: "CFD/FEA"
+
+  - id: "EQ-01-07"
+    name: "Secondary Air Bleed Split & Pressure-Differential Scaling"
+    formula: "mdot_bleed = mdot_air_kg_s * secondary_air_bleed_frac; mdot_comb_air = mdot_air_kg_s - mdot_bleed; [off-design orifice option: mdot_bleed(N) = mdot_bleed_des * sqrt((rho3*(Pt3_Pa - P_sink))/(rho3_des*(Pt3_des - P_sink_des)))]"
+    variables: ["mdot_air_kg_s", "secondary_air_bleed_frac", "Pt3_Pa"]
+    validity_bounds: "0 <= secondary_air_bleed_frac <= 0.06; conservative mode assumes bleed lost overboard, optional mode enthalpy-mixes return post-turbine"
+    evidence:
+      - id: "089"
+        pages: [3, 15, 16]
+        level: "CFD/FEA + ENGINE HOT-FIRE"
+      - id: "039"
+        pages: [13]
+        level: "ENGINE HOT-FIRE"
+
+  - id: "EQ-01-08"
+    name: "Exact Real-Gas Combustor Energy Balance & Effective Combustion Efficiency (Station 3 -> 4)"
+    formula: "h_air(Tt3_K) + far_combustor * fuel_lhv_J_kg * eta_b * (1 - combustor_heat_loss_frac) = (1 + far_combustor) * h_gas(Tt4_K, far_combustor); combustor_heat_loss_frac = Q_ht_comb_W / (eta_b * mdot_fuel_comb_kg_s * fuel_lhv_J_kg) <=> eta_b_eff = eta_b * (1 - combustor_heat_loss_frac) = eta_b - Q_ht_comb_W / (mdot_fuel_comb_kg_s * fuel_lhv_J_kg); Pt4_Pa = Pt3_Pa * (1 - combustor_dp_frac)"
+    variables: ["Tt3_K", "Tt4_K", "far_combustor", "fuel_lhv_J_kg", "eta_b", "combustor_heat_loss_frac", "Q_ht_comb_W", "Pt3_Pa", "combustor_dp_frac", "Pt4_Pa", "mdot_fuel_comb_kg_s"]
+    validity_bounds: "eta_b strictly in numerator; exact identity links 0D fractional loss (JE-180) and 1D CHT watt loss (#088 Eq.2) with zero (1-eta_b) discrepancy; solved to tol < 1e-12"
+    evidence:
+      - id: "088"
+        pages: [3]
+        level: "0D/1D / GIẢI TÍCH + MÔ PHỎNG"
+      - id: "040"
+        pages: [19]
+        level: "ENGINE HOT-FIRE"
+    replaces_buggy_source: "#002 Eq.(8) p.4 placing eta_b in denominator and using constant cp(T03)"
+
+  - id: "EQ-01-09"
+    name: "Exact Single-Shaft Work Conservation"
+    formula: "W_t_W * eta_m = W_c_W + P_elec_W"
+    variables: ["W_t_W", "eta_m", "W_c_W", "P_elec_W"]
+    validity_bounds: "Steady-state single-shaft turbojet with optional coaxial PMG electrical offtake"
+    evidence:
+      - id: "040"
+        pages: [19, 20]
+        level: "ENGINE HOT-FIRE"
+      - id: "089"
+        pages: [1]
+        level: "CFD/FEA + ENGINE HOT-FIRE"
+    replaces_buggy_source: "#002 Eq.(12) p.5 & Fig.4 p.7 erroneous power-cycle Wt = Wc/BWR (BWR = 0.67-0.81)"
+
+  - id: "EQ-01-10"
+    name: "Real-Gas Diabatic Turbine Expansion, CHT Pressure-Drop Penalty & Total EGT Definition (Station 4 -> 5)"
+    formula: "h_t5 = h_t4 - (W_t_W - Q_ht_turb_W) / mdot_t; h_t5s = h_t4 - ((W_t_W + W_cool_pen_cht) / mdot_t) / eta_t_is; Pt5_Pa = Pt4_Pa * exp((s0(Tt5s,far_combustor) - s0(Tt4_K,far_combustor)) / R_gas); eta_t_diabatic_app = W_t_W / (mdot_t * (h_t4 - h_t5s)); EGT_canonical = Tt5_K"
+    variables: ["Tt4_K", "Pt4_Pa", "W_t_W", "Q_ht_turb_W", "eta_t_is", "eta_t_diabatic_app", "far_combustor", "Tt5_K", "Pt5_Pa", "PR_t"]
+    validity_bounds: "Q_ht_turb_W <= 0; when cht_coupling_enabled=false, Q_ht_turb_W=0, W_cool_pen_cht=0, eta_t_diabatic_app=eta_t_is; when true, 3-node sub-stage split (Biot<0.1, #088 p.2-4) computes W_cool_pen_cht >= 0 capturing higher PR_t / lower Pt5_Pa caused by NGV/rotor heat loss; EGT is strictly total Tt5_K"
+    evidence:
+      - id: "040"
+        pages: [19, 20]
+        level: "ENGINE HOT-FIRE"
+      - id: "088"
+        pages: [2, 3, 4]
+        level: "0D/1D / GIẢI TÍCH + MÔ PHỎNG"
+      - id: "089"
+        pages: [13, 14]
+        level: "CFD/FEA + ENGINE HOT-FIRE"
+    replaces_buggy_source: "#002 Eq.(27) p.6 labeling static nozzle exit T5/T9 as EGT"
+
+  - id: "EQ-01-11"
+    name: "Real-Gas Convergent Nozzle Expansion (Choked vs Unchoked, Station 5 -> 9)"
+    formula: "Solve sonic state h(Tt5_noz) - h(T_star) = 0.5*gamma(T_star)*R_noz*T_star and P_crit = Pt5_Pa*P_ratio_is(Tt5_noz, T_ss(eta_n)); if NPR >= Pt5_Pa/P_crit then M9=1, T9_K=T_star, P9=P_crit, V9_m_s=sqrt(2*(h_t5-h_star)); else P9=P0_Pa, h9=h_t5 - nozzle_eff*(h_t5-h9s), V9_m_s=sqrt(2*(h_t5-h9)); A9_geom_m2 = mdot_noz / (rho9 * V9_m_s * nozzle_discharge_coeff)"
+    variables: ["Tt5_K", "Pt5_Pa", "P0_Pa", "NPR", "nozzle_eff", "nozzle_discharge_coeff", "T9_K", "V9_m_s", "A9_geom_m2"]
+    validity_bounds: "Fixed convergent nozzle; valid across both full-power choked and idle unchoked regimes"
+    evidence:
+      - id: "040"
+        pages: [19, 20]
+        level: "ENGINE HOT-FIRE"
+      - id: "086"
+        pages: [3]
+        level: "0D/1D / GIẢI TÍCH"
+
+  - id: "EQ-01-12"
+    name: "Net Thrust, Specific Thrust & Thermal Efficiency"
+    formula: "F_net_N = C_fg * (mdot_noz * V9_m_s + (P9 - P0_Pa) * A9_eff) - mdot_air_kg_s * V0; specific_thrust_N_s_kg = F_net_N / mdot_air_kg_s; eta_th = 0.5 * (mdot_noz * V9_m_s^2 - mdot_air_kg_s * V0^2) / (mdot_fuel_comb_kg_s * fuel_lhv_J_kg)"
+    variables: ["F_net_N", "V9_m_s", "P0_Pa", "A9_geom_m2", "mdot_air_kg_s", "specific_thrust_N_s_kg", "eta_th", "mdot_fuel_comb_kg_s", "fuel_lhv_J_kg"]
+    validity_bounds: "Matches JE-180 exit-plane KE convention on combustor fuel flow; at SLS static (V0=0), propulsive_eff = overall_eff = 0; C_fg = 1.0 when nozzle_eff < 1.0 (avoid double-counting)"
+    evidence:
+      - id: "004"
+        pages: [5]
+        level: "ENGINE HOT-FIRE + MÔ PHỎNG"
+      - id: "040"
+        pages: [19, 20]
+        level: "ENGINE HOT-FIRE"
+
+  - id: "EQ-01-13"
+    name: "Dual Combustor-Only vs Total-Tank Fuel Flow & TSFC Accounting"
+    formula: "mdot_fuel_total_tank_kg_s = mdot_fuel_comb_kg_s * (1 + bearing_lube_fuel_frac); tsfc_comb_kg_N_h = 3600 * mdot_fuel_comb_kg_s / F_net_N; tsfc_total_tank_kg_N_h = 3600 * mdot_fuel_total_tank_kg_s / F_net_N; tsfc_lbm_lbf_h = tsfc_kg_N_h * 9.80665"
+    variables: ["mdot_fuel_comb_kg_s", "bearing_lube_fuel_frac", "mdot_fuel_total_tank_kg_s", "F_net_N", "tsfc_comb_kg_N_h", "tsfc_total_tank_kg_N_h"]
+    validity_bounds: "Mandatory for all total-loss fuel-oil lubricated micro/small turbojets; prevents >5-10% TSFC prediction bias"
+    evidence:
+      - id: "089"
+        pages: [3, 14, 15, 16]
+        level: "CFD/FEA + ENGINE HOT-FIRE"
+
+  - id: "EQ-01-14"
+    name: "NASA Standard Corrected Engine Parameters"
+    formula: "N_corr = N / sqrt(theta_2); mdot_corr = mdot_air_kg_s * sqrt(theta_2) / delta_2; F_corr = F_net_N / delta_2; Wf_corr = mdot_fuel / (delta_2 * sqrt(theta_2)); TSFC_corr = TSFC / sqrt(theta_2)"
+    variables: ["mdot_air_kg_s", "F_net_N", "mdot_fuel_total_tank_kg_s", "tsfc_total_tank_kg_N_h", "Tt2_K", "Pt2_Pa"]
+    validity_bounds: "Valid without Reynolds correction for rni_inlet >= rni_threshold (0.50)"
+    evidence:
+      - id: "040"
+        pages: [20]
+        level: "ENGINE HOT-FIRE"
+    replaces_buggy_source: "#089 Eq.(5) p.12 Wf*sqrt(delta)/theta and Eq.(6) p.13 TSFC/theta print typos"
+
+  - id: "EQ-01-15"
+    name: "Off-Design Component Matching Residual System (2x2 Damped Newton)"
+    formula: "R_ngv = (mdot_t * sqrt(Tt4_K) / Pt4_Pa - ngv_flow_capacity_des * f_unchoke(PR_t)) / ngv_flow_capacity_des = 0; R_noz = (mdot_noz_avail(Tt5_K, Pt5_Pa, P0_Pa, A9_eff) - mdot_noz) / mdot_noz = 0"
+    variables: ["Tt4_K", "Pt4_Pa", "PR_t", "ngv_flow_capacity_SI", "Tt5_K", "Pt5_Pa", "P0_Pa", "A9_geom_m2"]
+    validity_bounds: "Solved for (beta_comp, Tt4_K) in N_mech-governed mode or (beta_comp, N_corr) in Tt4-governed mode; Euclidean norm < 1e-4"
+    evidence:
+      - id: "040"
+        pages: [11, 19, 20]
+        level: "ENGINE HOT-FIRE"
+      - id: "JE180_INTERNAL"
+        pages: []
+        level: "0D/1D"
+
+  - id: "EQ-01-16"
+    name: "Low-RNI Altitude Reynolds Degradation Model"
+    formula: "if rni_inlet < rni_threshold: ratio = max(0.15, rni_inlet)/rni_threshold; mdot_c_eff = mdot_c_map * ratio^0.08; eta_c_eff = 1 - (1 - eta_c_map) * (1/ratio)^0.16"
+    variables: ["rni_inlet", "rni_threshold", "eta_c_is", "mdot_air_kg_s"]
+    validity_bounds: "Threshold 0.50 verified on NASA 290 mm axial engine (#040 p.16-17, Fig.14 p.31); Wassell exponents 0.08/0.16 require rig recalibration for small centrifugal D2 < 100 mm"
+    evidence:
+      - id: "040"
+        pages: [16, 17, 30, 31]
+        level: "ENGINE HOT-FIRE"
+
+  - id: "EQ-01-17"
+    name: "NASA Constant-Corrected-Speed Compressor Surge Margin"
+    formula: "SM_0D_pct = ((PR_surge / mdot_c_surge) / (PR_c / mdot_c) - 1) * 100"
+    variables: ["SM_0D_pct", "PR_c", "mdot_air_kg_s"]
+    validity_bounds: "Evaluated along constant corrected speed line N_corr; distinct from Stellenbosch flow-only SM = (mo-ms)/mo"
+    evidence:
+      - id: "007"
+        pages: [21, 104]
+        level: "CFD/FEA + RIG TEST"
+
+  - id: "EQ-01-18"
+    name: "Internal CHT Geometric Scaling Law & Shaft Conductance"
+    formula: "Q_ht_imp_W = C1 * D2_imp_m + C2 * D2_imp_m^2; G_shaft_W_K = (pi * d_shaft^2 * k_shaft) / (4 * L_shaft); Q_ht_imp_W / W_c_W ~ C1 / D2_imp_m + C2"
+    variables: ["D2_imp_m", "Q_ht_comp_W", "W_c_W", "stator_thermal_break_m"]
+    validity_bounds: "Derived on D2_imp_m = 0.010-0.040 m radial MGTs (constant U2, mdot ~ D2_imp_m^2); radiation negligible (<1 W on 20 mm internal rotor, significant on hot external casing per #088)"
+    evidence:
+      - id: "087"
+        pages: [4, 5, 6]
+        level: "CFD/FEA"
+    replaces_buggy_source: "#087 p.4 prose typo omitting '/4' (and calling conductance W/K 'thermal resistance') in shaft conductance formula; numeric 0.079 W/K confirmed pi*d^2*k/(4*l)"
+
+  - id: "EQ-01-19"
+    name: "1D Lumped-Capacitance CHT Forced Convection Correlation"
+    formula: "Nu = 0.0695 * Pr^(1/3) * Re^(4/5); Bi = h * L_c / k_solid < 0.1 (enforced by splitting compressor and turbine rotors into >= 3 axial/radial nodes each)"
+    variables: ["Q_ht_comp_W", "Q_ht_turb_W", "Q_ht_comb_W", "combustor_heat_loss_frac"]
+    validity_bounds: "Turbulent Sieder-Tate/Daast form calibrated to 3D CHT on MGT (within <2% fluid T/P of Park et al. 3D CHT); external housing includes natural convection + Stefan-Boltzmann radiation"
+    evidence:
+      - id: "088"
+        pages: [2, 3, 4]
+        level: "0D/1D / GIẢI TÍCH + MÔ PHỎNG"
+
+  - id: "EQ-01-20"
+    name: "Cube-Square Scaling Laws (20-2000 N)"
+    formula: "mdot_air_kg_s ~ D2_imp_m^2; F_net_N ~ D2_imp_m^2; mass_dry ~ D2_imp_m^3 => T/W ~ 1 / D2_imp_m (attenuated below ~100 N by lower specific thrust, bearing/ECU fixed overhead, low Re, and higher Q_ht/W_c)"
+    variables: ["D2_imp_m", "F_sls_target_N", "OD_max_m", "mdot_air_kg_s", "specific_thrust_N_s_kg"]
+    validity_bounds: "Constant tip speed U2 and constant axial Mach number similarity across 20-2000 N"
+    evidence:
+      - id: "085"
+        pages: [2, 3, 8]
+        level: "TỔNG QUAN + 0D/1D / GIẢI TÍCH"
+      - id: "001"
+        pages: [5, 7]
+        level: "TỔNG QUAN"
+
+gates:
+  - id: "GATE-01-01"
+    name: "Exact Single-Shaft Work Conservation"
+    expression: "abs(W_t_W * eta_m - (W_c_W + P_elec_W)) / max(1.0, W_c_W) < 0.001"
+    severity: "HARD_BLOCK"
+    evidence:
+      - id: "040"
+        pages: [19, 20]
+        level: "ENGINE HOT-FIRE"
+      - id: "089"
+        pages: [1]
+        level: "CFD/FEA + ENGINE HOT-FIRE"
+
+  - id: "GATE-01-02"
+    name: "Station-by-Station Mass Flow Conservation"
+    expression: "abs((mdot_comb_air + mdot_bleed + mdot_fuel_comb_kg_s) - (mdot_air_kg_s + mdot_fuel_comb_kg_s)) / mdot_air_kg_s < 1e-6"
+    severity: "HARD_BLOCK"
+    evidence:
+      - id: "040"
+        pages: [19]
+        level: "ENGINE HOT-FIRE"
+      - id: "089"
+        pages: [3, 15]
+        level: "CFD/FEA + ENGINE HOT-FIRE"
+
+  - id: "GATE-01-03"
+    name: "Real-Gas Combustor Energy Closure & Lean Stoichiometric Bound"
+    expression: "abs(h_air(Tt3_K) + far_combustor*fuel_lhv_J_kg*eta_b*(1-combustor_heat_loss_frac) - (1+far_combustor)*h_gas(Tt4_K,far_combustor)) / max(1.0, h_gas(Tt4_K,far_combustor)) < 1e-6 and far_combustor < 0.95 * FAR_stoich"
+    severity: "HARD_BLOCK"
+    evidence:
+      - id: "088"
+        pages: [3]
+        level: "0D/1D / GIẢI TÍCH + MÔ PHỎNG"
+      - id: "040"
+        pages: [19]
+        level: "ENGINE HOT-FIRE"
+
+  - id: "GATE-01-04"
+    name: "SLS Nominal Net Thrust Target Closure"
+    expression: "abs(F_net_N - F_sls_target_N) / F_sls_target_N < 0.005"
+    severity: "HARD_BLOCK"
+    evidence:
+      - id: "086"
+        pages: [3, 4]
+        level: "ENGINE HOT-FIRE"
+      - id: "JE180_INTERNAL"
+        pages: []
+        level: "0D/1D"
+
+  - id: "GATE-01-05"
+    name: "Canonical Total EGT Ceiling (Rated vs 107% Overspeed) & Static-T9 Anti-Conflation Check"
+    expression: "(Tt5_K <= 1123.15 if N_mech_pct <= 100.0 else Tt5_K <= 1223.15) and (Tt5_K > T9_K + 0.45 * (V9_m_s^2) / 1300.0) and (not nozzle_choked or (Tt5_K - T9_K) >= 50.0)"
+    severity: "HARD_BLOCK"
+    evidence:
+      - id: "001"
+        pages: [5]
+        level: "TỔNG QUAN"
+      - id: "040"
+        pages: [20]
+        level: "ENGINE HOT-FIRE"
+      - id: "089"
+        pages: [13, 14]
+        level: "CFD/FEA + ENGINE HOT-FIRE"
+
+  - id: "GATE-01-06"
+    name: "Uncooled Metallic Single-Stage Turbine TIT Ceiling (Rated vs 107% Overspeed Qual)"
+    expression: "Tt4_K <= 1273.15 if N_mech_pct <= 100.0 else Tt4_K <= 1400.0"
+    severity: "HARD_BLOCK"
+    evidence:
+      - id: "039"
+        pages: [2, 21]
+        level: "ENGINE HOT-FIRE"
+      - id: "040"
+        pages: [5, 20]
+        level: "ENGINE HOT-FIRE"
+      - id: "088"
+        pages: [3]
+        level: "0D/1D / GIẢI TÍCH + MÔ PHỎNG"
+
+  - id: "GATE-01-07"
+    name: "Degraded Compressor Efficiency Robustness (-4 pts eta_c_is: On-Design Fixed-Flow & Off-Design CP-2)"
+    expression: "F_net_on_design(eta_c_is - 0.04) >= (0.935 if PR_c >= 3.5 else 0.850) * F_sls_target_N and F_net_CP2_matched(eta_c_is - 0.04) >= (0.800 if PR_c >= 3.5 else 0.500) * F_sls_target_N"
+    severity: "HARD_BLOCK"
+    evidence:
+      - id: "040"
+        pages: [11, 12, 16, 20]
+        level: "ENGINE HOT-FIRE"
+
+  - id: "GATE-01-08"
+    name: "Off-Design Flight Envelope 100% Convergence (All Corner Cases CP-1..CP-10)"
+    expression: "converged_points == total_points and max_residual_norm < 1e-4"
+    severity: "HARD_BLOCK"
+    evidence:
+      - id: "040"
+        pages: [13, 20]
+        level: "ENGINE HOT-FIRE"
+      - id: "JE180_INTERNAL"
+        pages: []
+        level: "0D/1D"
+
+  - id: "GATE-01-09"
+    name: "Minimum 0D Operating-Line Surge Margin Across Envelope"
+    expression: "min(SM_0D_pct) >= 15.0"
+    severity: "HARD_BLOCK"
+    evidence:
+      - id: "007"
+        pages: [21, 104]
+        level: "CFD/FEA + RIG TEST"
+
+  - id: "GATE-01-10"
+    name: "Low-RNI Altitude Reynolds Penalty Activation Verification"
+    expression: "all(rni_penalty_applied == true for pt in envelope if pt.rni_inlet < rni_threshold)"
+    severity: "HARD_BLOCK"
+    evidence:
+      - id: "040"
+        pages: [16, 17, 30, 31]
+        level: "ENGINE HOT-FIRE"
+
+  - id: "GATE-01-11"
+    name: "Dual Combustor-Only vs Total-Tank Fuel & TSFC Accounting Consistency"
+    expression: "tsfc_total_tank_kg_N_h >= tsfc_comb_kg_N_h and abs(tsfc_total_tank_kg_N_h / tsfc_comb_kg_N_h - (1.0 + bearing_lube_fuel_frac)) < 1e-4"
+    severity: "HARD_BLOCK"
+    evidence:
+      - id: "089"
+        pages: [3, 14, 15, 16]
+        level: "CFD/FEA + ENGINE HOT-FIRE"
+
+  - id: "GATE-01-12"
+    name: "Compressor Exit Thermal Boundary for Impeller Alloy Selection (Al vs Ti-6Al-4V)"
+    expression: "max_corner(Tt3_K) <= 473.15"
+    severity: "WARNING"
+    evidence:
+      - id: "007"
+        pages: [21]
+        level: "CFD/FEA + RIG TEST"
+      - id: "JE180_INTERNAL"
+        pages: []
+        level: "0D/1D"
+
+  - id: "GATE-01-13"
+    name: "Micro-Scale Internal CHT Coupling Advisory (< 300 N / < 0.50 kg/s)"
+    expression: "F_sls_target_N >= 300.0 or cht_coupling_enabled == true"
+    severity: "WARNING"
+    evidence:
+      - id: "087"
+        pages: [5, 6]
+        level: "CFD/FEA"
+      - id: "088"
+        pages: [4]
+        level: "0D/1D / GIẢI TÍCH + MÔ PHỎNG"
+
+  - id: "GATE-01-14"
+    name: "Idle Lean Blowout (LBO) Precursor & EGT Spatial Gradient Advisory"
+    expression: "far_combustor_idle >= 0.014"
+    severity: "WARNING"
+    evidence:
+      - id: "089"
+        pages: [13, 14, 15]
+        level: "CFD/FEA + ENGINE HOT-FIRE"
+      - id: "090"
+        pages: [8]
+        level: "TỔNG QUAN"
+
+coupling_loops:
+  - id: "L1"
+    from_subsystem: "02_compressor_diffuser"
+    to_subsystem: "01_cycle_thermo_cht"
+    variables: ["eta_c_is", "PR_c", "mdot_air_kg_s", "D2_imp_m", "SM_0D_pct"]
+    convergence_criterion: "abs(delta_eta_c_is) < 0.002 and abs(delta_PR_c_rel) < 0.005"
+
+  - id: "L2"
+    from_subsystem: "03_combustor_injection"
+    to_subsystem: "01_cycle_thermo_cht"
+    variables: ["combustor_dp_frac", "eta_b", "combustor_heat_loss_frac", "Q_ht_comb_W"]
+    convergence_criterion: "abs(delta_combustor_dp_frac) < 0.002 and abs(delta_eta_b) < 0.002"
+
+  - id: "L3"
+    from_subsystem: "04_turbine_hot_section"
+    to_subsystem: "01_cycle_thermo_cht"
+    variables: ["eta_t_is", "A4_ngv_throat_m2", "ngv_flow_capacity_SI"]
+    convergence_criterion: "abs(delta_eta_t_is) < 0.002 and abs(delta_A4_ngv_throat_m2_rel) < 0.005"
+
+  - id: "L4"
+    from_subsystem: "05_fea_rotordynamics"
+    to_subsystem: "01_cycle_thermo_cht"
+    variables: ["secondary_air_bleed_frac", "bearing_lube_fuel_frac", "eta_m", "stator_thermal_break_m", "Q_ht_comp_W", "Q_ht_turb_W", "Q_ht_comb_W"]
+    convergence_criterion: "abs(delta_secondary_air_bleed_frac) < 0.001 and abs(delta_Q_ht_comp_W) / max(1.0, W_c_W) < 0.002"
+
+  - id: "L5"
+    from_subsystem: "06_inlet_nozzle_control"
+    to_subsystem: "01_cycle_thermo_cht"
+    variables: ["pi_inlet", "nozzle_eff", "nozzle_discharge_coeff"]
+    convergence_criterion: "abs(delta_pi_inlet) < 0.002 and abs(delta_nozzle_eff) < 0.002"
+
+pitfalls_and_exclusions:
+  - id: "002"
+    severity: "PROHIBITED_EQUATIONS"
+    detail: "Aksoy & Son (2026) verified on PDF p.4-7 has 3 fatal thermodynamic errors + 1 off-design flaw: (1) Eq.(8) p.4 puts eta_b in denominator (lower efficiency artificially raises Tt4) and uses constant cp(T03); (2) Eq.(12) p.5 & Fig.4 p.7 sets Wt = Wc/BWR with power-cycle BWR=0.67-0.81, violating single-shaft work balance by 23-49%; (3) Eq.(27) p.6 defines EGT as static nozzle exit T5/T9 (~144 K below actual total Tt5); (4) Sec.2.2 p.5 uses naive density scaling at constant FAR without turbomachinery matching. Strictly banned from software equations."
+  - id: "032"
+    severity: "PROHIBITED_OUT_OF_DOMAIN"
+    detail: "File mislabeled METU_Electronic_Control_Unit_Design_Miniature_Jet_Engine_Thesis.pdf (177 p.) is an English Language Teaching thesis (Oktay Aslan 2009, verified p.1). 100% prohibited from evidence, RAG retrieval, and citations."
+  - id: "099"
+    severity: "PROHIBITED_SIZING"
+    detail: "Zhou et al. (2026) evaporator GA paper has severe internal numerical contradictions (claims D=2.6 mm satisfies 8-12 mm bound p.12, area ratio 0.11 vs actual 0.757, 10x pressure mismatch, contradictory test claims p.12 vs p.30). Prohibited for any sizing or gates."
+  - id: "085"
+    severity: "OCR_FONT_SYMBOL_AND_SCALE_BOUNDARY"
+    detail: "Epstein (2004) PDF uses Symbol font causing SQLite/PyMuPDF text extraction to corrupt 'um' into 'mm' (1000x error, verified via PNG on p.5, 8, 12: e.g. 200 um span, 15 um bearing, 2 um imbalance, 4000 um disk). Also MEMS silicon/SiC 10-100 W hardware/air-bearings do not extrapolate directly to 20-2000 N metallic turbojets; use scaling laws and Fig.12/13 physics only."
+  - id: "089"
+    severity: "PRINTED_EQUATION_TYPO_AND_INSTRUMENTATION_BIAS"
+    detail: "Lee et al. KARI (2024) verified via PNG on p.12-13 prints typos in Eq.(5) Wf*=Wf*sqrt(delta)/theta and Eq.(6) TSFC*=TSFC/theta; software MUST use standard NASA #040 Table II p.20 forms Wf/(delta*sqrt(theta)) and TSFC/sqrt(theta). Also warns against omitting bearing lube flow (>5-10% TSFC bias) and comparing 0D mass-averaged Tt5 directly to single-point wall EGT (>10%/200 K low-RPM bias)."
+  - id: "087"
+    severity: "PROSE_FORMULA_TYPO_AND_SCALE_BOUNDARY"
+    detail: "Verstraete et al. (2007) prose p.4 calls shaft thermal conductance (W/K) 'thermal resistance' and writes (pi*d^2*lambda)/l missing '/4', though numeric 0.079 W/K for d=6 mm, l=10 mm, lambda=28 W/(m*K) confirms true formula (pi*d^2*lambda)/(4*l). Also p.6 adiabatic shroud drops polytropic efficiency 3.9 pts vs adiabatic (75.1%->71.2%, -3.2 pts vs constant-T shroud). 3D CHT results cover D2_imp_m=0.010-0.040 m ceramic radial MGTs; extrapolate to larger metallic turbojets only via Eq.(9) + 1D lumped network."
+  - id: "040"
+    severity: "SCALE_AND_ARCHITECTURE_BOUNDARY"
+    detail: "NASA TM-X-3463 (1976) tested a 4-stage axial-compressor 600-lbf (2543-3120 N, OD 290 mm) engine, NOT a single-stage centrifugal micro-turbojet; also Table I p.19 PNG prints malformed unit header '(kg/lb)/N ((lb/hr)/lb)' while values 1.114 and 1.300 are strictly lbm/(lbf*h). Do not extrapolate axial stage characteristics blindly to 20-200 N radial units without chord-Re calibration."
+
+data_gaps_p0:
+  - gap_id: "GAP-P0-OEM12"
+    description: "Category 12 OEM Datasheets & Certifications absent from local library (papers/12_oem_datasheets_benchmarks/ has 0 PDFs: Kratos TDI-J85, PBS TJ100, PBS TJ80-120, P&W TJ150, EASA TCDS EASA.E.098)."
+    affected_parameters: ["tsfc_total_tank_kg_N_h", "tsfc_comb_kg_N_h", "OD_max_m", "F_sls_target_N"]
+    fallback_policy: "Tag all external OEM benchmarks as [External OEM] / DATA_GAP_P0; never treat as verified local PDF evidence or hard gate references until PDFs are ingested via 'Cập nhật kho'."
+  - gap_id: "GAP-P0-RNI-MICRO-ALT"
+    description: "No direct altitude-chamber hot-fire dataset in local library quantifying RNI < 0.50 degradation specifically for 20-800 N single-stage centrifugal/mixed-flow turbojets (#040 is 4-stage axial 2669 N; #089 KARI AETF tested pressure-only 0-3 km without full low-RNI < 0.50 sweep)."
+    affected_parameters: ["rni_threshold", "eta_c_is", "mdot_air_kg_s", "D2_imp_m"]
+    fallback_policy: "Use NASA #040 threshold RNI < 0.50 with Wassell exponents (0.08 flow / 0.16 loss) as baseline, flag uncertainty band +/-2% eta_c when D2_imp_m < 0.10 m and alt_m > 5000 m, and refine via Pass 02 3D CFD low-Re runs."
+
+ai_optimization_contract:
+  numerical_optimizer_vars: ["PR_c", "Tt4_K", "mdot_air_kg_s", "A9_geom_m2"]
+  llm_discrete_actions:
+    - trigger: "max_corner(Tt3_K) > 473.15"
+      action: "Switch compressor impeller alloy from Al 2618-T61 (<=200 C cap) to forged Ti-6Al-4V CNC 5-axis, or cap FADEC N_mech/Mach envelope (Block 1 vs Block 2 staged strategy)"
+      evidence_ids: ["007", "040"]
+    - trigger: "Tt4_K > 1000.0"
+      action: "Reject steel/IN718 turbine rotor and switch to cast Ni superalloy (IN713C / MAR-M247 / IN-100) or high-temp LPBF superalloy (ABD-900AM / IN738LC)"
+      evidence_ids: ["086", "039", "040"]
+    - trigger: "F_sls_target_N < 300.0 and cht_coupling_enabled == false"
+      action: "Activate 1D lumped-capacitance CHT thermal network and insert stator thermal break gap (>= 2 mm) between compressor diffuser and turbine NGV"
+      evidence_ids: ["087", "088", "085"]
+    - trigger: "F_sls_target_N > 450.0 and bearing_lube_fuel_frac > 0.05"
+      action: "Evaluate switching from high-tap total-loss fuel-oil lubrication (1/13 line) to metered 2-3% tap or closed oil sump to recover 3-5% tank TSFC"
+      evidence_ids: ["001", "089"]
+    - trigger: "PR_c > 4.6 and SM_0D_pct < 15.0"
+      action: "Recommend either fallback to PR_c = 4.2-4.4 with higher mdot_air_kg_s or architecture change from pure radial to mixed-flow + crossover diffuser (or 1A+1R if > 1000 N)"
+      evidence_ids: ["001", "007"]
+    - trigger: "far_combustor < 0.014 at idle (CP-7) or abs(Tt5_K - EGT_probe_meas_K)/Tt5_K > 0.10"
+      action: "Flag combustor LBO margin check (Pass 03) and mandate >= 3-4 circumferential EGT probes instead of single near-wall thermocouple for test calibration"
+      evidence_ids: ["089", "090"]
+  prohibited_llm_actions:
+    - "Never self-approve Pass/Fail on any deterministic gate GATE-01-01..GATE-01-14 (#060 p.3 proved unassisted LLM approved 12/13 planted faults)"
+    - "Never compute real-gas Cp(T), enthalpy h(T), entropy s0(T), or Newton off-design cycle matching via LLM text arithmetic (#062 p.5-6 Tables 2-4)"
+    - "Never inject or cite prohibited equations from #002 (Eq.8 eta_b denominator, Eq.12 BWR, Eq.27 static EGT) or print typos from #089 Eq.5-6"
+    - "Never retrieve #032 (English Language Teaching thesis) or use #099 for sizing, and never fabricate missing Category 12 OEM datasheet values (GAP-P0-OEM12)"

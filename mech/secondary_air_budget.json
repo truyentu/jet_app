@@ -1,0 +1,39 @@
+{
+  "total_bleed_pct_of_mdot_air": 2.5,
+  "total_bleed_g_s_SLS": 33.72,
+  "phase1_cycle_bleed_match_err_pct": 0.0,
+  "rpm_varying_bleed_note_089": "Fixed 2.5% bleed is SLS nominal; Phase 4 CFD/CHT must evaluate RPM-varying bleed fraction (#089 p.16).",
+  "allocation": {
+    "rear_bearing_cooling_and_purge": {
+      "pct": 0.8,
+      "g_s_SLS": 10.79,
+      "target_temp_C": "< 200 C (#039 p.21 measured 188 C)"
+    },
+    "turbine_front_disk_rim_seal_purge": {
+      "pct": 1.2,
+      "g_s_SLS": 16.19,
+      "purpose": "Prevent 1200 K hot-gas ingestion into disk cavity"
+    },
+    "compressor_backface_balance_seal_leakage": {
+      "pct": 0.5,
+      "g_s_SLS": 6.74,
+      "seal_radius_mm": 36.0
+    }
+  },
+  "lubrication_system": {
+    "type": "Fuel-oil total-loss jet/mist (2-5% synthetic turbine oil mixed in Jet-A/JP-8) (#024 p.11, #089 p.3)",
+    "grease_packed_thrust_bearing_prohibited": true,
+    "grease_prohibition_evidence": "#107 p.3 (J402-CA-400 grease-packed thrust bearings skidded/failed on cold start, forcing redesign to 65 cc sealed oil sump with slinger).",
+    "nominal_lube_tap_pct_of_combustor_fuel": 3.0,
+    "nominal_lube_flow_g_s_SLS": 0.826,
+    "tsfc_accounting_note_089": "Must include total-loss bearing lubrication flow in tank-to-thrust TSFC reconciliation (omission caused >5% fuel/TSFC error on JetCat P300-RX, #089 p.16).",
+    "mass_saving_vs_recirculating_oil_pct": "30-40% (#024 p.11)",
+    "estimated_rear_bearing_temp_C": 182.0
+  },
+  "stator_thermal_isolation_087": {
+    "feature": "Circumferential >= 2.0 mm air-gap thermal break slot at M1-M2 diffuser-to-combustor/NGV stator interface",
+    "min_slot_width_mm": 2.0,
+    "design_slot_width_mm": 2.5,
+    "expected_conduction_reduction_note": "2 mm stator air-gap slot cut turbine-to-diffuser conduction heat flux by ~60% (140 -> 56 W) in VKI 3D CHT (#087 p.6; scale boundary: 10-40 mm MGT, verify on JE-180 in Step 4.3 CHT)."
+  }
+}

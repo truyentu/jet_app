@@ -1,0 +1,49 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      controlDict;
+}
+// JE-180 Phase 5 - Step 5.1: Fixed Convergent Nozzle (D9 = 85.31 mm) & Wellborn S-Duct Validation
+// Evidence: #033 p.6,8 (choked thrust Cj >= 0.96), #035/#036 (mandatory Wellborn S-duct validation),
+//           #037 p.2 (NO ejector for M=0.8 cruise!)
+application     rhoSimpleFoam;
+startFrom       startTime;
+startTime       0;
+stopAt          endTime;
+endTime         2500;
+deltaT          1;
+writeControl    timeStep;
+writeInterval   500;
+
+functions
+{
+    yPlusCheck
+    {
+        type            yPlus;
+        libs            ("libfieldFunctionObjects.so");
+        writeControl    writeTime;
+    }
+    nozzleThrustForce
+    {
+        type            forces;
+        libs            ("libforces.so");
+        patches         (nozzle_inner_wall tailcone_wall);
+        rho             rho;
+        CofR            (0 0 0);
+        writeControl    timeStep;
+        writeInterval   50;
+    }
+    nozzleExitFlux
+    {
+        type            surfaceFieldValue;
+        libs            ("libfieldFunctionObjects.so");
+        regionType      patch;
+        name            nozzle_exit_plane;
+        operation       areaAverage;
+        fields          (p T U rho);
+        writeControl    timeStep;
+        writeInterval   50;
+    }
+}

@@ -1,0 +1,19 @@
+case: JE-180_Step5_1_Convergent_Nozzle_and_Wellborn_SDuct
+status: TEMPLATE_READY_PENDING_WSL2_OPENFOAM
+nozzle_geometry:
+  type: 'Fixed Convergent (NO ejector per #037 p.2)'
+  A9_geom_cm2: 57.16
+  D9_exit_mm: 85.31
+operating_points:
+  CP1_SLS:
+    Pt5_Pa: 197985.25
+    Tt5_K: 1029.91
+    P0_Pa: 101325.0
+    NPR: 1.954
+  CP5_Cruise_6km_M08:
+    Pt5_Pa: 141262.14
+    Tt5_K: 1027.93
+    P0_Pa: 46562.62
+    NPR: 3.034
+mandatory_validation_first: 'Reproduce NASA Wellborn diffusing S-duct (#035 p.2, #036
+  p.81) separation & pressure recovery before evaluating airframe S-duct DC60 <= 0.15-0.20.'

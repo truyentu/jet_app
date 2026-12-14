@@ -1,0 +1,50 @@
+{
+  "metadata": {
+    "engine_code": "JE-180",
+    "step": "Phase 2 - Step 2.4 (Axial Thrust Balance & Bearing L10 Life)",
+    "verification_level": "0D/1D / GIẢI TÍCH (re-checked with 3D CFD pressure forces in Step 4.5)"
+  },
+  "balance_seal_geometry": {
+    "compressor_backface_seal_radius_mm": 36.0,
+    "turbine_rim_seal_radius_mm": 40.0
+  },
+  "bearing_spec": {
+    "designation": "ISO 7004C/HQ1 Hybrid Ceramic Angular-Contact (Si3N4 balls, steel rings, 15 deg)",
+    "bore_d_mm": 20.0,
+    "outer_D_mm": 42.0,
+    "pitch_diameter_dm_mm": 31.0,
+    "dmN_design_mm_rpm": 1992506.0,
+    "dmN_overspeed_107pct_mm_rpm": 2131982.0,
+    "dynamic_load_rating_C_N": 10400.0,
+    "ceramic_life_multiplier_a_iso": 2.5,
+    "L10_SLS_hours": 3235.1,
+    "L10_SL_M08_dash_hours": 2219.0
+  },
+  "corner_point_axial_loads": {
+    "CP1_SLS_Design_100pct": {
+      "F_compressor_forward_N": 2106.9,
+      "F_turbine_aft_N": 1723.6,
+      "F_net_forward_N": 383.3,
+      "direction": "FORWARD_UNIDIRECTIONAL"
+    },
+    "CP4_SL_M08_Hot_Dash_100pct": {
+      "F_compressor_forward_N": 2744.0,
+      "F_turbine_aft_N": 2304.5,
+      "F_net_forward_N": 439.5,
+      "direction": "FORWARD_UNIDIRECTIONAL"
+    },
+    "CP7_SLS_Idle_50pct_Unchoked": {
+      "F_compressor_forward_N": 506.8,
+      "F_turbine_aft_N": 300.6,
+      "F_net_forward_N": 206.2,
+      "direction": "FORWARD_UNIDIRECTIONAL"
+    },
+    "CP8_SLS_Overspeed_107pct_Qual": {
+      "F_compressor_forward_N": 2497.6,
+      "F_turbine_aft_N": 1967.1,
+      "F_net_forward_N": 530.5,
+      "direction": "FORWARD_UNIDIRECTIONAL"
+    }
+  },
+  "unidirectional_all_corners": true
+}

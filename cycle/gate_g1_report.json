@@ -1,0 +1,136 @@
+{
+  "overall_status": "PASS",
+  "G1_1_status": "PASS",
+  "G1_2_status": "PASS",
+  "G1_1_checks": [
+    {
+      "check": "shaft_work_balance_rel_err",
+      "passed": true,
+      "value": 0.0,
+      "threshold": "< 0.001",
+      "detail": "Exact Wt*eta_m = Wc + P_elec (no #002 BWR bug)"
+    },
+    {
+      "check": "mass_conservation_rel_err",
+      "passed": true,
+      "value": 0.0,
+      "threshold": "< 1e-06",
+      "detail": ""
+    },
+    {
+      "check": "je180_sls_thrust_in_range",
+      "passed": true,
+      "value": 800.0,
+      "threshold": [
+        670.0,
+        890.0
+      ],
+      "detail": ""
+    },
+    {
+      "check": "je180_sls_egt_total_limit",
+      "passed": true,
+      "value": 756.76,
+      "threshold": "<= 850.0 C",
+      "detail": "Total Tt5=756.76 C (static T9=612.32 C)"
+    },
+    {
+      "check": "je180_degraded_eta_c_074_thrust",
+      "passed": true,
+      "value": 769.612,
+      "threshold": ">= 750.0 N",
+      "detail": "Sensitivity to #040 p.11-12 compressor efficiency shortfall"
+    },
+    {
+      "check": "nasa_#040_table1_sls_thrust_and_sfc_err",
+      "passed": true,
+      "value": {
+        "F_err_pct": 0.163,
+        "SFC_err_pct": 0.477
+      },
+      "threshold": "<= +/-3.0%",
+      "detail": "Zero-tuning NASA #040 Table I SLS full-cycle match"
+    },
+    {
+      "check": "nasa_#040_table1_cruise_thrust_and_sfc_err",
+      "passed": true,
+      "value": {
+        "F_err_pct": -1.249,
+        "SFC_err_pct": 1.922
+      },
+      "threshold": "<= +/-3.0%",
+      "detail": "Zero-tuning NASA #040 Table I Cruise 6096 m M=0.8 match"
+    },
+    {
+      "check": "nasa_#040_table2_hotfire_100pct_and_107pct_err",
+      "passed": true,
+      "value": {
+        "100pct_F_err": -0.55,
+        "100pct_TSFC_err": 0.555,
+        "107pct_F_err": -0.904,
+        "107pct_TSFC_err": 0.909
+      },
+      "threshold": "<= +/-3.0%",
+      "detail": "Direct Station-6 ENGINE HOT-FIRE match (#040 Table II p.20)"
+    },
+    {
+      "check": "jetcat_p80_#004_hotfire_consistency_err",
+      "passed": true,
+      "value": {
+        "F_err_pct": 2.67,
+        "TSFC_direct_err_pct": -2.599
+      },
+      "threshold": "<= +/-3.0%",
+      "detail": "Micro-turbojet ENGINE HOT-FIRE consistency check (#004 Table 8)"
+    }
+  ],
+  "G1_2_checks": [
+    {
+      "check": "envelope_convergence_100pct",
+      "passed": true,
+      "value": "37/37 (100.0%)",
+      "threshold": ">= 100.0%",
+      "detail": ""
+    },
+    {
+      "check": "sl_m08_dash_confirms_ti64_compressor",
+      "passed": true,
+      "value": {
+        "Tt3_100pct_C": 251.87,
+        "Tt3_FADEC1200K_C": 247.52,
+        "Pt3_bar": 6.0399,
+        "mdot_kg_s": 1.785202
+      },
+      "threshold": "Tt3 > 200.0 C",
+      "detail": "Confirms Decision D1 (Ti-6Al-4V compressor required)"
+    },
+    {
+      "check": "choked_full_power_vs_unchoked_idle",
+      "passed": true,
+      "value": {
+        "all_20_flight_pts_choked": true,
+        "idle_50pct_unchoked": true,
+        "idle_NPR": 1.11796
+      },
+      "threshold": "Full-power choked AND idle unchoked",
+      "detail": ""
+    },
+    {
+      "check": "surge_margin_0d_min",
+      "passed": true,
+      "value": 16.95,
+      "threshold": ">= 15.0%",
+      "detail": ""
+    },
+    {
+      "check": "rni_low_reynolds_penalty_active",
+      "passed": true,
+      "value": {
+        "low_rni_points_count": 4,
+        "min_RNI": 0.397
+      },
+      "threshold": "Applied whenever RNI < 0.5",
+      "detail": "Per NASA #040 p.16-17"
+    }
+  ]
+}

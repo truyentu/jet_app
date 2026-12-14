@@ -1,0 +1,156 @@
+{
+  "metadata": {
+    "engine_code": "JE-180",
+    "step": "Phase 3 - Step 3.1 (Parametric 3D CAD Generation & Manifold Verification)",
+    "cad_engine_status": "Pure-Python exact parametric NURBS/Bezier + Watertight 2-Manifold STL/OBJ verified directly; ParaBlade .cfg & CadQuery STEP builder scripts generated (OpenCascade STEP BRepCheck pending Python 3.11/WSL2 OCP).",
+    "all_solids_watertight_2manifold": true,
+    "ngv_throat_3d_vs_1d_err_pct": -0.0,
+    "min_blade_te_thickness_mm": 0.65,
+    "min_root_fillet_spec_mm": 1.2
+  },
+  "cad_3d_mass_rollup_kg": {
+    "rotating_group_3d_kg": 3.943,
+    "static_lpbf_monoliths_3d_kg": 7.336,
+    "bearings_and_accessories_est_kg": 1.35,
+    "total_engine_dry_mass_3d_kg": 12.63
+  },
+  "parts": {
+    "impeller_mixed_flow": {
+      "watertight_2manifold": true,
+      "triangles": 12904,
+      "boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "orientation_mismatches": 0,
+      "degenerate_triangles": 0,
+      "nan_vertices": 0,
+      "volume_cm3": 382.622,
+      "surface_area_cm2": 1849.2,
+      "alloy": "Ti-6Al-4V (CNC 5-axis forged billet)",
+      "mass_kg_from_3d_volume": 1.695,
+      "te_thickness_min_mm": 0.7,
+      "root_fillet_spec_mm": 1.5
+    },
+    "turbine_rotor_blisk": {
+      "watertight_2manifold": true,
+      "triangles": 7020,
+      "boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "orientation_mismatches": 0,
+      "degenerate_triangles": 0,
+      "nan_vertices": 0,
+      "volume_cm3": 126.731,
+      "surface_area_cm2": 471.06,
+      "alloy": "IN713C / MAR-M247 (integral cast) or ABD-900AM / IN738LC (LPBF+HIP) — IN718 PROHIBITED",
+      "Z_rotor_blades": 31,
+      "te_thickness_min_mm": 0.65,
+      "root_fillet_spec_mm": 1.5,
+      "mass_kg_IN713C_from_3d_volume": 1.003
+    },
+    "shaft_hollow_drum": {
+      "watertight_2manifold": true,
+      "triangles": 1440,
+      "boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "orientation_mismatches": 0,
+      "degenerate_triangles": 0,
+      "nan_vertices": 0,
+      "volume_cm3": 137.375,
+      "surface_area_cm2": 677.75,
+      "alloy": "4340 / IN718 (CNC ground, runout <= 0.01 mm)",
+      "mass_kg_from_3d_volume": 1.078
+    },
+    "pmg_nose_rotor": {
+      "watertight_2manifold": true,
+      "triangles": 576,
+      "boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "orientation_mismatches": 0,
+      "degenerate_triangles": 0,
+      "nan_vertices": 0,
+      "volume_cm3": 23.156,
+      "surface_area_cm2": 71.72,
+      "alloy": "NdFeB/SmCo PMG Rotor + Al/Ti Spinner",
+      "mass_kg_from_3d_volume": 0.167
+    },
+    "bearings_7004_pair": {
+      "watertight_2manifold": true,
+      "triangles": 768,
+      "boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "orientation_mismatches": 0,
+      "degenerate_triangles": 0,
+      "nan_vertices": 0,
+      "volume_cm3": 25.637,
+      "surface_area_cm2": 89.44,
+      "alloy": "M-50 / 440C Steel Rings + Si3N4 Ceramic Balls",
+      "mass_kg_pair": 0.14
+    },
+    "static_monolith_1_front_diffuser": {
+      "watertight_2manifold": true,
+      "triangles": 5500,
+      "boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "orientation_mismatches": 0,
+      "degenerate_triangles": 0,
+      "nan_vertices": 0,
+      "volume_cm3": 222.062,
+      "surface_area_cm2": 2140.98,
+      "monolith_id": "M1_FRONT_SHROUD_DIFFUSER",
+      "alloy": "Inconel 718 (LPBF)",
+      "build_axis": "+Z (vertical)",
+      "mass_kg_IN718_from_3d_volume": 1.819,
+      "consolidated_functions": [
+        "Intake nose struts",
+        "Front bearing housing",
+        "Compressor shroud",
+        "Crossover diffuser casing",
+        "25 crossover diffuser vanes"
+      ]
+    },
+    "static_monolith_2_combustor_ngv": {
+      "watertight_2manifold": true,
+      "triangles": 8940,
+      "boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "orientation_mismatches": 0,
+      "degenerate_triangles": 0,
+      "nan_vertices": 0,
+      "volume_cm3": 512.487,
+      "surface_area_cm2": 5331.17,
+      "monolith_id": "M2_COMBUSTOR_CASING_NGV",
+      "alloy": "Inconel 718 (LPBF)",
+      "build_axis": "+Z (vertical)",
+      "mass_kg_IN718_from_3d_volume": 4.197,
+      "consolidated_functions": [
+        "Outer pressure casing (OD 220 mm)",
+        "Shaft tunnel & rear bearing housing",
+        "One-sided-air-entry annular liner (inner + outer)",
+        "Self-supporting 49.5 deg dome",
+        "12 integral LPBF vaporizer sticks",
+        "23 axial turbine NGV vanes + shroud rings"
+      ]
+    },
+    "static_monolith_3_exhaust_nozzle": {
+      "watertight_2manifold": true,
+      "triangles": 1728,
+      "boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "orientation_mismatches": 0,
+      "degenerate_triangles": 0,
+      "nan_vertices": 0,
+      "volume_cm3": 161.117,
+      "surface_area_cm2": 1486.23,
+      "monolith_id": "M3_TURBINE_SHROUD_NOZZLE",
+      "alloy": "Inconel 718 (LPBF)",
+      "build_axis": "+Z (vertical)",
+      "mass_kg_IN718_from_3d_volume": 1.32,
+      "nozzle_exit_diameter_mm": 85.31,
+      "consolidated_functions": [
+        "Turbine tip shroud ring",
+        "Fixed convergent exhaust nozzle",
+        "Exhaust tailcone",
+        "4 aerodynamic support struts"
+      ]
+    }
+  }
+}

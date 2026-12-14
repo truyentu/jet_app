@@ -1,0 +1,154 @@
+{
+  "metadata": {
+    "engine_code": "JE-180",
+    "step": "Phase 4 Preliminary (Step 4.4 Cold-to-Hot Tip Clearance Stack-Up)",
+    "verification_level": "ANALYTICAL_1D_2D_PRELIMINARY (requires 3D CalculiX CHT-coupled FEA sign-off on WSL2)",
+    "contract_target_hot_clearance_mm": [
+      0.2,
+      0.35
+    ]
+  },
+  "compressor_mixed_flow": {
+    "target_cold_build_exit_normal_clearance_mm": 0.38,
+    "target_cold_build_inducer_radial_clearance_mm": 0.36,
+    "cone_angle_deg": 70.0,
+    "exit_blade_height_b2_mm": 11.031,
+    "operating_states": {
+      "CP1_SLS_Steady_100pct": {
+        "impeller_centrifugal_dr_exit_mm": 0.1757,
+        "impeller_thermal_dr_exit_mm": 0.1102,
+        "shroud_thermal_plus_press_dr_exit_mm": 0.1456,
+        "relative_axial_shift_aft_mm": -0.0536,
+        "normal_closure_exit_mm": 0.0984,
+        "hot_exit_normal_clearance_mm": 0.2816,
+        "hot_exit_TCR_pct": 2.55,
+        "hot_inducer_radial_clearance_mm": 0.2784,
+        "zero_rub_pass": true
+      },
+      "CP4_SL_M08_Dash_Steady": {
+        "impeller_centrifugal_dr_exit_mm": 0.1757,
+        "impeller_thermal_dr_exit_mm": 0.1386,
+        "shroud_thermal_plus_press_dr_exit_mm": 0.1856,
+        "relative_axial_shift_aft_mm": -0.0634,
+        "normal_closure_exit_mm": 0.1036,
+        "hot_exit_normal_clearance_mm": 0.2764,
+        "hot_exit_TCR_pct": 2.51,
+        "hot_inducer_radial_clearance_mm": 0.2772,
+        "zero_rub_pass": true
+      },
+      "CP8_107pct_Overspeed_Hot": {
+        "impeller_centrifugal_dr_exit_mm": 0.2012,
+        "impeller_thermal_dr_exit_mm": 0.1266,
+        "shroud_thermal_plus_press_dr_exit_mm": 0.1666,
+        "relative_axial_shift_aft_mm": -0.0602,
+        "normal_closure_exit_mm": 0.1117,
+        "hot_exit_normal_clearance_mm": 0.2683,
+        "hot_exit_TCR_pct": 2.43,
+        "hot_inducer_radial_clearance_mm": 0.2642,
+        "zero_rub_pass": true
+      },
+      "Transient_Pinch_107pct_ColdCasing": {
+        "impeller_centrifugal_dr_exit_mm": 0.2012,
+        "impeller_thermal_dr_exit_mm": 0.0747,
+        "shroud_thermal_plus_press_dr_exit_mm": 0.0382,
+        "relative_axial_shift_aft_mm": -0.003,
+        "normal_closure_exit_mm": 0.084,
+        "hot_exit_normal_clearance_mm": 0.296,
+        "hot_exit_TCR_pct": 2.68,
+        "hot_inducer_radial_clearance_mm": 0.2313,
+        "zero_rub_pass": true
+      }
+    }
+  },
+  "turbine_axial_1stage_IN713C": {
+    "target_cold_build_radial_clearance_mm": 0.37,
+    "blade_height_h5_mm": 16.62,
+    "operating_states": {
+      "CP1_SLS_Steady_100pct": {
+        "rotor_centrifugal_dr_mm": 0.0763,
+        "rotor_thermal_dr_mm": 0.7019,
+        "shroud_thermal_plus_press_dr_mm": 0.7051,
+        "net_radial_closure_mm": 0.073,
+        "hot_radial_tip_clearance_mm": 0.297,
+        "hot_tip_clearance_pct_h5": 1.79,
+        "zero_rub_pass": true
+      },
+      "CP4_SL_M08_Dash_Steady": {
+        "rotor_centrifugal_dr_mm": 0.0763,
+        "rotor_thermal_dr_mm": 0.7286,
+        "shroud_thermal_plus_press_dr_mm": 0.7276,
+        "net_radial_closure_mm": 0.0774,
+        "hot_radial_tip_clearance_mm": 0.2926,
+        "hot_tip_clearance_pct_h5": 1.76,
+        "zero_rub_pass": true
+      },
+      "CP8_107pct_Overspeed_Hot": {
+        "rotor_centrifugal_dr_mm": 0.0873,
+        "rotor_thermal_dr_mm": 0.7822,
+        "shroud_thermal_plus_press_dr_mm": 0.7635,
+        "net_radial_closure_mm": 0.106,
+        "hot_radial_tip_clearance_mm": 0.264,
+        "hot_tip_clearance_pct_h5": 1.59,
+        "zero_rub_pass": true
+      },
+      "Transient_Pinch_SnapAccel_HotBlade_CoolShroud": {
+        "rotor_centrifugal_dr_mm": 0.0763,
+        "rotor_thermal_dr_mm": 0.6492,
+        "shroud_thermal_plus_press_dr_mm": 0.5479,
+        "net_radial_closure_mm": 0.1777,
+        "hot_radial_tip_clearance_mm": 0.1923,
+        "hot_tip_clearance_pct_h5": 1.16,
+        "zero_rub_pass": true
+      }
+    }
+  },
+  "block1_JE180A_al2618_compressor_shared_M1": {
+    "target_cold_build_exit_normal_clearance_mm": 0.38,
+    "target_cold_build_inducer_radial_clearance_mm": 0.38,
+    "exit_undercut_vs_ti64_mm": 0.0,
+    "inducer_undercut_vs_ti64_mm": 0.02,
+    "shared_M1_shroud_unchanged": true,
+    "operating_states": {
+      "B1_SLS_85pct_InitialTest": {
+        "impeller_centrifugal_dr_exit_mm": 0.1239,
+        "impeller_thermal_dr_exit_mm": 0.2255,
+        "shroud_thermal_plus_press_dr_exit_mm": 0.1164,
+        "normal_closure_exit_mm": 0.0795,
+        "hot_exit_normal_clearance_mm": 0.3005,
+        "hot_exit_TCR_pct": 2.72,
+        "hot_inducer_radial_clearance_mm": 0.3049,
+        "zero_rub_pass": true
+      },
+      "B1_SLS_90pct_MaxCap": {
+        "impeller_centrifugal_dr_exit_mm": 0.1389,
+        "impeller_thermal_dr_exit_mm": 0.2554,
+        "shroud_thermal_plus_press_dr_exit_mm": 0.1331,
+        "normal_closure_exit_mm": 0.0866,
+        "hot_exit_normal_clearance_mm": 0.2934,
+        "hot_exit_TCR_pct": 2.66,
+        "hot_inducer_radial_clearance_mm": 0.295,
+        "zero_rub_pass": true
+      },
+      "B1_SL_M05_90pct_FlightLimit": {
+        "impeller_centrifugal_dr_exit_mm": 0.1389,
+        "impeller_thermal_dr_exit_mm": 0.2783,
+        "shroud_thermal_plus_press_dr_exit_mm": 0.1456,
+        "normal_closure_exit_mm": 0.0895,
+        "hot_exit_normal_clearance_mm": 0.2905,
+        "hot_exit_TCR_pct": 2.63,
+        "hot_inducer_radial_clearance_mm": 0.2817,
+        "zero_rub_pass": true
+      },
+      "B1_Transient_Pinch_90pct_ColdCasing": {
+        "impeller_centrifugal_dr_exit_mm": 0.1389,
+        "impeller_thermal_dr_exit_mm": 0.1762,
+        "shroud_thermal_plus_press_dr_exit_mm": 0.0324,
+        "normal_closure_exit_mm": 0.0728,
+        "hot_exit_normal_clearance_mm": 0.3072,
+        "hot_exit_TCR_pct": 2.78,
+        "hot_inducer_radial_clearance_mm": 0.2735,
+        "zero_rub_pass": true
+      }
+    }
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "overall_status": "PASS",
+  "G3_1_status": "PASS",
+  "G3_2_status": "PASS",
+  "opencascade_brep_note": "Pure-Python 3D watertight 2-manifold STL/OBJ & ParaBlade/CadQuery scripts verified; run cad/cadquery/build_je180_assembly.py inside Python 3.11/WSL2 for OpenCascade BRepCheck STEP export.",
+  "G3_1_checks": [
+    {
+      "check": "all_8_solids_watertight_2manifold",
+      "passed": true,
+      "value": "8/8 watertight (0 bnd, 0 non-manifold)",
+      "threshold": "100% watertight 2-manifold",
+      "detail": ""
+    },
+    {
+      "check": "ngv_throat_3d_vs_1d_err",
+      "passed": true,
+      "value": -0.0,
+      "threshold": "< +/-0.5% (#018 p.3)",
+      "detail": ""
+    },
+    {
+      "check": "blade_te_thickness_min",
+      "passed": true,
+      "value": 0.65,
+      "threshold": ">= 0.5 mm (#080 p.4)",
+      "detail": ""
+    },
+    {
+      "check": "blade_root_fillet_spec",
+      "passed": true,
+      "value": 1.2,
+      "threshold": ">= 1.0 mm (#007 p.79)",
+      "detail": ""
+    },
+    {
+      "check": "parablade_and_cadquery_deliverables",
+      "passed": true,
+      "value": {
+        "parablade_cfgs": 4,
+        "cadquery_py": true,
+        "full_obj": true,
+        "html_viewer": true
+      },
+      "threshold": "All CAD scripts & exports present",
+      "detail": ""
+    }
+  ],
+  "G3_2_checks": [
+    {
+      "check": "major_part_count_consolidated",
+      "passed": true,
+      "value": 40,
+      "threshold": "<= 60 parts",
+      "detail": ""
+    },
+    {
+      "check": "lpbf_monolith_count_1_to_3",
+      "passed": true,
+      "value": 3,
+      "threshold": [
+        1,
+        3
+      ],
+      "detail": ""
+    },
+    {
+      "check": "sealed_powder_cavities_zero",
+      "passed": true,
+      "value": 0,
+      "threshold": "== 0 sealed cavities",
+      "detail": ""
+    },
+    {
+      "check": "stl_3d_overhang_lt45_audit",
+      "passed": true,
+      "value": {
+        "M1_FRONT_SHROUD_DIFFUSER": 0.0,
+        "M2_COMBUSTOR_CASING_NGV": 0.06,
+        "M3_TURBINE_SHROUD_NOZZLE": 0.0
+      },
+      "threshold": "<= 0.5% area (M1=0%, M3=0%, M2=0.06% NGV LE)",
+      "detail": ""
+    },
+    {
+      "check": "min_lpbf_wall_thickness",
+      "passed": true,
+      "value": 1.0,
+      "threshold": ">= 0.8 mm (#080 p.4)",
+      "detail": ""
+    },
+    {
+      "check": "cnc_allowance_05_to_15mm",
+      "passed": true,
+      "value": [
+        0.6,
+        1.5
+      ],
+      "threshold": [
+        0.5,
+        1.5
+      ],
+      "detail": ""
+    },
+    {
+      "check": "disassembly_and_deliverables",
+      "passed": true,
+      "value": {
+        "disassembly": true,
+        "bom_csv": true,
+        "cnc_map": true
+      },
+      "threshold": "All True",
+      "detail": ""
+    }
+  ]
+}

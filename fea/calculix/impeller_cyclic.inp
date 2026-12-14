@@ -1,0 +1,51 @@
+** =============================================================================
+** JE-180 Phase 4 - Step 4.4: Forged Ti-6Al-4V Impeller (1/10 Cyclic Sector, 36 deg)
+** Auto-generated from configs/materials.yaml & aero1d/compressor_1d.json
+** Run on WSL2: ccx impeller_cyclic  (after exporting C3D10 mesh from Gmsh)
+** =============================================================================
+*INCLUDE, INPUT=meshes/impeller_sector_c3d10.msh
+*MATERIAL, NAME=TI6AL4V_FORGED_STA
+*DENSITY
+4430.0
+*ELASTIC
+110.0e9, 0.34, 293.15
+105.0e9, 0.34, 433.15
+101.0e9, 0.34, 525.15
+*EXPANSION, ZERO=293.15
+9.0e-6, 293.15
+9.2e-6, 525.15
+*SOLID SECTION, ELSET=EALL, MATERIAL=TI6AL4V_FORGED_STA
+*SURFACE, NAME=SURF_LEFT
+N_PER_LEFT
+*SURFACE, NAME=SURF_RIGHT
+N_PER_RIGHT
+*TIE, NAME=CYC_TIE, CYCLIC SYMMETRY
+SURF_LEFT, SURF_RIGHT
+*CYCLIC SYMMETRY MODEL, N=10, TIE=CYC_TIE
+0.0, 0.0, 0.0, 0.0, 0.0, 1.0
+*BOUNDARY
+N_BORE_AXIAL, 3, 3, 0.0
+*INITIAL CONDITIONS, TYPE=TEMPERATURE
+NALL, 293.15
+** ---- STEP 1: Nonlinear Static Centrifugal + Thermal Prestress (CP4 SL M=0.8, 100% N) ----
+*STEP, NLGEOM
+*STATIC
+*DLOAD
+EALL, CENTRIF, 4.530367e+07, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0
+** Map CFD wall pressures & CHT temperature field:
+** *INCLUDE, INPUT=loads/impeller_cp4_temp.inc
+*TEMPERATURE
+NALL, 483.15
+*NODE FILE
+U, NT
+*EL FILE
+S, E
+*END STEP
+** ---- STEP 2: Prestressed Cyclic-Symmetry Modal Sweep (Campbell Diagram vs 25EO Diffuser!) ----
+*STEP, PERTURBATION
+*FREQUENCY
+12
+*SELECT CYCLIC SYMMETRY MODES, NMIN=0, NMAX=5
+*NODE FILE
+U
+*END STEP
