@@ -26,8 +26,9 @@ env/
 Thumbs.db
 desktop.ini
 
-# Large local PDF research archive (~674 MB); keep only the Local RAG index & evidence ledger
+# Large local PDF research archive (~674 MB); keep only the Local RAG index, catalog & evidence ledger
 papers/*
+!papers/CATALOG.md
 !papers/_research_index/
 !papers/_research_index/**
 
